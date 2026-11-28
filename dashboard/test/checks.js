@@ -89,7 +89,7 @@
    if (/undefined|NaN/.test(strip(lin))) fail("LINEAGE undefined/NaN"); } } catch (e) { fail("RENDER ERROR lineage", e.stack.split("\n").slice(0, 3).join(" | ")); }
  TAB = "overview"; render();
  // ---- server lines: a server with a running run is never shown as waiting or idle
- for (const h of ["cs103", "penguin"]) { const pill = strip((H("hr").match(new RegExp(`<span class="pill" data-host="${h}">([\\s\\S]*?)</span>`)) || [])[1] || "");
+ for (const h of ["cs103", "penguin"]) { const pill = strip((H("hr").match(new RegExp(`<span class="pill[^"]*" data-host="${h}">([\\s\\S]*?)</span>`)) || [])[1] || "");
    if (!pill) fail("HEADER chip missing for", h);
    if (D.runs.some(r => r.host === h && r.status === "running") && /대기|쉬는 중|없음/.test(pill)) fail("HEADER shows a busy server as waiting", h, "|", pill); }
  // ---- limit tiles: glanceable (no sentences, no explanations in parentheses, short); the sentences live in the detail view
@@ -135,5 +135,22 @@
  for (const n of C.filter(n => recent.includes(n.version.split("_")[0]))) { const c = candState(n);
    if (n.notebook && n.diagram === false) doc(`${n.version}: 노트북은 있는데 구조 그림 파일 dashboard/figs/${n.version}.svg가 없다.`);
    if (c.decided && placeholderTxt(String(n.result || "").replace(/^\s+/, ""))) doc(`${n.version}: 판정(${c.verdict})이 났는데 노트의 결과 칸이 아직 비어 있다.`); }
+ // ---- fixture: one server unreachable. Its runs are "lost": no candidate of it renders "실행 중", the counts exclude them, its chip says "응답 없음"
+ try { const D0 = D; D = JSON.parse(JSON.stringify(D0)); const host = "penguin";
+   D.hosts = Object.assign({}, D.hosts || {}, { [host]: { unreachable: true, ok_at: "20:45", ok_ts: 0 } }); D.gpus_penguin = "";
+   let tag = (D.runs.find(r => r.host === host && (r.status === "running" || r.status === "lost")) || {}).tag;
+   if (!tag) { const n = D.notes.filter(n => n.type === "candidate" && !isDecided(n)).pop(); tag = n.version; D.runs.push({ tag, name: "notebook", group: "", kind: "nb", status: "running", host, step: 0, verdict: [], table: [] }); }
+   D.runs.forEach(r => { if (r.host === host && r.status === "running") { r.orig_status = "running"; r.status = "lost"; } });
+   D.notes.forEach(n => { if (n.type === "candidate" && D.runs.some(r => r.tag === n.version && r.status === "lost") && !D.runs.some(r => r.tag === n.version && r.status === "running") && !isDecided(n)) Object.assign(n, { stage: "서버 응답 없음", stage_cls: "bad", stage_why: `${host} 응답 없음 · 마지막 확인 20:45` }); });
+   OVP = tag.split("_")[0]; TAB = "overview"; render();
+   const b = rowsOf(H("board"))[tag], hr = H("hr"), hero = H("hero"), Pp = D.notes.filter(n => n.type === "candidate" && n.version.startsWith(OVP + "_")).map(candState);
+   if (!b || chip(b) !== "서버 응답 없음") fail("FIXTURE unreachable host: stage is not '서버 응답 없음'", tag, b && chip(b));
+   if (b && !strip(b).includes(`${host} 응답 없음 · 마지막 확인 20:45`)) fail("FIXTURE unreachable host: progress text missing", tag);
+   if (!new RegExp(`data-host="${host}">${host} 응답 없음<`).test(hr)) fail("FIXTURE unreachable host: chip does not say 응답 없음");
+   const liveC = Pp.filter(c => D.runs.some(r => r.tag === c.v && r.status === "running")).length, run = +((hero.match(/data-run="(\d+)"/) || [])[1]);
+   if (run !== liveC) fail("FIXTURE unreachable host: running count includes lost runs", run, liveC);
+   const hm2 = strip(hr).match(/학습 중 모델 (\d+)개/); if (!hm2 || +hm2[1] !== D.runs.filter(r => r.status === "running" && r.kind !== "nb").length) fail("FIXTURE unreachable host: model count includes lost runs");
+   D = D0; OVP = null; render();
+ } catch (e) { fail("FIXTURE error", e.stack.split("\n").slice(0, 3).join(" | ")); }
  console.log(bad ? `TEST FAILED (${bad} failures, ${warn} warnings)` : `TEST PASSED (${warn} warnings)`, vs.length, "windows,", periods.length, "periods");
 })();

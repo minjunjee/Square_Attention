@@ -138,16 +138,25 @@ TO() { perl -e 'alarm shift; exec @ARGV' "$@"; }                 # every remote 
 write() { .venv_dash/bin/python - dashboard/.runs_cs103.json dashboard/.runs_penguin.json "$G" < dashboard/.writer.py; }
 sed -n '/^  .venv_dash\/bin\/python - dashboard\/.runs_cs103.json dashboard\/.runs_penguin.json "$G" <<.PY.$/,/^PY$/p' "$0" | sed '1d;$d' > dashboard/.writer.py
 write                                                             # notes and the last known runs at once, before any server answers
+ok() { case "$1" in \[*\]) [ "$1" != "[]" ];; *) false;; esac; }   # keep the last good list when a server does not answer
+fetch() {                                                         # fetch <host>: one server's run list and GPU line, in the background, so a server that hangs never delays the page
+  h=$1
+  if [ -f "dashboard/.fetch_$h.pid" ] && kill -0 "$(cat "dashboard/.fetch_$h.pid")" 2>/dev/null; then return; fi   # its previous fetch is still waiting for its timeout
+  (
+    X=$(TO 90 "scripts/$h.sh" run "$REMOTE" 2>/dev/null); rc=$?
+    if [ $rc -eq 0 ] && ok "$X"; then printf '%s' "$X" > "dashboard/.runs_$h.json.tmp" && mv "dashboard/.runs_$h.json.tmp" "dashboard/.runs_$h.json"; date +%s > "dashboard/.ok_$h"; fi   # .ok_<host>: the last successful contact
+    if [ "$h" = cs103 ]; then Y=$(TO 40 scripts/cs103.sh gpus 2>/dev/null | head -2 | tr '\n' ';')
+    else Y=$(TO 40 "scripts/$h.sh" run "nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader | head -1; free -g | sed -n 2p" 2>/dev/null | head -2 | tr '\n' ';'); fi
+    printf '%s' "$Y" > "dashboard/.gpus_$h"                         # empty when the server did not answer: no stale utilisation
+  ) &
+  echo $! > "dashboard/.fetch_$h.pid"
+}
 while true; do
-  A=$(TO 120 scripts/cs103.sh run "$REMOTE" 2>/dev/null || echo "[]")
-  B=$(TO 120 scripts/penguin.sh run "$REMOTE" 2>/dev/null || echo "[]")
-  G=$(TO 40 scripts/cs103.sh gpus 2>/dev/null | head -2 | tr '\n' ';')
-  GP=$(TO 40 scripts/penguin.sh run "nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader | head -1; free -g | sed -n 2p" 2>/dev/null | head -2 | tr '\n' ';')
+  fetch cs103; fetch penguin
+  sleep 25                                                        # one cycle: the page follows each server's latest answer within about 30 s
+  G=$(cat dashboard/.gpus_cs103 2>/dev/null); GP=$(cat dashboard/.gpus_penguin 2>/dev/null)
   (scripts/backup.sh >/dev/null 2>&1 &)                           # results and run logs copied from both servers, at most every ten minutes
   (scripts/dashcheck.sh >/dev/null 2>&1 &)                        # server-versus-page cross-check, written to dashboard/sync_problems.txt
-  ok() { case "$1" in \[*\]) [ "$1" != "[]" ];; *) false;; esac; }   # keep the last good list when a server does not answer
-  ok "$A" && printf '%s' "$A" > dashboard/.runs_cs103.json
-  ok "$B" && printf '%s' "$B" > dashboard/.runs_penguin.json
   .venv_dash/bin/python - dashboard/.runs_cs103.json dashboard/.runs_penguin.json "$G" "$GP" <<'PY'
 import glob, json, re, sys, time
 from datetime import datetime, timedelta, timezone
@@ -166,6 +175,24 @@ TAG_MAP = {"1.0_A": "0.4_C"}                                       # runs starte
 for r in runs:
     if r["tag"] in TAG_MAP:
         r["log_tag"], r["tag"] = r["tag"], TAG_MAP[r["tag"]]
+import os as _os
+HOSTS = {}
+for _h in ("cs103", "penguin"):                                   # last successful contact per server; more than 2 minutes without one = unreachable
+    try:
+        _t = float(open(f"dashboard/.ok_{_h}").read().strip())
+    except Exception:
+        try:
+            _t = _os.path.getmtime(f"dashboard/.runs_{_h}.json")
+        except Exception:
+            _t = 0.0
+    HOSTS[_h] = dict(ok_ts=int(_t), ok_at=datetime.fromtimestamp(_t, timezone(timedelta(hours=9))).strftime("%H:%M") if _t else "", unreachable=bool(time.time() - _t > 120))
+for r in runs:                                                    # a run last seen running on a server that no longer answers is "lost", never "running"
+    if HOSTS.get(r.get("host"), {}).get("unreachable") and r.get("status") == "running":
+        r["orig_status"], r["status"] = "running", "lost"
+if HOSTS["penguin"]["unreachable"]:
+    gp = ""
+if HOSTS["cs103"]["unreachable"]:
+    g = ""
 for r in runs:                                                    # v1..., v2... = superseded versions (fixed and rerun under a new group): kept, never counted
     if re.match(r"v\d", r.get("group") or ""):
         r["orig_status"], r["status"] = r["status"], "superseded"
@@ -287,7 +314,7 @@ for n in notes:                                                   # stage from f
 import hashlib
 STAGE_CLS = {"실행 중": "run", "끝남": "ok", "중간에 멈춤": "stop", "문서만 있음 · 노트북 만드는 중": "idea", "독립 검증 중": "mid", "독립 검증 통과 · 실행 대기": "wait",
              "독립 검증에서 문제가 나와 고치는 중": "fix", "검증 뒤 노트북이 바뀌어 다시 검증하는 중": "mid", "일부 끝남 · 나머지 대기": "wait", "분석 중": "ana", "오류로 멈춤": "bad", "멈춤": "stop",
-             "실행 대기": "wait", "다음 단계 대기": "wait"}
+             "실행 대기": "wait", "다음 단계 대기": "wait", "서버 응답 없음": "bad"}
 def _sha256(path):
     h = hashlib.sha256()
     with open(path, "rb") as fh:
@@ -315,8 +342,12 @@ for n in notes:                                                   # the note's o
                 vr = None
         nbp = n.get("notebook"); sha = _sha256(nbp) if nbp and os.path.exists(nbp) else None
         vv = str((vr or {}).get("verdict", "")).upper(); same = bool(vr) and vr.get("notebook_sha256") == sha
+        lost = [r for r in rs if r.get("status") == "lost"]
         if live:
             st, why = "실행 중", ""
+        elif lost and not decided:
+            _hs = HOSTS.get(lost[0].get("host"), {})
+            st, why = "서버 응답 없음", f"{lost[0].get('host')} 응답 없음 · 마지막 확인 {_hs.get('ok_at', '')}"
         elif decided:
             nd = sum(1 for r in rs if okd(r)); ns_ = sum(1 for r in rs if r.get("status") == "stopped" and not okd(r))
             st, why = ("중간에 멈춤", "판정이 나서 남은 실행을 멈췄다.") if ns_ > nd else ("끝남", "판정이 났다.")
@@ -403,8 +434,8 @@ try:
     mcost = model_cost()
 except Exception:
     mcost = []
-json.dump(dict(updated=now, gpus=g, gpus_penguin=gp, runs=runs, notes=notes, baseline=base, limits_md=limits_md, model_cost=mcost), open("dashboard/status.json.tmp", "w"), ensure_ascii=False)
+json.dump(dict(updated=now, gpus=g, gpus_penguin=gp, hosts=HOSTS, runs=runs, notes=notes, baseline=base, limits_md=limits_md, model_cost=mcost), open("dashboard/status.json.tmp", "w"), ensure_ascii=False)
 import os; os.replace("dashboard/status.json.tmp", "dashboard/status.json")
 PY
-  sleep 30
+  sleep 5
 done

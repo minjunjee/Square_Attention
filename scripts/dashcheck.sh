@@ -31,6 +31,9 @@ except Exception as e:
 age = time.time() - os.path.getmtime("dashboard/status.json")
 if age > 180:
     print(f"SYNC status.json이 {int(age)}초 동안 갱신되지 않음 (수집기 확인)")
+for h, hs in sorted((d.get("hosts") or {}).items()):              # a server the collector cannot reach: its runs are shown as lost
+    if hs.get("unreachable"):
+        print(f"SYNC HOST {h}: 응답 없음 (마지막 확인 {hs.get('ok_at', '')})")
 for h, real in sorted(seen.items()):
     shown = {r["tag"] for r in d["runs"] if r.get("host") == h and r.get("status") == "running"}
     for t in sorted(real - shown):

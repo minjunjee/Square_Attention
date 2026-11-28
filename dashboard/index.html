@@ -502,9 +502,10 @@ function metricSents(st) {                                            // the kin
   return { brief, full };
 }
 const STAGE_CLS = { "실행 중": "run", "끝남": "ok", "중간에 멈춤": "stop", "문서만 있음 · 노트북 만드는 중": "idea", "독립 검증 중": "mid", "독립 검증 통과 · 실행 대기": "wait",
-  "독립 검증에서 문제가 나와 고치는 중": "fix", "검증 뒤 노트북이 바뀌어 다시 검증하는 중": "mid", "일부 끝남 · 나머지 대기": "wait", "분석 중": "ana", "오류로 멈춤": "bad", "멈춤": "stop", "실행 대기": "wait", "다음 단계 대기": "wait" };
+  "독립 검증에서 문제가 나와 고치는 중": "fix", "검증 뒤 노트북이 바뀌어 다시 검증하는 중": "mid", "일부 끝남 · 나머지 대기": "wait", "분석 중": "ana", "오류로 멈춤": "bad", "멈춤": "stop", "실행 대기": "wait", "다음 단계 대기": "wait", "서버 응답 없음": "bad" };
 function stageSentence(stage, n, training) {                         // what an undecided candidate without numbers is doing, in one sentence
   const l = stage[0];
+  if (l === "서버 응답 없음") { const r = rowsOfTag(n.version).find(r => r.status === "lost"), h = r ? r.host : "서버", t = (D.hosts && D.hosts[h] && D.hosts[h].ok_at) || "?"; return `${h} 서버가 응답하지 않는다(마지막 확인 ${t}).`; }
   if (l === "실행 중" && n.stage_why) return n.stage_why;
   if (l === "실행 중") return training ? "학습 중이다. 첫 실행이 끝나면 숫자가 자동으로 뜬다." : "측정 중이다. 측정이 끝나면 숫자가 자동으로 뜬다.";
   if (n.stage_why) return n.stage_why;
@@ -519,6 +520,7 @@ function stg(n) {                                         // stage chip: derived
   const rs = rowsOfTag(n.version), live = rs.some(r => r.status === "running"), fin = isDecided(n);
   const okd = r => r.status === "done" || (r.kind === "nb" && ((r.verdict || []).length || (r.table || []).length));
   if (live) return STATUS.running;
+  if (!fin && rs.some(r => r.status === "lost")) return ["서버 응답 없음", "bad"];
   if (fin) { const nd = rs.filter(okd).length, ns = rs.filter(r => r.status === "stopped" && !okd(r)).length;
     return ns > nd ? ["중간에 멈춤", "stop"] : ["끝남", "ok"]; }   // stopped early once the verdict was clear: say so
   const pend = (n.grid_main || 0) - rs.filter(r => r.kind !== "nb").length;
@@ -558,8 +560,10 @@ function buildState(n) {
     if (wait > 0) P.push(`아직 시작하지 않은 실행이 ${wait}개다.`); }
   else if (st.planned) P.push(st.started ? `${unit} ${st.planned}개 가운데 ${st.done}개가 끝났다.` : `${unit} ${st.planned}개를 계획했다.`);
   if (st.err) P.push(`오류로 멈춘 실행이 ${st.err}개다.`);
+  const lostR = all.filter(r => r.status === "lost");                  // its server stopped answering: the last contact time, nothing else
+  if (lostR.length && !live) { const h = lostR[0].host, t = (D.hosts && D.hosts[h] && D.hosts[h].ok_at) || "?"; P.length = 0; P.push(`${h} 서버가 응답하지 않는다(마지막 확인 ${t}).`); st.lostShort = `${h} 응답 없음 · 마지막 확인 ${t}`; }
   st.progSents = P; st.progText = P.join(" ");
-  st.progShort = decided ? "" : live && !liveTr.length ? "측정 중" : live ? `${st.done}/${st.planned} 끝남 · 도는 ${liveTr.length}개${(() => { const m = etaOf(n); return m == null ? "" : m > 600 ? " 10시간 넘게" : ` 약 ${m >= 90 ? (m / 60).toFixed(1) + "시간" : Math.max(1, Math.round(m)) + "분"}`; })()}`
+  st.progShort = st.lostShort && !decided ? st.lostShort : decided ? "" : live && !liveTr.length ? "측정 중" : live ? `${st.done}/${st.planned} 끝남 · 도는 ${liveTr.length}개${(() => { const m = etaOf(n); return m == null ? "" : m > 600 ? " 10시간 넘게" : ` 약 ${m >= 90 ? (m / 60).toFixed(1) + "시간" : Math.max(1, Math.round(m)) + "분"}`; })()}`
     : st.planned ? (st.started ? `${st.done}/${st.planned} 끝남` : `${st.planned}개 계획`) : "";
   if (st.err) st.progShort += ` · 오류 ${st.err}`;
   const ms = metricSents(st); st.brief = ms.brief; st.full = ms.full;
@@ -578,7 +582,8 @@ function buildState(n) {
   st.keyNum = st.headVal != null ? `${head.label} ${pct(st.headVal)}` : isCost && st.cost && st.cost.val != null ? `학습 시간 기존 층의 ${st.cost.val.toFixed(2)}배` : pv ? `검증 perplexity ${lmNum(pv.m)}` : "";
   st.sentence = stageSentence(stage, n, liveTr.length > 0);
   { const hv = st.headVal, rv = head && st.ref && st.ref !== st.main && st.ref.nFin > 0 && st.ref.vals[head.key];   // the main screen's one short line: one key number against the existing layer
-    st.keyShort = hv != null ? `${head.label} ${pct(hv)}${rv ? ` · ${st.ref.name} ${pct(rv.m)}` : ""}` : isCost && st.cost && st.cost.val != null ? `층 하나 ${st.cost.val.toFixed(2)}배 · 목표 ${st.cost.rule.goal}배 이하`
+    const rn = st.ref ? st.ref.name.replace(/\s*\([^()]*\)\s*$/, "") : "", rnS = rn.length > 14 ? rn.slice(0, 13) + "…" : rn;   // the reference's short name on the main screen
+    st.keyShort = hv != null ? `${head.label} ${pct(hv)}${rv ? ` · ${rnS} ${pct(rv.m)}` : ""}` : isCost && st.cost && st.cost.val != null ? `층 하나 ${st.cost.val.toFixed(2)}배 · 목표 ${st.cost.rule.goal}배 이하`
       : pv ? `검증 perplexity ${lmNum(pv.m)}${st.ref && st.ref.vals.ppl ? ` · ${st.ref.name} ${lmNum(st.ref.vals.ppl.m)}` : ""}` : ""; }
   const clip = (t, k) => { t = String(t || ""); return t.length > k ? t.slice(0, k - 1) + "…" : t; };
   { const k = st.cost, jr = k && k.rule.reps, ls = k ? costLines(st) : [], before = ls.filter(l => !l.main && l.vals[jr] != null && k.val != null && l.vals[jr] > k.val).sort((a, b) => b.vals[jr] - a.vals[jr])[0];
@@ -727,6 +732,7 @@ function render() {
   const runsOn = h => D.runs.filter(r => r.status === "running" && r.kind !== "nb" && (!h || r.host === h)).length, gpuUse = (String(D.gpus || "").match(/(\d+) %/g) || []).map(x => x.replace(" ", ""));   // runs, not only notebooks: one notebook can be sixty runs
   const waiting = C.some(n => /실행 대기|다음 단계 대기|나머지 대기/.test(candState(n).stage[0]));   // a server chip warns only when it idles while candidates wait to run
   const hostPill = h => { const us = h === "cs103" ? (String(D.gpus || "").match(/(\d+) %/g) || []).map(x => +x.replace(" %", "")) : (String(D.gpus_penguin || "").match(/(\d+) %/) || []).slice(1, 2).map(Number), u = us.length ? Math.round(mean(us)) : null;
+    if (D.hosts && D.hosts[h] && D.hosts[h].unreachable) return `<span class="pill warnp" data-host="${h}">${h} 응답 없음</span>`;   // never a stale utilisation
     return `<span class="pill${u != null && u < 30 && waiting ? " warnp" : ""}" data-host="${h}">${h} ${u == null ? "–" : u + "%"}</span>`; };
   $("hr").innerHTML = `<span class="pill"><i class="dot"></i>실험 중 ${runAll.length}개 · 학습 중 모델 ${runsOn()}개</span>${hostPill("cs103")}${hostPill("penguin")}<span class="upd">${D.updated.slice(11, 16)} 갱신 · 자동</span>${staleHtml()}`;
   const P = mine.map(x => candState(x.n));
