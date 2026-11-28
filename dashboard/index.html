@@ -285,7 +285,7 @@ function stats(note) {                                   // one notebook; its se
   const all = D.runs.filter(r => r.tag === note.version && r.status !== "superseded" && (!RF || RF(r))), steps = note.steps || 30000;
   const seedOf = r => r.seed ?? +((r.name.match(/_s(\d+)$/) || [])[1]);
   const pseeds = pcond(note.version.split("_")[0]).seeds;
-  const rs = all.filter(r => pseeds.has(seedOf(r)));                     // compare the same seeds as the starting point (0..4); extra seeds shown separately
+  const rs = all.filter(r => r.kind === "nb" || pseeds.has(seedOf(r)));                     // compare the same seeds as the starting point (0..4); extra seeds shown separately
   const extra = all.length - rs.length, total = note.grid_main || rs.length, by = {};
   for (const L of [32, 64]) {
     const mine = rs.filter(r => nOf(r) === L);
@@ -519,8 +519,8 @@ function render() {
   const live = mine.filter(x => x.s.total), running = mine.filter(x => x.s.running);
   const b64 = base(64), b32 = base(32);
   // header
-  const runAll = C.map(n => ({ n, s: stats(n) })).filter(x => x.s.running);
-  const onHost = h => runAll.filter(x => x.s.hosts.includes(h)).length;
+  const liveRuns = D.runs.filter(r => r.status === "running"), runAll = [...new Set(liveRuns.map(r => r.tag))];
+  const onHost = h => new Set(liveRuns.filter(r => r.host === h).map(r => r.tag)).size;
   $("hr").innerHTML = `<span class="pill"><i class="dot"></i>실험 중인 노트북 ${runAll.length}개</span><span class="pill">cs103 ${onHost("cs103")}</span><span class="pill">penguin ${onHost("penguin")}</span><span class="upd">${D.updated.slice(11, 16)} 갱신 · 자동</span>${staleHtml()}`;
   // hero: best composite score
   setActive(live.filter(x => !x.s.lm).map(x => x.n));                // language-model candidates have their own numbers, not these metrics
@@ -675,20 +675,26 @@ function stg(n) {                                         // stage chip: a candi
   const fin = n.verdict && !/진행 중|다시 실행/.test(n.verdict), live = rowsOfTag(n.version).some(r => r.status === "running");
   if (fin && !live) { const rs = rowsOfTag(n.version), okd = r => r.status === "done" || (r.kind === "nb" && ((r.verdict || []).length || (r.table || []).length)), nd = rs.filter(okd).length, ns = rs.filter(r => r.status === "stopped" && !okd(r)).length;
     return ns > nd ? ["중간에 멈춤", "stop"] : ["끝남", "ok"]; }   // stopped early once the verdict was clear: say so
+  { const rs = rowsOfTag(n.version), pend = (n.grid_main || 0) - rs.filter(r => r.kind !== "nb").length;
+    if (!live && rs.length && pend > 0 && !fin) return ["일부 끝남 · 나머지 대기", "wait"]; }
   if (n.status === "stopped" && rowsOfTag(n.version).some(r => r.status === "done" || (r.kind === "nb" && ((r.verdict || []).length || (r.table || []).length)))) return ["분석 중", "ana"];
   return STATUS[n.status] || [n.status, "gray"];
 }
-function etaOf(n) {                                       // minutes until the slowest running run ends, from each run's own speed so far
+function etaOf(n) {                                       // minutes until the slowest running run ends; null while it is too early to tell
   const rs = rowsOfTag(n.version).filter(r => r.status === "running" && r.kind !== "nb"), steps = n.steps || 30000;
-  const ms = rs.map(r => { const tot = r.total || steps; return r.step > 0 && r.sec > 0 ? Math.max(0, (tot - r.step) * r.sec / r.step / 60) : null; }).filter(x => x != null);
-  return ms.length ? Math.max(...ms) : null;
+  const ms = rs.map(r => { const tot = r.total || steps;
+    if (!(r.step > 0 && r.sec > 0) || r.step < 0.03 * tot || r.sec < 180) return null;   // the first minutes are start-up (data, compilation), not training speed
+    return Math.max(0, (tot - r.step) * r.sec / r.step / 60); });
+  if (!ms.length || ms.some(x => x == null)) return null;         // one run still starting: no number yet
+  return Math.max(...ms);
 }
 function etaText(n, s) {                                  // what the progress line says instead of run counts
   if (!s.running) return "";
   const all = rowsOfTag(n.version), nbOnly = all.filter(r => r.status === "running").every(r => r.kind === "nb");
   if (nbOnly) return "측정 중";
   const m = etaOf(n), wait = (n.grid_main || 0) - all.filter(r => r.kind !== "nb").length;
-  return `${pct(s.prog)} 진행 · ${m == null ? "남은 시간 계산 중" : m < 1 ? "1분 안에 끝남" : `약 ${Math.round(m)}분 남음`}${wait > 0 ? ` · 아직 시작 안 한 실행 ${wait}개` : ""}`;
+  const left = m == null ? "방금 시작 · 남은 시간은 곧 표시" : m < 1 ? "1분 안에 끝남" : m > 600 ? "10시간 이상 남음" : m >= 90 ? `약 ${(m / 60).toFixed(1)}시간 남음` : `약 ${Math.round(m)}분 남음`;
+  return `${pct(s.prog)} 진행 · ${left}${wait > 0 ? ` · 아직 시작 안 한 실행 ${wait}개` : ""}`;
 }
 function plainLab(t) {                                   // internal run names -> words a reader knows
   return String(t)
@@ -741,10 +747,11 @@ function limAuto(x) {                                             // last line o
   const ns = limNotes(x).filter(n => !(stg(n)[0] === "끝남"));
   return `<div class="x">${esc(ns.length ? ns.map(n => `${n.version} ${stg(n)[0]}`).join(" · ") : x.next)}</div>`;
 }
-const headOf = n => (n.verdict && n.verdict !== "진행 중") ? n.headline : (liveOne(n) || (rowsOfTag(n.version).some(r => r.status === "running") ? "실행 중이다. 첫 평가가 나오면 여기에 숫자가 자동으로 뜬다." : n.headline));   // result sentence shown on cards, tables and windows
+const headOf = n => (n.verdict && n.verdict !== "진행 중") ? n.headline : (liveOne(n) || (rowsOfTag(n.version).some(r => r.status === "running") ? "실행 중이다. 첫 평가가 나오면 여기에 숫자가 자동으로 뜬다." : rowsOfTag(n.version).length && /^준비 중이다/.test(n.headline || "") ? "일부 실행이 끝났다. 숫자는 자세히 보기에 있고, 결과 문장은 판정 때 적힌다." : n.headline));   // result sentence shown on cards, tables and windows
 function liveOne(n) {                                             // one short line for the overview: the starting row against the best row
   const cr = costRatio(n); if (cr != null) return `학습 한 번에 걸리는 시간: 기존 층의 ${cr.toFixed(2)}배 (목표 2배 이하)`;
-  const d = liveData(n); if (!d || !d.rows || !d.rows.length) return "";
+  const d = liveData(n); if (d && d.lines && d.lines.length) return d.lines[0].length > 120 ? d.lines[0].slice(0, 118) + "…" : d.lines[0];
+  if (!d || !d.rows || !d.rows.length) return "";
   const chain = kindOf(n) === "chain", part = d.rows.some(x => x.live) ? " · 학습 중" : "";
   const lab = chain ? "1~2번 / 3~6번 찾는 문제 정답률" : d.rows[0].txt.includes(" / ") ? "5~8 / 17~32단계 정답률" : "5~8단계 정답률";
   const top = d.rows[0], ours = !chain && d.rows.find(r => r.k === "tied");

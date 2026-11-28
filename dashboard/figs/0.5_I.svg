@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 648" width="1000" height="648" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <rect width="1000" height="648" fill="#ffffff"/>
+  <!-- legend -->
+  <rect x="16" y="14" width="14" height="14" rx="3" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="38" y="26" font-size="12.5" fill="#454b55">Gated DeltaNet 층 (표를 한 번 읽는다)</text>
+  <rect x="290" y="14" width="14" height="14" rx="3" fill="#e6ecf5" stroke="#5c7cab" stroke-width="1.4"/>
+  <text x="312" y="26" font-size="12.5" fill="#454b55">어텐션 층</text>
+  <rect x="400" y="14" width="14" height="14" rx="3" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="422" y="26" font-size="12.5" fill="#454b55">Square 층 (같은 표를 8번 따라가며 읽는다)</text>
+  <!-- column titles -->
+  <g text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">
+    <text x="200" y="64">앞선 실험(0.4_E): Square 층 9개</text>
+    <text x="560" y="64">이 후보: Square 층 2개 (2번, 6번)</text>
+  </g>
+  <!-- connectors between boxes -->
+  <g stroke="#868c96" stroke-width="1.4">
+    <path d="M200 108 V116"/>
+    <path d="M200 144 V152"/>
+    <path d="M200 180 V188"/>
+    <path d="M200 216 V224"/>
+    <path d="M200 252 V260"/>
+    <path d="M200 288 V296"/>
+    <path d="M200 324 V332"/>
+    <path d="M200 360 V368"/>
+    <path d="M200 396 V404"/>
+    <path d="M200 432 V440"/>
+    <path d="M200 468 V476"/>
+    <path d="M200 504 V512"/>
+    <path d="M200 540 V548"/>
+    <path d="M560 108 V116"/>
+    <path d="M560 144 V152"/>
+    <path d="M560 180 V188"/>
+    <path d="M560 216 V224"/>
+    <path d="M560 252 V260"/>
+    <path d="M560 288 V296"/>
+    <path d="M560 324 V332"/>
+    <path d="M560 360 V368"/>
+    <path d="M560 396 V404"/>
+    <path d="M560 432 V440"/>
+    <path d="M560 468 V476"/>
+    <path d="M560 504 V512"/>
+    <path d="M560 540 V548"/>
+  </g>
+  <rect x="60" y="80" width="280" height="28" rx="8" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="200" y="99" text-anchor="middle" font-size="13" font-weight="700" fill="#0f1115">입력 토큰</text>
+  <rect x="60" y="116" width="280" height="28" rx="8" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="200" y="135" text-anchor="middle" font-size="13" font-weight="700" fill="#0f1115">층 0 · Square 층</text>
+  <rect x="60" y="152" width="280" height="28" rx="8" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="200" y="171" text-anchor="middle" font-size="13" font-weight="700" fill="#0f1115">층 1 · Square 층</text>
+  <rect x="60" y="188" width="280" height="28" rx="8" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="200" y="207" text-anchor="middle" font-size="13" font-weight="700" fill="#0f1115">층 2 · Square 층</text>
+  <rect x="60" y="224" width="280" height="28" rx="8" fill="#e6ecf5" stroke="#5c7cab" stroke-width="1.4"/>
+  <text x="200" y="243" text-anchor="middle" font-size="13" font-weight="700" fill="#0f1115">층 3 · 어텐션</text>
+  <rect x="60" y="260" width="280" height="28" rx="8" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="200" y="279" text-anchor="middle" font-size="13" font-weight="700" fill="#0f1115">층 4 · Square 층</text>
+  <rect x="60" y="296" width="280" height="28" rx="8" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="200" y="315" text-anchor="middle" font-size="13" font-weight="700" fill="#0f1115">층 5 · Square 층</text>
+  <rect x="60" y="332" width="280" height="28" rx="8" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="200" y="351" text-anchor="middle" font-size="13" font-weight="700" fill="#0f1115">층 6 · Square 층</text>
+  <rect x="60" y="368" width="280" height="28" rx="8" fill="#e6ecf5" stroke="#5c7cab" stroke-width="1.4"/>
+  <text x="200" y="387" text-anchor="middle" font-size="13" font-weight="700" fill="#0f1115">층 7 · 어텐션</text>
+  <rect x="60" y="404" width="280" height="28" rx="8" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="200" y="423" text-anchor="middle" font-size="13" font-weight="700" fill="#0f1115">층 8 · Square 층</text>
+  <rect x="60" y="440" width="280" height="28" rx="8" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="200" y="459" text-anchor="middle" font-size="13" font-weight="700" fill="#0f1115">층 9 · Square 층</text>
+  <rect x="60" y="476" width="280" height="28" rx="8" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="200" y="495" text-anchor="middle" font-size="13" font-weight="700" fill="#0f1115">층 10 · Square 층</text>
+  <rect x="60" y="512" width="280" height="28" rx="8" fill="#e6ecf5" stroke="#5c7cab" stroke-width="1.4"/>
+  <text x="200" y="531" text-anchor="middle" font-size="13" font-weight="700" fill="#0f1115">층 11 · 어텐션</text>
+  <rect x="60" y="548" width="280" height="28" rx="8" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="200" y="567" text-anchor="middle" font-size="13" font-weight="700" fill="#0f1115">다음 토큰 예측</text>
+  <rect x="420" y="80" width="280" height="28" rx="8" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="560" y="99" text-anchor="middle" font-size="13" font-weight="700" fill="#0f1115">입력 토큰</text>
+  <rect x="420" y="116" width="280" height="28" rx="8" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="560" y="135" text-anchor="middle" font-size="13" font-weight="700" fill="#0f1115">층 0 · Gated DeltaNet</text>
+  <rect x="420" y="152" width="280" height="28" rx="8" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="560" y="171" text-anchor="middle" font-size="13" font-weight="700" fill="#0f1115">층 1 · Gated DeltaNet</text>
+  <rect x="420" y="188" width="280" height="28" rx="8" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="560" y="207" text-anchor="middle" font-size="13" font-weight="700" fill="#0f1115">층 2 · Square 층</text>
+  <rect x="420" y="224" width="280" height="28" rx="8" fill="#e6ecf5" stroke="#5c7cab" stroke-width="1.4"/>
+  <text x="560" y="243" text-anchor="middle" font-size="13" font-weight="700" fill="#0f1115">층 3 · 어텐션</text>
+  <rect x="420" y="260" width="280" height="28" rx="8" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="560" y="279" text-anchor="middle" font-size="13" font-weight="700" fill="#0f1115">층 4 · Gated DeltaNet</text>
+  <rect x="420" y="296" width="280" height="28" rx="8" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="560" y="315" text-anchor="middle" font-size="13" font-weight="700" fill="#0f1115">층 5 · Gated DeltaNet</text>
+  <rect x="420" y="332" width="280" height="28" rx="8" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="560" y="351" text-anchor="middle" font-size="13" font-weight="700" fill="#0f1115">층 6 · Square 층</text>
+  <rect x="420" y="368" width="280" height="28" rx="8" fill="#e6ecf5" stroke="#5c7cab" stroke-width="1.4"/>
+  <text x="560" y="387" text-anchor="middle" font-size="13" font-weight="700" fill="#0f1115">층 7 · 어텐션</text>
+  <rect x="420" y="404" width="280" height="28" rx="8" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="560" y="423" text-anchor="middle" font-size="13" font-weight="700" fill="#0f1115">층 8 · Gated DeltaNet</text>
+  <rect x="420" y="440" width="280" height="28" rx="8" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="560" y="459" text-anchor="middle" font-size="13" font-weight="700" fill="#0f1115">층 9 · Gated DeltaNet</text>
+  <rect x="420" y="476" width="280" height="28" rx="8" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="560" y="495" text-anchor="middle" font-size="13" font-weight="700" fill="#0f1115">층 10 · Gated DeltaNet</text>
+  <rect x="420" y="512" width="280" height="28" rx="8" fill="#e6ecf5" stroke="#5c7cab" stroke-width="1.4"/>
+  <text x="560" y="531" text-anchor="middle" font-size="13" font-weight="700" fill="#0f1115">층 11 · 어텐션</text>
+  <rect x="420" y="548" width="280" height="28" rx="8" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="560" y="567" text-anchor="middle" font-size="13" font-weight="700" fill="#0f1115">다음 토큰 예측</text>
+  <!-- callouts -->
+  <g fill="none" stroke="#d9480f" stroke-width="1.6">
+    <path d="M702 202 H718"/>
+    <path d="M702 346 H718"/>
+  </g>
+  <g fill="none" stroke="#868c96" stroke-width="1.4"><path d="M702 490 H718"/></g>
+  <g font-size="12.5">
+    <text x="726" y="199" fill="#d9480f" font-weight="700">첫 어텐션 층(3번) 바로 앞</text>
+    <text x="726" y="216" fill="#454b55" font-size="12">뒤의 층 9개가 읽은 결과를 쓴다</text>
+    <text x="726" y="343" fill="#d9480f" font-weight="700">둘째 어텐션 층(7번) 바로 앞</text>
+    <text x="726" y="360" fill="#454b55" font-size="12">뒤의 층 5개가 읽은 결과를 쓴다</text>
+    <text x="726" y="487" fill="#454b55" font-size="12">10번 층도 어텐션 층 바로 앞이지만</text>
+    <text x="726" y="504" fill="#454b55" font-size="12">뒤에 층이 하나뿐이라 그대로 둔다</text>
+  </g>
+  <g text-anchor="middle" font-size="12.5" font-weight="700">
+    <text x="200" y="596" fill="#454b55">학습이 기존 모델의 4배 넘게 느려 멈췄다</text>
+    <text x="560" y="596" fill="#d9480f">어림한 학습 시간: 기존 모델의 약 1.8배</text>
+  </g>
+  <text x="16" y="636" font-size="12" fill="#454b55">두 모델 모두 12층, 은닉 차원 512, 파라미터 약 6천만 개다. 각 층 뒤의 MLP와 임베딩은 같다.</text>
+</svg>

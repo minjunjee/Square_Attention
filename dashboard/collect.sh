@@ -132,6 +132,7 @@ while true; do
   A=$(TO 120 scripts/cs103.sh run "$REMOTE" 2>/dev/null || echo "[]")
   B=$(TO 120 scripts/penguin.sh run "$REMOTE" 2>/dev/null || echo "[]")
   G=$(TO 40 scripts/cs103.sh gpus 2>/dev/null | head -2 | tr '\n' ';')
+  (scripts/dashcheck.sh >/dev/null 2>&1 &)                        # server-versus-page cross-check, written to dashboard/sync_problems.txt
   ok() { case "$1" in \[*\]) [ "$1" != "[]" ];; *) false;; esac; }   # keep the last good list when a server does not answer
   ok "$A" && printf '%s' "$A" > dashboard/.runs_cs103.json
   ok "$B" && printf '%s' "$B" > dashboard/.runs_penguin.json
