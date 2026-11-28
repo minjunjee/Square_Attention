@@ -102,7 +102,7 @@
    if (D.runs.some(r => r.host === h && r.status === "running") && /대기|쉬는 중|없음/.test(pill)) fail("HEADER shows a busy server as waiting", h, "|", pill); }
  // ---- limit tiles: glanceable (no sentences, no explanations in parentheses, short); the sentences live in the detail view
  for (const m of H("limits").matchAll(/<div class="lim" data-v="lim(\d+)"><div class="k">([^<]*)<\/div>([\s\S]*?)<\/div><\/div>(?=<div class="lim"|$)/g)) { const t = strip(m[3]);
-   if (t.length > 70) fail("TILE text too long", m[2], t.length, "|", t);
+   if (t.length > 90) fail("TILE text too long", m[2], t.length, "|", t);   // numbers, tiny labels (with seed counts and the interim mark), the target with its source, and the bottom line
    if (/다\.|이다|한다/.test(t)) fail("TILE contains a sentence", m[2], "|", t);
    if (/\(/.test(t)) fail("TILE contains parentheses", m[2], "|", t);
    checkTxt(`tile ${m[2]}`, t); }
@@ -112,7 +112,8 @@
    bigs.forEach(v => { if (!/\d/.test(String(v)) && v !== "비교 대기") fail("TILE big text is a phrase without a number", x.name, "|", v); }); });
  // ---- a tile's number is its source candidate's own recorded number; its status is one of four words from one rule
  limItems().forEach(x => { const c = limCalc(x); if (!c) return;
-   if (!["해결", "확인 중", "진행 중", "미해결"].includes(limState(c.st))) fail("TILE status word", x.name, c.st);
+   if (!["해결됨", "아직 부족함"].includes(c.st)) fail("TILE status word", x.name, c.st);
+   if (c.big && c.big.b && /\d/.test(c.big.b.v) && !(c.prog > 0) && c.meets !== false) note("TILE bar empty although a number exists", x.name);
    const sn = c.src && D.notes.find(n => n.version === c.src); if (!sn || !c.big || !c.big.b || !/\d/.test(c.big.b.v)) return; const s = candState(sn), have = new Set();
    s.rows.forEach(r => Object.values(r.vals || {}).forEach(v => { if (v) { have.add(pct(v.m)); have.add(lmNum(v.m)); } }));
    if (s.cost) Object.values(s.cost.byR).forEach(v => have.add(`${v.toFixed(2)}배`)); ["1", "2", "3"].forEach(r => { const v = costAtR(sn, r); if (v != null) have.add(`${v.toFixed(2)}배`); });
