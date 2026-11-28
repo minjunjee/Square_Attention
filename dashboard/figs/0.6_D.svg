@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="1000" height="400" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#868c96"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d9480f"/></marker>
+  </defs>
+  <rect width="1000" height="400" fill="#ffffff"/>
+  <rect x="16" y="14" width="14" height="14" rx="3" fill="#f2f3f6" stroke="#c9ced6"/>
+  <text x="38" y="26" font-size="12.5" fill="#454b55">기존 그대로</text>
+  <rect x="122" y="14" width="14" height="14" rx="3" fill="#fff1e6" stroke="#d9480f" stroke-width="1.6"/>
+  <text x="144" y="26" font-size="12.5" fill="#454b55">이 후보가 바꾼 곳</text>
+  <text x="16" y="62" font-size="13.5" fill="#0f1115" font-weight="700" text-anchor="start">글 하나에 들어 있는 사실의 수</text>
+  <rect x="16" y="76" width="300" height="84" rx="10" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="166.0" y="114.0" text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">지금까지: 사실 2~8개</text>
+  <text x="166.0" y="132.0" text-anchor="middle" fill="#454b55" font-size="12">Tom은 1971년에 태어났다. Eve는 Tom과 …</text>
+  <path d="M316 118 H352" fill="none" stroke="#d9480f" stroke-width="1.6" marker-end="url(#ao)"/>
+  <rect x="354" y="76" width="300" height="84" rx="10" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="504.0" y="114.0" text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">① 사실 64개</text>
+  <text x="504.0" y="132.0" text-anchor="middle" fill="#454b55" font-size="12">기억 표의 한 변(64)과 같은 수</text>
+  <rect x="684" y="76" width="300" height="84" rx="10" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="834.0" y="114.0" text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">② 사실 128개</text>
+  <text x="834.0" y="132.0" text-anchor="middle" fill="#454b55" font-size="12">기억 표의 한 변의 두 배</text>
+  <text x="16" y="196" font-size="13.5" fill="#0f1115" font-weight="700" text-anchor="start">층이 사실을 적어 두는 기억 표 (head마다 하나)</text>
+  <rect x="16" y="210" width="70" height="70" rx="10" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="51.0" y="250.0" text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">64×64</text>
+  <rect x="94" y="210" width="70" height="70" rx="10" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="129.0" y="250.0" text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">64×64</text>
+  <rect x="172" y="210" width="70" height="70" rx="10" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="207.0" y="250.0" text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">64×64</text>
+  <rect x="250" y="210" width="70" height="70" rx="10" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="285.0" y="250.0" text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">64×64</text>
+  <text x="16" y="300" font-size="12.5" fill="#454b55" text-anchor="start">head 4개 × 64 (기존 층과 최종 층)</text>
+  <rect x="684" y="204" width="116" height="82" rx="10" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="742.0" y="250.0" text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">128×128</text>
+  <rect x="808" y="204" width="116" height="82" rx="10" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="866.0" y="250.0" text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">128×128</text>
+  <text x="684" y="306" font-size="12.5" fill="#d9480f" font-weight="700" text-anchor="start">③ head 2개 × 128 (사실 128개에서만)</text>
+  <path d="M330 245 H680" fill="none" stroke="#d9480f" stroke-width="1.6" marker-end="url(#ao)"/>
+  <text x="505" y="236" font-size="12.5" fill="#454b55" text-anchor="middle">표 하나를 네 배로</text>
+  <text x="16" y="340" font-size="12.5" fill="#454b55" text-anchor="start">비교: 기존 층과 최종 층을 같은 글로 학습한다. 사실 수가 같은 모델끼리만 비교한다 (다섯 모델 × seed 4개)</text>
+  <text x="16" y="364" font-size="12.5" fill="#454b55" text-anchor="start">기준: 사실 64개에서 최종 층이 1~2번 찾는 문제를 90% 이상 맞히고, 128개에서 기존 층보다 낮지 않다</text>
+  <text x="16" y="388" font-size="12.5" fill="#454b55" text-anchor="start">보조: 학습을 마친 모델에게 사실 16, 32, 64, 128개인 글로 물어, 어디서부터 틀리는지 본다</text>
+</svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="1000" height="400" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#868c96"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d9480f"/></marker>
+  </defs>
+  <rect width="1000" height="400" fill="#ffffff"/>
+  <rect x="16" y="14" width="14" height="14" rx="3" fill="#f2f3f6" stroke="#c9ced6"/>
+  <text x="38" y="26" font-size="12.5" fill="#454b55">기존 그대로</text>
+  <rect x="122" y="14" width="14" height="14" rx="3" fill="#fff1e6" stroke="#d9480f" stroke-width="1.6"/>
+  <text x="144" y="26" font-size="12.5" fill="#454b55">이 후보가 바꾼 곳</text>
+  <text x="16" y="62" font-size="13.5" fill="#0f1115" font-weight="700" text-anchor="start">12층 모델: Square 층을 두 자리에 넣는다 (가운데 숫자는 층 번호)</text>
+  <rect x="16" y="76" width="70" height="50" rx="10" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="51.0" y="97.0" text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">0</text>
+  <text x="51.0" y="115.0" text-anchor="middle" fill="#454b55" font-size="12">기존 층</text>
+  <rect x="97" y="76" width="70" height="50" rx="10" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="132.0" y="97.0" text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">1</text>
+  <text x="132.0" y="115.0" text-anchor="middle" fill="#454b55" font-size="12">기존 층</text>
+  <rect x="178" y="76" width="70" height="50" rx="10" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="213.0" y="97.0" text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">2</text>
+  <text x="213.0" y="115.0" text-anchor="middle" fill="#454b55" font-size="12">Square</text>
+  <rect x="259" y="76" width="70" height="50" rx="10" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="294.0" y="97.0" text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">3</text>
+  <text x="294.0" y="115.0" text-anchor="middle" fill="#454b55" font-size="12">어텐션</text>
+  <rect x="340" y="76" width="70" height="50" rx="10" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="375.0" y="97.0" text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">4</text>
+  <text x="375.0" y="115.0" text-anchor="middle" fill="#454b55" font-size="12">기존 층</text>
+  <rect x="421" y="76" width="70" height="50" rx="10" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="456.0" y="97.0" text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">5</text>
+  <text x="456.0" y="115.0" text-anchor="middle" fill="#454b55" font-size="12">기존 층</text>
+  <rect x="502" y="76" width="70" height="50" rx="10" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="537.0" y="97.0" text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">6</text>
+  <text x="537.0" y="115.0" text-anchor="middle" fill="#454b55" font-size="12">Square</text>
+  <rect x="583" y="76" width="70" height="50" rx="10" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="618.0" y="97.0" text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">7</text>
+  <text x="618.0" y="115.0" text-anchor="middle" fill="#454b55" font-size="12">어텐션</text>
+  <rect x="664" y="76" width="70" height="50" rx="10" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="699.0" y="97.0" text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">8</text>
+  <text x="699.0" y="115.0" text-anchor="middle" fill="#454b55" font-size="12">기존 층</text>
+  <rect x="745" y="76" width="70" height="50" rx="10" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="780.0" y="97.0" text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">9</text>
+  <text x="780.0" y="115.0" text-anchor="middle" fill="#454b55" font-size="12">기존 층</text>
+  <rect x="826" y="76" width="70" height="50" rx="10" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="861.0" y="97.0" text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">10</text>
+  <text x="861.0" y="115.0" text-anchor="middle" fill="#454b55" font-size="12">기존 층</text>
+  <rect x="907" y="76" width="70" height="50" rx="10" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="942.0" y="97.0" text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">11</text>
+  <text x="942.0" y="115.0" text-anchor="middle" fill="#454b55" font-size="12">어텐션</text>
+  <path d="M213 126 V176 H250" fill="none" stroke="#d9480f" stroke-width="1.6" marker-end="url(#ao)"/>
+  <path d="M537 126 V150 H420 V176" fill="none" stroke="#d9480f" stroke-width="1.6" marker-end="url(#ao)"/>
+  <text x="16" y="166" font-size="13.5" fill="#0f1115" font-weight="700" text-anchor="start">Square 층 안의 읽기</text>
+  <rect x="16" y="180" width="440" height="96" rx="10" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="236.0" y="224.0" text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">지금: 반복마다 GPU 프로그램을 한 번씩</text>
+  <text x="236.0" y="242.0" text-anchor="middle" fill="#454b55" font-size="12">8번 읽으려면 8번 부른다. 부를 때마다 상태를 다시 만든다</text>
+  <rect x="544" y="180" width="440" height="96" rx="10" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="764.0" y="224.0" text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">이 후보: GPU 프로그램 한 번</text>
+  <text x="764.0" y="242.0" text-anchor="middle" fill="#454b55" font-size="12">상태를 한 번 만들어 한 번 읽기와 8번 읽기를 함께 낸다</text>
+  <path d="M456 228 H542" fill="none" stroke="#d9480f" stroke-width="1.6" marker-end="url(#ao)"/>
+  <text x="16" y="306" font-size="12.5" fill="#d9480f" font-weight="700" text-anchor="start">① 층의 나머지 부품(같은 코드, 게이트, 경로를 막는 스위치)은 그대로 두고 읽기만 바꾼다</text>
+  <text x="16" y="328" font-size="12.5" fill="#d9480f" font-weight="700" text-anchor="start">② 바꾸기 전과 출력·기울기가 같은지 먼저 확인한다. 틀리면 시간을 재지 않는다</text>
+  <text x="16" y="350" font-size="12.5" fill="#d9480f" font-weight="700" text-anchor="start">③ 모델 전체의 학습 한 번이 기존 모델의 1.3배 이하인지 잰다 (1억 파라미터 모양, 두 자리, 8번 반복)</text>
+  <text x="16" y="382" font-size="12.5" fill="#454b55" text-anchor="start">미리 잰 값: 지금 구현은 두 자리에서 기존 모델의 1.51배(1억 모양), 1.62배(6천만 모양)</text>
+</svg>
