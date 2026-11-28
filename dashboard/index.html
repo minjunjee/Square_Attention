@@ -676,7 +676,7 @@ function stg(n) {                                         // stage chip: a candi
   if (fin && !live) { const rs = rowsOfTag(n.version), okd = r => r.status === "done" || (r.kind === "nb" && ((r.verdict || []).length || (r.table || []).length)), nd = rs.filter(okd).length, ns = rs.filter(r => r.status === "stopped" && !okd(r)).length;
     return ns > nd ? ["중간에 멈춤", "stop"] : ["끝남", "ok"]; }   // stopped early once the verdict was clear: say so
   { const rs = rowsOfTag(n.version), pend = (n.grid_main || 0) - rs.filter(r => r.kind !== "nb").length;
-    if (!live && rs.length && pend > 0 && !fin) return ["일부 끝남 · 나머지 대기", "wait"]; }
+    if (!live && rs.length && pend > 0 && !fin) return [rs.some(r => r.kind !== "nb") ? "일부 끝남 · 나머지 대기" : "실행 대기", "wait"]; }
   if (n.status === "stopped" && rowsOfTag(n.version).some(r => r.status === "done" || (r.kind === "nb" && ((r.verdict || []).length || (r.table || []).length)))) return ["분석 중", "ana"];
   return STATUS[n.status] || [n.status, "gray"];
 }
@@ -731,7 +731,7 @@ function liveData(n) {                                            // null when t
     return rows.length ? { what: "1~2번 / 3~6번 찾아봐야 하는 문제 정답률 · 찍으면 33%", cond: long ? "긴 문장 틀" : "", rows } : null;
   }
   const nb = all.find(r => r.kind === "nb" && (r.verdict || []).length);
-  if (nb) { const ls = nb.verdict.map(l => String(l).replace(/^\s*-\s*/, "").replace(/\*\*/g, "")).filter(l => /판정|^기준 \d|조건/.test(l)).slice(0, 4);
+  if (nb) { const ls = nb.verdict.map(l => String(l).replace(/^\s*-\s*/, "").replace(/\*\*/g, "")).filter(l => /판정|기준|조건/.test(l)).slice(0, 4);
     return ls.length ? { what: "측정 기록의 판정", cond: "", lines: ls, rows: [] } : null; }
   return null;
 }
@@ -747,7 +747,8 @@ function limAuto(x) {                                             // last line o
   const ns = limNotes(x).filter(n => !(stg(n)[0] === "끝남"));
   return `<div class="x">${esc(ns.length ? ns.map(n => `${n.version} ${stg(n)[0]}`).join(" · ") : x.next)}</div>`;
 }
-const headOf = n => (n.verdict && n.verdict !== "진행 중") ? n.headline : (liveOne(n) || (rowsOfTag(n.version).some(r => r.status === "running") ? "실행 중이다. 첫 평가가 나오면 여기에 숫자가 자동으로 뜬다." : rowsOfTag(n.version).length && /^준비 중이다/.test(n.headline || "") ? "일부 실행이 끝났다. 숫자는 자세히 보기에 있고, 결과 문장은 판정 때 적힌다." : n.headline));   // result sentence shown on cards, tables and windows
+const notStarted = n => { const rs = rowsOfTag(n.version); return (n.grid_main || 0) > 0 && !rs.some(r => r.kind !== "nb") && !rs.some(r => r.status === "running"); };   // only a measurement has run; the planned runs have not started
+const headOf = n => (n.verdict && n.verdict !== "진행 중") ? n.headline : notStarted(n) && rowsOfTag(n.version).length ? "본 실행 전이다. 메모리와 속도 측정만 끝났다." : (liveOne(n) || (rowsOfTag(n.version).some(r => r.status === "running") ? "실행 중이다. 첫 평가가 나오면 여기에 숫자가 자동으로 뜬다." : rowsOfTag(n.version).length && /^준비 중이다/.test(n.headline || "") ? "일부 실행이 끝났다. 숫자는 자세히 보기에 있고, 결과 문장은 판정 때 적힌다." : n.headline));   // result sentence shown on cards, tables and windows
 function liveOne(n) {                                             // one short line for the overview: the starting row against the best row
   const cr = costRatio(n); if (cr != null) return `학습 한 번에 걸리는 시간: 기존 층의 ${cr.toFixed(2)}배 (목표 2배 이하)`;
   const d = liveData(n); if (d && d.lines && d.lines.length) return d.lines[0].length > 120 ? d.lines[0].slice(0, 118) + "…" : d.lines[0];

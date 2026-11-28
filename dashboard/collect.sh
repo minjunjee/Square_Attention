@@ -99,13 +99,20 @@ for f in sorted(glob.glob("logs/[0-9]*.[0-9]*/*/*.log")):
                          err=err, result=res, total=total, **keys))
 import time as _t
 seen = {r["tag"] for r in runs}
+import getpass, subprocess
+try:
+    PS = subprocess.run(["ps", "-u", getpass.getuser(), "-o", "args="], capture_output=True, text=True, timeout=10).stdout
+except Exception:
+    PS = ""
+LIVE = set(re.findall(r"nbrun/nb_([0-9]+\.[0-9]+_[A-Z])_", PS))   # notebooks with a live process on this server
 for f in glob.glob("logs/nb_[0-9]*.[0-9]*_[A-Z].out"):            # a notebook without per-run logs (e.g. a benchmark): its own log tells whether it runs
     tag = os.path.basename(f)[3:-4]
     if tag in seen or tuple(int(x) for x in tag.split("_")[0].split(".")) < (0, 4):
         continue
     txt = open(f, errors="ignore").read()
     fin = "NOTEBOOK_DONE" in txt or "NOTEBOOK DONE" in txt or (re.search(r"^- 판정", txt, re.M) is not None and _t.time() - os.path.getmtime(f) > 60)   # a written verdict and a quiet log: the notebook has finished
-    st = "done" if fin else ("running" if _t.time() - os.path.getmtime(f) < 900 else "stopped")
+    key_done = re.search(r"^- .*(판정|조건은|기준)", txt, re.M) is not None     # the log already carries its verdict or criterion lines
+    st = "running" if tag in LIVE else ("done" if (fin or key_done) else ("idle" if PS else ("running" if _t.time() - os.path.getmtime(f) < 900 else "stopped")))   # no live process and no verdict: the notebook is between phases (a probe is over, the runs have not started)
     if not fin and re.search(r"Traceback", txt[-3000:]):
         st = "error"
     ls = txt.splitlines()                                             # verdict: the last block of "- " lines; table: the last markdown table
@@ -120,6 +127,9 @@ for f in glob.glob("logs/nb_[0-9]*.[0-9]*_[A-Z].out"):            # a notebook w
     verdict = (key[-25:] + [x for x in lastblock(lambda x: x.startswith("- ")) if x not in key])[-40:]
     table = lastblock(lambda x: x.startswith("|"))
     runs.append(dict(tag=tag, name="notebook", group="", kind="nb", status=st, step=0, total=None, err="", result=None, verdict=verdict, table=table[:30]))
+for tag in sorted(LIVE - {r["tag"] for r in runs}):                # a notebook with a live process but no log this script recognises (a probe, a data preparation): still running
+    if tuple(int(x) for x in tag.split("_")[0].split(".")) >= (0, 4):
+        runs.append(dict(tag=tag, name="notebook", group="", kind="nb", status="running", step=0, total=None, err="", result=None, verdict=[], table=[]))
 print(json.dumps(runs))
 PY'
 G=""                                                              # run lists go through files: they are too large for argv (ARG_MAX)
@@ -132,6 +142,7 @@ while true; do
   A=$(TO 120 scripts/cs103.sh run "$REMOTE" 2>/dev/null || echo "[]")
   B=$(TO 120 scripts/penguin.sh run "$REMOTE" 2>/dev/null || echo "[]")
   G=$(TO 40 scripts/cs103.sh gpus 2>/dev/null | head -2 | tr '\n' ';')
+  (scripts/backup.sh >/dev/null 2>&1 &)                           # results and run logs copied from both servers, at most every ten minutes
   (scripts/dashcheck.sh >/dev/null 2>&1 &)                        # server-versus-page cross-check, written to dashboard/sync_problems.txt
   ok() { case "$1" in \[*\]) [ "$1" != "[]" ];; *) false;; esac; }   # keep the last good list when a server does not answer
   ok "$A" && printf '%s' "$A" > dashboard/.runs_cs103.json
@@ -192,7 +203,7 @@ for f in sorted(glob.glob("notes/*/*.md")):
                     grid = None
     notes.append(dict(file=f, type=kind, version=fm.get("version", ""), status=fm.get("status", ""), parent=fm.get("parent", ""), conds=fm.get("conds", "64:64,32:64"), seeds=fm.get("seeds", "0,1,2,3,4"),
                       title=title.group(1) if title else f, headline=fm.get("headline", ""), verdict=fm.get("verdict", ""), gain_s=fm.get("gain_s", ""), adopt_s=fm.get("adopt_s", ""), idea_s=fm.get("idea_s", ""), exp_s=fm.get("exp_s", ""), analysis_s=fm.get("analysis_s", ""), next_s=fm.get("next_s", ""), idea=sec["아이디어"], exp=sec["실험"],
-                      result=sec["결과"], analysis=sec["분석"], next=sec["개선점"], notebook=nb, steps=steps, grid=grid, grid_main=grid_main))
+                      result=sec["결과"], analysis=sec["분석"], next=sec["개선점"], notebook=nb, steps=steps, grid=grid, grid_main=grid_main if grid_main is not None else (int(fm["runs_planned"]) if str(fm.get("runs_planned", "")).isdigit() else None)))
 for nbp in sorted(glob.glob("code/*/*.ipynb")):
     v = nbp.split("/")[-1].split(" ")[0]
     if "_" in v and not any(n["version"] == v for n in notes) and not v.startswith("0.0"):
@@ -204,7 +215,7 @@ FINAL = {"keep", "best-so-far", "partial", "rejected", "done", "adopted", "repla
 for n in notes:                                                   # stage from facts: notebook, verification log, server runs
     if n["type"] != "candidate" or n["status"] in FINAL or n["version"].startswith("0.0"):
         continue
-    cur = [r for r in runs if r["tag"] == n["version"] and not re.match(r"v\d", r.get("group", ""))]   # v1... = superseded versions, shown but not counted
+    cur = [r for r in runs if r["tag"] == n["version"] and not re.match(r"v\d", r.get("group", "")) and r.get("status") != "idle"]   # v1... = superseded versions, shown but not counted
     ver = [x for x in LOG if x["kind"] == "verify" and x["exp"] == n["version"]]
     inc = [x for x in LOG if x["kind"] == "incident" and x["exp"] == n["version"] and x.get("status") != "done"]   # resolved incidents do not count
     # an incident logged after the last passed verification: the code is being fixed, whatever the old runs say

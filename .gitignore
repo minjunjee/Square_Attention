@@ -26,3 +26,5 @@ tmp/
 dashboard/.auth
 dashboard/.public_pids
 dashboard/public_*.log
+# second copy of the servers run logs (see scripts/backup.sh); results under backup/ ARE committed
+backup/*/run_logs/
