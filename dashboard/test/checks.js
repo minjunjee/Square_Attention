@@ -181,6 +181,20 @@
    try { D = Object.assign({}, D0, { updated: kst(300) }); OVP = null; TAB = "overview"; render(); if (!/data-stale="1"[^>]*color:var\(--warn\)[^>]*>\d\d:\d\d 갱신 · 수집 멈춤</.test(H("hr"))) fail("HEADER does not say 수집 멈춤 for data 5 minutes old");
      D = Object.assign({}, D0, { updated: kst(10) }); render(); if (/수집 멈춤/.test(H("hr")) || !/\d\d:\d\d 갱신 · 자동/.test(H("hr"))) fail("HEADER says 수집 멈춤 for fresh data"); } catch (e) { fail("HEADER staleness check error", String(e)); }
    D = D0; render(); }
+ // ---- live refresh: the 15-second data refresh re-renders the header chips and the limit tiles without a reload; a new page stamp reloads the tab once, never in a loop
+ try { const D0 = D, cp = x => JSON.parse(JSON.stringify(x)); let next = D0; fetch = async () => ({ json: async () => cp(next), headers: { get() { return null; } } });
+   OVP = null; TAB = "overview"; location.reloads = 0; sessionStorage.clear(); PAGE_V = null;
+   await tick(); const hr1 = H("hr"), lim1 = H("limits");
+   const D2 = cp(D0), m = String(D2.gpus || "").match(/(\d+) %/); if (m) D2.gpus = D2.gpus.replace(m[0], `${(+m[1] + 7) % 100} %`);
+   const kb = D2.bench && D2.bench["0.6_K"], hk = kb && kb.verdict && Object.keys(kb.verdict.ratios || {}).filter(x => /head의 절반/.test(x)); if (hk) hk.forEach(x => kb.verdict.ratios[x] *= 1.1);
+   next = D2; await tick(); const hr2 = H("hr"), lim2 = H("limits");
+   if (m && hr2 === hr1) fail("REFRESH: a changed GPU value did not re-render the header chip");
+   if (m && !strip(hr2).includes(`${(+m[1] + 7) % 100}%`)) fail("REFRESH: the header does not show the new GPU value");
+   if (hk && hk.length && lim2 === lim1) fail("REFRESH: changed records did not re-render the limit tiles");
+   if (location.reloads) fail("REFRESH: the data refresh reloaded the page");
+   const D3 = cp(D2); D3.page_stamp = String(D2.page_stamp || "x") + "-new"; next = D3; await tick(); await tick(); await tick();
+   if (D2.page_stamp && location.reloads !== 1) fail("RELOAD: a new page stamp should reload the tab exactly once, it reloaded", location.reloads, "times");
+   next = D0; D = D0; PAGE_V = null; location.reloads = 0; sessionStorage.clear(); render(); } catch (e) { fail("REFRESH check error", e.stack.split("\n").slice(0, 3).join(" | ")); }
  // ---- missing pieces in the notes (DOC lines; not page failures): the newest two periods
  const recent = periods.slice(-2);
  for (const n of C.filter(n => recent.includes(n.version.split("_")[0]))) { const c = candState(n);

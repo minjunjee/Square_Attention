@@ -518,14 +518,18 @@ def bench_recs():
                 continue
             ch = v.get("code_hash")
             same = [r for r in recs if r.get("tag") == tag and (ch is None or r.get("code_hash") == ch) and str(r.get("time", "")) <= vt]
-            model, dec = {}, {}
+            model, dec, bench, comp = {}, {}, {}, None
             for r in same:
+                if r.get("kind") == "bench" and r.get("fwd_bwd_ms") is not None:          # layer timings: the latest per (heads, width, context, implementation, repetitions)
+                    bench[(r.get("H"), r.get("d"), r.get("T"), r.get("method"), r.get("r"))] = {k: r.get(k) for k in ("H", "d", "T", "method", "r", "fwd_bwd_ms")}
+                elif str(r.get("kind", "")).endswith("compile_summary"):                     # which implementation steps compiled, and why not
+                    comp = {k: r.get(k) for k in ("time", "compile_ok", "why")}
                 if r.get("kind") == "model":
                     model[(r.get("shape"), r.get("label"), r.get("r"), r.get("impl"), bool(r.get("aux")))] = {k: r.get(k) for k in ("shape", "label", "spec", "r", "impl", "aux", "step_ms_median", "error", "time")}
                 elif r.get("kind") == "decode" and r.get("B") == 1 and r.get("mode") == "graph":
                     dec[(r.get("method"), r.get("impl"), r.get("n"), r.get("T"))] = {k: r.get(k) for k in ("method", "impl", "n", "T", "ms", "error")}
             vv = {k: x for k, x in v.items() if (not isinstance(x, (dict, list)) or k in ("ratios", "level_ok")) and k not in ("notebook",)}
-            out[tag] = dict(host=host, time=vt, verdict=vv, model=list(model.values()), decode=list(dec.values()))
+            out[tag] = dict(host=host, time=vt, verdict=vv, model=list(model.values()), decode=list(dec.values()), bench=list(bench.values()), compile=comp)
         except Exception:
             continue
     return out
@@ -534,11 +538,15 @@ try:
     bench = bench_recs()
 except Exception:
     bench = {}
+try:                                                              # the page file's version: an open tab compares it with the one it loaded and reloads itself once after a deploy
+    _st = os.stat("dashboard/index.html"); page_stamp = f"{int(_st.st_mtime)}-{_st.st_size}"
+except Exception:
+    page_stamp = ""
 try:
     mcost = model_cost()
 except Exception:
     mcost = []
-json.dump(dict(updated=now, gpus=g, gpus_penguin=gp, penguin_hw=penguin_hw, hosts=HOSTS, runs=runs, notes=notes, baseline=base, limits_md=limits_md, model_cost=mcost, bench=bench), open("dashboard/status.json.tmp", "w"), ensure_ascii=False)
+json.dump(dict(updated=now, gpus=g, gpus_penguin=gp, penguin_hw=penguin_hw, hosts=HOSTS, runs=runs, notes=notes, baseline=base, limits_md=limits_md, model_cost=mcost, bench=bench, page_stamp=page_stamp), open("dashboard/status.json.tmp", "w"), ensure_ascii=False)
 import os; os.replace("dashboard/status.json.tmp", "dashboard/status.json")
 PY
   sleep 5
