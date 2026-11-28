@@ -1,7 +1,7 @@
 // DOM stub for the dashboard consistency test (dashboard/test/run.js): just enough of document/window for the page script to render into strings.
 
 const fs=require("fs");
-const mk=()=>({innerHTML:"",textContent:"",style:{},classList:{add(){},remove(){},contains(){return true},toggle(){}},dataset:{},addEventListener(){},querySelectorAll(){return []},querySelector(){return null},getBoundingClientRect(){return {height:40,width:100,top:0,left:0}},offsetHeight:40,scrollHeight:40,appendChild(){}});
+const mk=()=>({innerHTML:"",textContent:"",style:{},classList:{add(){},remove(){},contains(){return true},toggle(){}},dataset:{},addEventListener(){},querySelectorAll(){return []},querySelector(){return null},getBoundingClientRect(){return {height:40,width:100,top:0,left:0}},offsetHeight:40,scrollHeight:40,appendChild(){},insertAdjacentHTML(pos,h){this.innerHTML=pos==="afterbegin"?h+this.innerHTML:this.innerHTML+h;}});
 const els={}; global.document={getElementById:id=>(els[id]=els[id]||mk()),querySelectorAll:()=>[],querySelector:()=>null,addEventListener(){},createElement:()=>mk(),body:mk(),documentElement:mk()};
 global.window={scrollY:0,scrollTo(){},addEventListener(){},innerWidth:1400,devicePixelRatio:1}; global.location={hash:"",reload(){}};
 global.fetch=async()=>({json:async()=>({}),headers:{get(){return null}}});   // the page never fetches in the test: the checks load status.json themselves

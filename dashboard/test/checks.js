@@ -42,8 +42,8 @@
        if (sb !== c.stage[0] || sf !== c.stage[0]) fail("STAGE differs between panels", c.v, "| verdict table:", sb, "| metrics panel:", sf, "| state:", c.stage[0]);
        if (c.decided && !c.running) [strip((b.match(/<td data-l="진행">([\s\S]*?)<\/td>/) || [])[1] || ""), strip(f)].forEach(t => { if (RUNWORDS.test(t)) fail("DECIDED shown as running/learning/n.a.", c.v, "|", t.slice(0, 120)); });
        if (!c.running && /실행 중/.test(sb + sf)) fail("NOT RUNNING shown as running", c.v);
-       const pt = strip(f); if (/아직 결과 없음/.test(pt) && (c.hasData || c.decided)) fail("PERF says no result but there is one", c.v);
-       if (c.hasData) { checkTxt(`${c.v} metrics panel`, pt); if (!pt.includes(c.metric)) fail("PERF text is not the state's sentence", c.v); }
+       const pt = strip(f); checkTxt(`${c.v} metrics panel`, pt);
+       if (c.hasData && !/data-val="[^"]+"/.test(f)) fail("PERF shows no number for a candidate that has results", c.v);
        if (!strip(b).includes(c.line)) fail("BOARD text is not the state's line", c.v);
      }
      if (Object.keys(board).some(v => !v.startsWith(p + "_")) || Object.keys(perf).some(v => !v.startsWith(p + "_"))) fail("OVERVIEW shows another period", p);
@@ -54,7 +54,7 @@
      else if (cand) { const c = candState(C.find(n => n.version === cand)), big = strip((hero.match(/<div class="big"[^>]*>([\s\S]*?)<small/) || [])[1] || "");
        if (big !== pct(c.headVal)) fail("HERO number does not belong to its candidate", p, cand, big, pct(c.headVal));
        if (!strip((hero.match(/<div class="who">([\s\S]*?)<\/div>/) || [])[1] || "").includes(c.main.k === "__all" ? short(c.n) : c.main.name)) fail("HERO name is not the candidate's row", p, cand); }
-     const nDecT = +((heroT.match(/판정이 끝난 후보는 (\d+)개/) || [])[1]), nLiveT = +((heroT.match(/실행 중인 후보는 (\d+)개/) || [])[1]);
+     const nDecT = +((hero.match(/data-dec="(\d+)"/) || [])[1]), nLiveT = +((hero.match(/data-run="(\d+)"/) || [])[1]);
      const nDecB = P.filter(c => ["끝남", "중간에 멈춤"].includes(chip(board[c.v]))).length, nLiveB = P.filter(c => chip(board[c.v]) === "실행 중").length;
      if (nDecT !== nDecB || nLiveT !== nLiveB) fail("HERO counts differ from the verdict table", p, nDecT, nDecB, nLiveT, nLiveB);
      const tm = heroT.match(/학습 실행 · [\d.]+ (\d+) \/ (\d+)개 끝남 · (\d+)개 학습 중/), liveRuns = D.runs.filter(r => r.status === "running" && r.kind !== "nb" && C.some(n => n.version === r.tag && n.version.startsWith(p + "_"))).length;
@@ -64,10 +64,35 @@
  OVP = null; TAB = "overview"; render();
  const hdr = strip(H("hr")), hm = hdr.match(/지금 학습 중인 모델 (\d+)개/), all = D.runs.filter(r => r.status === "running" && r.kind !== "nb").length;
  if (!hm || +hm[1] !== all) fail("HEADER model count", hm && hm[1], all);
- // ---- limit tiles: short number, plain sentences, computed from finished runs
+ if (D.gpus_penguin && /(\d+) %/.test(D.gpus_penguin) && !/data-host="penguin">[^<]*GPU \d+%/.test(H("hr"))) fail("HEADER penguin GPU use missing");
+ // ---- metrics panel: every number cell is the state's number (finished runs only), "–" only where the state has none
+ for (const p of periods) { OVP = p; TAB = "overview"; render(); const perfH = H("perf");
+   for (const [v, row] of Object.entries(rowsOf(perfH))) { const c = candState(C.find(n => n.version === v));
+     for (const m of row.matchAll(/<td[^>]*data-col="(\w+)" data-val="([^"]*)"[^>]*>([\s\S]*?)<\/td>/g)) { const col = PERF_COLS.find(x => x.k === m[1]), want = perfCell(c, col);
+       const exp = !col.cost && !col.whole && col.key(c) && c.main && c.main.nFin > 0 && c.main.vals[col.key(c)] ? c.main.vals[col.key(c)].m : col.cost && c.cost ? (c.cost.val != null ? c.cost.val : want && want.val) : col.whole && c.whole ? c.whole.lo : null;
+       if (String(m[2]) !== String(exp == null ? "" : exp)) fail("PERF cell is not the state's number", v, m[1], m[2], exp);
+       if (strip(m[3]) === "–" && want) fail("PERF cell empty but the state has a number", v, m[1]);
+       checkTxt(`${v} metrics cell`, strip(m[3])); } } }
+ // ---- lineage: one group per period, newest first; node chips equal the state
+ try { TAB = "lineage"; OVP = null; render();
+ { const lin = H("lineage"), order = [...lin.matchAll(/class="glab" data-p="([\d.]+)"/g)].map(m => m[1]);
+   if (order.join() !== periods.slice().reverse().join()) fail("LINEAGE period order is not newest first", order.join());
+   for (const m of lin.matchAll(/<div class="nd" data-v="([^"]+)"[^>]*>([\s\S]*?)<\/div><div class="tt">/g)) { const c = candState(C.find(n => n.version === m[1])); if (chip(m[2]) !== c.stage[0]) fail("LINEAGE stage differs", m[1]); }
+   if (/undefined|NaN/.test(strip(lin))) fail("LINEAGE undefined/NaN"); } } catch (e) { fail("RENDER ERROR lineage", e.stack.split("\n").slice(0, 3).join(" | ")); }
+ TAB = "overview"; render();
+ // ---- server lines: a server with a running run is never shown as waiting or idle
+ for (const h of ["cs103", "penguin"]) { const pill = strip((H("hr").match(new RegExp(`<span class="pill" data-host="${h}">([\\s\\S]*?)</span>`)) || [])[1] || "");
+   if (!pill) fail("HEADER line missing for", h);
+   if (D.runs.some(r => r.host === h && r.status === "running") && /대기|쉬는 중|없음/.test(pill)) fail("HEADER shows a busy server as waiting", h, "|", pill); }
+ // ---- limit tiles: glanceable (no sentences, no explanations in parentheses, short); the sentences live in the detail view
+ for (const m of H("limits").matchAll(/<div class="lim" data-v="lim(\d+)"><div class="k">([^<]*)<\/div>([\s\S]*?)<\/div><\/div>(?=<div class="lim"|$)/g)) { const t = strip(m[3]);
+   if (t.length > 70) fail("TILE text too long", m[2], t.length, "|", t);
+   if (/다\.|이다|한다/.test(t)) fail("TILE contains a sentence", m[2], "|", t);
+   if (/\(/.test(t)) fail("TILE contains parentheses", m[2], "|", t);
+   checkTxt(`tile ${m[2]}`, t); }
+ // ---- limit tiles' detail text: short number, plain sentences, computed from finished runs
  limItems().forEach((x, i) => { const c = limCalc(x); if (!c) return; checkTxt(`limit ${i + 1} number`, c.num); checkTxt(`limit ${i + 1} text`, c.goal);
    String(c.goal).split(/(?<=다\.|다\([^()]*\)\.)\s+/).forEach(s => checkSent(`limit ${i + 1}`, s)); });
- for (const m of H("limits").matchAll(/<div class="x">([^<]*)<\/div>/g)) checkTxt("limit tile candidates", unesc(m[1]));
  // ---- period tabs: the same chips as the state; a compact results figure on every card that has a result
  for (const p of periods) { try { TAB = "p" + p; render(); } catch (e) { fail("RENDER ERROR tab", p, e.stack.split("\n").slice(0, 3).join(" | ")); } }
  const cards = cardsOf(H("periodPanes"));
@@ -86,6 +111,8 @@
      if (c.liveTrain && !/class="chart lfig"/.test(h)) fail("WINDOW without a learning-curve or progress figure while training", v);
      for (const m of h.matchAll(/<div class="chart [rl]fig">[\s\S]*?<\/svg>/g)) for (const t of m[0].matchAll(/<text[^>]*>([^<]*)<\/text>/g)) checkTxt(`${v} figure label`, unesc(t[1]));
      if (n.diagram === false && !/구조 그림 없음/.test(h)) fail("WINDOW without diagram and without the notice", v);
+     { const txt = String(h).replace(/<[^>]+>/g, " ");                     // rendered document: no raw markdown or markup left in the visible text
+       for (const [re, what] of [[/\*\*/, "**"], [/\|\s*:?-{3,}/, "|---|"], [/!\[[^\]]*\]\(/, "![...]("], [/\$[^$\s]/, "$...$"], [/&lt;\/?[a-z]/i, "raw <tag>"], [/^#{1,4} |\n#{1,4} /, "# heading"]]) if (re.test(txt)) fail("WINDOW shows raw markup", v, what, "|", (txt.match(re) || [""])[0]); }
    } catch (e) { fail("MODAL ERROR", v, e.stack.split("\n").slice(0, 3).join(" | ")); } }
  // ---- missing pieces in the notes (DOC lines; not page failures): the newest two periods
  const recent = periods.slice(-2);
