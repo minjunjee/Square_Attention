@@ -744,7 +744,7 @@ function liveHtml(n, max) {
 }
 const limNotes = x => (x.cands || []).map(v => D.notes.find(n => n.version === v)).filter(Boolean);
 function limAuto(x) {                                             // last line of a limit's tile: its candidates and where each one stands, as plain text
-  const ns = limNotes(x).filter(n => !(stg(n)[0] === "끝남"));
+  const ns = limNotes(x).filter(n => !(stg(n)[0] === "끝남") && (!n.verdict || n.verdict === "진행 중"));   // candidates still open: a decided one is not remaining work
   return `<div class="x">${esc(ns.length ? ns.map(n => `${n.version} ${stg(n)[0]}`).join(" · ") : x.next)}</div>`;
 }
 const notStarted = n => { const rs = rowsOfTag(n.version); return (n.grid_main || 0) > 0 && !rs.some(r => r.kind !== "nb") && !rs.some(r => r.status === "running"); };   // only a measurement has run; the planned runs have not started
@@ -765,30 +765,44 @@ function limLive(x) {
   return `<div class="msec l1"><h4>이 한계를 다루는 후보 · 지금 상태와 숫자 (자동)</h4>${ns.map(n => { const [sl, sc] = stg(n);
     return `<div style="margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="ver">${esc(n.version)}</span><b style="font-size:13.5px">${esc(short(n))}</b><span class="st ${sc}">${esc(sl)}</span></div>${liveHtml(n, 6) || '<div class="au-m" style="margin-top:4px">아직 숫자가 없다</div>'}`; }).join("")}</div>`;
 }
-const costRatio = n => { const nb = rowsOfTag(n.version).find(r => r.kind === "nb"), l = nb && (nb.verdict || []).map(String).find(s => /T=4096/.test(s) && /r=2[^;]*?배/.test(s)), mm = l && l.match(/r=2[^;]*?(\d+(?:\.\d+)?)배/); return mm ? +mm[1] : null; };   // training step against the existing layer, context 4096, 4 products
+const costAtR = (n, r) => { const nb = rowsOfTag(n.version).find(x => x.kind === "nb"), re = new RegExp("r=" + r + "[^;]*?(\\d+(?:\\.\\d+)?)배"), l = nb && (nb.verdict || []).map(String).find(s => /T=4096/.test(s) && re.test(s)), mm = l && l.match(re); return mm ? +mm[1] : null; };   // training step of one layer against the existing layer at context 4096, for 2^r repetitions
+const costRatio = n => costAtR(n, "2");
 function limCalc(x) {                                             // a limit's number and position, computed from its candidates' runs; null when there is nothing to compute from
   const ns = limNotes(x), m = String(x.metric || "").match(/^(\w+)(?:(<=|>=)([\d.]+))?/); if (!m) return null;
   const kind = m[1], goal = m[3] != null ? +m[3] : null, datas = ns.map(n => ({ n, d: liveData(n), k: kindOf(n) }));
-  if (kind === "cost") {                                            // training step against the existing layer, context 4096, 4 products: the ratio each cost notebook printed
-    const vals = ns.map(costRatio).filter(v => v != null);
-    if (!vals.length) return null; const start = vals[0], now = Math.min(...vals);
-    return { num: `${start > now ? `${start.toFixed(1)}배 → ` : ""}${now.toFixed(2)}배`, goal: `목표 ${goal}배 이하`, st: now <= goal ? "달성" : now <= goal * 1.5 ? "목표 근처" : "진행 중" }; }
+  if (kind === "cost") {                                            // training step of one layer against the existing layer at context 4096, at the repetition setting the final layer trains with (@r3 = 8), plus the whole model
+    const rr = (String(x.metric).match(/@r(\d)/) || [])[1] || "2", at = r => ns.map(n => costAtR(n, r)).filter(v => v != null), def = at("2"), act = at(rr);
+    if (!def.length && !act.length) return null;
+    const now = act.length ? Math.min(...act) : null, d4 = def.length ? Math.min(...def) : null, start = def.length ? def[0] : null, lead = now != null ? now : d4;
+    const mcs = (D.model_cost || []).filter(e => String(e.hops_r) === rr && !e.aux && !/square0|aux|attn|gdp|tf/.test(String(e.row))), big = arr => arr.slice().sort((p, q) => (p.params || 0) - (q.params || 0) || (p.bs || 0) - (q.bs || 0)).pop();
+    const per = k => { const by = {}; mcs.filter(e => e.n_square === k).forEach(e => { const q = by[e.params]; if (!q || (e.bs || 0) >= (q.bs || 0)) by[e.params] = e; }); return Object.values(by).sort((p, q) => p.params - q.params); };
+    const m2 = per(2), m1 = per(1), par = e => `${(e.params / 1e8).toFixed(1)}억`, rng = arr => { const v = arr.map(e => e.ratio), lo = Math.min(...v), hi = Math.max(...v); return lo === hi ? `${lo.toFixed(2)}배` : `${lo.toFixed(2)}~${hi.toFixed(2)}배`; };
+    const bits = [`목표: 층 하나 ${goal}배 이하 (${2 ** +rr}번 반복, 문맥 4천 토큰)`];
+    if (now != null && d4 != null && rr !== "2") bits.push(`4번 반복이면 ${d4.toFixed(2)}배`);
+    if (start != null && start > (d4 || 0)) bits.push(`처음 구현은 ${start.toFixed(1)}배`);
+    if (m2.length) bits.push(`모델 전체(두 층에 넣음): ${m2.map(e => `${par(e)} 파라미터 ${e.ratio.toFixed(2)}배`).join(", ")}`);
+    if (m1.length) bits.push(`한 층에만 넣으면 ${m1.map(e => `${e.ratio.toFixed(2)}배(${par(e)})`).join(", ")}`);
+    return { num: `층 하나 ${lead.toFixed(2)}배${m2.length ? ` · 모델 전체 ${rng(m2)}` : m1.length ? ` · 모델 전체 ${rng(m1)}` : ""}`, goal: bits.join(" · "), st: lead <= goal ? "달성" : lead <= goal * 1.5 ? "목표 근처" : "진행 중" }; }
   if (kind === "synth58") {                                         // deep questions when the names fill the state: the starting setting against the best one
     const e = datas.find(e => e.k === "synth" && e.d && e.d.rows.some(r => r.k === "base")); if (!e) return null;
     const base = e.d.rows.find(r => r.k === "base"), top = e.d.rows[0];
-    return { num: `${pct(base.a)} → ${pct(top.a)}`, goal: `목표 ${pct(goal)} 이상`, st: top.a >= goal ? "달성" : top.a >= goal - .15 ? "목표 근처" : "진행 중" }; }
-  if (kind === "chain12" || kind === "lm") {                        // the small language model's chain test: the existing layer against the best new-layer row
-    const es = datas.filter(e => e.k === "chain" && e.d), rows = es.flatMap(e => e.d.rows), g = rows.filter(r => r.k === "gdn").sort((p, q) => q.a - p.a)[0], pick = r => kind === "lm" ? r.b : r.a;
-    const best = rows.filter(r => r.k !== "gdn").sort((p, q) => pick(q) - pick(p))[0];
+    return { num: `${pct(base.a)} → ${pct(top.a)}`, goal: `목표 ${pct(goal)} 이상 · 합성 문제, 이름 수가 상태 크기와 같을 때`, st: top.a >= goal ? "달성" : top.a >= goal - .15 ? "목표 근처" : "진행 중" }; }
+  if (kind === "chain12" || kind === "lm") {                        // the small language model's chain test: the final layer's own row once it has finished seeds, else the best finished row, each against the existing layer of the same experiment
+    const es = datas.filter(e => e.k === "chain" && e.d && e.d.rows), pick = r => kind === "lm" ? r.b : r.a;
+    const fe = [...es].reverse().find(e => e.d.rows.some(r => r.k === "final" && r.fin)); let src = fe || null, best = fe ? fe.d.rows.find(r => r.k === "final") : null;
+    if (!best) for (const e of es) for (const r of e.d.rows) if (!/^gdn/.test(r.k) && r.fin && (!best || pick(r) > pick(best))) { best = r; src = e; }
+    const g = src && src.d.rows.find(r => r.k === "gdn");
     if (kind === "lm") {                                            // limit 5 is about real text: until a real-text run reports, it is at the start
       const real = ns.some(n => rowsOfTag(n.version).some(r => r.kind === "lm" && r.ppl != null));
-      return { num: real ? "실제 글 결과 나옴" : "실제 글 결과 아직 없음", goal: best && g ? `작은 모델, 긴 사슬: ${pct(g.b)} → ${pct(best.b)}` : "실제 글에서 기존 층보다 낫거나 싸야 한다", st: real ? "진행 중" : "시작 단계" }; }
-    if (!best) return null;
-    return { num: `${g ? `${pct(g.a)} → ` : ""}${pct(best.a)}`, goal: `목표 ${pct(goal)} 이상 · 배운 깊이, 언어 모델`, st: best.a >= goal ? "달성" : best.a >= goal - .1 ? "목표 근처" : "진행 중" }; }
-  if (kind === "vs") {                                              // the proposed model against the best other architecture; settled only by a verdict on the control experiment
-    const e = datas.find(e => e.d && e.d.rows.some(r => r.k === "tied")); if (!e) return null;
-    const ours = e.d.rows.find(r => r.k === "tied"), oth = e.d.rows.find(r => !/^tied/.test(r.k)), last = ns[ns.length - 1];
-    return { num: `${pct(ours.a)} 대 ${oth ? pct(oth.a) : "–"}`, goal: "목표: 같은 조건에서 분명히 앞섬", st: last && /^(채택|우위 확인)$/.test(last.verdict || "") && last !== e.n ? "달성" : "확인 중" }; }
+      return { num: real ? "실제 글 결과 나옴" : "실제 글 결과 아직 없음", goal: best && g ? `참고: 작은 모델의 배우지 않은 긴 사슬 ${pct(g.b)} → ${pct(best.b)} (${src.n.version})` : "실제 글에서 기존 층보다 낫거나 싸야 한다", st: real ? "진행 중" : "시작 단계" }; }
+    if (!best) return null; const pend = ns.some(n => !n.verdict || n.verdict === "진행 중");      // confirmations still running: not yet counted as reached
+    return { num: `${g ? `${pct(g.a)} → ` : ""}${pct(best.a)}`, goal: `목표 ${pct(goal)} 이상 · ${src.n.version}, seed ${best.fin}개 · 작은 언어 모델, 학습과 같은 문장 틀의 문제${pend ? " · 문장 틀을 바꾼 시험과 실제 글 확인이 남았다" : ""}`, st: best.a >= goal ? (pend ? "확인 중" : "달성") : best.a >= goal - .1 ? "목표 근처" : "진행 중" }; }
+  if (kind === "vs") {                                              // the proposed model without extra supervision against the best other architecture; settled only by the verdict of the latest comparison
+    const wr = datas.filter(e => e.d && e.d.rows && e.d.rows.length), ours_ = r => /^(tied|ours)/.test(r.k), fair = r => /^(tied_noaux|ours)/.test(r.k);
+    const eo = [...wr].reverse().find(e => e.d.rows.some(fair)) || [...wr].reverse().find(e => e.d.rows.some(ours_)); if (!eo) return null;
+    const ours = eo.d.rows.find(fair) || eo.d.rows.find(ours_); let oth = eo.d.rows.filter(r => !ours_(r)); if (!oth.length) oth = wr.flatMap(e => e.d.rows.filter(r => !ours_(r)));
+    const top = f => oth.length ? Math.max(...oth.map(f)) : null, oa = top(r => r.a), ob = top(r => r.b), last = ns[ns.length - 1];
+    return { num: `5~8단계 ${pct(ours.a)} 대 ${oa != null ? pct(oa) : "–"} · 17~32단계 ${pct(ours.b)} 대 ${ob != null ? pct(ob) : "–"}`, goal: `${fair(ours) ? "제안 모델도 추가 감독 없이" : "제안 모델만 추가 감독을 받은 비교"} · 목표: 제대로 학습된 비교 대상보다 17~32단계에서 20점 이상`, st: last && /^(채택|우위 확인)$/.test(last.verdict || "") ? "달성" : "확인 중" }; }
   return null;
 }
 function limItems() {                                    // the table of notes/한계 현황.md

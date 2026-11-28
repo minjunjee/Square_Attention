@@ -250,7 +250,49 @@ for line in open("results/res_server.jsonl"):
         base.setdefault(f'{r["n"]}_{r["d"]}', []).append(dict(ind=r["acc_in_dist"], deep=r["acc_deep"], byr=r.get("acc_deep_by_squarings"), seed=r["seed"]))
 open("dashboard/problems.txt", "w").write("\n".join(problems))
 limits_md = open("notes/한계 현황.md").read() if os.path.exists("notes/한계 현황.md") else ""
-json.dump(dict(updated=now, gpus=g, runs=runs, notes=notes, baseline=base, limits_md=limits_md), open("dashboard/status.json.tmp", "w"), ensure_ascii=False)
+def model_cost():
+    """Whole-model training-step measurements (bench and probe records copied back from the servers): each model with
+    Square layers against the model without them, measured in the same session with the same batch."""
+    out = []
+    for f in sorted(glob.glob("backup/*/results/*.jsonl")):
+        host, groups = f.split("/")[1], {}
+        try:
+            lines = open(f, errors="replace").read().splitlines()
+        except Exception:
+            continue
+        for l in lines:
+            try:
+                r = json.loads(l)
+            except Exception:
+                continue
+            if not isinstance(r, dict) or r.get("oom") or r.get("smoke") or "n_square" not in r:
+                continue
+            try:
+                if r.get("kind") == "bench" and r.get("step_ms_median"):
+                    key, ms, bs = ("bench", r.get("tag"), r.get("bench_id")), float(r["step_ms_median"]), r.get("bs")
+                elif r.get("step_s") and r.get("preset"):
+                    key, ms, bs = ("probe", r.get("tag"), r.get("preset"), r.get("micro_bs"), r.get("grad_ckpt")), 1000 * float(r["step_s"]), r.get("micro_bs")
+                else:
+                    continue
+                groups.setdefault(key, []).append(dict(tag=r.get("tag"), host=host, gpu=r.get("gpu"), params=r.get("params"), n_square=int(r.get("n_square") or 0),
+                                                       hops_r=r.get("hops_r"), row=str(r.get("row") or r.get("variant") or r.get("square_spec") or ""),
+                                                       aux=float(r.get("hop_aux") or 0), bs=bs, ms=round(ms, 2)))
+            except Exception:
+                continue
+        for key, rs in groups.items():
+            base = [x for x in rs if x["n_square"] == 0 and x["row"] in ("", "gdn", "none")]
+            if not base:
+                continue
+            for x in rs:
+                if x["n_square"] > 0:
+                    out.append(dict(x, ratio=round(x["ms"] / base[-1]["ms"], 3), kind=key[0]))
+    return out
+
+try:
+    mcost = model_cost()
+except Exception:
+    mcost = []
+json.dump(dict(updated=now, gpus=g, runs=runs, notes=notes, baseline=base, limits_md=limits_md, model_cost=mcost), open("dashboard/status.json.tmp", "w"), ensure_ascii=False)
 import os; os.replace("dashboard/status.json.tmp", "dashboard/status.json")
 PY
   sleep 30
