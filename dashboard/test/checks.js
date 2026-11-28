@@ -73,9 +73,9 @@
  if (!hm || +hm[1] !== all) fail("HEADER model count", hm && hm[1], all);
  if (D.gpus_penguin && /(\d+) %/.test(D.gpus_penguin) && !/data-host="penguin">penguin \d+%/.test(H("hr"))) fail("HEADER penguin GPU use missing");
  { const pc = strip((H("hr").match(/<span class="pill[^"]*" data-host="penguin"[^>]*>([^<]*)<\/span>/) || [])[1] || ""); if (!/응답 없음/.test(pc) && !/\d+°C|온도 –/.test(pc)) fail("HEADER penguin chip without a temperature", "|", pc); }
- { const m = H("hr").match(/<span class="pill( warnp)?" data-host="penguin"[^>]*>([^<]*)<\/span>/), tc = m && (m[2].match(/(\d+)°C/) || [])[1];   // orange only when the server does not answer or the shown temperature is above 86
-   if (m && m[1] && !/응답 없음/.test(m[2]) && !(tc && +tc > 86)) fail("HEADER penguin chip is orange without cause", "|", m[2]);
-   if (m && !m[1] && tc && +tc > 86) fail("HEADER penguin chip above 86°C is not orange", "|", m[2]); }
+ for (const m of H("hr").matchAll(/<span class="pill( warnp| errp)?" data-host="(\w+)"[^>]*>([^<]*)<\/span>/g)) { const cls = (m[1] || "").trim(), h = m[2], t = m[3], tc = (t.match(/(\d+)°C/) || [])[1];   // red = no answer, yellow = above 86°C, else plain
+   const down = !!(D.hosts && D.hosts[h] && D.hosts[h].unreachable), want = down ? "errp" : tc && +tc > 86 ? "warnp" : "";
+   if (cls !== want) fail("HEADER server chip colour", h, "|", t, "| class", cls || "none", "| expected", want || "none"); }
  { const vis = strip(H("hr").replace(/<span class="upd[^"]*"[^>]*>[\s\S]*?<\/span>/g, ""));   // the header stays one short line: at most about 60 characters besides the update time
    if (vis.length > 160) fail("HEADER too long", vis.length, "|", vis); if (/\d+\.\d+_[A-Z]|실행 중/.test(vis.replace(/^.*?모델 \d+개/, ""))) fail("HEADER shows notebook names or run states per server", "|", vis);
    if (/data-gpu="(0|4|5)"/.test(H("hr"))) fail("HEADER shows a GPU that is not ours (0, 4 or 5)"); }
@@ -162,7 +162,7 @@
    const b = rowsOf(H("board"))[tag], hr = H("hr"), hero = H("hero"), Pp = D.notes.filter(n => n.type === "candidate" && n.version.startsWith(OVP + "_")).map(candState);
    if (!b || chip(b) !== "서버 응답 없음") fail("FIXTURE unreachable host: stage is not '서버 응답 없음'", tag, b && chip(b));
    if (b && !strip(b).includes(`${host} 응답 없음 · 마지막 확인 20:45`)) fail("FIXTURE unreachable host: progress text missing", tag);
-   if (!new RegExp(`data-host="${host}"[^>]*>${host} 응답 없음<`).test(hr)) fail("FIXTURE unreachable host: chip does not say 응답 없음");
+   if (!new RegExp(`class="pill errp" data-host="${host}"[^>]*>${host} 응답 없음<`).test(hr)) fail("FIXTURE unreachable host: chip is not the red '응답 없음'");
    const liveC = Pp.filter(c => D.runs.some(r => r.tag === c.v && r.status === "running")).length, run = +((hero.match(/data-run="(\d+)"/) || [])[1]);
    if (run !== liveC) fail("FIXTURE unreachable host: running count includes lost runs", run, liveC);
    const hm2 = strip(hr).match(/학습 중 모델 (\d+)개/); if (!hm2 || +hm2[1] !== D.runs.filter(r => r.status === "running" && r.kind !== "nb").length) fail("FIXTURE unreachable host: model count includes lost runs");
