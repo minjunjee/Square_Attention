@@ -136,6 +136,12 @@
  for (const n of C.filter(n => recent.includes(n.version.split("_")[0]))) { const c = candState(n);
    if (n.notebook && n.diagram === false) doc(`${n.version}: 노트북은 있는데 구조 그림 파일 dashboard/figs/${n.version}.svg가 없다.`);
    if (c.decided && placeholderTxt(String(n.result || "").replace(/^\s+/, ""))) doc(`${n.version}: 판정(${c.verdict})이 났는데 노트의 결과 칸이 아직 비어 있다.`); }
+ // ---- cs103 GPUs: no UUID other than GPU 6, GPU 7 and the unexpired grants in gpu_grant.txt, neither in status.json nor on the page
+ try { const ok = new Set((fs.readFileSync("scripts/cs103.sh", "utf8").match(/^GPU[67]=(GPU-[0-9a-f-]+)/gm) || []).map(l => l.split("=")[1]));
+   (fs.existsSync("gpu_grant.txt") ? fs.readFileSync("gpu_grant.txt", "utf8").split("\n") : []).forEach(l => { const m = l.match(/^(GPU-[0-9a-f-]+)\s+(\d{4}-\d\d-\d\d \d\d:\d\d)/); if (m && Date.parse(m[2].replace(" ", "T") + ":00+09:00") > Date.now()) ok.add(m[1]); });
+   OVP = null; TAB = "overview"; render();
+   const seen = new Set([...(JSON.stringify(D) + H("hr") + H("periodPanes") + H("board") + H("perf")).matchAll(/GPU-[0-9a-f]{8}-[0-9a-f-]{27}/g)].map(m => m[0]));
+   [...seen].filter(u => !ok.has(u)).forEach(u => fail("GPU UUID that is not ours in status.json or on the page", u)); } catch (e) { fail("GPU UUID check error", String(e)); }
  // ---- fixture: one server unreachable. Its runs are "lost": no candidate of it renders "실행 중", the counts exclude them, its chip says "응답 없음"
  try { const D0 = D; D = JSON.parse(JSON.stringify(D0)); const host = "penguin";
    D.hosts = Object.assign({}, D.hosts || {}, { [host]: { unreachable: true, ok_at: "20:45", ok_ts: 0 } }); D.gpus_penguin = "";
