@@ -792,8 +792,8 @@ function limCalc(x) {                                             // a limit's n
     return { num: `${pct(base.a)} → ${pct(top.a)}`, goal: `목표 ${pct(goal)} 이상 · 합성 문제, 이름 수가 상태 크기와 같을 때`, st: top.a >= goal ? "달성" : top.a >= goal - .15 ? "목표 근처" : "진행 중" }; }
   if (kind === "chain12" || kind === "lm") {                        // the small language model's chain test: the final layer's own row once it has finished seeds, else the best finished row, each against the existing layer of the same experiment
     const es = datas.filter(e => e.k === "chain" && e.d && e.d.rows), pick = r => kind === "lm" ? r.b : r.a;
-    const fe = [...es].reverse().find(e => e.d.rows.some(r => r.k === "final" && r.fin)); let src = fe || null, best = fe ? fe.d.rows.find(r => r.k === "final") : null;
-    if (!best) for (const e of es) for (const r of e.d.rows) if (!/^gdn/.test(r.k) && r.fin && (!best || pick(r) > pick(best))) { best = r; src = e; }
+    const fe = [...es].reverse().find(e => e.d.rows.some(r => r.k === "final" && r.fin >= 4)); let src = fe || null, best = fe ? fe.d.rows.find(r => r.k === "final") : null;
+    if (!best) for (const e of es) for (const r of e.d.rows) if (!/^gdn/.test(r.k) && r.fin >= 4 && (!best || pick(r) > pick(best))) { best = r; src = e; }
     const g = src && src.d.rows.find(r => r.k === "gdn");
     if (kind === "lm") {                                            // limit 5 is about real text: until a real-text run reports, it is at the start
       const real = ns.some(n => rowsOfTag(n.version).some(r => r.kind === "lm" && r.ppl != null));
