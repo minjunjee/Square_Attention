@@ -126,7 +126,7 @@ for f in glob.glob("logs/nb_[0-9]*.[0-9]*_[A-Z].out"):            # a notebook w
     key = [l[:300] for l in ls if l.startswith("- ") and re.search(r"판정|조건|^- 기준|T=4096|문맥 4096", l)]   # the lines that carry a verdict or the headline measurement, wherever they are in the log
     verdict = (key[-25:] + [x for x in lastblock(lambda x: x.startswith("- ")) if x not in key])[-40:]
     table = lastblock(lambda x: x.startswith("|"))
-    runs.append(dict(tag=tag, name="notebook", group="", kind="nb", status=st, step=0, total=None, err="", result=None, verdict=verdict, table=table[:30]))
+    runs.append(dict(tag=tag, name="notebook", group="", kind="nb", status=st, step=0, total=None, err="", result=None, verdict=verdict, table=table[:30], mtime=int(os.path.getmtime(f))))
 for tag in sorted(LIVE - {r["tag"] for r in runs}):                # a notebook with a live process but no log this script recognises (a probe, a data preparation): still running
     if tuple(int(x) for x in tag.split("_")[0].split(".")) >= (0, 4):
         runs.append(dict(tag=tag, name="notebook", group="", kind="nb", status="running", step=0, total=None, err="", result=None, verdict=[], table=[]))
@@ -142,15 +142,17 @@ while true; do
   A=$(TO 120 scripts/cs103.sh run "$REMOTE" 2>/dev/null || echo "[]")
   B=$(TO 120 scripts/penguin.sh run "$REMOTE" 2>/dev/null || echo "[]")
   G=$(TO 40 scripts/cs103.sh gpus 2>/dev/null | head -2 | tr '\n' ';')
+  GP=$(TO 40 scripts/penguin.sh run "nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader | head -1; free -g | sed -n 2p" 2>/dev/null | head -2 | tr '\n' ';')
   (scripts/backup.sh >/dev/null 2>&1 &)                           # results and run logs copied from both servers, at most every ten minutes
   (scripts/dashcheck.sh >/dev/null 2>&1 &)                        # server-versus-page cross-check, written to dashboard/sync_problems.txt
   ok() { case "$1" in \[*\]) [ "$1" != "[]" ];; *) false;; esac; }   # keep the last good list when a server does not answer
   ok "$A" && printf '%s' "$A" > dashboard/.runs_cs103.json
   ok "$B" && printf '%s' "$B" > dashboard/.runs_penguin.json
-  .venv_dash/bin/python - dashboard/.runs_cs103.json dashboard/.runs_penguin.json "$G" <<'PY'
+  .venv_dash/bin/python - dashboard/.runs_cs103.json dashboard/.runs_penguin.json "$G" "$GP" <<'PY'
 import glob, json, re, sys, time
 from datetime import datetime, timedelta, timezone
 a, b, g = sys.argv[1:4]
+gp = sys.argv[4] if len(sys.argv) > 4 else ""
 def load(s, host):
     try:
         rs = json.loads(open(s).read())
@@ -275,6 +277,67 @@ for n in notes:                                                   # stage from f
     else:
         st = n["status"] if n["status"] in ("planned", "building") else "planned"
     n["status_note"], n["status"] = n["status"], st
+import hashlib
+STAGE_CLS = {"실행 중": "run", "끝남": "ok", "중간에 멈춤": "stop", "문서만 있음 · 노트북 만드는 중": "idea", "독립 검증 중": "mid", "독립 검증 통과 · 실행 대기": "wait",
+             "독립 검증에서 문제가 나와 고치는 중": "fix", "검증 뒤 노트북이 바뀌어 다시 검증하는 중": "mid", "일부 끝남 · 나머지 대기": "wait", "분석 중": "ana", "오류로 멈춤": "bad", "멈춤": "stop"}
+def _sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for blk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(blk)
+    return h.hexdigest()
+for n in notes:                                                   # the note's own status field is only the page's fallback when this fails
+    if n["type"] != "candidate":
+        continue
+    try:
+        v = n["version"]
+        rs = [r for r in runs if r["tag"] == v and r.get("status") != "superseded"]
+        tr = [r for r in rs if r.get("kind") != "nb"]
+        live = any(r.get("status") == "running" for r in rs)
+        verdict, note_st = n.get("verdict") or "", n.get("status_note", n["status"])
+        decided = bool(verdict and not re.search("진행 중|다시 실행", verdict)) or (not verdict and note_st in FINAL)
+        between = (not live) and (not decided) and any(r.get("kind") == "nb" and r.get("status") == "idle" and r.get("mtime") and time.time() - float(r["mtime"]) < 3600 for r in rs)
+        okd = lambda r: r.get("status") == "done" or (r.get("kind") == "nb" and bool(r.get("verdict") or r.get("table")))
+        vr = None
+        if os.path.exists(f"dashboard/verify/{v}.json"):
+            try:
+                vr = json.load(open(f"dashboard/verify/{v}.json"))
+            except Exception:
+                vr = None
+        nbp = n.get("notebook"); sha = _sha256(nbp) if nbp and os.path.exists(nbp) else None
+        vv = str((vr or {}).get("verdict", "")).upper(); same = bool(vr) and vr.get("notebook_sha256") == sha
+        if live:
+            st, why = "실행 중", ""
+        elif between:
+            st, why = "실행 중", "노트북이 한 단계를 마치고 다음 단계를 시작하는 중이다."
+        elif decided:
+            nd = sum(1 for r in rs if okd(r)); ns_ = sum(1 for r in rs if r.get("status") == "stopped" and not okd(r))
+            st, why = ("중간에 멈춤", "판정이 나서 남은 실행을 멈췄다.") if ns_ > nd else ("끝남", "판정이 났다.")
+        elif not sha:
+            st, why = "문서만 있음 · 노트북 만드는 중", "노트는 있고 노트북 파일은 아직 없다."
+        elif vv == "PASS" and not same:
+            st, why = "검증 뒤 노트북이 바뀌어 다시 검증하는 중", "독립 검증을 통과한 뒤 노트북 파일이 바뀌어 다시 검증해야 한다."
+        elif vv == "FAIL" and same:
+            st, why = "독립 검증에서 문제가 나와 고치는 중", "독립 검증에서 문제가 나와 노트북을 고치는 중이다."
+        elif vv == "FAIL":
+            st, why = "독립 검증 중", "검증에서 나온 문제를 고친 노트북을 다시 검증하는 중이다."
+        elif tr:
+            pend = (n.get("grid_main") or 0) - len(tr)
+            if pend > 0:
+                st, why = "일부 끝남 · 나머지 대기", f"학습 실행 {len(tr)}개를 돌렸고 나머지 {pend}개는 아직 시작하지 않았다."
+            elif any(r.get("status") == "error" for r in tr):
+                st, why = "오류로 멈춤", "실행이 오류로 멈췄다."
+            elif all(r.get("status") == "done" for r in tr):
+                st, why = "분석 중", "실행이 모두 끝나 결과를 분석하는 중이다."
+            else:
+                st, why = "멈춤", "실행이 멈췄고 지금 도는 것은 없다."
+        elif vv == "PASS":
+            st, why = "독립 검증 통과 · 실행 대기", "독립 검증을 통과했고 실행을 기다린다."
+        else:
+            st, why = "독립 검증 중", "노트북을 독립 검증하는 중이다. 통과하면 실행한다."
+        n.update(stage=st, stage_cls=STAGE_CLS.get(st, "gray"), stage_why=why, stage_between=bool(between), nb_sha256=sha)
+    except Exception as e:
+        problems.append(f"{n.get('version')}: 단계 계산 실패 {e}")
 tags = {r["tag"] for r in runs}
 for n in notes:
     if n["type"] == "candidate" and n["grid"] and n["version"] in tags:
@@ -331,7 +394,7 @@ try:
     mcost = model_cost()
 except Exception:
     mcost = []
-json.dump(dict(updated=now, gpus=g, runs=runs, notes=notes, baseline=base, limits_md=limits_md, model_cost=mcost), open("dashboard/status.json.tmp", "w"), ensure_ascii=False)
+json.dump(dict(updated=now, gpus=g, gpus_penguin=gp, runs=runs, notes=notes, baseline=base, limits_md=limits_md, model_cost=mcost), open("dashboard/status.json.tmp", "w"), ensure_ascii=False)
 import os; os.replace("dashboard/status.json.tmp", "dashboard/status.json")
 PY
   sleep 30
