@@ -941,8 +941,9 @@ function limCalcRaw(x) {                                             // a limit'
       }
       S.push("막대: 새 층이 기존 층 이하이면 계획한 seed(또는 학습 step) 가운데 끝난 비율이고, 아니면 기존 층 perplexity를 새 층 perplexity로 나눈 값이다.");
       if (best && g) S.push(`참고로 작은 언어 모델에서 배우지 않은 긴 문제(연결을 세 번에서 여섯 번 따라가야 하는 문제)는 ${josa(g.name, "이", "가")} ${pct(g.vals.d36.m)}, ${josa(named(best, isBest), "이", "가")} ${pct(best.vals.d36.m)}를 맞혔다(${src.v}, seed ${best.nFin}개 평균).`);
-      return { num: A && B ? `${A.v} 대 ${B.v}` : "비교 대기", goal: S.join(" "), st: "", meets, interim,
-        big: { a: A || { v: "비교 대기", lab: "기존 층" }, b: B || { v: "비교 대기", lab: "새 층" } }, tag: "목표 기존 층 이하", prog: Math.max(0, Math.min(1, prog)), src: e ? e.v : null }; }
+      S.push("이 한계는 글 예측이 나빠지지 않는 것과 실제 과제에서 기존 층보다 나은 것을 함께 요구한다. 실제 과제 평가가 끝나기 전에는 해결됨으로 세지 않는다.");
+      return { num: A && B ? `${A.v} 대 ${B.v}` : "비교 대기", goal: S.join(" "), st: "", meets, interim, weak: true,
+        big: { a: A || { v: "비교 대기", lab: "기존 층" }, b: B || { v: "비교 대기", lab: "새 층" } }, tag: "목표 실제 과제도 앞섬", prog: Math.max(0, Math.min(1, prog)), src: e ? e.v : null }; }
     if (!best) return null; const pend = cs.some(c => !c.decided);      // confirmations still open: not yet counted as reached
     const S = ["작은 언어 모델이 배운 길이의 문제(연결을 한두 번 따라가면 답이 나오는 문제)를 맞힌 비율이다.",
       `${g ? `${josa(g.name, "은", "는")} ${pct(g.vals.d12.m)}, ` : ""}${josa(named(best, isBest), "은", "는")} ${pct(best.vals.d12.m)}를 맞혔다(${src.v}, seed ${best.nFin}개 평균).`,
@@ -971,14 +972,14 @@ function limCalcRaw(x) {                                             // a limit'
     if (dropped.length) S.push(`학습 범위 정답률이 60%에 못 미친 ${dropped.map(r => r.name).join(", ")}은 제대로 학습되지 않은 비교 모델로 보고 가장 나은 다른 구조에서 뺐다.`);
     S.push(`숫자는 ${eo.v}의 끝난 실행에서 나왔고, 제안 모델은 seed ${ours.nFin}개 평균이다.`, ...(interim ? [`${eo.v}는 아직 끝나지 않은 실험이라 중간 값이다.`] : []), fair(ours) ? "제안 모델도 추가 감독 없이 학습했다." : "제안 모델만 추가 감독을 받은 비교다.", `목표는 ${bb ? bb.phrase.replace(/\(.*$/, "") : "긴 문제"}에서 20점 이상 앞서는 것이다. 막대는 앞선 점수를 20점으로 나눈 값이다.`);
     const useB = bb && ours.vals.b && topB, oV = useB || (bb && ours.vals.b && !topA) ? ours.vals.b.m : ours.vals.a.m, top = useB ? topB : topA, tV = top ? (useB ? topB.vals.b.m : topA.vals.a.m) : null;
-    return { num: tV != null ? `${pct(oV)} 대 ${pct(tV)}` : pct(oV), goal: S.join(" "), st: "", meets: tV != null ? Math.round(100 * oV) - Math.round(100 * tV) >= 20 : null, interim,
+    return { num: tV != null ? `${pct(oV)} 대 ${pct(tV)}` : pct(oV), goal: S.join(" "), st: "", meets: tV != null ? Math.round(100 * oV) - Math.round(100 * tV) >= 20 : null, interim, weak: interim && Math.min(ours.nFin, top ? top.nFin : 0) < 3,
       big: { a: tV != null ? { v: pct(tV), lab: `다른 구조 · seed ${top.nFin}개`, key: (useB ? "b@" : "a@") + eo.v } : { v: "비교 대기", lab: "다른 구조" }, b: { v: pct(oV), lab: `제안 모델 · seed ${ours.nFin}개`, key: (useB || (bb && ours.vals.b) ? "b@" : "a@") + eo.v } },
       tag: "목표 20점 이상 앞섬", prog: tV != null ? Math.max(0, Math.min(1, (oV - tV) / .2)) : 0, src: eo.v }; }
   return null;
 }
 function limCalc(x) {                                             // the status is two-way: the target is met (해결됨) or not yet (아직 부족함, also when nothing comparable exists); running experiments show only in the tile's bottom line
   const c = limCalcRaw(x); if (!c) return null;
-  const m = c.meets === true || (c.meets == null && /달성/.test(c.st || ""));
+  const m = !c.weak && (c.meets === true || (c.meets == null && /달성/.test(c.st || "")));   // weak evidence (one or two seeds of an unfinished experiment, or only half of the limit's condition measured) never counts as 해결됨
   return Object.assign({}, c, { st: m ? "해결됨" : "아직 부족함", tag: c.tag && c.src ? `${c.tag} · ${c.src}${c.interim && !/중간/.test(JSON.stringify(c.big || {})) ? " · 중간" : ""}` : c.tag });   // the tile names the candidate its number comes from
 }
 function limItems() {                                    // the table of notes/한계 현황.md
