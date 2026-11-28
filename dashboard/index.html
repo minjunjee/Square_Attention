@@ -271,7 +271,7 @@ details.more2 { margin-top:8px; } details.more2 summary { cursor:pointer; font-s
   <div class="modal" id="modal"><div class="mbox"><button class="mx" id="mx" aria-label="닫기">×</button><div id="mbody"></div></div></div>
 </div>
 <script>
-let D = null, TAB = (location.hash.match(/tab=([\w.]+)/) || [])[1] || "overview", OPEN = (location.hash.match(/open=([\w.]+)/) || [])[1] || null;
+let D = null, TAB = ((location.hash.match(/tab=([\w.]+)/) || [])[1] || "overview").replace(/^(\d+\.\d+)$/, "p$1"), OPEN = (location.hash.match(/open=([\w.]+)/) || [])[1] || null;
 let OVP = (location.hash.match(/[&#]p=([\d.]+)/) || [])[1] || null;      // the period the overview shows (null: the newest)
 const hp = () => OVP ? `&p=${OVP}` : "";
 const VC = { "채택": "ok", "우위 확인": "ok", "일부 채택": "mid", "기각": "bad", "오류로 중단": "bad", "다시 실행": "idea", "진행 중": "gray" };   // verdict chip colours, one map for every view
@@ -283,7 +283,7 @@ const pp = d => d == null ? "" : `<span class="${d >= 0 ? "up" : "down"}">${d >=
 const short = n => n.title.replace(n.version + " ", "");
 const okRun = r => Object.values(r.ind).every(v => v >= .99);
 const deep58 = r => mean([5, 6, 7, 8].map(k => r.deep[k]).filter(v => v != null));
-const STATUS = { running: ["실행 중", "run"], planned: ["준비 중", "gray"], building: ["노트북 만드는 중", "idea"], verifying: ["독립 검증 중", "mid"], verified: ["실행 대기", "wait"], fixing: ["코드 수정 중", "fix"], analyzing: ["분석 중", "ana"], stopped: ["중지", "stop"],
+const STATUS = { running: ["실행 중", "run"], planned: ["준비 중", "gray"], building: ["노트북 만드는 중", "idea"], verifying: ["독립 검증 중", "mid"], verified: ["실행 대기", "wait"], fixing: ["코드 수정 중", "fix"], analyzing: ["분석 중", "ana"], stopped: ["중지", "stop"], hold: ["멈춤", "stop"],
   adopted: ["채택", "ok"], keep: ["채택", "ok"], "best-so-far": ["그때까지 최고", "ok"], partial: ["일부 해결", "mid"], replaced: ["대체됨", "gray"], rejected: ["기각", "bad"], done: ["끝남", "ok"] };
 const nOf = r => r.n ?? +((r.name.match(/(?:^|_)n(\d+)_/) || [])[1]);                 // grouping keys carried by each run (old runs: from the name)
 const lmNum = v => v == null ? "–" : v >= 1000 ? Math.round(v).toLocaleString() : v.toFixed(v >= 100 ? 1 : 2);
@@ -340,7 +340,7 @@ function perfPanel(cur, P) {                             // one row per candidat
   const kinds = [...new Set(P.map(c => c.kind).filter(k => KIND_SUB[k]))];
   const cols = PERF_COLS.filter(col => P.some(c => perfCell(c, col)) || (col.k === "ppl" && kinds.includes("lm")) || (col.k === "layer" && kinds.includes("cost")) || ((col.k === "trained" || col.k === "longer") && kinds.some(k => k === "chain" || k === "synth")));
   $("perfDesc").textContent = "";
-  $("perf").innerHTML = `<div class="md"><table class="vt ptab"><thead><tr><th style="width:22%">후보</th><th style="width:12%">진행</th>${cols.map(col => `<th>${esc(col.h)}</th>`).join("")}</tr></thead><tbody>${P.map(c => `<tr data-v="${esc(c.v)}" style="cursor:pointer"><td class="vn"><b style="color:var(--accent)">${esc(c.v)}</b> ${esc(short(c.n))}${c.main && c.hasData && c.kind !== "cost" ? `<small>${esc(c.mainBest ? "가장 나은 설정" : "기준 설정")}: ${esc(c.main.name)}</small>` : ""}</td><td data-l="진행"><span class="st ${c.stage[1]}" style="white-space:nowrap">${esc(c.stage[0])}</span>${c.verdictShow ? ` <span class="st ${c.verdictCls}" style="white-space:nowrap">${esc(c.verdict)}</span>` : ""}</td>${cols.map(col => { const x = perfCell(c, col); return x ? `<td data-l="${esc(col.h)}" data-col="${col.k}" data-val="${x.val == null ? "" : x.val}" data-ref="${x.ref == null ? "" : x.ref}">${x.html}</td>` : `<td class="na" data-col="${col.k}" data-val="">–</td>`; }).join("")}</tr>`).join("")}</tbody></table></div>`;
+  $("perf").innerHTML = `<div class="md"><table class="vt ptab"><thead><tr><th style="width:22%">후보</th><th style="width:12%">진행</th>${cols.map(col => `<th>${esc(col.h)}</th>`).join("")}</tr></thead><tbody>${P.map(c => `<tr data-v="${esc(c.v)}" style="cursor:pointer"><td class="vn"><b style="color:var(--accent)">${esc(c.v)}</b> ${esc(short(c.n))}${c.main && c.hasData && c.kind !== "cost" ? `<small>${esc(c.mainBest ? "가장 나은 설정" : "기준 설정")}: ${esc(ROWN[String(c.main.k).replace(/_hs[\d-]+$/, "")] || c.main.name.replace(/\s*·\s*반복 [\d·]+번 뽑기$/, ""))}</small>` : ""}</td><td data-l="진행"><span class="st ${c.stage[1]}" style="white-space:nowrap">${esc(c.stage[0])}</span>${c.verdictShow ? ` <span class="st ${c.verdictCls}" style="white-space:nowrap">${esc(c.verdict)}</span>` : ""}</td>${cols.map(col => { const x = perfCell(c, col); return x ? `<td data-l="${esc(col.h)}" data-col="${col.k}" data-val="${x.val == null ? "" : x.val}" data-ref="${x.ref == null ? "" : x.ref}">${x.html}</td>` : `<td class="na" data-col="${col.k}" data-val="">–</td>`; }).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
 // ---- current period: each candidate's own key numbers, from FINISHED runs (partial results shown as they come) ----
 const ROWS = { "0.4_A": ["base", "fix", "fixA", "C", "A", "A2", "E", "F"], "0.4_B": ["tied", "delta_L1", "delta_L1_id", "delta_L2", "tf_L4", "tf_L8", "tf_L2x8", "lstm"] };
@@ -586,7 +586,7 @@ function buildState(n) {
   st.progSents = P; st.progText = P.join(" ");
   st.progShort = st.lostShort && !decided ? st.lostShort : decided ? "" : live && !liveTr.length ? "측정 중" : live ? `${st.done}/${st.planned} 끝남 · 도는 ${liveTr.length}개${(() => { const m = etaOf(n); return m == null ? "" : m > 600 ? " 10시간 넘게" : ` 약 ${m >= 90 ? (m / 60).toFixed(1) + "시간" : Math.max(1, Math.round(m)) + "분"}`; })()}`
     : st.planned ? (st.started ? `${st.done}/${st.planned} 끝남` : `${st.planned}개 계획`) : "";
-  if (st.err) st.progShort += ` · 오류 ${st.err}`;
+  if (st.err) st.progShort = st.progShort ? `${st.progShort} · 오류 ${st.err}` : `오류 ${st.err}`;
   const ms = metricSents(st); st.brief = ms.brief; st.full = ms.full;
   st.metric = ms.brief.join(" ");
   st.hasData = ms.brief.length > 0;
@@ -615,9 +615,13 @@ function buildState(n) {
     st.costLine = jv != null ? `${jb ? `${jb.vals[jc.reps].toFixed(2)}배 → ` : ""}${jv.toFixed(2)}배 · ${jc.reps}번 반복 · 판정 기준 ${jc.lim}배 ${jv <= jc.lim ? "충족" : "미달"}`
       : k && k.val != null ? `${before ? `${before.vals[jr].toFixed(2)}배 → ` : ""}${k.val.toFixed(2)}배 · ${jr}번 반복 · ${k.val <= k.rule.goal ? "목표 달성" : `목표 ${k.rule.goal}배 미달`}` : "";
     if (st.judgedCost && isCost) st.keyShort = `층 하나 ${jv.toFixed(2)}배 · ${jc.reps}번 반복 · 판정 기준 ${jc.lim}배 이하`; }
-  st.line = st.costLine || (decided ? (!placeholderTxt(n.gain_s) ? shortOf(n.gain_s) : st.keyShort || shortOf(n.headline)) : st.keyShort || "아직 결과 없음");   // one short line: main screen
+  { const w = wholeRecs(n).filter(e => e.places === 2).sort((a, b) => b.reps - a.reps || b.shape - a.shape)[0];   // whole model: the two-place row at the most repetitions
+    st.wholeLine = w ? `${w.slow.toFixed(2)}배 → ${w.fused.toFixed(2)}배 · 모델 전체 · ${w.reps}번 반복` : "";
+    const ps = typeof problemStats === "function" ? problemStats(st) : null, pj = ps ? ps.list.filter(x => x.judged) : [];   // one model per problem: how many judged problems the new layer leads or trails
+    st.probLine = pj.length ? `판정한 ${pj.length}문제 · 앞섬 ${pj.filter(x => x.a.m > x.b.m).length} · 뒤짐 ${pj.filter(x => x.a.m < x.b.m).length}` : ""; }
+  st.line = st.costLine || (decided ? st.wholeLine || st.probLine || st.keyShort || (!placeholderTxt(n.gain_s) ? shortOf(n.gain_s) : shortOf(n.headline)) : st.keyShort || "아직 결과 없음");   // one short line: main screen, numbers first
   st.lineLong = decided ? (!placeholderTxt(n.gain_s) ? n.gain_s : n.headline || st.line) : st.line;                                     // the same in full: detail view
-  st.adoptShort = decided && !placeholderTxt(n.adopt_s) ? shortOf(n.adopt_s) : "–";
+  st.adoptShort = decided && !placeholderTxt(n.adopt_s) ? shortOf(String(n.adopt_s).replace(/\b\d+\.\d+_[A-Z]\b(의)?\s*/g, "").replace(/\b[A-Z]\d+\s*/g, "")) : "–";   // no internal codes (K3, 0.6_A) on the main screen
   st.result = decided ? (n.headline || st.line) : st.hasData ? st.brief.join(" ") : st.sentence;                                           // sentences: detail view
   return st;
 }
@@ -934,7 +938,7 @@ function render() {
     $("limConc").textContent = cs.length ? `한계 ${cs.length}개 가운데 ${parts.join(" · ")}` : LC; $("limConc").style.display = cs.length || LC ? "" : "none"; }
   $("limits").className = "lims";
   $("limits").innerHTML = limItems().map(limTile).join("");
-  $("board").innerHTML = `<h2>후보별 판정 · 기존보다 나아졌는가</h2><div class="sub">후보는 서로 겨루는 것이 아니다. 후보마다 한 가지를 바꿔 보고, 기존보다 나아진 것만 모아 다음 버전에 합친다. 후보를 누르면 자세한 결과가 열린다.</div>
+  $("board").innerHTML = `<h2>후보별 판정 · 기존보다 나아졌는가</h2>
     <div class="md"><table class="vt"><thead><tr><th style="width:22%">후보</th><th style="width:17%">진행</th><th style="width:28%">달라진 것</th><th style="width:8%">판정</th><th>다음 버전에 가져갈 것</th></tr></thead><tbody>
     ${[...newer, cur].map(p => (newer.length ? `<tr class="vg"><td colspan="5" style="background:var(--soft);font-weight:800;font-size:12px">${p} 기간${p === cur ? "" : " · 지금 진행"}</td></tr>` : "") + mineOf(p).map(({ n }) => { const c = candState(n); return `<tr data-v="${esc(n.version)}" style="cursor:pointer"><td class="vn"><b style="color:var(--accent)">${esc(n.version)}</b> ${esc(short(n))}</td><td data-l="진행"><span class="st ${c.stage[1]}" style="white-space:nowrap">${esc(c.stage[0])}</span>${c.progShort ? `<div class="psub">${esc(c.progShort)}</div>` : ""}</td><td data-l="달라진 것">${esc(c.line)}</td><td data-l="판정">${c.verdictShow ? `<span class="st ${c.verdictCls}" style="white-space:nowrap">${esc(c.verdict)}</span>` : ""}</td><td data-l="다음 버전에 가져갈 것">${esc(c.adoptShort)}</td></tr>`; }).join("")).join("")}
     </tbody></table></div>`;
@@ -1034,6 +1038,11 @@ const costAtR = (n, r) => { const nb = nbRec(n), vs = nb ? (nb.verdict || []).ma
   const l2 = vs.find(s => /문맥 4096/.test(s) && s.includes("곱 " + reps + "번") && /합치면 \d/.test(s)), m2 = l2 && l2.match(/합치면 (\d+(?:\.\d+)?)배/); if (m2) return +m2[1];   // 0.6_A: "문맥 4096, 곱 8번: … 합치면 3.84배"
   const l3 = vs.find(s => new RegExp("문맥 4096, 반복 " + reps + "번:").test(s) && /->/.test(s)), m3 = l3 && l3.match(/->\s*\S+\s+(\d+(?:\.\d+)?)배/); return m3 ? +m3[1] : null; };   // 0.6_K: "문맥 4096, 반복 8번: 0.6_A 4.02배 -> K3 3.29배"; earlier read-only timings ("T=4096 … r=…") are a different quantity
 const costRatio = n => costAtR(n, "2");
+function costNow() {                                             // the layer the next period trains: half of the heads read many times, repetitions drawn from 2, 4 and 8; from the newest cost record that timed that setting (2 repetitions on the straight line through 4 and 8 when not timed)
+  for (const t of Object.keys(D.bench || {}).sort().reverse()) { const { out } = costImpls(D.bench[t]), lab = Object.keys(out).find(l => /head의 절반/.test(l)); if (!lab) continue;
+    const v = out[lab]; if (v[4] == null || v[8] == null) continue; const v2 = v[2] != null ? v[2] : v[4] - (v[8] - v[4]) / 2;
+    return { v: mean([v2, v[4], v[8]]), v2, v4: v[4], v8: v[8], est2: v[2] == null, src: t }; }
+  return null; }
 function limCalcRaw(x) {                                             // a limit's short number, its sentences and its position, computed from its candidates' states (finished runs only); null when there is nothing to compute from
   const ns = limNotes(x), m = String(x.metric || "").match(/^(\w+)(?:(<=|>=)([\d.]+))?/); if (!m) return null;
   const kind = m[1], goal = m[3] != null ? +m[3] : null, cs = ns.map(candState);
@@ -1048,9 +1057,9 @@ function limCalcRaw(x) {                                             // a limit'
     const per = k => { const by = {}; mcs.filter(e => e.n_square === k).forEach(e => { const q = by[e.params]; if (!q || (e.bs || 0) >= (q.bs || 0)) by[e.params] = e; }); return Object.values(by).sort((p, q) => p.params - q.params); };
     const m2 = per(2), m1 = per(1), par = e => `${(e.params / 1e8).toFixed(1)}억`, rng = arr => { const v = arr.map(e => e.ratio), lo = Math.min(...v), hi = Math.max(...v); return lo === hi ? `${lo.toFixed(2)}배` : `${lo.toFixed(2)}~${hi.toFixed(2)}배`; };
     const S = [`목표는 상태를 ${reps}번 거듭 읽는 설정에서 새 층 하나의 학습 시간이 기존 층(Gated DeltaNet)의 ${goal}배 이하인 것이다(문맥 4천 토큰).`];
-    if (now) S.push(`가장 최근 측정(${now.v})에서는 ${now.x.toFixed(2)}배다.`); else S.push(`이 설정은 아직 재지 않았고, 4번 거듭 읽으면 ${d4.x.toFixed(2)}배다(${d4.v}).`);
+    if (now) S.push(`상태를 ${reps}번 거듭 읽고 head 전부를 여러 번 읽으면 ${now.x.toFixed(2)}배다(${now.v}).`); else S.push(`이 설정은 아직 재지 않았고, 4번 거듭 읽으면 ${d4.x.toFixed(2)}배다(${d4.v}).`);
     if (now && d4 && rr !== "2") S.push(`4번 거듭 읽으면 ${d4.x.toFixed(2)}배다.`);
-    { const ln = D.notes.find(n => n.version === lead.v), m3 = ["1", "2", "3"].map(r => costAtR(ln, r)); if (m3.every(v => v != null)) S.push(`학습 때 반복 횟수를 2·4·8번 가운데 고르게 뽑으면 평균 ${mean(m3).toFixed(2)}배다(${lead.v}).`); }
+    { const ln = D.notes.find(n => n.version === lead.v), m3 = ["1", "2", "3"].map(r => costAtR(ln, r)); if (m3.every(v => v != null)) S.push(`head 전부를 여러 번 읽고 학습 때 반복 횟수를 2·4·8번 가운데 고르게 뽑으면 평균 ${mean(m3).toFixed(2)}배다(${lead.v}).`); }
     if (bef) S.push(`같은 측정에서 ${befLab} 구현은 ${bef[1][rN].toFixed(2)}배였다.`);
     { const nb = nbRec(D.notes.find(n => n.version === lead.v)), fx = nb && (nb.verdict || []).map(String).map(l => l.match(/반복과 무관한 몫:.*?\((\d+(?:\.\d+)?)배\)\s*->.*?\((\d+(?:\.\d+)?)배\)/)).find(Boolean);
       if (fx) S.push(`반복과 무관하게 드는 시간은 같은 측정에서 기존 층의 ${fx[1]}배에서 ${fx[2]}배로 줄었다.`); }
@@ -1058,14 +1067,21 @@ function limCalcRaw(x) {                                             // a limit'
       if (wj) S.push(`새 층을 ${wj.w.places === 2 ? "두 자리" : "한 자리"}에 넣은 모델 전체(${wj.w.shape}M 모양)는 기존 모델의 ${wj.w.fused.toFixed(2)}배가 걸린다(${wj.v}, 느린 구현은 ${wj.w.slow.toFixed(2)}배).`); }
     if (!ns.some(n => wholeRecs(n).some(e => e.reps === reps)) && m2.length) S.push(`새 층을 두 자리에 넣은 모델 전체는 기존 모델의 ${rng(m2)}가 걸린다(${m2.map(e => `파라미터 ${par(e)} 개에서 ${e.ratio.toFixed(2)}배`).join(", ")}).`);
     if (!ns.some(n => wholeRecs(n).some(e => e.reps === reps)) && m1.length) S.push(`한 자리에만 넣으면 ${m1.map(e => `${e.ratio.toFixed(2)}배(파라미터 ${par(e)} 개)`).join(", ")}다.`);
+    const cn = costNow();
+    if (cn) { const from = bef ? bef[1][rN] : lead.x, k = `costnow@${cn.src}`;   // the tile: the current layer's number against the goal, one number per label
+      S.splice(1, 0, `지금 쓰는 층(head의 절반만 여러 번 읽고, 반복 횟수를 2·4·8번 가운데 뽑는 층)은 기존 층의 ${cn.v.toFixed(2)}배다(${cn.src}, 4번 ${cn.v4.toFixed(2)}배와 8번 ${cn.v8.toFixed(2)}배${cn.est2 ? `, 2번은 두 값을 잇는 직선으로 본 ${cn.v2.toFixed(2)}배` : `, 2번 ${cn.v2.toFixed(2)}배`}의 평균).`);
+      return { num: `층 하나 ${cn.v.toFixed(2)}배`, goal: S.join(" "), st: "", meets: cn.v <= goal,
+        big: { a: { v: `${cn.v.toFixed(2)}배`, lab: "지금 · head 절반 · 2·4·8번 뽑기", key: k }, b: { v: `${goal}배`, lab: "목표", key: k, goal: true } }, tag: `목표 ${goal}배 이하`, prog: from > goal ? cl((from - cn.v) / (from - goal)) : cn.v <= goal ? 1 : 0, src: cn.src }; }
     return { num: `층 하나 ${lead.x.toFixed(2)}배${m2.length ? ` · 모델 전체 ${rng(m2)}` : m1.length ? ` · 모델 전체 ${rng(m1)}` : ""}`, goal: S.join(" "), st: lead.x <= goal ? "달성" : lead.x <= goal * 1.5 ? "목표 근처" : "진행 중", meets: lead.x <= goal,
       big: { a: bef ? { v: `${bef[1][rN].toFixed(2)}배`, lab: befLab, key: `cost@${rs}@${lead.v}` } : null, b: { v: `${lead.x.toFixed(2)}배`, lab: `지금 · ${rN}번 반복`, key: `cost@${rs}@${lead.v}` } }, tag: `목표 ${goal}배 이하`, prog: bef && bef[1][rN] > goal ? cl((bef[1][rN] - lead.x) / (bef[1][rN] - goal)) : lead.x <= goal ? 1 : 0, src: lead.v }; }
   if (kind === "synth58") {                                         // deep questions when the names fill the state: the starting setting against the best one
     const ok = r => r.nFin > 0 && r.vals.a, e = cs.find(c => c.kind === "synth" && c.rows.some(r => r.k === "base" && ok(r))); if (!e) return null;
     const base = e.rows.find(r => r.k === "base"), top = e.rows.filter(ok).sort((p, q) => q.vals.a.m - p.vals.a.m)[0];
+    const lmOpen = cs.filter(c => !c.decided && (c.kind === "chain" || c.kind === "lm"));   // the same limit checked on the language-model layer, not judged yet
     return { num: pct(top.vals.a.m), goal: [`이름 수가 기억 표 크기와 같은 합성 프로그램 문제에서, 배운 것보다 긴 문제(대입을 5~8번 거슬러 가야 하는 문제)를 맞힌 비율이다.`,
-      `${josa(base.name, "은", "는")} ${pct(base.vals.a.m)}, ${josa(named(top, top !== base), "은", "는")} ${pct(top.vals.a.m)}를 맞혔다(${e.v}, seed ${top.nFin}개 평균).`, `목표는 ${pct(goal)} 이상이다.`].join(" "),
-      st: top.vals.a.m >= goal ? "달성" : top.vals.a.m >= goal - .15 ? "목표 근처" : "진행 중", meets: Math.round(100 * top.vals.a.m) >= Math.round(100 * goal), big: { a: { v: pct(base.vals.a.m), lab: base.name, key: "a@" + e.v }, b: { v: pct(top.vals.a.m), lab: "가장 나은 설정", key: "a@" + e.v } }, tag: `목표 ${pct(goal)} 이상`, prog: cl(top.vals.a.m / goal), src: e.v }; }
+      `${josa(base.name, "은", "는")} ${pct(base.vals.a.m)}, ${josa(named(top, top !== base), "은", "는")} ${pct(top.vals.a.m)}를 맞혔다(${e.v}, seed ${top.nFin}개 평균).`, `목표는 ${pct(goal)} 이상이다.`,
+      ...(lmOpen.length ? [`이 숫자는 합성 문제의 것이고, 언어 모델에 넣는 층의 같은 확인(${lmOpen.map(c => c.v).join(", ")})은 아직 판정 전이라 해결됨으로 세지 않는다.`] : [])].join(" "), weak: lmOpen.length > 0,
+      st: top.vals.a.m >= goal ? "달성" : top.vals.a.m >= goal - .15 ? "목표 근처" : "진행 중", meets: Math.round(100 * top.vals.a.m) >= Math.round(100 * goal), big: { a: { v: pct(base.vals.a.m), lab: base.name, key: "a@" + e.v }, b: { v: pct(top.vals.a.m), lab: "가장 나은 설정 · 합성 문제", key: "a@" + e.v } }, tag: `목표 ${pct(goal)} 이상${lmOpen.length ? " · 언어 모델용 층 확인 전" : ""}`, prog: cl(top.vals.a.m / goal), src: e.v }; }
   if (kind === "chain12" || kind === "lm") {                        // the small language model's chain test: the final layer's own row once 4 seeds have finished, else the best row with 4 finished seeds, each against the existing layer of the same experiment
     const es = cs.filter(c => c.kind === "chain"), key = kind === "lm" ? "d36" : "d12", need = r => Math.max(4, r.planned || 0), F = r => r.nFin >= need(r) && r.vals[key];
     const FF = r => r.k === "final" && r.nFin >= 4 && r.vals[key];   // the limit judges the final layer: its latest experiment once 4 seeds have finished (an interim value until all planned seeds have)
@@ -1080,7 +1096,7 @@ function limCalcRaw(x) {                                             // a limit'
       let A = null, B = null, interim = false, meets = null, prog = 0;
       if (ours && ref) {                                            // final against final (both are finished runs)
         interim = ours.nFin < (ours.planned || 1) || ref.nFin < (ref.planned || 1); meets = ours.vals.ppl.m <= ref.vals.ppl.m;
-        A = { v: lmNum(ref.vals.ppl.m), lab: `기존 층 · seed ${ref.nFin}개`, key: "ppl@" + e.v }; B = { v: lmNum(ours.vals.ppl.m), lab: `새 층 · seed ${ours.nFin}개`, key: "ppl@" + e.v };
+        A = { v: lmNum(ref.vals.ppl.m), lab: `기존 층 · seed ${ref.nFin}개${ref.nFin > 1 ? " 평균" : ""}`, key: "ppl@" + e.v }; B = { v: lmNum(ours.vals.ppl.m), lab: `새 층 · seed ${ours.nFin}개${ours.nFin > 1 ? " 평균" : ""}`, key: "ppl@" + e.v };
         prog = meets ? Math.min(ours.nFin / (ours.planned || 1), ref.nFin / (ref.planned || 1)) : ref.vals.ppl.m / ours.vals.ppl.m;
         S.push(`${e.v}에서 끝난 실행의 최종 검증 perplexity는 기존 층 ${lmNum(ref.vals.ppl.m)}(seed ${ref.nFin}개), 새 층(${ours.name}) ${lmNum(ours.vals.ppl.m)}(seed ${ours.nFin}개)다.`);
         if (interim) S.push("계획한 seed가 아직 다 끝나지 않아 중간 값이다.");
@@ -1091,7 +1107,7 @@ function limCalcRaw(x) {                                             // a limit'
           if (g.length) { const gp = mean(g.map(c => c[2])), qp = last(q)[2], done = Math.min(1, s / (q.total || s)); interim = true; meets = qp <= gp;
             A = { v: lmNum(gp), lab: "기존 층 · 같은 step", key: "pplstep@" + e.v }; B = { v: lmNum(qp), lab: `새 층 · 학습 ${pct(done)}`, key: "pplstep@" + e.v }; prog = meets ? done : gp / qp;
             S.push(`새 층은 아직 끝난 실행이 없어, 학습 중인 새 층의 가장 최근 평가(step ${s})를 같은 step의 기존 층 평가와 견준다. 기존 층 ${lmNum(gp)}, 새 층 ${lmNum(qp)}다.`); } }
-        if (!A && ref) { A = { v: lmNum(ref.vals.ppl.m), lab: `기존 층 · seed ${ref.nFin}개`, key: "ppl@" + e.v }; S.push(`${e.v}에서 기존 층은 검증 perplexity ${lmNum(ref.vals.ppl.m)}다(seed ${ref.nFin}개). 새 층은 견줄 숫자가 아직 없다.`); }
+        if (!A && ref) { A = { v: lmNum(ref.vals.ppl.m), lab: `기존 층 · seed ${ref.nFin}개${ref.nFin > 1 ? " 평균" : ""}`, key: "ppl@" + e.v }; S.push(`${e.v}에서 기존 층은 검증 perplexity ${lmNum(ref.vals.ppl.m)}다(seed ${ref.nFin}개). 새 층은 견줄 숫자가 아직 없다.`); }
       }
       S.push("막대: 새 층이 기존 층 이하이면 계획한 seed(또는 학습 step) 가운데 끝난 비율이고, 아니면 기존 층 perplexity를 새 층 perplexity로 나눈 값이다.");
       if (best && g) S.push(`참고로 작은 언어 모델에서 배우지 않은 긴 문제(연결을 세 번에서 여섯 번 따라가야 하는 문제)는 ${josa(g.name, "이", "가")} ${pct(g.vals.d36.m)}, ${josa(named(best, isBest), "이", "가")} ${pct(best.vals.d36.m)}를 맞혔다(${src.v}, seed ${best.nFin}개 평균).`);
@@ -1135,11 +1151,12 @@ function limCalcRaw(x) {                                             // a limit'
 function limFrames(R0) {                                          // 배운 깊이 정답률: the binding condition is the unseen sentence frame, so the tile shows trained frame -> unseen frame and that target (0.6_C's finished final-layer runs)
   const rs = ((D && D.runs) || []).filter(r => r.tag === "0.6_C" && r.status === "done" && /(^|\/)final_s\d+$/.test(r.name || "") && r.lm_result && typeof r.lm_result.deep_d12 === "number" && typeof r.lm_result.deep_train_d12 === "number");
   if (!rs.length) return R0;
-  const mean = k => rs.reduce((t, r) => t + r.lm_result[k], 0) / rs.length, tr = mean("deep_train_d12"), un = mean("deep_d12"), goal = .8;
-  return Object.assign({}, R0, { num: `${pct(tr)} 대 ${pct(un)}`, meets: Math.round(100 * un) >= 80, weak: false, interim: rs.length < 3,
+  const fg = (String((limItems().find(l => /^chain12/.test(l.metric)) || {}).metric || "").match(/frame>=([\d.]+)/) || [])[1];
+  const mean = k => rs.reduce((t, r) => t + r.lm_result[k], 0) / rs.length, tr = mean("deep_train_d12"), un = mean("deep_d12"), goal = fg ? +fg : .8;
+  return Object.assign({}, R0, { num: `${pct(tr)} 대 ${pct(un)}`, meets: Math.round(100 * un) >= Math.round(100 * goal), weak: false, interim: rs.length < 3,
     big: { a: { v: pct(tr), lab: "학습한 틀", key: "frame@0.6_C" }, b: { v: pct(un), lab: `처음 보는 틀 · seed ${rs.length}개`, key: "frame@0.6_C" } },
-    tag: "목표 처음 보는 틀 80% 이상", prog: Math.max(0, Math.min(1, (un - 1 / 3) / (goal - 1 / 3))), src: "0.6_C",
-    goal: R0.goal + ` 처음 보는 문장 틀에서는 ${pct(un)}를 맞혔다(0.6_C, seed ${rs.length}개, 찍으면 33%). 이 한계는 처음 보는 틀에서도 80% 이상이어야 넘은 것으로 본다. 막대는 찍는 수준(33%)에서 80%까지 가는 길에서 온 만큼이다.` });
+    tag: `목표 처음 보는 틀 ${pct(goal)} 이상`, prog: Math.max(0, Math.min(1, (un - 1 / 3) / (goal - 1 / 3))), src: "0.6_C",
+    goal: R0.goal + ` 처음 보는 문장 틀에서는 ${pct(un)}를 맞혔다(0.6_C, seed ${rs.length}개, 찍으면 33%). 이 한계는 처음 보는 틀에서도 ${pct(goal)} 이상이어야 넘은 것으로 본다. 막대는 찍는 수준(33%)에서 ${pct(goal)}까지 가는 길에서 온 만큼이다.` });
 }
 function limCalc(x) {                                             // the status is two-way: the target is met (해결됨) or not yet (아직 부족함, also when nothing comparable exists); running experiments show only in the tile's bottom line
   const c = limCalcRaw(x); if (!c) return null;

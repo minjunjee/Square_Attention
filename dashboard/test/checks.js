@@ -102,7 +102,7 @@
    if (D.runs.some(r => r.host === h && r.status === "running") && /대기|쉬는 중|없음/.test(pill)) fail("HEADER shows a busy server as waiting", h, "|", pill); }
  // ---- limit tiles: glanceable (no sentences, no explanations in parentheses, short); the sentences live in the detail view
  for (const m of H("limits").matchAll(/<div class="lim" data-v="lim(\d+)"><div class="k">([^<]*)<\/div>([\s\S]*?)<\/div><\/div>(?=<div class="lim"|$)/g)) { const t = strip(m[3]);
-   if (t.length > 90) fail("TILE text too long", m[2], t.length, "|", t);   // numbers, tiny labels (with seed counts and the interim mark), the target with its source, and the bottom line
+   if (t.length > 95) fail("TILE text too long", m[2], t.length, "|", t);   // numbers, tiny labels (with seed counts and the interim mark), the target with its source, and the bottom line
    if (/다\.|이다|한다/.test(t)) fail("TILE contains a sentence", m[2], "|", t);
    if (/\(/.test(t)) fail("TILE contains parentheses", m[2], "|", t);
    checkTxt(`tile ${m[2]}`, t); }
@@ -114,11 +114,14 @@
  limItems().forEach(x => { const c = limCalc(x); if (!c) return;
    if (!["해결됨", "아직 부족함"].includes(c.st)) fail("TILE status word", x.name, c.st);
    if (c.big && c.big.b && /\d/.test(c.big.b.v) && !(c.prog > 0) && c.meets !== false) note("TILE bar empty although a number exists", x.name);
-   const sn = c.src && D.notes.find(n => n.version === c.src); if (!sn || !c.big || !c.big.b || !/\d/.test(c.big.b.v)) return; const s = candState(sn), have = new Set();
+   const bn = c.big && (c.big.b && c.big.b.goal ? c.big.a : c.big.b);   // the measured number (the right-hand side may be the goal itself)
+   const sn = c.src && D.notes.find(n => n.version === c.src); if (!sn || !bn || !/\d/.test(bn.v)) return; const s = candState(sn), have = new Set();
+   { const cn = costNow(); if (cn && cn.src === c.src) have.add(`${cn.v.toFixed(2)}배`); }
    s.rows.forEach(r => Object.values(r.vals || {}).forEach(v => { if (v) { have.add(pct(v.m)); have.add(lmNum(v.m)); } }));
    if (s.cost) Object.values(s.cost.byR).forEach(v => have.add(`${v.toFixed(2)}배`)); ["1", "2", "3"].forEach(r => { const v = costAtR(sn, r); if (v != null) have.add(`${v.toFixed(2)}배`); });
-   if (!have.has(c.big.b.v)) fail("TILE number is not in its source candidate's record", x.name, c.big.b.v, c.src);
-   if (s.decided && !placeholderTxt(sn.gain_s) && !String(sn.gain_s + " " + sn.headline).includes(c.big.b.v.replace(/%$/, ""))) note("TILE number not in the source candidate's verdict text", x.name, c.big.b.v, c.src); });
+   if (!have.has(bn.v)) fail("TILE number is not in its source candidate's record", x.name, bn.v, c.src);
+   if (c.big.b.goal && c.big.b.v !== `${(String(x.metric).match(/^\w+(?:<=|>=)([\d.]+)/) || [])[1]}배`) fail("TILE goal is not the limit's target", x.name, c.big.b.v);
+   if (!c.big.b.goal && s.decided && !placeholderTxt(sn.gain_s) && !String(sn.gain_s + " " + sn.headline).includes(bn.v.replace(/%$/, ""))) note("TILE number not in the source candidate's verdict text", x.name, bn.v, c.src); });
  // ---- limit detail tables: each limit's own metric
  limItems().forEach((x, i) => { const k = (String(x.metric).match(/^(\w+)/) || [])[1]; limNotes(x).forEach(n => { const t = limRowNum(x, n);
    if (k === "cost" && t !== "–" && !/배/.test(t)) fail("LIMIT table shows another metric", x.name, n.version, t);

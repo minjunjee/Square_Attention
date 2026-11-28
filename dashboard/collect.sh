@@ -409,6 +409,9 @@ for n in notes:                                                   # the note's o
         elif decided:
             nd = sum(1 for r in rs if okd(r)); ns_ = sum(1 for r in rs if r.get("status") == "stopped" and not okd(r))
             st, why = ("중간에 멈춤", "판정이 나서 남은 실행을 멈췄다.") if ns_ > nd else ("끝남", "판정이 났다.")
+        elif note_st in ("hold", "on_hold") or str(n.get("headline", "")).startswith("보류"):   # put on hold by decision (the note says why): stopped, with its reason
+            hl = str(n.get("headline", "")).strip()
+            st, why = "멈춤", (hl.split(". ")[0].rstrip(".") + "." if hl.startswith("보류") else "보류: 노트에 적은 이유로 실행하지 않고 멈춰 두었다.")
         elif not sha:
             st, why = "문서만 있음 · 노트북 만드는 중", "노트는 있고 노트북 파일은 아직 없다."
         elif vv == "PASS" and not same:
