@@ -758,7 +758,7 @@ function render() {
       return gs.length ? gs.map(g => `<span class="pill" data-host="${h}" data-gpu="${g.i}">GPU${g.i} ${g.u}% · ${g.used}/${g.tot} GiB</span>`).join("") : `<span class="pill" data-host="${h}">cs103 –</span>`; }
     const s = String(D.gpus_penguin || ""), u = s.match(/(\d+) %/), m = s.match(/Mem:\s+(\d+)\s+(\d+)/);   // penguin: GPU use and the machine's unified memory in use against its 115 GiB limit
     const hw = D.penguin_hw || {}, hot = typeof hw.hottest_zone_c === "number" && (hw.age_s == null || hw.age_s <= 60) ? hw.hottest_zone_c : null;   // the hottest zone of the hardware log; older than 60 s = unknown
-    return `<span class="pill${hot != null && hot >= 85 ? " warnp" : ""}" data-host="${h}">${h} ${u ? u[1] + "%" : "–"}${m ? ` · ${m[2]}/115 GiB` : ""} · ${hot != null ? `${Math.round(hot)}°C` : "온도 –"}</span>`; };
+    return `<span class="pill${hot != null && Math.round(hot) > 86 ? " warnp" : ""}" data-host="${h}">${h} ${u ? u[1] + "%" : "–"}${m ? ` · ${m[2]}/115 GiB` : ""} · ${hot != null ? `${Math.round(hot)}°C` : "온도 –"}</span>`; };
   $("hr").innerHTML = `<span class="pill"><i class="dot"></i>실험 중 ${runAll.length}개 · 학습 중 모델 ${runsOn()}개</span>${hostPill("cs103")}${hostPill("penguin")}<span class="upd">${D.updated.slice(11, 16)} 갱신 · 자동</span>${staleHtml()}`;
   const P = mine.map(x => candState(x.n));
   $("hero").innerHTML = heroHtml(cur, P);

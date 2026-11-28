@@ -73,6 +73,9 @@
  if (!hm || +hm[1] !== all) fail("HEADER model count", hm && hm[1], all);
  if (D.gpus_penguin && /(\d+) %/.test(D.gpus_penguin) && !/data-host="penguin">penguin \d+%/.test(H("hr"))) fail("HEADER penguin GPU use missing");
  { const pc = strip((H("hr").match(/<span class="pill[^"]*" data-host="penguin"[^>]*>([^<]*)<\/span>/) || [])[1] || ""); if (!/응답 없음/.test(pc) && !/\d+°C|온도 –/.test(pc)) fail("HEADER penguin chip without a temperature", "|", pc); }
+ { const m = H("hr").match(/<span class="pill( warnp)?" data-host="penguin"[^>]*>([^<]*)<\/span>/), tc = m && (m[2].match(/(\d+)°C/) || [])[1];   // orange only when the server does not answer or the shown temperature is above 86
+   if (m && m[1] && !/응답 없음/.test(m[2]) && !(tc && +tc > 86)) fail("HEADER penguin chip is orange without cause", "|", m[2]);
+   if (m && !m[1] && tc && +tc > 86) fail("HEADER penguin chip above 86°C is not orange", "|", m[2]); }
  { const vis = strip(H("hr").replace(/<span class="upd[^"]*"[^>]*>[\s\S]*?<\/span>/g, ""));   // the header stays one short line: at most about 60 characters besides the update time
    if (vis.length > 160) fail("HEADER too long", vis.length, "|", vis); if (/\d+\.\d+_[A-Z]|실행 중/.test(vis.replace(/^.*?모델 \d+개/, ""))) fail("HEADER shows notebook names or run states per server", "|", vis);
    if (/data-gpu="(0|4|5)"/.test(H("hr"))) fail("HEADER shows a GPU that is not ours (0, 4 or 5)"); }
