@@ -189,7 +189,7 @@ for f in sorted(glob.glob("notes/*/*.md")):
                 except Exception:
                     grid = None
     notes.append(dict(file=f, type=kind, version=fm.get("version", ""), status=fm.get("status", ""), parent=fm.get("parent", ""), conds=fm.get("conds", "64:64,32:64"), seeds=fm.get("seeds", "0,1,2,3,4"),
-                      title=title.group(1) if title else f, headline=fm.get("headline", ""), idea_s=fm.get("idea_s", ""), exp_s=fm.get("exp_s", ""), analysis_s=fm.get("analysis_s", ""), next_s=fm.get("next_s", ""), idea=sec["아이디어"], exp=sec["실험"],
+                      title=title.group(1) if title else f, headline=fm.get("headline", ""), verdict=fm.get("verdict", ""), gain_s=fm.get("gain_s", ""), adopt_s=fm.get("adopt_s", ""), idea_s=fm.get("idea_s", ""), exp_s=fm.get("exp_s", ""), analysis_s=fm.get("analysis_s", ""), next_s=fm.get("next_s", ""), idea=sec["아이디어"], exp=sec["실험"],
                       result=sec["결과"], analysis=sec["분석"], next=sec["개선점"], notebook=nb, steps=steps, grid=grid, grid_main=grid_main))
 for nbp in sorted(glob.glob("code/*/*.ipynb")):
     v = nbp.split("/")[-1].split(" ")[0]

@@ -183,7 +183,7 @@ header p { margin:2px 0 0; color:var(--muted); font-size:13px; }
     <div class="card hero" id="hero"></div>
     <div class="card board" id="board"></div>
   </div>
-  <section class="card perf"><div class="lin-h"><h2>성능 지표</h2><span>후보마다 여러 지표를 각각, 그리고 종합 점수로 본다. 색이 진할수록 좋다. 칸 제목을 누르면 그 지표 순서로 정렬된다. 학습 중인 후보는 중간 평가 기준이다.</span></div><div id="perf"></div></section></div>
+  <section class="card perf"><div class="lin-h"><h2>성능 지표</h2><span>문제는 이렇다. 프로그램에 "a = b" 같은 대입문이 여러 줄 있고, 변수 하나의 값을 물으면 대입을 거슬러 따라가야 답이 나온다. 따라가는 횟수가 단계다. 1~4단계까지만 가르치고, 그보다 깊은 질문으로 시험한다. 색이 진할수록 좋다.</span></div><div id="perf"></div></section></div>
   <div class="pane" data-pane="lineage"><section class="card lineage"><div class="lin-h"><h2>발전 경로</h2><span>위가 최신이다. 각 후보가 아래의 어느 후보에서 출발했는지 보여 준다. 색은 상태, 숫자는 종합 점수(0~100)이다. 노드를 누르면 자세한 내용이 열린다.</span></div><div class="lin" id="lineage"></div></section></div>
   <div id="periodPanes"></div>
   <div class="modal" id="modal"><div class="mbox"><button class="mx" id="mx" aria-label="닫기">×</button><div id="mbody"></div></div></div>
@@ -237,12 +237,12 @@ function stats(note) {                                   // one notebook; its se
 const barHtml = (v, final, b, h = "") => `<div class="bar"${h}>${v != null ? `<i class="f${final ? "" : " p"}" style="width:${100 * v}%"></i>` : ""}${b ? `<i class="b" style="left:${100 * b}%"></i>` : ""}<i class="g" style="left:90%"></i></div>`;
 
 const METRICS = [
-  { k: "d64", label: "64줄 깊은 체인", sub: "깊이 5~8 정답률", f: x => x.by[64].n ? x.by[64].deep : null, fmt: pct },
-  { k: "d32", label: "32줄 깊은 체인", sub: "깊이 5~8 정답률", f: x => x.by[32].n ? x.by[32].deep : null, fmt: pct },
-  { k: "ok", label: "학습 성공 비율", sub: "64줄, 학습 문제 99%+", f: x => x.by[64].n ? x.by[64].ok / x.by[64].n : null, fmt: v => `${Math.round(v * 100)}%` },
-  { k: "free", label: "요령 회피", sub: "64줄, 갇히지 않은 seed", f: x => x.by[64].n ? 1 - x.by[64].stuck / x.by[64].n : null, fmt: pct },
-  { k: "maxd", label: "따라가는 최대 깊이", sub: "D90, 제곱 6번, 90%+", f: x => x.maxd, fmt: v => v === 0 ? "깊이 0" : `깊이 ${Math.round(2 ** (v * 5))}`, raw: true },
-  { k: "ind", label: "학습 문제 정답률", sub: "64줄", f: x => x.by[64].n ? x.by[64].ind : null, fmt: pct },
+  { k: "d64", label: "배운 것보다 깊은 질문", sub: "긴 프로그램(64줄), 5~8단계 정답률", f: x => x.by[64].n ? x.by[64].deep : null, fmt: pct },
+  { k: "d32", label: "배운 것보다 깊은 질문", sub: "짧은 프로그램(32줄), 5~8단계 정답률", f: x => x.by[32].n ? x.by[32].deep : null, fmt: pct },
+  { k: "ok", label: "학습에 성공한 실행", sub: "배운 깊이를 99% 넘게 맞힌 실행의 비율", f: x => x.by[64].n ? x.by[64].ok / x.by[64].n : null, fmt: v => `${Math.round(v * 100)}%` },
+  { k: "free", label: "꼼수에 빠지지 않음", sub: "따라가지 않고 찍는 버릇이 없는 실행의 비율", f: x => x.by[64].n ? 1 - x.by[64].stuck / x.by[64].n : null, fmt: pct },
+  { k: "maxd", label: "따라가는 최대 단계", sub: "90% 넘게 맞히는 가장 깊은 질문", f: x => x.maxd, fmt: v => v === 0 ? "깊이 0" : `깊이 ${Math.round(2 ** (v * 5))}`, raw: true },
+  { k: "ind", label: "배운 깊이의 질문", sub: "1~4단계 정답률", f: x => x.by[64].n ? x.by[64].ind : null, fmt: pct },
 ];
 let SORT = "tot", ACTIVE = new Set(METRICS.map((_, i) => i));
 function setActive(notes) {                              // a metric counts in the composite only when every candidate and the starting point have it
@@ -280,7 +280,7 @@ function perfPanel(live) {
   let NA = "대기";
   const cell = (v, m, tot) => v == null ? `<div class="c na">${NA}</div>` : `<div class="c${tot ? " tot" : ""}" style="${color(v)}">${tot ? Math.round(100 * v) : m.fmt(v)}</div>`;
   const lmRow = r => { const s = stats(r.n), m = s.lm; return `<div class="nm2" data-v="${esc(r.n.version)}"><b>${esc(r.n.version.split("_")[1])}</b>${esc(short(r.n))}<span class="sd">${m.n}개 실행${s.running ? " · 학습 중" : ""}</span></div>` +
-    `<div class="c" style="grid-column:span ${METRICS.length + 1};display:block;padding:8px 12px;background:var(--soft);font-weight:500;text-align:left">${lmLine(s)}</div>`; };
+    `<div class="c" style="grid-column:span ${METRICS.length + 1};display:block;padding:8px 12px;background:var(--soft);font-weight:500;text-align:left;line-height:1.6">${r.n.headline ? esc(r.n.headline) : lmLine(s)}</div>`; };
   const line = r => { RF = r.rf || null; try { return line1(r); } finally { RF = null; } };
   const line1 = r => { const st_ = r.n ? stats(r.n) : null; NA = !st_ ? "기록 없음" : st_.running ? "학습 중" : st_.done ? "해당 없음" : "실행 전"; return line0(r); };
   const line0 = r => r.n && stats(r.n).lm ? lmRow(r) : `<div class="nm2${r.n ? "" : " basel"}"${r.n ? ` data-v="${esc(r.n.version)}"` : ""}>${r.n ? `<b>${esc(r.n.version.split("_")[1])}</b>${esc(r.lab || short(r.n))}` : "출발점 (0.0의 가장 좋은 설정)"}<span class="sd">${r.seeds || !r.n ? `${r.seeds} seed` : `실행 ${stats(r.n).nrun}개`}${r.final ? "" : " · 학습 중"}</span></div>` +
@@ -483,13 +483,11 @@ function render() {
   // leaderboard: performance, cost and composite, each candidate against its own baseline
   const BB = mine.map(x => ({ ...x, b: bundle(x.n) })).sort((a, b) => (b.b.tot ?? -1) - (a.b.tot ?? -1) || ((b.b.perf && b.b.perf.v) ?? -1) - ((a.b.perf && a.b.perf.v) ?? -1) || ((b.b.perf && b.b.perf.prog) ?? -1) - ((a.b.perf && a.b.perf.prog) ?? -1));
   const bc = (main, sub, v, prog) => main == null ? `<div class="c na" style="padding:6px 10px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${String(sub).replace(/<[^>]+>/g, "").replace(/"/g, "&quot;")}">${String(sub).replace(/<[^>]+>/g, "").split(/[(·,]/)[0].trim()}</div>` : `<div class="c" title="${String(sub).replace(/<[^>]+>/g, "").replace(/"/g, "&quot;")}" style="${v == null ? "background:var(--soft)" : tone(v)};flex-direction:column;align-items:flex-start;justify-content:center;padding:6px 10px;line-height:1.3"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%">${main}</span>${prog != null ? `<div class="bar" style="height:5px;width:100%;margin-top:4px"><i class="f p" style="width:${100 * prog}%"></i></div>` : ""}</div>`;
-  $("board").innerHTML = `<h2>후보 순위 · 성능, 비용, 종합</h2><div class="sub">성능은 같은 조건에서 기존 구조(트랜스포머, Gated DeltaNet, DeltaNet, LSTM) 가운데 가장 나은 것과 비교한다. 칸에 마우스를 올리면 조건과 seed별 값이, 후보를 누르면 자세한 결과가 보인다.</div>
-    <div class="pm" style="grid-template-columns:minmax(150px,1.2fr) minmax(0,1.8fr) minmax(0,1.3fr) minmax(64px,.5fr)"><div class="hd" style="cursor:default">후보</div><div class="hd" style="cursor:default">성능<small>제안 모델 대 기존 구조 최고</small></div><div class="hd" style="cursor:default">비용<small>GDN보다 몇 배 느린가 → 점수</small></div><div class="hd" style="cursor:default">종합<small>0~100</small></div>
-    ${BB.map(x => { const P = x.b.perf, Co = x.b.cost;
-      return `<div class="nm2" data-v="${esc(x.n.version)}" style="align-items:center;line-height:1.35"><b>${esc(x.n.version.split("_")[1])}</b><span>${esc(short(x.n))}</span></div>` +
-        (P ? bc(P.v == null ? P.txt : `${esc(plainLab(P.txt))} ${P.d != null ? pp(P.d) : ""}`, esc(P.sub), P.v, P.v == null ? P.prog : null) : bc(null, x.b.k.kind === "cost" ? "성능 지표 없음(비용만 재는 후보)" : x.b.k.kind === "none" ? "아직 실행 전" : "성능 아직 안 잼")) +
-        (Co ? bc(`${Math.round(Co.sc)}점 · ${Co.txt}`, esc(Co.sub), Co.sc / 100) : bc(null, "비용 아직 안 잼")) +
-        (x.b.tot != null ? `<div class="c tot" style="${tone(x.b.tot / 100)}">${Math.round(x.b.tot)}</div>` : `<div class="c na" style="font-size:11px;text-align:center;line-height:1.35;padding:0 6px">${!P || P.v == null ? (x.b.k.kind === "cost" ? "비용만 재는 후보" : x.b.k.kind === "none" ? "아직 실행 전" : "성능 기다리는 중") : P.extrapFail ? "더 깊은 사슬 실패라 종합 없음" : "비용 아직 안 잼"}</div>`); }).join("")}</div>`;
+  const VCH = { "채택": "ok", "우위 확인": "ok", "일부 채택": "mid", "실패": "bad", "버림": "bad", "다시 실행": "gray", "진행 중": "run" };
+  $("board").innerHTML = `<h2>후보별 판정 · 기존보다 나아졌는가</h2><div class="sub">후보는 서로 겨루는 것이 아니다. 후보마다 한 가지를 바꿔 보고, 기존보다 나아진 것만 모아 다음 버전에 합친다. 후보를 누르면 자세한 결과가 열린다.</div>
+    <div class="md"><table><thead><tr><th style="width:26%">후보</th><th style="width:27%">달라진 것</th><th style="width:11%">판정</th><th>다음 버전에 가져갈 것</th></tr></thead><tbody>
+    ${mine.map(({ n }) => `<tr data-v="${esc(n.version)}" style="cursor:pointer"><td><b style="color:var(--accent)">${esc(n.version)}</b> ${esc(short(n))}</td><td>${esc(n.gain_s || "아직 결과 없음")}</td><td>${n.verdict ? `<span class="st ${VCH[n.verdict] || "gray"}" style="white-space:nowrap">${esc(n.verdict)}</span>` : ""}</td><td>${esc(n.adopt_s || "")}</td></tr>`).join("")}
+    </tbody></table></div>`;
   // candidate cards
   const pn = D.notes.find(n => n.type === "period" && n.version === cur);
   const line = (label, k, text) => `<div class="st-row"><span class="lab l${k}">${label}</span><span class="txt${text ? "" : " empty"}">${text ? esc(text) : "결과가 나오면 적는다"}</span></div>`;
@@ -504,7 +502,7 @@ function render() {
     const sc = score(s.note), S0c = sc0();
     return `<div class="rs"><div class="rl rl-sc"><span class="n">종합</span>${barHtml(sc == null ? null : sc / 100, a.final, S0c / 100).replace('<i class="g" style="left:90%"></i>', "")}<span class="v">${sc == null ? "–" : Math.round(sc)}</span><span class="d">${sc == null ? "" : ppS(sc - S0c)}</span></div>${one(64, b64)}${one(32, b32)}<div class="rx">64줄 학습 성공 ${a.n ? `${a.ok}/${a.n}` : "–"}${a.stuck ? ` · 요령에 갇힘 ${a.stuck}` : ""}${a.n && !a.final ? " · 학습 중" : ""}</div></div>`; };
   const curHtml = `<div class="sec-h"><span class="tag">${cur}</span><h2>${esc(pn ? pn.title.replace(cur + " ", "") : "")}</h2><span class="c">후보 ${mine.length}개</span></div>
-    <div class="cards">${mine.map(({ n, s }) => { const [sl, sc] = STATUS[n.status] || [n.status, "gray"]; const r = resLine(s);
+    <div class="cards">${mine.map(({ n, s }) => { const [sl, sc] = STATUS[n.status] || [n.status, "gray"]; const r = n.headline ? `<span class="txt">${esc(n.headline)}</span>` : resLine(s);
       return `<article class="card cc" data-v="${esc(n.version)}"><div class="cc-h"><span class="ver">${esc(n.version)}</span><span class="st ${sc}">${esc(sl)}</span><span class="host">${esc(s.hosts.join(" · "))}${s.err ? ` · <b class="down">오류 ${s.err}</b>` : ""}</span></div>
         <div class="cc-t">${esc(short(n))}</div>
         ${prHtml(s)}
