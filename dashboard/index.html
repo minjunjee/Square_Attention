@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
 <title>Square Attention 대시보드</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -12,9 +13,7 @@
   --accent:#3b5bdb; --accent2:#a5b6f2; --accent-bg:#edf1fd; --good:#12a26f; --good-bg:#e6f6ef; --bad:#d9483b; --bad-bg:#fcebe9;
   --warn:#c98208; --warn-bg:#fcf3e1; --idea:#7048e8; --idea-bg:#f1ecfe; --r:16px;
 }
-@media (prefers-color-scheme: dark) { :root {
-  --bg:#0c0d10; --panel:#15171b; --ink:#f0f2f5; --ink2:#c3c8d0; --muted:#8a909a; --faint:#4b5059; --line:#24272d; --soft:#1c1f24;
-  --accent2:#3a4f99; --accent-bg:#1b2442; --good-bg:#12302a; --bad-bg:#3a1a17; --warn-bg:#352812; --idea-bg:#261f45; } }
+:root { color-scheme: light; }
 * { box-sizing:border-box; }
 body { word-break:keep-all; overflow-wrap:anywhere; margin:0; background:var(--bg); color:var(--ink); font:14px/1.55 "Noto Sans KR", -apple-system, "Apple SD Gothic Neo", sans-serif; -webkit-font-smoothing:antialiased; }
 .wrap { max-width:1440px; margin:0 auto; padding:28px 32px 56px; }
@@ -73,7 +72,6 @@ header p { margin:2px 0 0; color:var(--muted); font-size:13px; }
 .st.run { color:var(--accent); background:var(--accent-bg); } .st.ok { color:var(--good); background:var(--good-bg); } .st.mid { color:var(--warn); background:var(--warn-bg); }
 .st.bad { color:var(--bad); background:var(--bad-bg); } .st.idea { color:var(--idea); background:var(--idea-bg); } .st.gray { color:var(--muted); background:var(--soft); }
 .st.wait { color:#0c8599; background:#e3f6f9; } .st.ana { color:#c2255c; background:#fbe9f0; } .st.fix { color:#d9480f; background:#fdeee3; } .st.stop { color:#fff; background:#6b7280; }
-@media (prefers-color-scheme: dark) { .st.wait { background:#0f3138; } .st.ana { background:#3a1626; } .st.fix { background:#3b1f0f; } }
 .host { margin-left:auto; font-size:11.5px; color:var(--muted); }
 .cc-t { font-size:16px; font-weight:800; letter-spacing:-.02em; line-height:1.35; }
 .pr { display:flex; align-items:center; gap:10px; font-size:11.5px; color:var(--muted); font-variant-numeric:tabular-nums; }
@@ -180,6 +178,58 @@ header p { margin:2px 0 0; color:var(--muted); font-size:13px; }
 @media (max-width: 1200px) { .lims { grid-template-columns:repeat(3, minmax(0,1fr)); } }
 @media (max-width: 760px) { .lims { grid-template-columns:1fr 1fr; } }
 .lim-conc { font-size:16px; font-weight:700; letter-spacing:-.01em; line-height:1.55; margin:2px 0 10px; }
+.md h5 { margin:18px 0 6px; font-size:14.5px; font-weight:800; color:var(--ink); }
+.md > h5:first-child { margin-top:6px; }
+.md .tw { overflow-x:auto; margin:6px 0 12px; -webkit-overflow-scrolling:touch; }
+.md .tw table { margin:0; }
+.mdfig { margin:10px 0 14px; }
+.mdfig-s { overflow-x:auto; border:1px solid var(--line); border-radius:12px; background:#fff; padding:6px; -webkit-overflow-scrolling:touch; }
+.mdfig img { display:block; width:100%; height:auto; }
+.mdfig figcaption { font-size:12px; color:var(--muted); margin-top:5px; text-align:center; }
+.flowx { display:flex; gap:8px; align-items:stretch; }
+.flowx .arr { flex:0 0 auto; align-self:center; color:var(--muted); font-size:18px; }
+.mh { flex-wrap:wrap; }
+@media (max-width: 760px) {
+  header { gap:10px; margin-bottom:14px; } header h1 { font-size:19px; } header p { font-size:12px; }
+  .hr { margin-left:0; }
+  .hero, .board, .perf, .lineage { padding:16px 14px; }
+  .big { font-size:44px; }
+  .lim-conc { font-size:14.5px; } .lim .v { font-size:16px; }
+  .lin-h { gap:4px; } .sec-h { flex-wrap:wrap; }
+  #perf { overflow-x:auto; -webkit-overflow-scrolling:touch; } .pm { min-width:780px; }
+  .lineage { overflow-x:auto; -webkit-overflow-scrolling:touch; } .lin { min-width:900px; }
+  .modal { padding:8px 6px; } .mbox { padding:18px 14px 22px; border-radius:14px; }
+  .mt { font-size:18px; } .mh .host { margin-left:0; } .msec { padding-left:10px; }
+  .flowx { flex-direction:column; } .flowx .arr { transform:rotate(90deg); }
+  .md .tw table.wide { min-width:640px; }
+  .chart { overflow-x:auto; -webkit-overflow-scrolling:touch; } .chart svg { min-width:620px; }
+  .mdfig img { min-width:720px; }
+  .vt thead { display:none; }
+  .vt, .vt tbody, .vt tr, .vt td { display:block; width:100%; }
+  .vt tr { border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin:0 0 10px; }
+  .vt tr.vg { border:0; padding:0; margin:14px 0 6px; }
+  .vt tr.vg td { border-radius:8px; padding:5px 10px !important; }
+  .vt td { border:0 !important; padding:2px 0 !important; }
+  .vt td.vn { font-size:14.5px; font-weight:700; color:var(--ink); padding-bottom:4px !important; }
+  .vt td[data-l]::before { content:attr(data-l); display:block; font-size:11px; font-weight:800; color:var(--muted); margin-top:7px; }
+  .vt td[data-l]:empty { display:none; }
+}
+.au { margin-top:8px; padding:8px 10px; border-radius:10px; background:var(--soft); text-align:left; }
+.au-h { font-size:10.5px; font-weight:800; color:var(--accent); }
+.au-w { font-size:11px; color:var(--muted); margin:1px 0 5px; line-height:1.4; }
+.au-r { display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:8px; align-items:baseline; font-size:12.5px; padding:1px 0; font-variant-numeric:tabular-nums; }
+.au-r span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--ink2); }
+.au-r b { font-weight:800; color:var(--ink); white-space:nowrap; }
+.au-r small { font-size:10.5px; color:var(--muted); white-space:nowrap; }
+.au-l { font-size:12px; color:var(--ink2); line-height:1.5; padding:1px 0; }
+.au-m { font-size:11px; color:var(--muted); }
+.lim .lk { display:flex; align-items:center; gap:6px; font-size:11.5px; margin-top:5px; } .lim .lk b { color:var(--accent); }
+.lim .lk .st { font-size:10px; padding:0 6px; white-space:nowrap; }
+.lim .lkv { font-size:11.5px; color:var(--ink2); line-height:1.35; font-variant-numeric:tabular-nums; }
+.ovp { display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin:0 0 14px; }
+.ovp span { font-size:12px; font-weight:700; color:var(--muted); margin-right:4px; }
+.pb { border:1px solid var(--line); background:var(--panel); border-radius:999px; padding:4px 13px; font:inherit; font-size:12.5px; font-weight:700; color:var(--ink2); cursor:pointer; }
+.pb.on { background:var(--ink); color:#fff; border-color:var(--ink); }
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" onload="texify(document.getElementById('mbody'))"></script>
@@ -191,7 +241,7 @@ header p { margin:2px 0 0; color:var(--muted); font-size:13px; }
     <div class="hr" id="hr"></div>
   </header>
   <nav class="tabs" id="tabs"></nav>
-  <div class="pane" data-pane="overview"><section class="card perf" id="limitsCard" style="display:none"><div class="lin-h"><h2>한계별 현황</h2><span>칸을 누르면 근거가 열린다.</span></div><div class="lim-conc" id="limConc"></div><div class="md" id="limits"></div></section><div class="grid-top">
+  <div class="pane" data-pane="overview"><section class="card perf" id="limitsCard" style="display:none"><div class="lin-h"><h2>한계별 현황</h2><span>칸을 누르면 근거가 열린다.</span></div><div class="lim-conc" id="limConc"></div><div class="md" id="limits"></div></section><div class="ovp" id="ovp"></div><div class="grid-top">
     <div class="card hero" id="hero"></div>
     <div class="card board" id="board"></div>
   </div>
@@ -202,6 +252,9 @@ header p { margin:2px 0 0; color:var(--muted); font-size:13px; }
 </div>
 <script>
 let D = null, TAB = (location.hash.match(/tab=([\w.]+)/) || [])[1] || "overview", OPEN = (location.hash.match(/open=([\w.]+)/) || [])[1] || null;
+let OVP = (location.hash.match(/[&#]p=([\d.]+)/) || [])[1] || null;      // the period the overview shows (null: the newest)
+const hp = () => OVP ? `&p=${OVP}` : "";
+const VC = { "채택": "ok", "우위 확인": "ok", "일부 채택": "mid", "기각": "bad", "오류로 중단": "bad", "다시 실행": "idea", "진행 중": "gray" };   // verdict chip colours, one map for every view
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const mean = a => a.length ? a.reduce((s, x) => s + x, 0) / a.length : null;
@@ -210,7 +263,7 @@ const pp = d => d == null ? "" : `<span class="${d >= 0 ? "up" : "down"}">${d >=
 const short = n => n.title.replace(n.version + " ", "");
 const okRun = r => Object.values(r.ind).every(v => v >= .99);
 const deep58 = r => mean([5, 6, 7, 8].map(k => r.deep[k]).filter(v => v != null));
-const STATUS = { running: ["실행 중", "run"], planned: ["준비 중", "gray"], building: ["노트북 만드는 중", "idea"], verifying: ["독립 검증 중", "mid"], verified: ["실행 대기", "wait"], fixing: ["고치는 중", "fix"], analyzing: ["분석 중", "ana"], stopped: ["중지", "stop"],
+const STATUS = { running: ["실행 중", "run"], planned: ["준비 중", "gray"], building: ["노트북 만드는 중", "idea"], verifying: ["독립 검증 중", "mid"], verified: ["실행 대기", "wait"], fixing: ["코드 수정 중", "fix"], analyzing: ["분석 중", "ana"], stopped: ["중지", "stop"],
   adopted: ["채택", "ok"], keep: ["채택", "ok"], "best-so-far": ["그때까지 최고", "ok"], partial: ["일부 해결", "mid"], replaced: ["대체됨", "gray"], rejected: ["기각", "bad"], done: ["끝남", "ok"] };
 const nOf = r => r.n ?? +((r.name.match(/(?:^|_)n(\d+)_/) || [])[1]);                 // grouping keys carried by each run (old runs: from the name)
 const lmNum = v => v == null ? "–" : v >= 1000 ? Math.round(v).toLocaleString() : v.toFixed(v >= 100 ? 1 : 2);
@@ -292,7 +345,7 @@ function perfPanel(live) {
   let NA = "대기";
   const cell = (v, m, tot) => v == null ? `<div class="c na">${NA}</div>` : `<div class="c${tot ? " tot" : ""}" style="${color(v)}">${tot ? Math.round(100 * v) : m.fmt(v)}</div>`;
   const lmRow = r => { const s = stats(r.n), m = s.lm; return `<div class="nm2" data-v="${esc(r.n.version)}"><b>${esc(r.n.version.split("_")[1])}</b>${esc(short(r.n))}<span class="sd">${m.n}개 실행${s.running ? " · 학습 중" : ""}</span></div>` +
-    `<div class="c" style="grid-column:span ${METRICS.length + 1};display:block;padding:8px 12px;background:var(--soft);font-weight:500;text-align:left;line-height:1.6">${r.n.headline ? esc(r.n.headline) : lmLine(s)}</div>`; };
+    `<div class="c" style="grid-column:span ${METRICS.length + 1};display:block;padding:8px 12px;background:var(--soft);font-weight:500;text-align:left;line-height:1.6">${headOf(r.n) ? esc(headOf(r.n)) : lmLine(s)}</div>`; };
   const line = r => { RF = r.rf || null; try { return line1(r); } finally { RF = null; } };
   const line1 = r => { const st_ = r.n ? stats(r.n) : null; NA = !st_ ? "기록 없음" : st_.running ? "학습 중" : st_.done ? "해당 없음" : "실행 전"; return line0(r); };
   const line0 = r => r.n && stats(r.n).lm ? lmRow(r) : `<div class="nm2${r.n ? "" : " basel"}"${r.n ? ` data-v="${esc(r.n.version)}"` : ""}>${r.n ? `<b>${esc(r.n.version.split("_")[1])}</b>${esc(r.lab || short(r.n))}` : "출발점 (0.0의 가장 좋은 설정)"}<span class="sd">${r.seeds || !r.n ? `${r.seeds} seed` : `실행 ${stats(r.n).nrun}개`}${r.final ? "" : " · 학습 중"}</span></div>` +
@@ -311,7 +364,7 @@ function radar(vals, baseVals) {
 const score = n => { const keep = CURP; CURP = n.version.split("_")[0]; const t = perfRow(n).tot; CURP = keep; return t == null ? null : 100 * t; };       // composite 0..100
 const sc0 = () => 100 * perfRow(null).tot;                                                // starting point
 const ppS = d => d == null ? "" : `<span class="${d >= 0 ? "up" : "down"}">${d >= 0 ? "▲" : "▼"} ${Math.abs(Math.round(d))}</span>`;
-const prHtml = s => s.total ? `<div class="pr"><span class="t"><i style="width:${100 * s.prog}%"></i></span>진행 ${pct(s.prog)} · 실행 ${s.total}개 (끝남 ${s.done} · 실행 중 ${s.nrun}${s.err ? ` · 오류 ${s.err}` : ""})</div>` : "";
+const prHtml = s => s.total ? `<div class="pr"><span class="t"><i style="width:${100 * s.prog}%"></i></span>${s.running ? etaText(s.note, s) : `실행 ${s.total}개`}${s.err ? ` · 오류 ${s.err}` : ""}</div>` : "";
 const lmLine = s => {                                    // language-model candidate: per exact variant, its own numbers in plain words
   const k = keyData(s.note), rows = k.rows.filter(r => !r.dim);
   const nm = l => `<span class="n" style="white-space:nowrap">${esc(l)}</span>`;
@@ -456,8 +509,10 @@ function render() {
   const C = D.notes.filter(n => n.type === "candidate");
   const periods = [...new Set(C.map(n => n.version.split("_")[0]))].sort();
   const hasRes = p => C.some(n => n.version.startsWith(p + "_") && D.runs.some(r => r.tag === n.version && r.status === "done" && r.result));
-  const cur = [...periods].reverse().find(hasRes) || periods[periods.length - 1];
-  const newer = periods.filter(p => p > cur).reverse();     // periods started after it: no finished results yet
+  const curP = [...periods].reverse().find(hasRes) || periods[periods.length - 1];
+  const newerP = periods.filter(p => p > curP).reverse();
+  const cur = OVP && periods.includes(OVP) ? OVP : periods[periods.length - 1], newer = [];   // the overview shows one period: the chosen one, else the newest
+  $("ovp").innerHTML = `<span>기간</span>` + periods.slice().reverse().map(p => `<button class="pb${p === cur ? " on" : ""}" data-ovp="${p}">${p}</button>`).join("");     // periods started after it: no finished results yet
   const mineOf = p => C.filter(n => n.version.startsWith(p + "_")).sort((a, b) => a.version.localeCompare(b.version)).map(n => ({ n, s: stats(n) }));
   CURP = cur;
   const mine = C.filter(n => n.version.startsWith(cur + "_")).sort((a, b) => a.version.localeCompare(b.version)).map(n => ({ n, s: stats(n) }));
@@ -480,31 +535,32 @@ function render() {
   const lmK = HK.filter(x => x.k.kind === "lm" || x.k.kind === "chain"), lmRun = lmK.reduce((a, x) => a + x.k.nrun, 0);
   $("hero").innerHTML = `<div class="eyebrow">${cur} 끝난 실행 가운데 가장 좋은 결과</div>
     <div class="big">${H ? pct(H.o.ours.a) : "–"}<small>${H && H.o.ref ? pp(H.o.ours.a - H.o.ref.a) : ""}</small></div>
-    <div class="who">${H ? `<b>${esc(H.n.version)}</b>${H.n.version === "0.4_B" ? "제안 모델" : esc(H.o.ours.label)}` : "아직 끝난 실행이 없다"}</div>
+    <div class="who">${H ? `<b>${esc(H.n.version)}</b>${H.n.version === "0.4_B" ? "제안 모델" : esc(H.o.ours.label)}` : (mine.map(x => x.n).filter(n => liveOne(n)).map(n => `<b>${esc(n.version)}</b>${esc(liveOne(n))}`)[0] || "아직 끝난 실행이 없다")}</div>
     <div class="note">${H ? `${esc(H.o.ours.cond)}, 5~8단계 사슬 정답률${sdS(H.o.ours.aS)}, 끝난 seed ${H.o.ours.fin}개 평균 · ${H.o.ref ? `${H.o.refName}(${esc(H.o.ref.label)}) ${pct(H.o.ref.a)}` : ""}` : `평균 진행 ${pct(mean(cnt.map(x => mean(rowsOfTag(x.n.version).map(prog1)))))}`}</div>
     <div class="tiles">
       <div class="tile"><div class="k">끝난 실행 · ${cur}</div><div class="v">${nF}<small> / ${nA} · 지난 버전 제외</small></div></div>
-      <div class="tile"><div class="k">평균 진행 · ${cur}</div><div class="v">${pct(nA ? mean(cnt.flatMap(x => rowsOfTag(x.n.version).filter(r => r.kind !== "nb").map(prog1))) : null)}</div></div>
+      <div class="tile"><div class="k">평균 진행 · ${cur}</div><div class="v">${pct(nA ? mean(cnt.flatMap(x => rowsOfTag(x.n.version).filter(r => r.kind !== "nb").map(prog1))) : null)}</div></div>${cur === "0.4" ? `
       <div class="tile"><div class="k">0.4_A · 64줄, 상태 64×64, 5~8단계</div><div class="v">${hA ? `${pct(hA.o.ours.a)}<small> · ${esc(hA.o.ours.label)}, 기본 설정 ${hA.o.ref ? pct(hA.o.ref.a) : "–"}</small>` : "–<small> · 끝난 실행 없음</small>"}</div></div>
-      <div class="tile"><div class="k">0.4_B · 64줄, 상태 128×128, 17~32단계</div><div class="v">${hB ? `${pct(hB.o.ours.b)}<small> · 제안 모델${sdS(hB.o.ours.bS)}, 가장 나은 기준 ${hB.o.ref ? pct(Math.max(...hB.o.ref ? hB.k.rows.filter(r => !r.basel && r.b != null && !/^tied/.test(r.label)).map(r => r.b) : [])) : "–"}</small>` : "–<small> · 끝난 실행 없음</small>"}</div></div>
+      <div class="tile"><div class="k">0.4_B · 64줄, 상태 128×128, 17~32단계</div><div class="v">${hB ? `${pct(hB.o.ours.b)}<small> · 제안 모델${sdS(hB.o.ours.bS)}, 가장 나은 기준 ${hB.o.ref ? pct(Math.max(...hB.o.ref ? hB.k.rows.filter(r => !r.basel && r.b != null && !/^tied/.test(r.label)).map(r => r.b) : [])) : "–"}</small>` : "–<small> · 끝난 실행 없음</small>"}</div></div>` : ""}
       <div class="tile"><div class="k">언어 모델 학습 · ${lmK.map(x => x.n.version.split("_")[1]).join("·")}</div><div class="v">${lmRun}<small> 실행 중 · 끝남 ${lmK.reduce((a, x) => a + x.k.nfin, 0)}</small></div></div>
       <div class="tile"><div class="k">목표</div><div class="v" style="font-size:13px;line-height:1.4;padding-top:3px">다섯 한계를 풀고, 언어 모델에서 기존 구조보다 높은 성능이나 낮은 비용</div></div>
     </div>`;
   const LM = String(D.limits_md || ""), LC = (LM.split("\n").find(l => /^결론:/.test(l.trim())) || "").trim().replace(/^결론:\s*/, "");
   $("limitsCard").style.display = LM.trim() ? "" : "none";
-  $("limConc").textContent = LC; $("limConc").style.display = LC ? "" : "none";
+  { const cs = limItems().map(x => { const c = limCalc(x); return c ? c.st : x.st; }), cnt = w => cs.filter(s => s === w).length, parts = [["달성", "달성"], ["목표 근처", "목표 근처"], ["진행 중", "진행 중"], ["확인 중", "확인 중"], ["시작 단계", "시작 단계"]].filter(([w]) => cnt(w)).map(([w, l]) => `${l} ${cnt(w)}`);
+    $("limConc").textContent = cs.length ? `한계 ${cs.length}개 가운데 ${parts.join(" · ")}` : LC; $("limConc").style.display = cs.length || LC ? "" : "none"; }
   $("limits").className = "lims";
-  $("limits").innerHTML = limItems().map((x, i) => `<div class="lim" data-v="lim${i}"><div class="k">${esc(x.name)}</div><div><span class="st ${limChip(x.st)}">${esc(x.st)}</span></div><div class="v">${esc(x.num)}</div><div class="x">${esc(x.next)}</div></div>`).join("");
+  $("limits").innerHTML = limItems().map((x, i) => { const c = limCalc(x), st = c ? c.st : x.st; return `<div class="lim" data-v="lim${i}"><div class="k">${esc(x.name)}</div><div><span class="st ${limChip(st)}">${esc(st)}</span></div><div class="v">${esc(c ? c.num : x.num)}</div>${c ? `<div class="x" style="margin-top:0;color:var(--ink2)">${esc(c.goal)}</div>` : ""}${limAuto(x)}</div>`; }).join("");
   // leaderboard: performance, cost and composite, each candidate against its own baseline
   const BB = mine.map(x => ({ ...x, b: bundle(x.n) })).sort((a, b) => (b.b.tot ?? -1) - (a.b.tot ?? -1) || ((b.b.perf && b.b.perf.v) ?? -1) - ((a.b.perf && a.b.perf.v) ?? -1) || ((b.b.perf && b.b.perf.prog) ?? -1) - ((a.b.perf && a.b.perf.prog) ?? -1));
   const bc = (main, sub, v, prog) => main == null ? `<div class="c na" style="padding:6px 10px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${String(sub).replace(/<[^>]+>/g, "").replace(/"/g, "&quot;")}">${String(sub).replace(/<[^>]+>/g, "").split(/[(·,]/)[0].trim()}</div>` : `<div class="c" title="${String(sub).replace(/<[^>]+>/g, "").replace(/"/g, "&quot;")}" style="${v == null ? "background:var(--soft)" : tone(v)};flex-direction:column;align-items:flex-start;justify-content:center;padding:6px 10px;line-height:1.3"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%">${main}</span>${prog != null ? `<div class="bar" style="height:5px;width:100%;margin-top:4px"><i class="f p" style="width:${100 * prog}%"></i></div>` : ""}</div>`;
   const VCH = { "채택": "ok", "우위 확인": "ok", "일부 채택": "mid", "기각": "bad", "오류로 중단": "bad", "다시 실행": "idea", "진행 중": "gray" };
   $("board").innerHTML = `<h2>후보별 판정 · 기존보다 나아졌는가</h2><div class="sub">후보는 서로 겨루는 것이 아니다. 후보마다 한 가지를 바꿔 보고, 기존보다 나아진 것만 모아 다음 버전에 합친다. 후보를 누르면 자세한 결과가 열린다.</div>
-    <div class="md"><table><thead><tr><th style="width:24%">후보</th><th style="width:13%">진행</th><th style="width:24%">달라진 것</th><th style="width:9%">판정</th><th>다음 버전에 가져갈 것</th></tr></thead><tbody>
-    ${[...newer, cur].map(p => (newer.length ? `<tr><td colspan="5" style="background:var(--soft);font-weight:800;font-size:12px">${p} 기간${p === cur ? "" : " · 지금 진행"}</td></tr>` : "") + mineOf(p).map(({ n, s }) => { const [sl, sc] = stg(n); return `<tr data-v="${esc(n.version)}" style="cursor:pointer"><td><b style="color:var(--accent)">${esc(n.version)}</b> ${esc(short(n))}</td><td><span class="st ${sc}" style="white-space:nowrap">${esc(sl)}</span>${s.total ? `<div style="font-size:11px;color:var(--ink3, #8a8f98);margin-top:3px">${s.running && s.prog != null ? `${pct(s.prog)} 진행 · ` : ""}끝난 실행 ${s.done} / ${s.total}${s.err ? ` · 오류 ${s.err}` : ""}</div>` : ""}</td><td>${esc(n.gain_s || "아직 결과 없음")}</td><td>${n.verdict ? `<span class="st ${VCH[n.verdict] || "gray"}" style="white-space:nowrap">${esc(n.verdict)}</span>` : ""}</td><td>${esc(n.adopt_s || "")}</td></tr>`; }).join("")).join("")}
+    <div class="md"><table class="vt"><thead><tr><th style="width:24%">후보</th><th style="width:13%">진행</th><th style="width:24%">달라진 것</th><th style="width:9%">판정</th><th>다음 버전에 가져갈 것</th></tr></thead><tbody>
+    ${[...newer, cur].map(p => (newer.length ? `<tr class="vg"><td colspan="5" style="background:var(--soft);font-weight:800;font-size:12px">${p} 기간${p === cur ? "" : " · 지금 진행"}</td></tr>` : "") + mineOf(p).map(({ n, s }) => { const [sl, sc] = stg(n); return `<tr data-v="${esc(n.version)}" style="cursor:pointer"><td class="vn"><b style="color:var(--accent)">${esc(n.version)}</b> ${esc(short(n))}</td><td data-l="진행"><span class="st ${sc}" style="white-space:nowrap">${esc(sl)}</span>${s.total ? `<div style="font-size:11px;color:var(--ink3, #8a8f98);margin-top:3px">${etaText(n, s)}${s.err ? ` · 오류 ${s.err}` : ""}</div>` : ""}</td><td data-l="달라진 것">${esc(liveOne(n) || n.gain_s || "아직 결과 없음")}</td><td data-l="판정">${n.verdict ? `<span class="st ${VCH[n.verdict] || "gray"}" style="white-space:nowrap">${esc(n.verdict)}</span>` : ""}</td><td data-l="다음 버전에 가져갈 것">${esc(n.adopt_s || "")}</td></tr>`; }).join("")).join("")}
     </tbody></table></div>`;
   // candidate cards
-  const line = (label, k, text) => `<div class="st-row"><span class="lab l${k}">${label}</span><span class="txt${text ? "" : " empty"}">${text ? esc(text) : "결과가 나오면 적는다"}</span></div>`;
+  const line = (label, k, text) => `<div class="st-row"><span class="lab l${k}">${label}</span><span class="txt${text ? "" : " empty"}">${text ? esc(text) : (k <= 1 ? "작성 중" : "결과가 나오면 적는다")}</span></div>`;
   const resLine = s => { if (!s.total) return null; if (s.lm) return lmLine(s);
     if (s.note.version === "0.4_B") { const k = keyData(s.note), rows = k.rows.filter(r => !r.basel && r.a != null);   // our model and the best baseline, never averaged together
       const ours = rows.filter(r => /^tied/.test(r.label)).sort((a, b) => b.a - a.a)[0], other = rows.filter(r => !/^tied/.test(r.label)).sort((a, b) => b.a - a.a)[0];
@@ -516,15 +572,15 @@ function render() {
     const sc = score(s.note), S0c = sc0();
     return `<div class="rs"><div class="rl rl-sc"><span class="n">종합</span>${barHtml(sc == null ? null : sc / 100, a.final, S0c / 100).replace('<i class="g" style="left:90%"></i>', "")}<span class="v">${sc == null ? "–" : Math.round(sc)}</span><span class="d">${sc == null ? "" : ppS(sc - S0c)}</span></div>${one(64, b64)}${one(32, b32)}<div class="rx">64줄 학습 성공 ${a.n ? `${a.ok}/${a.n}` : "–"}${a.stuck ? ` · 요령에 갇힘 ${a.stuck}` : ""}${a.n && !a.final ? " · 학습 중" : ""}</div></div>`; };
   const cardsOf = p => { const pn = D.notes.find(n => n.type === "period" && n.version === p), mineP = mineOf(p); return `<div class="sec-h"><span class="tag">${p}</span><h2>${esc(pn ? pn.title.replace(p + " ", "") : "")}</h2><span class="c">후보 ${mineP.length}개</span></div>
-    <div class="cards">${mineP.map(({ n, s }) => { const [sl, sc] = stg(n); const r = n.headline ? `<span class="txt">${esc(n.headline)}</span>` : resLine(s);
-      return `<article class="card cc" data-v="${esc(n.version)}"><div class="cc-h"><span class="ver">${esc(n.version)}</span><span class="st ${sc}">${esc(sl)}</span><span class="host">${esc(s.hosts.join(" · "))}${s.err ? ` · <b class="down">오류 ${s.err}</b>` : ""}</span></div>
+    <div class="cards">${mineP.map(({ n, s }) => { const [sl, sc] = stg(n); const r = headOf(n) ? `<span class="txt">${esc(headOf(n))}</span>` : resLine(s);
+      return `<article class="card cc" data-v="${esc(n.version)}"><div class="cc-h"><span class="ver">${esc(n.version)}</span><span class="st ${sc}">${esc(sl)}</span>${n.verdict ? `<span class="st ${VC[n.verdict] || "gray"}">${esc(n.verdict)}</span>` : ""}<span class="host">${esc(s.hosts.join(" · "))}${s.err ? ` · <b class="down">오류 ${s.err}</b>` : ""}</span></div>
         <div class="cc-t">${esc(short(n))}</div>
         ${prHtml(s)}
         <div class="flow">${line("아이디어", 0, n.idea_s)}${line("실험", 1, n.exp_s)}
           <div class="st-row"><span class="lab l2">결과</span>${r || `<span class="txt">${esc(n.analysis_s ? n.headline || "" : n.headline || "")}</span>`}</div>
-          ${n.analysis_s || n.next_s ? line("분석", 3, n.analysis_s) + line("개선점", 4, n.next_s) : `<div class="st-row"><span class="lab l3">분석 · 개선점</span><span class="txt empty">학습이 끝나면 적는다</span></div>`}</div><div class="more">자세히 보기 →</div></article>`; }).join("")}</div>`; };
+                    ${n.analysis_s || n.next_s ? line("분석", 3, n.analysis_s) + line("개선점", 4, n.next_s) : `<div class="st-row"><span class="lab l3">분석 · 개선점</span><span class="txt empty">학습이 끝나면 적는다</span></div>`}</div><div class="more">자세히 보기 →</div></article>`; }).join("")}</div>`; };
   perfPanel(live);
-  $("periodPanes").innerHTML = [...newer, cur].map(p => `<div class="pane" data-pane="p${p}">${cardsOf(p)}</div>`).join("") + periods.filter(p => p < cur).reverse().map(p => `<div class="pane" data-pane="p${p}">${periodCards(p, C, true)}</div>`).join("");
+  $("periodPanes").innerHTML = [...newerP, curP].map(p => `<div class="pane" data-pane="p${p}">${cardsOf(p)}</div>`).join("") + periods.filter(p => p < curP).reverse().map(p => `<div class="pane" data-pane="p${p}">${periodCards(p, C, true)}</div>`).join("");
   const tabs = [["overview", "한눈에"], ["lineage", "발전 경로"], ...periods.slice().reverse().map(p => [`p${p}`, `${p} 후보`, C.filter(n => n.version.startsWith(p + "_")).length])];
   $("tabs").innerHTML = tabs.map(([k, l, c]) => `<button class="tab${k === TAB ? " on" : ""}" data-tab="${k}">${l}${c ? `<span class="tc">${c}</span>` : ""}</button>`).join("");
   document.querySelectorAll(".pane").forEach(p => p.classList.toggle("on", p.dataset.pane === TAB));
@@ -538,7 +594,7 @@ function periodCards(p, C, past) {
   const line = (label, k, text) => `<div class="st-row"><span class="lab l${k}">${label}</span><span class="txt">${esc(text)}</span></div>`;
   return `<div class="sec-h"><span class="tag">${p}</span><h2>${esc(pn ? pn.title.replace(p + " ", "") : "")}</h2><span class="c">끝난 기간 · 후보 ${cs.length}개</span></div>
     <div class="cards">${cs.map(n => { const [sl, sc] = stg(n);
-      return `<article class="card cc" data-v="${esc(n.version)}"><div class="cc-h"><span class="ver">${esc(n.version)}</span><span class="st ${sc}">${esc(sl)}</span></div><div class="cc-t">${esc(short(n))}</div>
+      return `<article class="card cc" data-v="${esc(n.version)}"><div class="cc-h"><span class="ver">${esc(n.version)}</span><span class="st ${sc}">${esc(sl)}</span>${n.verdict ? `<span class="st ${VC[n.verdict] || "gray"}">${esc(n.verdict)}</span>` : ""}</div><div class="cc-t">${esc(short(n))}</div>
         <div class="flow">${line("아이디어", 0, n.idea_s)}${line("실험", 1, n.exp_s)}${line("결과", 2, n.headline)}${line("분석", 3, n.analysis_s)}${line("개선점", 4, n.next_s)}</div><div class="more">자세히 보기 →</div></article>`; }).join("")}</div>`;
 }
 
@@ -615,9 +671,23 @@ function lineChart(rs, steps, b64, b32) {
   });
   return `<svg viewBox="0 0 ${W} ${H}" width="100%">${g}</svg>`;
 }
-function stg(n) {                                         // stage chip: once a verdict is written, finished runs read "끝남"
-  if (n.status === "analyzing" && n.verdict && n.verdict !== "진행 중") return ["끝남", "ok"];
+function stg(n) {                                         // stage chip: a candidate with a written verdict and no live run is finished
+  const fin = n.verdict && !/진행 중|다시 실행/.test(n.verdict), live = rowsOfTag(n.version).some(r => r.status === "running");
+  if (fin && !live) return rowsOfTag(n.version).some(r => r.status === "stopped") ? ["중간에 멈춤", "stop"] : ["끝남", "ok"];   // stopped early once the verdict was clear: say so
+  if (n.status === "stopped" && rowsOfTag(n.version).some(r => r.status === "done" || (r.kind === "nb" && ((r.verdict || []).length || (r.table || []).length)))) return ["분석 중", "ana"];
   return STATUS[n.status] || [n.status, "gray"];
+}
+function etaOf(n) {                                       // minutes until the slowest running run ends, from each run's own speed so far
+  const rs = rowsOfTag(n.version).filter(r => r.status === "running" && r.kind !== "nb"), steps = n.steps || 30000;
+  const ms = rs.map(r => { const tot = r.total || steps; return r.step > 0 && r.sec > 0 ? Math.max(0, (tot - r.step) * r.sec / r.step / 60) : null; }).filter(x => x != null);
+  return ms.length ? Math.max(...ms) : null;
+}
+function etaText(n, s) {                                  // what the progress line says instead of run counts
+  if (!s.running) return "";
+  const all = rowsOfTag(n.version), nbOnly = all.filter(r => r.status === "running").every(r => r.kind === "nb");
+  if (nbOnly) return "측정 중";
+  const m = etaOf(n), wait = (n.grid_main || 0) - all.filter(r => r.kind !== "nb").length;
+  return `${pct(s.prog)} 진행 · ${m == null ? "남은 시간 계산 중" : m < 1 ? "1분 안에 끝남" : `약 ${Math.round(m)}분 남음`}${wait > 0 ? ` · 아직 시작 안 한 실행 ${wait}개` : ""}`;
 }
 function plainLab(t) {                                   // internal run names -> words a reader knows
   return String(t)
@@ -626,25 +696,116 @@ function plainLab(t) {                                   // internal run names -
     .replace(/ · fixA\b/, " · 숫자 고정+정리").replace(/ · fix\b/, " · 숫자 고정")
     .replace(/square0_tied/, "공유 코드, 한 번 읽기").replace(/square_tied/, "공유 코드 square");
 }
+// ---- numbers that update by themselves: each candidate's current figures straight from its run records ----
+const PLAIN = { base: "기본", fix: "끝 고정", fixA: "끝 고정 + 걸음마다 정리", C: "세 처방 합침", tied: "제안 모델", tied_noaux: "제안 모델(추가 감독 없음)", delta_L1: "DeltaNet 1층", delta_L1_id: "DeltaNet 1층(I에서 시작)", delta_L2: "DeltaNet 2층",
+  tf_L4: "트랜스포머 4층", tf_L8: "트랜스포머 8층", tf_L2x8: "반복 트랜스포머", lstm: "LSTM", gdn: "기존 층(Gated DeltaNet)", transformer: "트랜스포머", square_tied: "새 층", square0_tied: "새 층(한 번만 읽기)", square_untied: "새 층(키·값 따로)",
+  square_drop: "새 층 + ① 한 번 읽기 끄기", square_aux: "새 층 + ② 보조 손실", square_gate2: "새 층 + ③ 게이트 열고 시작", square_attn: "새 층 + ④ 위치를 내용으로", square_all: "새 층 + ①②③④" };
+const plain = k => PLAIN[k] || k;
+function liveData(n) {                                            // null when the candidate has no numbers yet
+  const v = n.version, kind = kindOf(n), all = rowsOfTag(v), rs = all.filter(r => r.kind !== "nb");
+  if (kind === "synth") {
+    const Ls = rs.map(nOf).filter(x => x > 0); if (!Ls.length) return null;
+    const L = Math.max(...Ls), g = {};                              // the longest programs are the main condition
+    rs.filter(r => nOf(r) === L).forEach(r => { const k = String(r.cand ?? r.row ?? r.name.split("_n")[0]), lr = r.lr != null ? fmtLr(r.lr) : ""; g[k] = g[k] || {}; (g[k][lr] = g[k][lr] || []).push(r); });
+    const val = r => { const last = r.curve && r.curve.length ? r.curve[r.curve.length - 1] : null;
+      const deep = r.result && r.result.deep ? r.result.deep : (last && Array.isArray(last[2]) ? Object.fromEntries(last[2].map((x, i) => [i + 1, x])) : null);
+      return deep ? { a: dmean(deep, 5, 8), b: dmean(deep, 17, 32), fin: !!r.result } : null; };
+    const rows = Object.entries(g).map(([k, byLr]) => { const c = Object.values(byLr).map(l => { const vs = l.map(val).filter(x => x && x.a != null), bs = vs.map(x => x.b).filter(x => x != null);
+        return vs.length ? { a: mean(vs.map(x => x.a)), b: bs.length ? mean(bs) : null, fin: vs.filter(x => x.fin).length, all: l.length, live: l.some(r => r.status === "running") } : null; }).filter(Boolean).sort((x, y) => y.a - x.a)[0];   // a row's best learning rate
+      return c ? { k, a: c.a, b: c.b, name: plain(k), txt: `${pct(c.a)}${c.b != null ? ` / ${pct(c.b)}` : ""}`, sort: c.a, fin: c.fin, all: c.all, live: c.live } : null; }).filter(Boolean).sort((x, y) => y.sort - x.sort);
+    return rows.length ? { what: rows.some(r => r.txt.includes(" / ")) ? "5~8단계 / 17~32단계 질문 정답률" : "5~8단계 질문 정답률", cond: `프로그램 ${L}줄`, rows } : null;
+  }
+  if (kind === "chain") {
+    const nm = r => r.name.replace(/^.*\//, "").replace(/_s\d+$/, ""), g = {};
+    rs.filter(r => r.lm_result).forEach(r => { const p = chainProbe(r.lm_result); if (p) (g[nm(r)] = g[nm(r)] || []).push(p); });
+    let keys = Object.keys(g); const long = keys.some(k => !/^short_/.test(k)); if (long) keys = keys.filter(k => !/^short_/.test(k));
+    const rows = keys.map(k => { const ps = g[k], d12 = mean(ps.map(p => p.d12)), d36 = mean(ps.map(p => p.d36));
+      return { k, a: d12, b: d36, name: plain(k), txt: `${pct(d12)} / ${pct(d36)}`, sort: d12 + d36, fin: ps.length, all: rs.filter(r => nm(r) === k).length, live: rs.some(r => nm(r) === k && r.status === "running") }; }).sort((x, y) => y.sort - x.sort);
+    return rows.length ? { what: "1~2번 / 3~6번 찾아봐야 하는 문제 정답률 · 찍으면 33%", cond: long ? "긴 문장 틀" : "", rows } : null;
+  }
+  const nb = all.find(r => r.kind === "nb" && (r.verdict || []).length);
+  if (nb) { const ls = nb.verdict.map(l => String(l).replace(/^\s*-\s*/, "").replace(/\*\*/g, "")).filter(l => /판정|^기준 \d|조건/.test(l)).slice(0, 4);
+    return ls.length ? { what: "측정 기록의 판정", cond: "", lines: ls, rows: [] } : null; }
+  return null;
+}
+function liveHtml(n, max) {
+  const d = liveData(n); if (!d) return "";
+  const part = d.rows.some(r => r.live);
+  const body = d.lines ? d.lines.map(l => `<div class="au-l">${esc(l)}</div>`).join("")
+    : d.rows.slice(0, max).map(r => `<div class="au-r"><span title="${esc(r.k)}">${esc(r.name)}</span><b>${r.txt}</b><small>실행 ${r.all}개 중 ${r.fin}개 끝남</small></div>`).join("") + (d.rows.length > max ? `<div class="au-m">외 ${d.rows.length - max}개 설정은 자세히 보기에 있다</div>` : "");
+  return `<div class="au"><div class="au-h">지금 숫자 · 실행 기록에서 자동 집계${d.cond ? ` · ${esc(d.cond)}` : ""}</div><div class="au-w">${esc(d.what)}${part ? " · 학습 중인 실행은 가장 최근 평가값" : ""}</div>${body}</div>`;
+}
+const limNotes = x => (x.cands || []).map(v => D.notes.find(n => n.version === v)).filter(Boolean);
+function limAuto(x) {                                             // last line of a limit's tile: its candidates and where each one stands, as plain text
+  const ns = limNotes(x).filter(n => !(stg(n)[0] === "끝남"));
+  return `<div class="x">${esc(ns.length ? ns.map(n => `${n.version} ${stg(n)[0]}`).join(" · ") : x.next)}</div>`;
+}
+const headOf = n => (n.verdict && n.verdict !== "진행 중") ? n.headline : (liveOne(n) || n.headline);   // result sentence shown on cards, tables and windows
+function liveOne(n) {                                             // one short line for the overview: the starting row against the best row
+  const cr = costRatio(n); if (cr != null) return `학습 한 번에 걸리는 시간: 기존 층의 ${cr.toFixed(2)}배 (목표 2배 이하)`;
+  const d = liveData(n); if (!d || !d.rows || !d.rows.length) return "";
+  const chain = kindOf(n) === "chain", part = d.rows.some(x => x.live) ? " · 학습 중" : "";
+  const lab = chain ? "1~2번 / 3~6번 찾는 문제 정답률" : d.rows[0].txt.includes(" / ") ? "5~8 / 17~32단계 정답률" : "5~8단계 정답률";
+  const top = d.rows[0], ours = !chain && d.rows.find(r => r.k === "tied");
+  if (ours) { const oth = d.rows.find(r => !/^tied/.test(r.k)); return `${lab}: 제안 모델 ${ours.txt}${oth ? `, ${oth.name} ${oth.txt}` : ""}${part}`; }
+  const base = d.rows.find(r => r.k === (chain ? "gdn" : "base"));
+  return base && base !== top ? `${lab}: ${base.txt} → ${top.txt} (${top.name})${part}` : `${lab}: ${top.txt} (${top.name})${part}`;
+}
+function limLive(x) {
+  const ns = limNotes(x); if (!ns.length) return "";
+  return `<div class="msec l1"><h4>이 한계를 다루는 후보 · 지금 상태와 숫자 (자동)</h4>${ns.map(n => { const [sl, sc] = stg(n);
+    return `<div style="margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="ver">${esc(n.version)}</span><b style="font-size:13.5px">${esc(short(n))}</b><span class="st ${sc}">${esc(sl)}</span></div>${liveHtml(n, 6) || '<div class="au-m" style="margin-top:4px">아직 숫자가 없다</div>'}`; }).join("")}</div>`;
+}
+const costRatio = n => { const nb = rowsOfTag(n.version).find(r => r.kind === "nb"), l = nb && (nb.verdict || []).map(String).find(s => /T=4096/.test(s) && /r=2[^;]*?배/.test(s)), mm = l && l.match(/r=2[^;]*?(\d+(?:\.\d+)?)배/); return mm ? +mm[1] : null; };   // training step against the existing layer, context 4096, 4 products
+function limCalc(x) {                                             // a limit's number and position, computed from its candidates' runs; null when there is nothing to compute from
+  const ns = limNotes(x), m = String(x.metric || "").match(/^(\w+)(?:(<=|>=)([\d.]+))?/); if (!m) return null;
+  const kind = m[1], goal = m[3] != null ? +m[3] : null, datas = ns.map(n => ({ n, d: liveData(n), k: kindOf(n) }));
+  if (kind === "cost") {                                            // training step against the existing layer, context 4096, 4 products: the ratio each cost notebook printed
+    const vals = ns.map(costRatio).filter(v => v != null);
+    if (!vals.length) return null; const start = vals[0], now = Math.min(...vals);
+    return { num: `${start > now ? `${start.toFixed(1)}배 → ` : ""}${now.toFixed(2)}배`, goal: `목표 ${goal}배 이하`, st: now <= goal ? "달성" : now <= goal * 1.5 ? "목표 근처" : "진행 중" }; }
+  if (kind === "synth58") {                                         // deep questions when the names fill the state: the starting setting against the best one
+    const e = datas.find(e => e.k === "synth" && e.d && e.d.rows.some(r => r.k === "base")); if (!e) return null;
+    const base = e.d.rows.find(r => r.k === "base"), top = e.d.rows[0];
+    return { num: `${pct(base.a)} → ${pct(top.a)}`, goal: `목표 ${pct(goal)} 이상`, st: top.a >= goal ? "달성" : top.a >= goal - .15 ? "목표 근처" : "진행 중" }; }
+  if (kind === "chain12" || kind === "lm") {                        // the small language model's chain test: the existing layer against the best new-layer row
+    const es = datas.filter(e => e.k === "chain" && e.d), rows = es.flatMap(e => e.d.rows), g = rows.filter(r => r.k === "gdn").sort((p, q) => q.a - p.a)[0], pick = r => kind === "lm" ? r.b : r.a;
+    const best = rows.filter(r => r.k !== "gdn").sort((p, q) => pick(q) - pick(p))[0];
+    if (kind === "lm") {                                            // limit 5 is about real text: until a real-text run reports, it is at the start
+      const real = ns.some(n => rowsOfTag(n.version).some(r => r.kind === "lm" && r.ppl != null));
+      return { num: real ? "실제 글 결과 나옴" : "실제 글 결과 아직 없음", goal: best && g ? `작은 모델, 긴 사슬: ${pct(g.b)} → ${pct(best.b)}` : "실제 글에서 기존 층보다 낫거나 싸야 한다", st: real ? "진행 중" : "시작 단계" }; }
+    if (!best) return null;
+    return { num: `${g ? `${pct(g.a)} → ` : ""}${pct(best.a)}`, goal: `목표 ${pct(goal)} 이상 · 배운 깊이, 언어 모델`, st: best.a >= goal ? "달성" : best.a >= goal - .1 ? "목표 근처" : "진행 중" }; }
+  if (kind === "vs") {                                              // the proposed model against the best other architecture; settled only by a verdict on the control experiment
+    const e = datas.find(e => e.d && e.d.rows.some(r => r.k === "tied")); if (!e) return null;
+    const ours = e.d.rows.find(r => r.k === "tied"), oth = e.d.rows.find(r => !/^tied/.test(r.k)), last = ns[ns.length - 1];
+    return { num: `${pct(ours.a)} 대 ${oth ? pct(oth.a) : "–"}`, goal: "목표: 같은 조건에서 분명히 앞섬", st: last && /^(채택|우위 확인)$/.test(last.verdict || "") && last !== e.n ? "달성" : "확인 중" }; }
+  return null;
+}
 function limItems() {                                    // the table of notes/한계 현황.md
   const rows = String(D.limits_md || "").split("\n").filter(l => /^\s*\|/.test(l) && !/^\s*\|\s*:?-/.test(l)).map(l => l.trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim()));
   const hd = rows.shift() || [], col = re => hd.findIndex(h => re.test(h));
-  const c = { name: col(/^한계/), st: col(/현황/), num: col(/핵심/), why: col(/근거/), next: col(/다음/) };
-  return rows.map(r => ({ name: r[c.name] || "", st: r[c.st] || "", num: r[c.num] || "", why: r[c.why] || "", next: r[c.next] || "" }));
+  const c = { name: col(/^한계/), st: col(/현황/), num: col(/핵심/), why: col(/근거/), next: col(/다음/), cands: col(/^후보/), metric: col(/^지표/) };
+  return rows.map(r => ({ name: r[c.name] || "", st: r[c.st] || "", num: r[c.num] || "", why: r[c.why] || "", next: r[c.next] || "", cands: c.cands >= 0 ? ((r[c.cands] || "").match(/\d+\.\d+_[A-Z]/g) || []) : [], metric: c.metric >= 0 ? (r[c.metric] || "") : "" }));
 }
-const limChip = st => /미해결/.test(st) ? "bad" : /부분/.test(st) ? "mid" : /^해결/.test(st) ? "ok" : "gray";
+const limChip = st => /미해결/.test(st) ? "bad" : /달성|^해결/.test(st) ? "ok" : /근처|부분|진행|확인/.test(st) ? "mid" : "gray";
+function setModal(h) {                                            // the 15-second refresh must not rebuild an unchanged window (figures would flicker and the reader would lose their place)
+  const b = $("mbody");
+  if (b._h !== h) { b.innerHTML = h; b._h = h; }
+  $("modal").classList.add("on"); texify(b);
+}
 function openLimit(i) {
   const x = limItems()[i]; if (!x) return;
-  OPEN = "lim" + i; location.hash = `tab=${TAB}&open=${OPEN}`;
-  $("mbody").innerHTML = `<div class="mh"><span class="st ${limChip(x.st)}">${esc(x.st)}</span></div><div class="mt">${esc(x.name)}</div>
-    <div class="mgrid" style="grid-template-columns:1fr"><div class="tile"><div class="k">핵심 숫자</div><div class="v">${esc(x.num)}</div></div></div>
-    <div class="msec l2"><h4>근거</h4><div class="md">${mdHtml(x.why)}</div></div><div class="msec l4"><h4>다음</h4><div class="md">${mdHtml(x.next)}</div></div>`;
-  $("modal").classList.add("on"); texify($("mbody"));
+  OPEN = "lim" + i; location.hash = `tab=${TAB}${hp()}&open=${OPEN}`;
+  const MH = `<div class="mh"><span class="st ${limChip((limCalc(x) || x).st)}">${esc((limCalc(x) || x).st)}</span></div><div class="mt">${esc(x.name)}</div>
+    <div class="mgrid" style="grid-template-columns:1fr"><div class="tile"><div class="k">지금 (실행 기록에서 자동 계산)</div><div class="v">${esc((limCalc(x) || x).num)}<small>${limCalc(x) ? " · " + esc(limCalc(x).goal) : ""}</small></div></div></div>
+    <div class="msec l2"><h4>근거</h4><div class="md">${mdHtml(x.why)}</div></div>${limLive(x)}<div class="msec l4"><h4>다음</h4><div class="md">${mdHtml(x.next)}</div></div>`;
+  setModal(MH);
 }
 function openModal(v) {
   if (/^lim\d+$/.test(v)) return openLimit(+v.slice(3));
   const n = D.notes.find(x => x.version === v); if (!n) return;
-  OPEN = v; location.hash = `tab=${TAB}&open=${v}`;
+  OPEN = v; location.hash = `tab=${TAB}${hp()}&open=${v}`;
   const s = stats(n), [sl, sc] = stg(n), b64 = base(64), b32 = base(32);
   const par = [...n.parent.matchAll(/\[\[(.+?)\]\]/g)].map(m => m[1]).join(" + ");
   const rs = D.runs.filter(r => r.tag === v && r.status !== "superseded");
@@ -661,22 +822,24 @@ function openModal(v) {
   const isNew = n.version.split("_")[0] >= "0.4";               // from 0.4 on: what changed, the result in one sentence, the figure, what is carried over
   const VCHm = { "채택": "ok", "우위 확인": "ok", "일부 채택": "mid", "기각": "bad", "오류로 중단": "bad", "다시 실행": "idea", "진행 중": "gray" };
   const box = (k, t, hl) => t ? `<div style="flex:1 1 0;min-width:0;background:${hl ? "var(--accent-bg)" : "var(--soft)"};border-radius:12px;padding:10px 12px"><div style="font-size:11px;font-weight:800;color:var(--muted);margin-bottom:4px">${k}</div><div style="font-size:13.5px;line-height:1.5;color:var(--ink)">${esc(t)}</div></div>` : "";
-  const arrow = '<div style="flex:0 0 auto;align-self:center;color:var(--muted);font-size:18px">→</div>';
+  const arrow = '<div class="arr">→</div>';
   const flowParts = [box("출발점", par), box("바꾼 것", n.exp_s), box("달라진 것", n.gain_s, true)].filter(Boolean);
-  const numsNew = (flowParts.length ? `<div class="chart"><h4>무엇을 바꿨나</h4><div style="display:flex;gap:8px;align-items:stretch">${flowParts.join(arrow)}</div></div>` : "") +
-    (n.headline ? `<div class="mgrid" style="grid-template-columns:1fr">${tile("결과", `<span style="font-size:15.5px;font-weight:600;line-height:1.6">${esc(n.headline)}</span>`)}</div>` : "") +
+  const numsNew = (flowParts.length ? `<div class="chart"><h4>무엇을 바꿨나</h4><div class="flowx">${flowParts.join(arrow)}</div></div>` : "") +
+    (headOf(n) ? `<div class="mgrid" style="grid-template-columns:1fr">${tile("결과", `<span style="font-size:15.5px;font-weight:600;line-height:1.6">${esc(headOf(n))}</span>`)}</div>` : "") +
+    (liveHtml(n, 12) ? `<div class="chart">${liveHtml(n, 12)}</div>` : "") +
     (typeof figFor === "function" ? figFor(D, v) : "") +
     (n.adopt_s ? `<div class="mgrid" style="grid-template-columns:1fr">${tile("다음 버전에 가져갈 것", `<span style="font-size:14px;font-weight:500;line-height:1.6">${esc(n.adopt_s)}</span>`)}</div>` : "");
-  $("mbody").innerHTML = `<div class="mh"><span class="ver">${esc(v)}</span><span class="st ${sc}">${esc(sl)}</span>${s.running && s.prog != null ? `<span style="font-size:12px;color:var(--muted)">${pct(s.prog)} 진행 · 끝난 실행 ${s.done} / ${s.total}</span>` : ""}${n.verdict ? `<span class="st ${VCHm[n.verdict] || "gray"}">${esc(n.verdict)}</span>` : ""}${s.hosts.length ? `<span class="host">${esc(s.hosts.join(" · "))}</span>` : ""}</div>
+  const MH = `<div class="mh"><span class="ver">${esc(v)}</span><span class="st ${sc}">${esc(sl)}</span>${s.running ? `<span style="font-size:12px;color:var(--muted)">${etaText(n, s)}</span>` : ""}${n.verdict ? `<span class="st ${VCHm[n.verdict] || "gray"}">${esc(n.verdict)}</span>` : ""}${s.hosts.length ? `<span class="host">${esc(s.hosts.join(" · "))}</span>` : ""}</div>
     <div class="mt">${esc(short(n))}</div>${par && !isNew ? `<div class="mfrom">출발: ${esc(par)}</div>` : ""}${isNew ? numsNew : nums}
     ${sec(0, "아이디어", n.idea)}${sec(1, "실험", n.exp)}${sec(2, "결과", n.result)}${sec(3, "결과 분석", n.analysis || (isNew ? "" : "학습이 끝나면 적는다."))}${sec(4, "개선점", n.next || (isNew ? "" : "학습이 끝나면 적는다."))}
     ${n.notebook ? `<div class="mnb">노트북: ${esc(n.notebook)}</div>` : ""}`;
-  $("modal").classList.add("on"); texify($("mbody"));
+  setModal(MH);
 }
-function closeModal() { OPEN = null; $("modal").classList.remove("on"); location.hash = `tab=${TAB}`; }
+function closeModal() { OPEN = null; $("modal").classList.remove("on"); location.hash = `tab=${TAB}${hp()}`; }
 document.addEventListener("click", e => {
+  const pb = e.target.closest("[data-ovp]"); if (pb) { OVP = pb.dataset.ovp; location.hash = `tab=${TAB}${hp()}`; render(); return; }
   const so = e.target.closest("[data-sort]"); if (so) { SORT = so.dataset.sort; render(); return; }
-  const t = e.target.closest(".tab"); if (t) { TAB = t.dataset.tab; location.hash = `tab=${TAB}`; render(); return; }
+  const t = e.target.closest(".tab"); if (t) { TAB = t.dataset.tab; location.hash = `tab=${TAB}${hp()}`; render(); return; }
   if (e.target.closest("#mx") || e.target.id === "modal") { closeModal(); return; }
   const c = e.target.closest("[data-v]"); if (c && !e.target.closest("#modal")) openModal(c.dataset.v);
 });
@@ -694,7 +857,7 @@ function mdHtml(t) {
   const lines = String(t).split("\n"), out = [];
   let i = 0;
   const cells = l => l.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(c => c.trim());
-  const special = l => /^\s*\|/.test(l) || /^\s*[-*] /.test(l) || /^\s*\d+[.)] /.test(l) || /^\s*#{1,4} /.test(l) || /^\s*```/.test(l) || /^\s*\$\$/.test(l);
+  const special = l => /^\s*!\[/.test(l) || /^\s*\|/.test(l) || /^\s*[-*] /.test(l) || /^\s*\d+[.)] /.test(l) || /^\s*#{1,4} /.test(l) || /^\s*```/.test(l) || /^\s*\$\$/.test(l);
   while (i < lines.length) {
     const l = lines[i];
     if (/^\s*```/.test(l)) {                                         // fenced code
@@ -708,12 +871,15 @@ function mdHtml(t) {
       else { i++; while (i < lines.length && !/\$\$\s*$/.test(lines[i])) { tex += "\n" + lines[i]; i++; } if (i < lines.length) { tex += "\n" + lines[i].replace(/\$\$\s*$/, ""); i++; } }
       out.push(`<div class="tex" data-d="1">${esc(tex)}</div>`); continue;
     }
+    const im = l.match(/^\s*!\[([^\]]*)\]\((figs\/[\w.\-]+\.(?:svg|png))\)\s*$/);     // a figure kept in dashboard/figs/
+    if (im) { out.push(`<figure class="mdfig"><div class="mdfig-s"><img src="${im[2]}" alt="${esc(im[1])}" onerror="this.closest('figure').style.display='none'"></div><figcaption>${mdInline(im[1])}</figcaption></figure>`); i++; continue; }
+    if (/^\s*!\[/.test(l)) { i++; continue; }
     if (/^\s*#{1,4} /.test(l)) { out.push(`<h5>${mdInline(l.replace(/^\s*#{1,4} /, ""))}</h5>`); i++; continue; }
     if (/^\s*\|/.test(l) && i + 1 < lines.length && /^\s*\|?\s*:?-{2,}/.test(lines[i + 1])) {   // table: header, separator, rows
       const head = cells(l); i += 2;
       const rows = [];
       while (i < lines.length && /^\s*\|/.test(lines[i])) { rows.push(cells(lines[i])); i++; }
-      out.push(`<table><thead><tr>${head.map(h => `<th>${mdInline(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${mdInline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`);
+      out.push(`<div class="tw"><table${head.length >= 5 ? ' class="wide"' : ""}><thead><tr>${head.map(h => `<th>${mdInline(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${mdInline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
       continue;
     }
     if (/^\s*[-*] /.test(l) || /^\s*\d+[.)] /.test(l)) {              // bullet or numbered list
@@ -751,6 +917,436 @@ async function tick() {
     window.scrollTo(0, y);
   } catch (e) { console.error(e); $("hr").innerHTML = `<span class="upd down">화면 갱신 오류: ${esc(String(e.message || e))}</span>`; }
 }
+// ---- figures of the detail window ----
+/* figs.js: figure blocks for the dashboard's detail window.
+ *
+ * Load with a plain <script src="figs.js"><\/script>. It defines five globals, each taking the
+ * status object D (the parsed status.json) and a candidate tag such as "0.4_B", and returning an
+ * HTML string (a <div class="chart"> block with a title, inline SVG and a legend) or "" when the
+ * candidate has no data for that figure:
+ *   figDepth(D, tag)  synthetic task: accuracy against question depth, one line per setting
+ *   figChain(D, tag)  small language model chain test: accuracy by depth 1..6 per variant
+ *   figCost(D, tag)   cost notebooks: time (ms) against context length, both axes log
+ *   figLearn(D, tag)  language-model training: validation loss over steps, or a one-line note
+ *   figFor(D, tag)    picks one of the four from the data the candidate has
+ * Runs whose status is "superseded" are ignored everywhere. All colours are the dashboard's CSS
+ * variables (plus two fixed hues that read on both the light and the dark panel), so the figures
+ * follow the theme. Every helper lives inside this closure, so nothing else leaks into the page.
+ */
+(function (G) {
+  "use strict";
+
+  // ---------- palette and shared bits ----------
+  // Categorical order checked with OKLab distances under simulated colour blindness on #fff and on the dark panel
+  // #15171b: every adjacent pair passes, and the first four stay apart even pair by pair. --idea is left out on
+  // purpose: next to --accent it is nearly the same colour for colour-blind readers.
+  const P = ["var(--accent)", "#0b96b0", "var(--bad)", "#9c6ade", "var(--good)", "var(--warn)", "#d6409f"];
+  const NEUTRAL = "var(--ink2)";
+  const W = 840;
+  const FS = 11;
+
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const num = v => (typeof v === "number" ? v : typeof v === "string" && v.trim() !== "" ? Number(v) : NaN);
+  const ok = v => typeof v === "number" && isFinite(v);
+  const avg = a => { const b = a.filter(ok); return b.length ? b.reduce((s, x) => s + x, 0) / b.length : null; };
+  const r1 = v => Math.round(v * 10) / 10;
+  const pct = v => Math.round(100 * v) + "%";
+  const runsOf = (D, tag) => ((D && Array.isArray(D.runs)) ? D.runs : []).filter(r => r && typeof r === "object" && r.tag === tag && r.status !== "superseded");
+  const vkey = r => String((r && r.name) || "").replace(/^.*\//, "").replace(/_s\d+$/, "");
+  const isLM = r => r.kind === "lm" || !!r.lm_result || (r.variant != null && r.cand == null && r.row == null && !r.result);
+
+  // rough text width in px, for laying out direct labels
+  const tw = (s, fs) => [...String(s)].reduce((w, ch) => w + (/[ᄀ-ᇿ㄰-㆏가-힯一-鿿]/.test(ch) ? fs * 0.98 : /[A-Z0-9%]/.test(ch) ? fs * 0.64 : /\s/.test(ch) ? fs * 0.3 : fs * 0.55), 0);
+
+  // hovering a legend entry or a line fades the other series of the same figure
+  const HL_ON = "var k=this.getAttribute('data-k'),c=this.closest('.chart');if(c)c.querySelectorAll('[data-k]').forEach(function(e){e.style.opacity=e.getAttribute('data-k')===k?'':'.16'})";
+  const HL_OFF = "var c=this.closest('.chart');if(c)c.querySelectorAll('[data-k]').forEach(function(e){e.style.opacity=''})";
+  const hl = k => ` data-k="${esc(k)}" onmouseenter="${HL_ON}" onmouseleave="${HL_OFF}"`;
+
+  const swatch = (col, thick) => `<i style="width:16px;height:${thick ? 4 : 3}px;border-radius:2px;background:${col}"></i>`;
+  const faintSwatch = '<i style="width:16px;height:1.5px;background:var(--muted);opacity:.55"></i>';
+  const block = (title, body, legend) => `<div class="chart"><h4>${esc(title)}</h4>${body}${legend ? `<div class="legend">${legend}</div>` : ""}</div>`;
+  const svgOpen = (w, h, label) => `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="${esc(label)}" style="display:block;overflow:visible">`;
+  const text = (x, y, s, o = {}) => `<text x="${r1(x)}" y="${r1(y)}" font-size="${o.fs || FS}" fill="${o.fill || "var(--muted)"}" text-anchor="${o.anchor || "start"}"${o.weight ? ` font-weight="${o.weight}"` : ""}>${esc(s)}</text>`;
+  const pts = (arr, x, y) => arr.map(([a, b]) => `${r1(x(a))},${r1(y(b))}`).join(" ");
+
+  // colours follow the entity: proposed model = accent, a plain starting point = neutral ink, the rest in fixed order
+  function colours(keys, proposed, reference) {
+    const out = {}, hasProp = keys.some(k => proposed.has(k));
+    let i = hasProp ? 1 : 0, usedNeutral = false;
+    keys.forEach(k => {
+      if (proposed.has(k)) out[k] = { col: P[0], prop: true };
+      else if (reference.has(k) && !usedNeutral) { out[k] = { col: NEUTRAL }; usedNeutral = true; }
+      else if (i < P.length) out[k] = { col: P[i++] };
+      else { out[k] = { col: NEUTRAL, dash: usedNeutral ? "6 4" : "" }; usedNeutral = true; }
+    });
+    return out;
+  }
+
+  // push labels apart vertically so none overlap, keeping them inside [lo, hi]
+  function dodge(items, gap, lo, hi) {
+    items.sort((a, b) => a.y - b.y);
+    for (let i = 0; i < items.length; i++) { if (items[i].y < lo) items[i].y = lo; if (i && items[i].y < items[i - 1].y + gap) items[i].y = items[i - 1].y + gap; }
+    for (let i = items.length - 1; i >= 0; i--) { const cap = i === items.length - 1 ? hi : items[i + 1].y - gap; if (items[i].y > cap) items[i].y = cap; }
+    return items;
+  }
+
+  // horizontal grid with y tick labels; ticks: [[value, label]]
+  function yGrid(ticks, y, L, Rx) {
+    return ticks.map(([v, lab]) => `<line x1="${L}" x2="${Rx}" y1="${r1(y(v))}" y2="${r1(y(v))}" stroke="var(--line)"/>` + text(L - 6, y(v) + 4, lab, { anchor: "end" })).join("");
+  }
+  function axisTitles(w, h, L, Rx, xTitle, yTitle) {
+    return text(L - 6, 13, yTitle, { anchor: "start", fill: "var(--ink2)", weight: 600 }) + text((L + Rx) / 2, h - 5, xTitle, { anchor: "middle", fill: "var(--ink2)", weight: 600 });
+  }
+  function niceStep(span, n) {
+    const raw = span / Math.max(1, n), p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p;
+    return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p;
+  }
+  function logTicks(lo, hi) {
+    const a = Math.floor(Math.log10(lo)), b = Math.ceil(Math.log10(hi)), dec = b - a;
+    const mult = dec <= 1 ? [1, 2, 3, 5, 7] : dec <= 2 ? [1, 2, 5] : dec <= 4 ? [1, 3] : [1];
+    const out = [];
+    for (let e = a; e <= b; e++) mult.forEach(m => { const v = m * Math.pow(10, e); if (v >= lo * 0.999 && v <= hi * 1.001) out.push(v); });
+    return out;
+  }
+  const fmtNum = v => v >= 1000 ? Math.round(v).toLocaleString("en-US") : v >= 1 ? String(+v.toPrecision(3)) : String(+v.toPrecision(2));
+  const fmtMs = v => v >= 100 ? Math.round(v).toLocaleString("en-US") : v >= 10 ? v.toFixed(1) : v >= 1 ? v.toFixed(2) : v.toPrecision(2);
+  const fmtTok = t => t >= 1024 && t % 1024 === 0 ? `${t / 1024}K` : t >= 1000 && t % 1000 === 0 ? `${t / 1000}천` : String(t);
+
+  function safe(fn, name) {
+    return function (D, tag) {
+      try { const out = fn(D, tag); return typeof out === "string" ? out : ""; }
+      catch (e) { if (typeof console !== "undefined" && console.warn) console.warn(`${name}(${tag}) failed:`, e); return ""; }
+    };
+  }
+
+  // ---------- 1. synthetic task: accuracy against question depth ----------
+  const DEPTH_NAMES = {
+    tied: "제안 모델", delta_L1: "기존: DeltaNet 1층", delta_L1_id: "기존: DeltaNet 1층(단위 행렬 시작)", delta_L2: "기존: DeltaNet 2층",
+    tf_L4: "기존: 트랜스포머 4층", tf_L8: "기존: 트랜스포머 8층", tf_L2x8: "기존: 반복 트랜스포머", lstm: "기존: LSTM",
+    base: "기본", fix: "숫자 고정", fixA: "숫자 고정 + 걸음마다 정리", C: "세 처방 합침", A: "걸음마다 정리만", A2: "두 걸음마다 정리",
+    E: "끝에 닿으면 멈춤", F: "제곱 횟수 넓혀 학습", __all: "이 후보의 모델"
+  };
+  const DEPTH_ORDER = ["tied", "delta_L1", "delta_L1_id", "delta_L2", "tf_L4", "tf_L8", "tf_L2x8", "lstm", "base", "fix", "fixA", "C", "A", "A2", "E", "F"];
+  const DEPTH_PROP = new Set(["tied", "__all"]), DEPTH_REF = new Set(["base"]);
+  const nOf = r => { const v = num(r.n); if (ok(v)) return v; const rn = r.result && num(r.result.n); if (ok(rn)) return rn; const m = String(r.name || "").match(/(?:^|_)n(\d+)(?:_|$)/); return m ? +m[1] : null; };
+  const lastEval = r => { const c = Array.isArray(r.curve) ? r.curve : []; for (let i = c.length - 1; i >= 0; i--) if (Array.isArray(c[i]) && Array.isArray(c[i][2]) && c[i][2].length) return c[i]; return null; };
+
+  function depthData(r) {                       // {acc:[[depth, acc]], live, ind, trained} or null
+    const res = r.result;
+    if (res && res.deep && typeof res.deep === "object") {
+      const acc = Object.entries(res.deep).map(([k, v]) => [num(k), num(v)]).filter(p => ok(p[0]) && ok(p[1])).sort((a, b) => a[0] - b[0]);
+      if (acc.length) {
+        const indV = res.ind && typeof res.ind === "object" ? Object.entries(res.ind) : [];
+        return { acc, live: false, ind: avg(indV.map(p => num(p[1]))), trained: indV.length ? Math.max(...indV.map(p => num(p[0])).filter(ok)) : null };
+      }
+    }
+    if (r.status === "running") {
+      const e = lastEval(r); if (!e) return null;
+      const acc = e[2].map((v, i) => [i + 1, num(v)]).filter(p => ok(p[1]));
+      if (!acc.length) return null;
+      const ind = Array.isArray(e[1]) ? e[1].map(num) : [];
+      return { acc, live: true, step: num(e[0]), ind: avg(ind), trained: ind.length || null };
+    }
+    return null;
+  }
+  function meanCurve(list) {                      // list of [[x, y]] -> per-x mean
+    const by = new Map();
+    list.forEach(c => c.forEach(([x, y]) => { if (!by.has(x)) by.set(x, []); by.get(x).push(y); }));
+    return [...by.keys()].sort((a, b) => a - b).map(x => [x, avg(by.get(x))]);
+  }
+
+  function figDepthRaw(D, tag) {
+    let rs = runsOf(D, tag).filter(r => !isLM(r) && r.kind !== "nb").map(r => ({ r, d: depthData(r) })).filter(x => x.d);
+    if (!rs.length) return "";
+    const ns = rs.map(x => nOf(x.r));
+    let n = ns.includes(64) ? 64 : null;
+    if (n == null) { const cnt = {}; ns.forEach(v => { if (v != null) cnt[v] = (cnt[v] || 0) + 1; }); const best = Object.entries(cnt).sort((a, b) => b[1] - a[1] || b[0] - a[0])[0]; n = best ? +best[0] : null; }
+    if (n != null) rs = rs.filter(x => nOf(x.r) === n);
+    if (!rs.length) return "";
+
+    const hasCand = rs.some(x => x.r.cand != null && x.r.cand !== ""), hasRow = rs.some(x => x.r.row != null && x.r.row !== "");
+    const keyOf = r => hasCand ? String(r.cand != null && r.cand !== "" ? r.cand : String(r.name || "").split("_n")[0]) : hasRow ? String(r.row != null && r.row !== "" ? r.row : String(r.name || "").split("_n")[0]) : "__all";
+    const groups = new Map();
+    rs.forEach(x => { const k = keyOf(x.r); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(x); });
+    if (!hasCand && hasRow) {                    // a row with several learning rates: keep the one with the higher in-range accuracy
+      groups.forEach((list, k) => {
+        const byLr = new Map();
+        list.forEach(x => { const lr = num(x.r.lr), lk = ok(lr) ? lr.toPrecision(3) : "?"; if (!byLr.has(lk)) byLr.set(lk, []); byLr.get(lk).push(x); });
+        if (byLr.size < 2) return;
+        const score = l => { const f = l.filter(x => !x.d.live && ok(x.d.ind)); return avg((f.length ? f : l).map(x => x.d.ind)); };
+        const best = [...byLr.values()].sort((a, b) => (score(b) ?? -1) - (score(a) ?? -1) || b.length - a.length)[0];
+        groups.set(k, best);
+      });
+    }
+
+    let sets = [...groups.entries()].map(([k, list]) => {
+      const mean = meanCurve(list.map(x => x.d.acc));
+      return { k, name: DEPTH_NAMES[k] || `설정 ${k}`, list, mean, score: avg(mean.map(p => p[1])), live: list.some(x => x.d.live) };
+    });
+    if (sets.length > 8) {                       // keep the proposed model and the best others by mean accuracy
+      const keep = sets.filter(s => DEPTH_PROP.has(s.k)), rest = sets.filter(s => !DEPTH_PROP.has(s.k)).sort((a, b) => b.score - a.score);
+      sets = keep.concat(rest.slice(0, 8 - keep.length));
+    }
+    const ord = k => { const i = DEPTH_ORDER.indexOf(k); return i < 0 ? 99 : i; };
+    sets.sort((a, b) => ord(a.k) - ord(b.k) || String(a.k).localeCompare(String(b.k)));
+    const col = colours(sets.map(s => s.k), DEPTH_PROP, DEPTH_REF);
+
+    const trainedList = rs.map(x => x.d.trained).filter(ok);
+    const trained = trainedList.length ? Math.round(avg(trainedList)) : 4;
+    const maxD = Math.max(...sets.flatMap(s => s.mean.map(p => p[0])));
+    const direct = sets.length >= 2 && sets.length <= 4;
+    const H = 304, L = 46, T = 38, B = 44;
+    const R = direct ? Math.min(230, Math.max(...sets.map(s => tw(s.name, FS))) + 22) : 14;
+    const Rx = W - R;
+    const x = d => L + (Rx - L) * (maxD > 1 ? (d - 1) / (maxD - 1) : 0.5), y = v => T + (H - T - B) * (1 - v);
+
+    let g = yGrid([0, .25, .5, .75, 1].map(v => [v, `${v * 100}%`]), y, L, Rx);
+    const step = maxD <= 8 ? 1 : maxD <= 16 ? 2 : 4;
+    const xt = [1]; for (let d = step; d <= maxD; d += step) if (d > 1) xt.push(d);
+    g += xt.map(d => text(x(d), H - B + 16, String(d), { anchor: "middle" })).join("");
+    g += axisTitles(W, H, L, Rx, "질문 깊이(단계)", "정답률");
+    if (trained >= 1 && trained < maxD) {
+      g += `<line x1="${r1(x(trained))}" x2="${r1(x(trained))}" y1="${T - 16}" y2="${H - B}" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 4"/>`;
+      g += text(x(trained) + 5, T - 9, "여기까지 가르침", { fill: "var(--ink2)" });
+    }
+    // faint runs first, then the means (proposed model last so it sits on top)
+    const drawOrder = sets.slice().sort((a, b) => (col[a.k].prop ? 1 : 0) - (col[b.k].prop ? 1 : 0));
+    drawOrder.forEach(s => {
+      const c = col[s.k], wMean = c.prop ? 3.2 : 2.2;
+      let sg = s.list.length > 1 ? s.list.map(x0 => `<polyline fill="none" stroke="${c.col}" stroke-width="1" stroke-opacity=".3" stroke-linejoin="round" points="${pts(x0.d.acc, x, y)}"/>`).join("") : "";
+      const p = pts(s.mean, x, y);
+      sg += `<polyline fill="none" stroke="var(--panel)" stroke-width="${wMean + 2.5}" stroke-linejoin="round" stroke-linecap="round" points="${p}"/>`;
+      sg += `<polyline fill="none" stroke="${c.col}" stroke-width="${wMean}" stroke-linejoin="round" stroke-linecap="round"${c.dash ? ` stroke-dasharray="${c.dash}"` : ""} points="${p}"/>`;
+      sg += s.mean.map(([d, v]) => `<circle cx="${r1(x(d))}" cy="${r1(y(v))}" r="6" fill="transparent"><title>${esc(`${s.name} · 깊이 ${d}: ${pct(v)}`)}</title></circle>`).join("");
+      g += `<g${hl(s.k)}>${sg}</g>`;
+    });
+    if (direct) {
+      const labs = dodge(sets.map(s => ({ s, y: y(s.mean[s.mean.length - 1][1]) + 4, y0: y(s.mean[s.mean.length - 1][1]) })), 13, T + 4, H - B + 4);
+      g += labs.map(o => `<g${hl(o.s.k)}><line x1="${r1(x(o.s.mean[o.s.mean.length - 1][0]) + 4)}" x2="${Rx + 8}" y1="${r1(o.y0)}" y2="${r1(o.y - 4)}" stroke="${col[o.s.k].col}" stroke-width="1" stroke-opacity=".6"/>${text(Rx + 11, o.y, o.s.name, { fill: "var(--ink2)" })}</g>`).join("");
+    }
+    const svg = `${svgOpen(W, H, "질문 깊이별 정답률")}${g}</svg>`;
+    const legend = sets.map(s => `<span${hl(s.k)}>${swatch(col[s.k].col, col[s.k].prop)}${esc(s.name)} · 실행 ${s.list.length}개${s.live ? " · 학습 중" : ""}</span>`).join("")
+      + `<span>${faintSwatch}옅은 선은 실행 하나하나</span>` + (n ? `<span>모두 ${n}줄 프로그램에서 잰 값</span>` : "");
+    return block("질문이 깊어질수록 정답률이 어떻게 변하는가", svg, legend);
+  }
+
+  // ---------- 2. small language model chain test ----------
+  const LM_NAMES = {
+    gdn: "기존: Gated DeltaNet", transformer: "기존: 트랜스포머", square_untied: "Square, 키·값 따로", square_tied: "Square, 코드 공유",
+    square0_tied: "코드 공유, 한 번 읽기", square_drop: "+ 한 번 읽기 경로 끄기", square_aux: "+ 여러 걸음 보조 손실", square_gate2: "+ gate를 열어 시작",
+    square_attn: "+ 키·값을 주의로 고름", square_all: "넷 모두", square: "Square", square0: "Square, 한 번 읽기"
+  };
+  // order sets the colours: the three variants that also run in the short template come first, so that panel gets the most distinct hues
+  const LM_ORDER = ["square_tied", "square", "gdn", "square0_tied", "square0", "square_untied", "transformer", "square_drop", "square_aux", "square_gate2", "square_attn", "square_all"];
+  const LM_PROP = new Set(["square_tied"]), NONE = new Set();
+  const lmName = k => LM_NAMES[k] || `변형 ${k}`;
+  const lmOrd = k => { const i = LM_ORDER.indexOf(k); return i < 0 ? 99 : i; };
+
+  function chainDepths(lr) {                      // per-depth accuracy on questions built from names seen in training
+    if (!lr || typeof lr !== "object") return null;
+    let by = lr.deep_train_by_depth;
+    if ((!by || typeof by !== "object") && lr.deep_train && typeof lr.deep_train === "object") {
+      const acc = {};
+      Object.entries(lr.deep_train).forEach(([k, v]) => { const m = k.match(/^d(\d+)_/); if (m && ok(num(v))) (acc[m[1]] = acc[m[1]] || []).push(num(v)); });
+      by = {}; Object.keys(acc).forEach(k => { by[k] = avg(acc[k]); });
+    }
+    if (!by || typeof by !== "object") return null;
+    const out = Object.entries(by).map(([k, v]) => [num(k), num(v)]).filter(p => ok(p[0]) && ok(p[1])).sort((a, b) => a[0] - b[0]);
+    return out.length ? out : null;
+  }
+
+  function chainPanel(sets, col, o) {             // o: {w, h, nD, chance, label}
+    const w = o.w, H = o.h, L = 46, T = 30, B = 42, R = 92, Rx = w - R, nD = o.nD;
+    const x = d => L + (Rx - L) * (d - 0.5) / nD, y = v => T + (H - T - B) * (1 - v);
+    let g = `<rect x="${r1(x(0.5))}" y="${T}" width="${r1(x(Math.min(2, nD) + 0.5) - x(0.5))}" height="${H - T - B}" fill="var(--accent)" fill-opacity=".07"/>`;
+    g += text((x(0.5) + x(Math.min(2, nD) + 0.5)) / 2, T - 9, "가르친 깊이", { anchor: "middle", fill: "var(--ink2)" });
+    g += yGrid([0, .25, .5, .75, 1].map(v => [v, `${v * 100}%`]), y, L, Rx);
+    for (let d = 1; d <= nD; d++) g += text(x(d), H - B + 16, String(d), { anchor: "middle" });
+    g += axisTitles(w, H, L, Rx, "질문 깊이(단계)", "정답률");
+    if (ok(o.chance)) {
+      g += `<line x1="${L}" x2="${Rx}" y1="${r1(y(o.chance))}" y2="${r1(y(o.chance))}" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 4"/>`;
+      g += text(Rx + 6, y(o.chance) + 4, `찍는 수준(${Math.round(100 * o.chance)}%)`, { fill: "var(--ink2)" });
+    }
+    const drawOrder = sets.slice().sort((a, b) => (col[a.k].prop ? 1 : 0) - (col[b.k].prop ? 1 : 0));
+    drawOrder.forEach(s => {
+      const c = col[s.k], wMean = c.prop ? 3.2 : 2.2;
+      let sg = s.list.length > 1 ? s.list.map(c0 => `<polyline fill="none" stroke="${c.col}" stroke-width="1" stroke-opacity=".3" stroke-linejoin="round" points="${pts(c0, x, y)}"/>`).join("") : "";
+      const p = pts(s.mean, x, y);
+      sg += `<polyline fill="none" stroke="var(--panel)" stroke-width="${wMean + 2.5}" stroke-linejoin="round" points="${p}"/>`;
+      sg += `<polyline fill="none" stroke="${c.col}" stroke-width="${wMean}" stroke-linejoin="round" stroke-linecap="round"${c.dash ? ` stroke-dasharray="${c.dash}"` : ""} points="${p}"/>`;
+      sg += s.mean.map(([d, v]) => `<circle cx="${r1(x(d))}" cy="${r1(y(v))}" r="${c.prop ? 4 : 3.3}" fill="${c.col}" stroke="var(--panel)" stroke-width="1.5"><title>${esc(`${o.label ? o.label + " · " : ""}${s.name} · 깊이 ${d}: ${pct(v)} (실행 ${s.list.length}개 평균)`)}</title></circle>`).join("");
+      g += `<g${hl(s.k)}>${sg}</g>`;
+    });
+    return `${svgOpen(w, H, (o.label || "") + " 깊이별 정답률")}${g}</svg>`;
+  }
+
+  function figChainRaw(D, tag) {
+    const rs = runsOf(D, tag).filter(isLM).map(r => ({ r, d: chainDepths(r.lm_result) })).filter(x => x.d);
+    if (!rs.length) return "";
+    const isShort = x => /^short_/.test(vkey(x.r)) || (x.r.lm_result && x.r.lm_result.template === "short");
+    const baseKey = x => vkey(x.r).replace(/^short_/, "") || String(x.r.variant || "?");
+    const build = list => {
+      const g = new Map(); list.forEach(x => { const k = baseKey(x); if (!g.has(k)) g.set(k, []); g.get(k).push(x.d); });
+      return [...g.entries()].map(([k, l]) => ({ k, name: lmName(k), list: l, mean: meanCurve(l) })).sort((a, b) => lmOrd(a.k) - lmOrd(b.k) || a.k.localeCompare(b.k));
+    };
+    const longS = build(rs.filter(x => !isShort(x))), shortS = build(rs.filter(isShort));
+    const keys = []; longS.concat(shortS).forEach(s => { if (!keys.includes(s.k)) keys.push(s.k); });
+    keys.sort((a, b) => lmOrd(a) - lmOrd(b) || a.localeCompare(b));
+    const col = colours(keys, LM_PROP, NONE);
+    const chances = rs.map(x => num(x.r.lm_result.deep_chance)).filter(ok);
+    const chance = chances.length ? avg(chances) : 1 / 3;
+    const nD = Math.max(...rs.flatMap(x => x.d.map(p => p[0])));
+    const sub = t => `<div style="font-size:11.5px;font-weight:700;color:var(--ink2);margin:6px 0 2px">${esc(t)}</div>`;
+    let body = "";
+    if (longS.length) body += (shortS.length ? sub("긴 문장 틀") : "") + chainPanel(longS, col, { w: W, h: 280, nD, chance, label: shortS.length ? "긴 문장 틀" : "" });
+    if (shortS.length) body += `<div style="max-width:600px;margin-top:${longS.length ? 12 : 0}px">${sub("짧은 문장 틀")}${chainPanel(shortS, col, { w: 600, h: 220, nD, chance, label: "짧은 문장 틀" })}</div>`;
+    const cnt = k => { const a = longS.find(s => s.k === k), b = shortS.find(s => s.k === k); return (a || b).list.length; };
+    const counts = new Set(keys.map(cnt));
+    const legend = keys.map(k => `<span${hl(k)}>${swatch(col[k].col, col[k].prop)}${esc(lmName(k))}${counts.size > 1 ? ` · 실행 ${cnt(k)}개` : ""}</span>`).join("")
+      + `<span>${faintSwatch}옅은 선은 실행 하나하나${counts.size === 1 ? `, 굵은 선은 실행 ${[...counts][0]}개 평균` : ""}</span>`
+      + `<span>질문은 학습 때 본 이름으로 만들었다</span>`;
+    return block("배운 것보다 깊은 질문을 얼마나 맞히는가", body, legend);
+  }
+
+  // ---------- 3. cost: time against context length ----------
+  function parseCostTable(tab) {
+    const lines = Array.isArray(tab) ? tab.map(String) : typeof tab === "string" ? tab.split("\n") : null;
+    if (!lines) return null;
+    const rows = lines.filter(l => /^\s*\|/.test(l) && !/^\s*\|\s*:?-{2,}/.test(l))
+      .map(l => l.trim().replace(/^\|/, "").replace(/\|\s*$/, "").split("|").map(c => c.trim()));
+    if (rows.length < 2) return null;
+    const cols = rows[0].map((h, i) => {
+      const m = h.match(/^T\s*=\s*([\d.,]+)\s*([kK])?\s*$/); if (!m) return null;
+      const v = parseFloat(m[1].replace(/,/g, "")) * (m[2] ? 1024 : 1);
+      return ok(v) && v > 0 ? { i, T: v } : null;
+    }).filter(Boolean);
+    if (cols.length < 2) return null;
+    const series = rows.slice(1).map(r => {
+      const p = cols.map(c => { const m = String(r[c.i] || "").match(/^(\d+(?:\.\d+)?)(?![\d.])/); const v = m ? parseFloat(m[1]) : NaN; return ok(v) && v > 0 ? [c.T, v] : null; }).filter(Boolean);
+      return { raw: r[0] || "", pts: p };
+    }).filter(s => s.pts.length >= 2 && s.raw);
+    return series.length ? { Ts: cols.map(c => c.T), series } : null;
+  }
+  function costName(raw) {
+    let s = String(raw).trim(), r = null;
+    const m = s.match(/\s*\br\s*=\s*(\d+)\s*$/); if (m) { r = +m[1]; s = s.slice(0, m.index).trim(); }
+    const fam = /^GDN$|gated\s*delta/i.test(s) ? "기존: Gated DeltaNet" : /softmax|attention|어텐션/i.test(s) ? "기존: 소프트맥스 어텐션"
+      : /^Square\s*순진/.test(s) ? "Square, 단순 구현" : /^Square\s*효율/.test(s) ? "Square, 빠른 구현"
+      : /경계\s*거듭제곱/.test(s) ? "근사: 구간 경계에서만 거듭제곱" : s;
+    return { fam, r };
+  }
+
+  function costPanel(lines, o) {                  // lines: [{k, name, col, wid, pts}]; o: {w, h, Ts, lo, hi, label}
+    const w = o.w, H = o.h, L = 48, T = 24, B = 42, R = 12, Rx = w - R, pad = 10;
+    const lx0 = Math.log(o.Ts[0]), lx1 = Math.log(o.Ts[o.Ts.length - 1]);
+    const x = t => L + pad + (Rx - L - 2 * pad) * (lx1 > lx0 ? (Math.log(t) - lx0) / (lx1 - lx0) : 0.5);
+    const ly0 = Math.log(o.lo), ly1 = Math.log(o.hi), y = v => T + (H - T - B) * (1 - (Math.log(v) - ly0) / (ly1 - ly0));
+    let g = yGrid(logTicks(o.lo, o.hi).map(v => [v, fmtNum(v)]), y, L, Rx);
+    let lastX = -1e9;                              // x tick labels, thinned so they never touch
+    o.Ts.forEach(t => { const lab = fmtTok(t), half = tw(lab, FS) / 2 + 4; if (x(t) - half > lastX) { g += text(x(t), H - B + 16, lab, { anchor: "middle" }); lastX = x(t) + half; } });
+    g += axisTitles(w, H, L, Rx, "문맥 길이(토큰)", "시간(ms)");
+    lines.slice().sort((a, b) => a.wid - b.wid).forEach(s => {
+      const p = s.pts.map(([t, v]) => `${r1(x(t))},${r1(y(v))}`).join(" ");
+      let sg = `<polyline fill="none" stroke="var(--panel)" stroke-width="${s.wid + 2.5}" stroke-linejoin="round" points="${p}"/>`;
+      sg += `<polyline fill="none" stroke="${s.col}" stroke-width="${s.wid}" stroke-linejoin="round" stroke-linecap="round" points="${p}"/>`;
+      sg += s.pts.map(([t, v]) => `<circle cx="${r1(x(t))}" cy="${r1(y(v))}" r="3.2" fill="${s.col}" stroke="var(--panel)" stroke-width="1.5"><title>${esc(`${s.name} · ${fmtTok(t)} 토큰: ${fmtMs(v)} ms`)}</title></circle>`).join("");
+      g += `<g${hl(s.k)}>${sg}</g>`;
+    });
+    return `${svgOpen(w, H, (o.label || "") + " 문맥 길이별 시간")}${g}</svg>`;
+  }
+
+  function figCostRaw(D, tag) {
+    const nb = runsOf(D, tag).filter(r => r.kind === "nb" && r.table);
+    let parsed = null;
+    for (let i = nb.length - 1; i >= 0 && !parsed; i--) parsed = parseCostTable(nb[i].table);
+    if (!parsed) return "";
+    const S = parsed.series.map((s, i) => Object.assign({ i }, s, costName(s.raw)));
+    const all = S.flatMap(s => s.pts.map(p => p[1]));
+    let lo = Math.pow(10, Math.floor(Math.log10(Math.min(...all)) * 4) / 4), hi = Math.pow(10, Math.ceil(Math.log10(Math.max(...all)) * 4) / 4);
+    if (hi < lo * 1.5) { lo /= 2; hi *= 2; }
+    const Ts = parsed.Ts.slice().sort((a, b) => a - b);
+    const nameOf = s => s.r != null ? `${s.fam} · 제곱 ${s.r}번` : s.fam;
+    const refs = S.filter(s => s.r == null), fams = [...new Set(S.filter(s => s.r != null).map(s => s.fam))];
+    const multi = S.length > 8 && fams.length >= 2 && fams.every(f => S.filter(s => s.fam === f).length >= 1);
+    if (!multi) {                                  // one panel, one colour per method
+      const list = S.slice(0, 8), proposed = list.filter(s => /빠른 구현/.test(s.fam));
+      const propK = proposed.length === 1 ? proposed[0].i : null;
+      let j = propK != null ? 1 : 0;
+      const lines = list.map(s => ({ k: "c" + s.i, name: nameOf(s), pts: s.pts, col: s.i === propK ? P[0] : j < P.length ? P[j++] : NEUTRAL, wid: s.i === propK ? 3.2 : 2.2 }));
+      const legend = lines.map(l => `<span${hl(l.k)}>${swatch(l.col, l.wid > 3)}${esc(l.name)}</span>`).join("")
+        + (S.length > 8 ? `<span>표의 나머지 ${S.length - 8}줄은 생략</span>` : "") + "<span>두 축 모두 로그 눈금</span>";
+      return block("문맥이 길어질 때 걸리는 시간", costPanel(lines, { w: W, h: 300, Ts, lo, hi }), legend);
+    }
+    // many rows: one small panel per implementation, colour = number of squarings, references in every panel
+    const rs_ = [...new Set(S.filter(s => s.r != null).map(s => s.r))].sort((a, b) => a - b);
+    const refCols = [P[4], P[5], P[6]], rPal = [P[0], P[2], P[3], P[1]];
+    const refLines = refs.map((s, i) => ({ k: "ref" + i, name: s.fam, pts: s.pts, col: i < refCols.length ? refCols[i] : NEUTRAL, wid: 2 }));
+    const rCol = r => { const i = rs_.indexOf(r); return i < rPal.length ? rPal[i] : NEUTRAL; };
+    const panels = fams.map(f => {
+      const own = S.filter(s => s.fam === f).map(s => ({ k: "r" + s.r, name: nameOf(s), pts: s.pts, col: rCol(s.r), wid: 2.4 }));
+      return `<div style="min-width:0"><div style="font-size:11.5px;font-weight:700;color:var(--ink2);margin:4px 0 0">${esc(f)}</div>${costPanel(refLines.concat(own), { w: 300, h: 250, Ts, lo, hi, label: f })}</div>`;
+    }).join("");
+    const body = `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 16px">${panels}</div>`;
+    const legend = refLines.map(l => `<span${hl(l.k)}>${swatch(l.col)}${esc(l.name)}</span>`).join("")
+      + rs_.map(r => `<span${hl("r" + r)}>${swatch(rCol(r))}Square 계열, 제곱 ${r}번</span>`).join("")
+      + "<span>칸마다 같은 눈금, 두 축 모두 로그 눈금</span>";
+    return block("문맥이 길어질 때 걸리는 시간", body, legend);
+  }
+
+  // ---------- 4. language-model training: validation loss over steps ----------
+  function figLearnRaw(D, tag) {
+    const rs = runsOf(D, tag).filter(r => isLM(r) && r.kind !== "nb");
+    if (!rs.length) return "";
+    const curveOf = r => (Array.isArray(r.curve) ? r.curve : []).filter(p => Array.isArray(p) && ok(num(p[0])) && ok(num(p[1]))).map(p => [num(p[0]), num(p[1])]).sort((a, b) => a[0] - b[0]);
+    const withC = rs.map(r => ({ r, c: curveOf(r) })).filter(x => x.c.length);
+    if (!withC.length) {
+      const msg = rs.some(r => r.status === "running") ? "아직 첫 평가 전이라 그릴 곡선이 없다." : "평가가 한 번도 돌기 전에 멈춰서 그릴 곡선이 없다.";
+      return `<div class="chart" style="font-size:12.5px;color:var(--muted)">${msg}</div>`;
+    }
+    const g0 = new Map();
+    withC.forEach(x => { const k = vkey(x.r) || String(x.r.variant || "?"); if (!g0.has(k)) g0.set(k, []); g0.get(k).push(x); });
+    const nm = k => /^short_/.test(k) ? `${lmName(k.replace(/^short_/, ""))} (짧은 문장 틀)` : lmName(k);
+    let sets = [...g0.entries()].map(([k, l]) => ({ k, name: nm(k), list: l, mean: meanCurve(l.map(x => x.c)), live: l.some(x => x.r.status === "running") }));
+    sets.sort((a, b) => lmOrd(a.k.replace(/^short_/, "")) - lmOrd(b.k.replace(/^short_/, "")) || a.k.localeCompare(b.k));
+    if (sets.length > 8) { const keep = sets.filter(s => LM_PROP.has(s.k)); sets = keep.concat(sets.filter(s => !LM_PROP.has(s.k)).slice(0, 8 - keep.length)); }
+    const col = colours(sets.map(s => s.k), LM_PROP, NONE);
+    const ys = sets.flatMap(s => s.list.flatMap(x => x.c.map(p => p[1]))), xs = sets.flatMap(s => s.list.flatMap(x => x.c.map(p => p[0])));
+    let ylo = Math.min(...ys), yhi = Math.max(...ys); if (yhi - ylo < 1e-6) { ylo -= 0.5; yhi += 0.5; }
+    const ystep = niceStep(yhi - ylo, 4); ylo = Math.floor(ylo / ystep) * ystep; yhi = Math.ceil(yhi / ystep) * ystep;
+    const xmax = Math.max(...xs), xmin = Math.min(0, ...xs), xstep = niceStep(xmax - xmin || 1, 6);
+    const H = 270, L = 46, T = 26, B = 44, Rx = W - 14;
+    const x = s => L + (Rx - L) * (s - xmin) / ((xmax - xmin) || 1), y = v => T + (H - T - B) * (1 - (v - ylo) / ((yhi - ylo) || 1));
+    const yt = []; for (let v = ylo; v <= yhi + ystep / 2; v += ystep) yt.push([v, String(+v.toFixed(3))]);
+    let g = yGrid(yt, y, L, Rx);
+    const stepLab = s => xstep >= 1000 ? `${+(s / 1000).toFixed(1)}k` : Math.round(s).toLocaleString("en-US");
+    for (let s = Math.ceil(xmin / xstep) * xstep; s <= xmax + 1e-9; s += xstep) g += text(x(s), H - B + 16, stepLab(s), { anchor: s === xmin ? "start" : "middle" });
+    g += axisTitles(W, H, L, Rx, "학습 걸음(step)", "검증 손실");
+    sets.slice().sort((a, b) => (col[a.k].prop ? 1 : 0) - (col[b.k].prop ? 1 : 0)).forEach(s => {
+      const c = col[s.k], wMean = c.prop ? 3.2 : 2.2;
+      let sg = s.list.length > 1 ? s.list.map(x0 => `<polyline fill="none" stroke="${c.col}" stroke-width="1" stroke-opacity=".3" points="${pts(x0.c, x, y)}"/>`).join("") : "";
+      sg += `<polyline fill="none" stroke="${c.col}" stroke-width="${wMean}" stroke-linejoin="round" stroke-linecap="round"${c.dash ? ` stroke-dasharray="${c.dash}"` : ""} points="${pts(s.mean, x, y)}"/>`;
+      if (s.mean.length <= 40) sg += s.mean.map(([st, v]) => `<circle cx="${r1(x(st))}" cy="${r1(y(v))}" r="${s.mean.length === 1 ? 4 : 2.6}" fill="${c.col}" stroke="var(--panel)" stroke-width="1.2"><title>${esc(`${s.name} · ${st} 걸음: 검증 손실 ${v.toFixed(3)}`)}</title></circle>`).join("");
+      g += `<g${hl(s.k)}>${sg}</g>`;
+    });
+    const legend = sets.map(s => `<span${hl(s.k)}>${swatch(col[s.k].col, col[s.k].prop)}${esc(s.name)} · 실행 ${s.list.length}개${s.live ? " · 학습 중" : ""}</span>`).join("")
+      + `<span>${faintSwatch}옅은 선은 실행 하나하나, 낮을수록 좋다</span>`;
+    return block("학습하면서 검증 손실이 어떻게 줄었나", `${svgOpen(W, H, "학습 걸음별 검증 손실")}${g}</svg>`, legend);
+  }
+
+  // ---------- 5. pick the figure the candidate's data supports ----------
+  function figForRaw(D, tag) {
+    const rs = runsOf(D, tag);
+    if (!rs.length) return "";
+    if (rs.some(r => r.kind === "nb")) return figCost(D, tag);
+    if (rs.some(isLM)) return figChain(D, tag) || figLearn(D, tag);
+    return figDepth(D, tag);
+  }
+
+  const figDepth = safe(figDepthRaw, "figDepth"), figChain = safe(figChainRaw, "figChain"), figCost = safe(figCostRaw, "figCost"),
+    figLearn = safe(figLearnRaw, "figLearn"), figFor = safe(figForRaw, "figFor");
+  Object.assign(G, { figDepth, figChain, figCost, figLearn, figFor });
+})(typeof window !== "undefined" ? window : globalThis);
 tick(); setInterval(tick, 15000);
 // reload the page by itself when the dashboard code changes (keeps the tab and the open window through the URL hash)
 let PAGE_STAMP = null;

@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 476" width="1000" height="476" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#868c96"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d9480f"/></marker>
+  </defs>
+  <rect width="1000" height="476" fill="#ffffff"/>
+  <!-- legend -->
+  <rect x="16" y="14" width="14" height="14" rx="3" fill="#f2f3f6" stroke="#c9ced6"/>
+  <text x="38" y="26" font-size="12.5" fill="#454b55">기존 그대로</text>
+  <rect x="122" y="14" width="14" height="14" rx="3" fill="#fff1e6" stroke="#d9480f" stroke-width="1.6"/>
+  <text x="144" y="26" font-size="12.5" fill="#454b55">이 후보가 바꾼 곳 (번호는 표의 ①~④)</text>
+  <path d="M400 21 H428" fill="none" stroke="#868c96" stroke-width="1.6" marker-end="url(#ah)"/>
+  <text x="438" y="26" font-size="12.5" fill="#454b55">순전파</text>
+  <path d="M496 21 H524" fill="none" stroke="#868c96" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+  <text x="534" y="26" font-size="12.5" fill="#454b55">역전파(기울기)</text>
+  <text x="984" y="26" font-size="12" fill="#454b55" text-anchor="end">그림은 r=2(곱 4번)의 예</text>
+
+  <!-- ===== row 1: before ===== -->
+  <text x="16" y="60" font-size="13.5" font-weight="700" fill="#0f1115">기존 (효율 구현): 기울기가 모든 곱을 거쳐 흐른다</text>
+  <g fill="none" stroke="#868c96" stroke-width="1.6" marker-end="url(#ah)">
+    <path d="M72 97 H142"/>
+    <path d="M240 97 H310"/>
+    <path d="M408 97 H478"/>
+    <path d="M576 97 H646"/>
+    <path d="M744 97 H814"/>
+  </g>
+  <g fill="none" stroke="#868c96" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ah)">
+    <path d="M844 120 V140 H700"/>
+    <path d="M696 140 H532"/>
+    <path d="M528 140 H364"/>
+    <path d="M360 140 H196"/>
+    <path d="M192 140 H44 V123"/>
+    <path d="M696 140 V158"/>
+    <path d="M528 140 V158"/>
+    <path d="M360 140 V158"/>
+    <path d="M192 140 V158"/>
+  </g>
+  <g fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2">
+    <rect x="16" y="74" width="56" height="46" rx="10"/>
+    <rect x="144" y="74" width="96" height="46" rx="10"/>
+    <rect x="312" y="74" width="96" height="46" rx="10"/>
+    <rect x="480" y="74" width="96" height="46" rx="10"/>
+    <rect x="648" y="74" width="96" height="46" rx="10"/>
+    <rect x="816" y="74" width="56" height="46" rx="10"/>
+    <rect x="144" y="160" width="600" height="34" rx="10"/>
+  </g>
+  <g text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">
+    <text x="44" y="102">q</text>
+    <text x="192" y="93">곱 1</text>
+    <text x="360" y="93">곱 2</text>
+    <text x="528" y="93">곱 3</text>
+    <text x="696" y="93">곱 4</text>
+    <text x="844" y="102">y</text>
+  </g>
+  <g text-anchor="middle" fill="#454b55" font-size="12">
+    <text x="192" y="111">fp32 변환 3번</text>
+    <text x="360" y="111">fp32 변환 3번</text>
+    <text x="528" y="111">fp32 변환 3번</text>
+    <text x="696" y="111">fp32 변환 3번</text>
+    <text x="444" y="182" font-size="13" fill="#0f1115">상태 S의 기울기: 쌍 4개를 batch 축에 쌓아 4벌 복사한 뒤 계산</text>
+  </g>
+
+  <!-- ===== row 2: this candidate ===== -->
+  <text x="16" y="228" font-size="13.5" font-weight="700" fill="#0f1115">이 후보: 형 변환을 없애고(①②) 기울기는 마지막 곱으로만 흐른다(③)</text>
+  <path d="M144 264 V258 H576 V264" fill="none" stroke="#d9480f" stroke-width="1.4"/>
+  <g fill="none" stroke="#868c96" stroke-width="1.6" marker-end="url(#ah)">
+    <path d="M72 295 H142"/>
+    <path d="M240 295 H310"/>
+    <path d="M408 295 H478"/>
+    <path d="M576 295 H646"/>
+    <path d="M744 295 H814"/>
+  </g>
+  <g fill="none" stroke="#d9480f" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ao)">
+    <path d="M844 318 V338 H700"/>
+    <path d="M696 338 V354"/>
+  </g>
+  <g fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2">
+    <rect x="16" y="272" width="56" height="46" rx="10"/>
+    <rect x="816" y="272" width="56" height="46" rx="10"/>
+  </g>
+  <g fill="#fff1e6" stroke="#d9480f" stroke-width="1.8">
+    <rect x="144" y="272" width="96" height="46" rx="10" stroke-dasharray="5 4"/>
+    <rect x="312" y="272" width="96" height="46" rx="10" stroke-dasharray="5 4"/>
+    <rect x="480" y="272" width="96" height="46" rx="10" stroke-dasharray="5 4"/>
+    <rect x="648" y="272" width="96" height="46" rx="10"/>
+    <rect x="480" y="356" width="392" height="34" rx="10"/>
+  </g>
+  <g text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">
+    <text x="44" y="300">q</text>
+    <text x="192" y="291">곱 1</text>
+    <text x="360" y="291">곱 2</text>
+    <text x="528" y="291">곱 3</text>
+    <text x="696" y="291">곱 4</text>
+    <text x="844" y="300">y</text>
+  </g>
+  <g text-anchor="middle" fill="#454b55" font-size="12">
+    <text x="192" y="309">bf16 그대로</text>
+    <text x="360" y="309">bf16 그대로</text>
+    <text x="528" y="309">bf16 그대로</text>
+    <text x="696" y="309">bf16 그대로</text>
+    <text x="676" y="378" font-size="13" fill="#0f1115">상태 S의 기울기: 쌍 하나, Gated DeltaNet과 같은 크기</text>
+  </g>
+  <text x="16" y="344" font-size="12" fill="#454b55">q는 이 경로로 기울기를 받지 않는다</text>
+  <!-- callouts -->
+  <g fill="#d9480f" font-size="12.5" font-weight="700">
+    <text x="360" y="252" text-anchor="middle">③ 기울기 없이 계산하고 역전파용으로 저장하지 않는다</text>
+    <text x="596" y="343" text-anchor="end">③ 역전파는 마지막 곱 하나만</text>
+    <text x="16" y="424">① 곱 사이 벡터는 bf16 그대로: 형 변환 커널을 없앤다</text>
+    <text x="16" y="448">② 곱 하나의 더하기·길이 계산·나누기를 커널 하나로 묶는다 (torch.compile)</text>
+  </g>
+  <rect x="600" y="410" width="384" height="48" rx="10" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8" stroke-dasharray="5 4"/>
+  <text x="792" y="439" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f1115">④ 따로 시험: 학습 때 곱 2번(r=1), 시험 때 곱 8번(r=3)</text>
+</svg>

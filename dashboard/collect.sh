@@ -104,7 +104,7 @@ for f in glob.glob("logs/nb_[0-9]*.[0-9]*_[A-Z].out"):            # a notebook w
     if tag in seen or tuple(int(x) for x in tag.split("_")[0].split(".")) < (0, 4):
         continue
     txt = open(f, errors="ignore").read()
-    fin = "NOTEBOOK_DONE" in txt or "NOTEBOOK DONE" in txt
+    fin = "NOTEBOOK_DONE" in txt or "NOTEBOOK DONE" in txt or (re.search(r"^- 판정", txt, re.M) is not None and _t.time() - os.path.getmtime(f) > 60)   # a written verdict and a quiet log: the notebook has finished
     st = "done" if fin else ("running" if _t.time() - os.path.getmtime(f) < 900 else "stopped")
     if not fin and re.search(r"Traceback", txt[-3000:]):
         st = "error"
@@ -116,7 +116,8 @@ for f in glob.glob("logs/nb_[0-9]*.[0-9]*_[A-Z].out"):            # a notebook w
         while i >= 0 and pred(ls[i]):
             out.insert(0, ls[i][:300]); i -= 1
         return out[-40:]
-    verdict = lastblock(lambda x: x.startswith("- "))
+    key = [l[:300] for l in ls if l.startswith("- ") and re.search(r"판정|조건|^- 기준|T=4096", l)]   # the lines that carry a verdict or the headline measurement, wherever they are in the log
+    verdict = (key[-25:] + [x for x in lastblock(lambda x: x.startswith("- ")) if x not in key])[-40:]
     table = lastblock(lambda x: x.startswith("|"))
     runs.append(dict(tag=tag, name="notebook", group="", kind="nb", status=st, step=0, total=None, err="", result=None, verdict=verdict, table=table[:30]))
 print(json.dumps(runs))
@@ -204,7 +205,12 @@ for n in notes:                                                   # stage from f
         continue
     cur = [r for r in runs if r["tag"] == n["version"] and not re.match(r"v\d", r.get("group", ""))]   # v1... = superseded versions, shown but not counted
     ver = [x for x in LOG if x["kind"] == "verify" and x["exp"] == n["version"]]
-    if cur:
+    inc = [x for x in LOG if x["kind"] == "incident" and x["exp"] == n["version"] and x.get("status") != "done"]   # resolved incidents do not count
+    # an incident logged after the last passed verification: the code is being fixed, whatever the old runs say
+    reworking = bool(inc) and (not ver or inc[-1]["time_kst"] >= ver[-1]["time_kst"]) and not any(r["status"] == "running" for r in cur)
+    if reworking:
+        st = "fixing"
+    elif cur:
         sts = {r["status"] for r in cur}
         st = "running" if "running" in sts else ("analyzing" if sts <= {"done"} else ("stopped" if sts <= {"stopped", "done", "error"} and "stopped" in sts else "running"))
     elif n["notebook"]:

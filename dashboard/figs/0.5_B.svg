@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 446" width="1000" height="446" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#868c96"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d9480f"/></marker>
+  </defs>
+  <rect width="1000" height="446" fill="#ffffff"/>
+  <!-- legend -->
+  <rect x="16" y="14" width="14" height="14" rx="3" fill="#f2f3f6" stroke="#c9ced6"/>
+  <text x="38" y="26" font-size="12.5" fill="#454b55">기존 그대로</text>
+  <rect x="122" y="14" width="14" height="14" rx="3" fill="#fff1e6" stroke="#d9480f" stroke-width="1.6"/>
+  <text x="144" y="26" font-size="12.5" fill="#454b55">이 후보가 바꾼 곳 (번호는 앞 표의 처방 ①②③)</text>
+  <text x="984" y="26" text-anchor="end" font-size="12.5" fill="#454b55">상태를 4번 곱하는 경우 (r = 2)</text>
+
+  <!-- column headers and divider -->
+  <g font-size="12.5" font-weight="700" fill="#454b55">
+    <text x="130" y="58">순전파: 출력 계산</text>
+    <text x="508" y="58">역전파: 기울기 계산</text>
+  </g>
+  <path d="M492 46 V440" fill="none" stroke="#d6dae0" stroke-width="1.2" stroke-dasharray="5 4"/>
+
+  <!-- lane labels -->
+  <g font-size="13.5" font-weight="700" fill="#0f1115">
+    <text x="16" y="144">기존</text>
+    <text x="16" y="334">이 후보</text>
+  </g>
+  <g font-size="12" fill="#454b55">
+    <text x="16" y="162">효율 구현</text>
+    <text x="16" y="352">합친 커널</text>
+  </g>
+
+  <!-- global memory bands -->
+  <g fill="#e9ebef" stroke="#c9ced6" stroke-width="1">
+    <rect x="130" y="70" width="854" height="22" rx="4"/>
+    <rect x="130" y="226" width="854" height="22" rx="4"/>
+  </g>
+  <g font-size="12" fill="#454b55">
+    <text x="140" y="86">전역 메모리: 크고 느리다</text>
+    <text x="140" y="242">전역 메모리</text>
+  </g>
+
+  <!-- OLD lane: forward, 4 separate kernel calls each going to global memory -->
+  <g fill="none" stroke="#868c96" stroke-width="1.4" marker-end="url(#ah)">
+    <path d="M156 94 V130"/><path d="M182 132 V96"/>
+    <path d="M236 94 V130"/><path d="M262 132 V96"/>
+    <path d="M316 94 V130"/><path d="M342 132 V96"/>
+    <path d="M396 94 V130"/><path d="M422 132 V96"/>
+    <path d="M202 149 H218"/><path d="M282 149 H298"/><path d="M362 149 H378"/>
+  </g>
+  <g fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2">
+    <rect x="140" y="132" width="62" height="34" rx="8"/>
+    <rect x="220" y="132" width="62" height="34" rx="8"/>
+    <rect x="300" y="132" width="62" height="34" rx="8"/>
+    <rect x="380" y="132" width="62" height="34" rx="8"/>
+  </g>
+  <g text-anchor="middle" fill="#0f1115" font-size="12.5" font-weight="700">
+    <text x="171" y="154">곱 1</text><text x="251" y="154">곱 2</text>
+    <text x="331" y="154">곱 3</text><text x="411" y="154">곱 4</text>
+  </g>
+  <text x="140" y="190" font-size="12" fill="#454b55">곱마다 커널을 따로 불러 상태를 다시 읽고 쓴다</text>
+
+  <!-- OLD lane: backward -->
+  <g fill="none" stroke="#868c96" stroke-width="1.4" marker-end="url(#ah)">
+    <path d="M600 124 V96"/>
+    <path d="M796 94 V122"/>
+    <path d="M690 149 H714"/>
+  </g>
+  <g fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2">
+    <rect x="508" y="124" width="182" height="52" rx="10"/>
+    <rect x="716" y="124" width="160" height="52" rx="10"/>
+  </g>
+  <g text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">
+    <text x="599" y="146">쌍 4개 쌓기</text>
+    <text x="796" y="146">상태 역전파</text>
+  </g>
+  <g text-anchor="middle" fill="#454b55" font-size="12">
+    <text x="599" y="165">상태 크기 텐서를 4벌 복사</text>
+    <text x="796" y="165">4배 큰 batch로 돈다</text>
+  </g>
+
+  <!-- NEW lane: forward, one kernel -->
+  <rect x="140" y="280" width="330" height="116" rx="10" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <g fill="none" stroke="#868c96" stroke-width="1.6" marker-end="url(#ah)">
+    <path d="M176 250 V278"/>
+    <path d="M440 278 V252"/>
+  </g>
+  <text x="186" y="270" font-size="12" fill="#454b55">한 번 읽기</text>
+  <text x="430" y="270" text-anchor="end" font-size="12" fill="#454b55">한 번 쓰기</text>
+  <text x="156" y="303" font-size="13.5" font-weight="700" fill="#0f1115">커널 하나</text>
+  <rect x="156" y="314" width="298" height="70" rx="8" fill="#ffffff" stroke="#d9480f" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="168" y="333" font-size="12" font-weight="700" fill="#d9480f">칩 안 빠른 메모리에 둔 채로</text>
+  <g fill="none" stroke="#d9480f" stroke-width="1.4" marker-end="url(#ao)">
+    <path d="M216 360 H230"/><path d="M280 360 H294"/><path d="M344 360 H358"/>
+  </g>
+  <g fill="#fff1e6" stroke="#d9480f" stroke-width="1.2">
+    <rect x="168" y="346" width="48" height="28" rx="7"/>
+    <rect x="232" y="346" width="48" height="28" rx="7"/>
+    <rect x="296" y="346" width="48" height="28" rx="7"/>
+    <rect x="360" y="346" width="48" height="28" rx="7"/>
+  </g>
+  <g text-anchor="middle" fill="#0f1115" font-size="12.5" font-weight="700">
+    <text x="192" y="365">곱 1</text><text x="256" y="365">곱 2</text>
+    <text x="320" y="365">곱 3</text><text x="384" y="365">곱 4</text>
+  </g>
+
+  <!-- NEW lane: backward -->
+  <rect x="508" y="280" width="250" height="116" rx="10" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="524" y="303" font-size="13.5" font-weight="700" fill="#0f1115">역전파 커널 하나</text>
+  <text x="524" y="322" font-size="12" fill="#454b55">곱을 거꾸로 걸으며 기울기를 더한다</text>
+  <rect x="566" y="338" width="134" height="40" rx="8" fill="#ffffff" stroke="#d9480f" stroke-width="1.4"/>
+  <text x="633" y="363" text-anchor="middle" font-size="13" font-weight="700" fill="#0f1115">합 행렬 M (d × d)</text>
+  <path d="M758 338 H782" fill="none" stroke="#868c96" stroke-width="1.6" marker-end="url(#ah)"/>
+  <rect x="784" y="310" width="184" height="56" rx="10" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="876" y="333" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f1115">상태 역전파</text>
+  <text x="876" y="353" text-anchor="middle" font-size="12" fill="#454b55">M을 받아 한 번만</text>
+
+  <!-- callouts -->
+  <g fill="#d9480f" font-size="12.5" font-weight="700">
+    <text x="140" y="416">① 곱 4번을 커널 하나 안에서 끝낸다</text>
+    <text x="140" y="434">③ 표를 작은 열 블록으로 잘라 99 KB 한도 안에 넣는다</text>
+    <text x="508" y="416">② 합 행렬을 미리 만들어 복사를 없앤다</text>
+  </g>
+</svg>

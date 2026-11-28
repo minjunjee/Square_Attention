@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 394" width="1000" height="394" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#868c96"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d9480f"/></marker>
+  </defs>
+  <rect width="1000" height="394" fill="#ffffff"/>
+  <!-- legend -->
+  <rect x="16" y="14" width="14" height="14" rx="3" fill="#f2f3f6" stroke="#c9ced6"/>
+  <text x="38" y="26" font-size="12.5" fill="#454b55">비교 대상</text>
+  <rect x="110" y="14" width="14" height="14" rx="3" fill="#fff1e6" stroke="#d9480f" stroke-width="1.6"/>
+  <text x="132" y="26" font-size="12.5" fill="#454b55">이 후보가 재는 층 (번호는 앞 표의 측정 ①②③)</text>
+  <text x="16" y="56" font-size="12.5" font-weight="700" fill="#454b55">글을 생성할 때: 새 토큰 하나를 만들 때마다 층이 하는 일</text>
+
+  <!-- left panel: attention -->
+  <rect x="16" y="68" width="472" height="184" rx="10" fill="#ffffff" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="32" y="92" font-size="13.5" font-weight="700" fill="#0f1115">어텐션</text>
+  <text x="32" y="111" font-size="12" fill="#454b55">기억: 앞 글의 키·값 전부 (KV 캐시)</text>
+  <g fill="#ffffff" stroke="#c9ced6" stroke-width="1">
+    <rect x="40" y="130" width="18" height="28" rx="3"/><rect x="61" y="130" width="18" height="28" rx="3"/>
+    <rect x="82" y="130" width="18" height="28" rx="3"/><rect x="103" y="130" width="18" height="28" rx="3"/>
+    <rect x="124" y="130" width="18" height="28" rx="3"/><rect x="145" y="130" width="18" height="28" rx="3"/>
+    <rect x="166" y="130" width="18" height="28" rx="3"/><rect x="187" y="130" width="18" height="28" rx="3"/>
+    <rect x="208" y="130" width="18" height="28" rx="3"/><rect x="229" y="130" width="18" height="28" rx="3"/>
+    <rect x="250" y="130" width="18" height="28" rx="3"/><rect x="271" y="130" width="18" height="28" rx="3"/>
+    <rect x="292" y="130" width="18" height="28" rx="3"/><rect x="313" y="130" width="18" height="28" rx="3"/>
+    <rect x="334" y="130" width="18" height="28" rx="3"/>
+  </g>
+  <rect x="355" y="130" width="18" height="28" rx="3" fill="#f2f3f6" stroke="#868c96" stroke-width="1.4"/>
+  <g fill="none" stroke="#adb3bc" stroke-width="1.1">
+    <path d="M49 158 L150 188"/>
+    <path d="M112 158 L176 188"/>
+    <path d="M175 158 L202 188"/>
+    <path d="M238 158 L228 188"/>
+    <path d="M301 158 L254 188"/>
+    <path d="M364 158 L280 188"/>
+  </g>
+  <g fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2">
+    <rect x="400" y="130" width="72" height="28" rx="8"/>
+    <rect x="130" y="188" width="170" height="34" rx="10"/>
+  </g>
+  <g fill="none" stroke="#868c96" stroke-width="1.6" marker-end="url(#ah)">
+    <path d="M400 144 H377"/>
+    <path d="M300 205 H328"/>
+  </g>
+  <text x="436" y="149" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f1115">새 토큰</text>
+  <text x="215" y="210" text-anchor="middle" font-size="13" font-weight="700" fill="#0f1115">캐시 전체를 읽는다</text>
+  <text x="334" y="209" font-size="12" fill="#454b55">출력</text>
+  <text x="32" y="242" font-size="12" fill="#454b55"><tspan fill="#d9480f" font-weight="700">①</tspan> 앞 글이 길수록 읽을 것이 늘어 느려진다</text>
+
+  <!-- right panel: multi-step reading -->
+  <rect x="512" y="68" width="472" height="184" rx="10" fill="#ffffff" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="528" y="92" font-size="13.5" font-weight="700" fill="#0f1115">여러 걸음 읽기</text>
+  <text x="528" y="111" font-size="12" fill="#454b55">기억: 크기가 정해진 표 하나 (d × d)</text>
+  <rect x="528" y="152" width="72" height="34" rx="8" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <g fill="#fff1e6" stroke="#d9480f" stroke-width="1.8">
+    <rect x="622" y="144" width="140" height="50" rx="10"/>
+    <rect x="788" y="144" width="130" height="50" rx="10"/>
+  </g>
+  <g fill="none" stroke="#868c96" stroke-width="1.6" marker-end="url(#ah)">
+    <path d="M600 169 H620"/>
+    <path d="M762 169 H786"/>
+    <path d="M918 169 H966"/>
+  </g>
+  <path d="M900 144 V128 H806 V142" fill="none" stroke="#d9480f" stroke-width="1.6" marker-end="url(#ao)"/>
+  <text x="853" y="122" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d9480f">8번 (r = 3)</text>
+  <text x="564" y="174" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f1115">새 토큰</text>
+  <g text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">
+    <text x="692" y="166">표 고치기</text>
+    <text x="853" y="166">표를 곱해 읽기</text>
+  </g>
+  <g text-anchor="middle" fill="#454b55" font-size="12">
+    <text x="692" y="184">한 번</text>
+    <text x="853" y="184">(I + S) · y</text>
+    <text x="948" y="192">출력</text>
+  </g>
+  <text x="528" y="224" font-size="12" fill="#454b55">Gated DeltaNet은 같은 표를 한 번만 곱한다</text>
+  <text x="528" y="242" font-size="12" font-weight="700" fill="#d9480f">① 앞 글 길이와 상관없이 할 일이 같다</text>
+
+  <!-- memory bars -->
+  <text x="16" y="282" font-size="12.5" font-weight="700" fill="#d9480f">② 층 하나가 들고 있는 기억의 크기 (앞 글 3만 2천 토큰)</text>
+  <text x="16" y="311" font-size="12.5" font-weight="700" fill="#0f1115">KV 캐시</text>
+  <rect x="100" y="295" width="884" height="24" rx="4" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="542" y="312" text-anchor="middle" font-size="12" fill="#454b55">앞 글의 토큰마다 키·값 한 벌</text>
+  <text x="16" y="345" font-size="12.5" font-weight="700" fill="#0f1115">상태</text>
+  <rect x="100" y="329" width="3.5" height="24" fill="#d9480f"/>
+  <text x="114" y="346" font-size="12.5" font-weight="700" fill="#d9480f">d × d로 고정: KV 캐시의 256분의 1</text>
+  <text x="16" y="380" font-size="12" fill="#454b55"><tspan fill="#d9480f" font-weight="700">③</tspan> 일부 층만 이 읽기로 바꿀 때 모델 전체의 학습 시간은 식으로 어림한다</text>
+</svg>

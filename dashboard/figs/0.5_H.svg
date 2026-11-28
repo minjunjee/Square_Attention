@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" width="1000" height="420" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#868c96"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d9480f"/></marker>
+  </defs>
+  <rect width="1000" height="420" fill="#ffffff"/>
+  <!-- legend -->
+  <rect x="16" y="14" width="14" height="14" rx="3" fill="#f2f3f6" stroke="#c9ced6"/>
+  <text x="38" y="26" font-size="12.5" fill="#454b55">기존 그대로 (앞선 실험의 세 처방)</text>
+  <rect x="250" y="14" width="14" height="14" rx="3" fill="#fff1e6" stroke="#d9480f" stroke-width="1.6"/>
+  <text x="272" y="26" font-size="12.5" fill="#454b55">이 후보가 바꿔 보는 곳 (번호는 표의 ①~③)</text>
+  <path d="M545 21 H577" fill="none" stroke="#d9480f" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text x="585" y="26" font-size="12.5" fill="#454b55">③에서 쓰는 읽기 길</text>
+  <!-- grey arrows: the C setting as it is -->
+  <g fill="none" stroke="#868c96" stroke-width="1.6" marker-end="url(#ah)">
+    <path d="M186 94 H220"/>
+    <path d="M462 94 H496"/>
+    <path d="M560 132 V186 H342 V238"/>
+    <path d="M186 278 H220"/>
+    <path d="M462 278 H496"/>
+    <path d="M738 278 H836"/>
+    <path d="M600 316 V346 H342 V318"/>
+  </g>
+  <!-- orange arrows: what this candidate changes -->
+  <path d="M770 373 H700 V318" fill="none" stroke="#d9480f" stroke-width="1.6" marker-end="url(#ao)"/>
+  <path d="M420 240 V216 H911 V238" fill="none" stroke="#d9480f" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ao)"/>
+  <!-- unchanged boxes -->
+  <g fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2">
+    <rect x="222" y="56" width="240" height="76" rx="10"/>
+    <rect x="498" y="56" width="240" height="76" rx="10"/>
+    <rect x="16" y="240" width="170" height="76" rx="10"/>
+    <rect x="222" y="240" width="240" height="76" rx="10"/>
+    <rect x="498" y="240" width="240" height="76" rx="10"/>
+    <rect x="838" y="240" width="146" height="76" rx="10"/>
+  </g>
+  <!-- changed boxes -->
+  <g fill="#fff1e6" stroke="#d9480f" stroke-width="1.8">
+    <rect x="16" y="56" width="170" height="76" rx="10"/>
+    <rect x="770" y="338" width="214" height="70" rx="10"/>
+  </g>
+  <!-- box titles -->
+  <g text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">
+    <text x="101" y="84">프로그램</text>
+    <text x="342" y="82">키·값·질문 만들기</text>
+    <text x="618" y="82">상태 S에 쓰기 (64×64)</text>
+    <text x="101" y="270">질문 q</text>
+    <text x="342" y="270">한 걸음 읽기</text>
+    <text x="618" y="266">걸음마다 정리</text>
+    <text x="911" y="270">답 숫자</text>
+    <text x="877" y="360">② 코드 표 (C_ctx)</text>
+  </g>
+  <!-- box details -->
+  <g text-anchor="middle" fill="#454b55" font-size="12">
+    <text x="101" y="104">64줄 → 96줄, 128줄</text>
+    <text x="101" y="121">이름 512개 가운데서 뽑는다</text>
+    <text x="342" y="102">숫자 고정: 키에서 숫자 코드</text>
+    <text x="342" y="120">10개 방향의 성분을 뺀다</text>
+    <text x="618" y="102">한꺼번에 맞춰 쓰기: 지금까지의</text>
+    <text x="618" y="120">모든 줄에 맞는 최소제곱 해</text>
+    <text x="101" y="290">물은 이름의 코드</text>
+    <text x="342" y="290">z = unit(S·y), y는 q에서 시작</text>
+    <text x="618" y="286">y ← 코드 표에서 가장 가까운</text>
+    <text x="618" y="304">코드 쪽으로 되돌린다 (τ = 20)</text>
+    <text x="911" y="290">64걸음 뒤에 고른다</text>
+    <text x="877" y="380">이름 512개 + 숫자 10개 전체</text>
+    <text x="877" y="398">→ 그 프로그램에 나온 이름·숫자만</text>
+    <text x="471" y="366">64번 되풀이 (제곱 없이 한 걸음씩)</text>
+  </g>
+  <text x="572" y="166" font-size="13" font-weight="700" fill="#868c96">S</text>
+  <!-- side notes on the number of key directions -->
+  <text x="760" y="88" font-size="12" fill="#454b55">키가 쓸 수 있는 방향: 64 − 10 = 54개</text>
+  <text x="760" y="108" font-size="12" fill="#d9480f">줄 수 ÷ 54 = 1.2 → 1.8, 2.4</text>
+  <!-- callouts -->
+  <g fill="#d9480f" font-size="12.5" font-weight="700">
+    <text x="16" y="48">① 줄 수 늘리기 (C_n96, C_n128)</text>
+    <text x="700" y="207" text-anchor="middle">③ 정리를 빼고 S를 6번 제곱해 한 번에 읽기 (C_nosnap)</text>
+  </g>
+</svg>

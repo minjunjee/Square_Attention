@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 390" width="1000" height="390" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#868c96"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d9480f"/></marker>
+  </defs>
+  <rect width="1000" height="390" fill="#ffffff"/>
+  <!-- legend -->
+  <rect x="16" y="14" width="14" height="14" rx="3" fill="#f2f3f6" stroke="#c9ced6"/>
+  <text x="38" y="26" font-size="12.5" fill="#454b55">기존 그대로</text>
+  <rect x="122" y="14" width="14" height="14" rx="3" fill="#fff1e6" stroke="#d9480f" stroke-width="1.6"/>
+  <text x="144" y="26" font-size="12.5" fill="#454b55">이 후보가 바꾼 곳 (번호는 표의 ①~⑤, 하나씩 또는 함께 넣어 비교)</text>
+  <!-- row labels -->
+  <g font-size="12.5" font-weight="700" fill="#454b55">
+    <text x="16" y="68">프로그램을 읽으며 표에 쓴다</text>
+    <text x="16" y="208">질문이 오면 표를 따라간다</text>
+  </g>
+  <!-- arrows -->
+  <g fill="none" stroke="#868c96" stroke-width="1.6" marker-end="url(#ah)">
+    <path d="M156 120 H178"/>
+    <path d="M340 120 H362"/>
+    <path d="M536 120 H558"/>
+    <path d="M736 120 H758"/>
+    <path d="M830 150 V178 H322 V238"/>
+    <path d="M156 270 H178"/>
+    <path d="M340 270 H362"/>
+    <path d="M536 270 H558"/>
+    <path d="M736 270 H758"/>
+    <path d="M450 300 V322 H262 V302"/>
+  </g>
+  <!-- unchanged boxes -->
+  <g fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2">
+    <rect x="16" y="90" width="140" height="60" rx="10"/>
+    <rect x="180" y="90" width="160" height="60" rx="10"/>
+    <rect x="760" y="90" width="140" height="60" rx="10"/>
+    <rect x="16" y="240" width="140" height="60" rx="10"/>
+    <rect x="760" y="240" width="140" height="60" rx="10"/>
+  </g>
+  <!-- changed boxes -->
+  <g fill="#fff1e6" stroke="#d9480f" stroke-width="1.8">
+    <rect x="364" y="90" width="172" height="60" rx="10"/>
+    <rect x="560" y="90" width="176" height="60" rx="10"/>
+    <rect x="180" y="240" width="160" height="60" rx="10"/>
+    <rect x="364" y="240" width="172" height="60" rx="10"/>
+    <rect x="560" y="240" width="176" height="60" rx="10"/>
+    <rect x="560" y="324" width="340" height="50" rx="10" stroke-dasharray="5 4"/>
+  </g>
+  <!-- box titles -->
+  <g text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">
+    <text x="86" y="115">프로그램 64줄</text>
+    <text x="260" y="115">코드 고르기</text>
+    <text x="450" y="115">키에서 숫자 방향 빼기</text>
+    <text x="648" y="115">상태에 한꺼번에 쓰기</text>
+    <text x="830" y="115">상태 64×64</text>
+    <text x="86" y="265">질문: c는?</text>
+    <text x="260" y="265">한 걸음 곱하기</text>
+    <text x="450" y="265">가까운 코드로 되돌리기</text>
+    <text x="648" y="265">값이 멈추면 그친다</text>
+    <text x="830" y="265">답 숫자 고르기</text>
+  </g>
+  <!-- box sub-lines -->
+  <g text-anchor="middle" fill="#454b55" font-size="12">
+    <text x="86" y="135">a = 7, b = a, …</text>
+    <text x="260" y="135">이름·숫자마다 코드 하나</text>
+    <text x="450" y="135">숫자는 곱해도 그대로 남는다</text>
+    <text x="648" y="135">모든 줄에 맞는 표를 구한다</text>
+    <text x="830" y="135">연결 64개를 담는 표</text>
+    <text x="86" y="285">c의 코드에서 시작</text>
+    <text x="260" y="285">제곱 6번 대신 하나씩</text>
+    <text x="450" y="285">섞여 든 다른 이름을 지운다</text>
+    <text x="648" y="285">더 곱해도 그대로일 때</text>
+    <text x="830" y="285">c → b → a → 7</text>
+    <text x="356" y="340">걸음마다 되풀이 (최대 64걸음)</text>
+    <text x="730" y="364">제곱 읽기를 그대로 두는 다른 설정</text>
+  </g>
+  <text x="730" y="345" text-anchor="middle" fill="#0f1115" font-size="12.5" font-weight="700">학습 때 제곱 횟수 2~6번 → 2~8번</text>
+  <!-- callouts -->
+  <g fill="#d9480f" font-size="12.5" font-weight="700">
+    <text x="364" y="82">① 숫자 고정</text>
+    <text x="560" y="82">③ 줄마다 덮어쓰지 않는다</text>
+    <text x="180" y="232">② 한 걸음씩</text>
+    <text x="364" y="232">② 걸음마다 정리</text>
+    <text x="560" y="232">④ 고정점에서 멈추기</text>
+    <text x="548" y="354" text-anchor="end">⑤</text>
+  </g>
+</svg>
