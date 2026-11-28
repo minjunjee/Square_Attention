@@ -1,0 +1,239 @@
+#!/bin/bash
+# Live dashboard data: every 60 s, reads run status from cs103 and penguin and the candidate notes, writes dashboard/status.json.
+#   dashboard/collect.sh &            (scripts/dashboard.sh starts it together with the web page)
+cd "$(dirname "$0")/.."
+REMOTE='python3 - <<"PY"
+import glob, json, os, re
+runs = []
+ERR = r"Traceback|Killed|out of memory|OutOfMemoryError"
+for f in sorted(glob.glob("logs/[0-9]*.[0-9]*/*/*.log")):
+    if "/smoke/" in f:
+        continue
+    tag = f.split("/")[2]; name = os.path.basename(f)[:-4]
+    gm_ = re.match(r"(\d+\.\d+_[A-Z])_(.+)$", tag)                  # e.g. 0.4_C_tie -> candidate 0.4_C, group "tie"
+    group = gm_.group(2) if gm_ else ""
+    if gm_:
+        tag = gm_.group(1)
+    try:
+        new = tuple(int(x) for x in f.split("/")[1].split(".")) >= (0, 4)   # 0.4 and later: any log is a run, named by its stem
+    except ValueError:
+        new = False
+    if new:
+        if name == "pool":
+            continue
+    elif name.isdigit():                                              # old pool logs: line number -> n, seed from pool.log
+        pl = os.path.join(os.path.dirname(f), "pool.log")
+        m = re.search(rf" start {name} slot .*?--n (\d+) --seed (\d+)", open(pl).read()) if os.path.exists(pl) else None
+        if not m:
+            continue
+        name = f"n{m.group(1)}_s{m.group(2)}"
+    elif not re.match(r"n\d+_s\d+$", name):
+        continue
+    keys = {}                                                         # grouping keys from the file name: <cand>_n<lines>_s<seed>, <row>_n<lines>_s<seed>_lr<lr>, <variant>_s<seed>
+    m = re.match(r"(?:(.+?)_)?n(\d+)_s(\d+)(?:_lr([^_]+))?$", name)
+    if m:
+        keys = dict(n=int(m.group(2)), seed=int(m.group(3)))
+        if m.group(4):
+            keys["lr"] = m.group(4)
+        if m.group(1):
+            keys["row" if m.group(4) else "cand"] = m.group(1)
+    else:
+        m = re.match(r"(.+?)_s(\d+)$", name)
+        if m:
+            keys = dict(variant=m.group(1), seed=int(m.group(2)))
+    txt = open(f, errors="ignore").read()
+    lm = re.search(r"^step \d+/\d+ (?:\S+ \d+ )*loss ", txt, re.M) is not None     # language-model log format
+    if lm:
+        sl = list(re.finditer(r"^step (\d+)/(\d+) (?:\S+ \d+ )*loss ([\d.]+)(.*)$", txt, re.M))
+        last = sl[-1] if sl else None
+        tps = re.search(r"([\d,]+) tok/s", last.group(4)) if last else None
+        sec = re.search(r" t (\d+)s", last.group(4)) if last else None
+        ev = re.findall(r"^\s*eval step (\d+) val loss ([\d.]+) ppl ([\d.]+)", txt, re.M)
+        tm = re.search(r"--(?:steps|total_steps) (\d+)", txt)
+        step, total = (int(last.group(1)), int(last.group(2))) if last else (0, int(tm.group(1)) if tm else None)
+    else:
+        steps = re.findall(r"^step (\d+) loss ([\d.]+) acc ([\d.]+) t (\d+)s", txt, re.M)
+        evals = re.findall(r"^   eval (\d+) in-dist \[([^\]]*)\] deep \[([^\]]*)\]", txt, re.M)
+        tm = re.search(r"--steps (\d+)", txt)
+        total = int(tm.group(1)) if tm else None
+    if "RESULT" in txt:
+        st = "done"
+    elif new:                                                         # an error counts only after the last step line, so a re-run in the same log is running again
+        e = [x.end() for x in re.finditer(ERR, txt)]
+        s_ = [x.end() for x in re.finditer(r"^step \d+", txt, re.M)]
+        st = "error" if e and (not s_ or e[-1] > s_[-1]) else "running"
+        sp = [x.end() for x in re.finditer(r"stopped by signal", txt)]
+        if st == "running" and sp and (not s_ or sp[-1] > s_[-1]):
+            st = "stopped"
+    else:
+        st = "error" if re.search(ERR, txt) else "running"
+    res, r = None, {}
+    if st == "done":
+        try:
+            r = json.loads(txt[(txt.rindex if new else txt.index)("RESULT ") + 7:].splitlines()[0])
+        except Exception:
+            r = {}
+        for k in ("cand", "row", "variant", "lr", "n", "seed"):
+            if k in r and not isinstance(r[k], (dict, list)):
+                keys[k] = r[k]
+        if not lm:
+            try:
+                res = dict(ind=r["acc_in_dist"], deep=r["acc_deep"], byr=r.get("acc_deep_by_squarings"), n=r["n"], seed=r["seed"],
+                           cfg={k: r.get(k) for k in ("model", "L", "d", "dm", "aux_hop", "n_names", "params") if r.get(k) is not None})
+            except Exception:
+                res = None
+    err = txt.strip().splitlines()[-1][-200:] if st == "error" and txt.strip() else ""
+    if lm:
+        scal = {k: v for k, v in r.items() if isinstance(v, (int, float, str)) and not isinstance(v, bool) and len(str(v)) < 80}
+        for k, v in r.items():                                        # small numeric dicts (probe scores by depth / filler, mqar): kept whole
+            if k != "args" and isinstance(v, dict) and 0 < len(v) <= 40 and all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in v.values()):
+                scal[k] = v
+        runs.append(dict(tag=tag, name=(group + "/" if group else "") + name, group=group, kind="lm", status=st, step=step, total=total, loss=float(last.group(3)) if last else None,
+                         tps=int(tps.group(1).replace(",", "")) if tps else None, sec=int(sec.group(1)) if sec else 0,
+                         val_loss=float(ev[-1][1]) if ev else None, ppl=float(ev[-1][2]) if ev else None,
+                         curve=[[int(a), float(b), float(c)] for a, b, c in ev], err=err, result=None, lm_result=scal or None, **keys))
+    else:
+        runs.append(dict(tag=tag, name=(group + "/" if group else "") + name, group=group, status=st, step=int(steps[-1][0]) if steps else 0, loss=float(steps[-1][1]) if steps else None,
+                         acc=float(steps[-1][2]) if steps else None, sec=int(steps[-1][3]) if steps else 0,
+                         curve=[[int(s), [float(x) for x in a.split(",") if x.strip()], [float(x) for x in b.split(",") if x.strip()]] for s, a, b in evals],
+                         err=err, result=res, total=total, **keys))
+import time as _t
+seen = {r["tag"] for r in runs}
+for f in glob.glob("logs/nb_[0-9]*.[0-9]*_[A-Z].out"):            # a notebook without per-run logs (e.g. a benchmark): its own log tells whether it runs
+    tag = os.path.basename(f)[3:-4]
+    if tag in seen or tuple(int(x) for x in tag.split("_")[0].split(".")) < (0, 4):
+        continue
+    txt = open(f, errors="ignore").read()
+    fin = "NOTEBOOK_DONE" in txt or "NOTEBOOK DONE" in txt
+    st = "done" if fin else ("running" if _t.time() - os.path.getmtime(f) < 900 else "stopped")
+    if not fin and re.search(r"Traceback", txt[-3000:]):
+        st = "error"
+    ls = txt.splitlines()                                             # verdict: the last block of "- " lines; table: the last markdown table
+    def lastblock(pred):
+        out, i = [], len(ls) - 1
+        while i >= 0 and not pred(ls[i]):
+            i -= 1
+        while i >= 0 and pred(ls[i]):
+            out.insert(0, ls[i][:300]); i -= 1
+        return out[-40:]
+    verdict = lastblock(lambda x: x.startswith("- "))
+    table = lastblock(lambda x: x.startswith("|"))
+    runs.append(dict(tag=tag, name="notebook", group="", kind="nb", status=st, step=0, total=None, err="", result=None, verdict=verdict, table=table[:30]))
+print(json.dumps(runs))
+PY'
+G=""                                                              # run lists go through files: they are too large for argv (ARG_MAX)
+for h in cs103 penguin; do [ -s dashboard/.runs_$h.json ] || cp dashboard/.last_$h dashboard/.runs_$h.json 2>/dev/null || echo "[]" > dashboard/.runs_$h.json; done
+TO() { perl -e 'alarm shift; exec @ARGV' "$@"; }                 # every remote call is cut off after this many seconds, so a hung ssh cannot freeze the loop
+write() { .venv_dash/bin/python - dashboard/.runs_cs103.json dashboard/.runs_penguin.json "$G" < dashboard/.writer.py; }
+sed -n '/^  .venv_dash\/bin\/python - dashboard\/.runs_cs103.json dashboard\/.runs_penguin.json "$G" <<.PY.$/,/^PY$/p' "$0" | sed '1d;$d' > dashboard/.writer.py
+write                                                             # notes and the last known runs at once, before any server answers
+while true; do
+  A=$(TO 120 scripts/cs103.sh run "$REMOTE" 2>/dev/null || echo "[]")
+  B=$(TO 120 scripts/penguin.sh run "$REMOTE" 2>/dev/null || echo "[]")
+  G=$(TO 40 scripts/cs103.sh gpus 2>/dev/null | head -2 | tr '\n' ';')
+  ok() { case "$1" in \[*\]) [ "$1" != "[]" ];; *) false;; esac; }   # keep the last good list when a server does not answer
+  ok "$A" && printf '%s' "$A" > dashboard/.runs_cs103.json
+  ok "$B" && printf '%s' "$B" > dashboard/.runs_penguin.json
+  .venv_dash/bin/python - dashboard/.runs_cs103.json dashboard/.runs_penguin.json "$G" <<'PY'
+import glob, json, re, sys, time
+from datetime import datetime, timedelta, timezone
+a, b, g = sys.argv[1:4]
+def load(s, host):
+    try:
+        rs = json.loads(open(s).read())
+    except Exception:
+        rs = []
+    for r in rs:
+        r["host"] = host
+    return rs
+runs = load(a, "cs103") + load(b, "penguin")
+TAG_MAP = {"1.0_A": "0.4_C"}                                       # runs started before the renaming still write to their old log folder
+for r in runs:
+    if r["tag"] in TAG_MAP:
+        r["log_tag"], r["tag"] = r["tag"], TAG_MAP[r["tag"]]
+for r in runs:                                                    # v1..., v2... = superseded versions (fixed and rerun under a new group): kept, never counted
+    if re.match(r"v\d", r.get("group") or ""):
+        r["orig_status"], r["status"] = r["status"], "superseded"
+import nbformat
+notes, problems = [], []
+REQ = {"period": ["version", "status"], "candidate": ["version", "status", "parent"]}
+for f in sorted(glob.glob("notes/*/*.md")):
+    t = open(f).read()
+    fm = dict(re.findall(r'^(\w+): "?([^"\n]*)"?$', t.split("---")[1], re.M)) if t.startswith("---") else {}
+    body = t.split("---", 2)[-1] if t.startswith("---") else t
+    title = re.search(r"^# (.+)$", body, re.M)
+    sec = {}
+    for k in ("아이디어", "실험", "결과", "분석", "개선점"):                # text after "**k.**" up to the next "**...**" heading; empty if none
+        m = re.search(rf"\*\*{k}\.\*\*[ \t]*(.*?)(?=\n\s*\*\*[^*\n]+\.\*\*|\Z)", body, re.S)
+        sec[k] = m.group(1).strip() if m else ""
+    kind = fm.get("type", "")
+    for k in REQ.get(kind, []):
+        if not fm.get(k) and not (k == "parent" and kind == "period"):
+            problems.append(f"{f}: frontmatter에 {k}가 없다")
+    nb, steps, grid, grid_main = None, None, None, None
+    if kind == "candidate":
+        cands = glob.glob(f"code/{fm.get('version', 'x')[:3]}/{fm.get('version', 'x')} *.ipynb")
+        if fm.get("status") not in ("planned", "building") and not cands and fm.get("version", "").split("_")[0] != "0.0":
+            problems.append(f"{f}: 같은 버전의 노트북이 code/에 없다")
+        if cands:
+            nb = cands[0]
+            src = "\n".join(c.source for c in nbformat.read(nb, 4).cells if c.cell_type == "code")
+            fl = re.search(r'^FLAGS = "(.*)"$', src, re.M)
+            if fl:
+                m = re.search(r"--steps (\d+)", fl.group(1)); steps = int(m.group(1)) if m else 30000
+                gm = re.search(r"^GRID = (.*)$", src, re.M)
+                try:
+                    gl = eval(gm.group(1)) if gm else None
+                    grid = len(gl) if gl else None
+                    grid_main = sum(1 for x in gl if x.get("seed", 0) < 5) if gl else None
+                except Exception:
+                    grid = None
+    notes.append(dict(file=f, type=kind, version=fm.get("version", ""), status=fm.get("status", ""), parent=fm.get("parent", ""), conds=fm.get("conds", "64:64,32:64"), seeds=fm.get("seeds", "0,1,2,3,4"),
+                      title=title.group(1) if title else f, headline=fm.get("headline", ""), idea_s=fm.get("idea_s", ""), exp_s=fm.get("exp_s", ""), analysis_s=fm.get("analysis_s", ""), next_s=fm.get("next_s", ""), idea=sec["아이디어"], exp=sec["실험"],
+                      result=sec["결과"], analysis=sec["분석"], next=sec["개선점"], notebook=nb, steps=steps, grid=grid, grid_main=grid_main))
+for nbp in sorted(glob.glob("code/*/*.ipynb")):
+    v = nbp.split("/")[-1].split(" ")[0]
+    if "_" in v and not any(n["version"] == v for n in notes) and not v.startswith("0.0"):
+        problems.append(f"{nbp}: 같은 버전의 노트가 notes/에 없다")
+import csv, os
+KST = timezone(timedelta(hours=9))
+LOG = list(csv.DictReader(open("notes/research_log.csv")))
+FINAL = {"keep", "best-so-far", "partial", "rejected", "done", "adopted", "replaced"}
+for n in notes:                                                   # stage from facts: notebook, verification log, server runs
+    if n["type"] != "candidate" or n["status"] in FINAL or n["version"].startswith("0.0"):
+        continue
+    cur = [r for r in runs if r["tag"] == n["version"] and not re.match(r"v\d", r.get("group", ""))]   # v1... = superseded versions, shown but not counted
+    ver = [x for x in LOG if x["kind"] == "verify" and x["exp"] == n["version"]]
+    if cur:
+        sts = {r["status"] for r in cur}
+        st = "running" if "running" in sts else ("analyzing" if sts <= {"done"} else ("stopped" if sts <= {"stopped", "done", "error"} and "stopped" in sts else "running"))
+    elif n["notebook"]:
+        st = "verifying"
+        if ver:
+            t = datetime.strptime(ver[-1]["time_kst"][:16], "%Y-%m-%d %H:%M").replace(tzinfo=KST).timestamp()
+            if ver[-1]["status"] == "fail":
+                st = "fixing"
+            elif os.path.getmtime(n["notebook"]) <= t + 90:
+                st = "verified"
+    else:
+        st = n["status"] if n["status"] in ("planned", "building") else "planned"
+    n["status_note"], n["status"] = n["status"], st
+tags = {r["tag"] for r in runs}
+for n in notes:
+    if n["type"] == "candidate" and n["grid"] and n["version"] in tags:
+        k = len({r["name"] for r in runs if r["tag"] == n["version"]})
+        if k > n["grid"]:
+            problems.append(f"{n['version']}: 실행 로그 {k}개가 노트북 GRID {n['grid']}개보다 많다")
+now = datetime.now(timezone(timedelta(hours=9))).strftime("%Y-%m-%d %H:%M:%S KST")
+base = {}
+for line in open("results/res_server.jsonl"):
+    r = json.loads(line)
+    if r.get("tag") == "e10" and r["model"] == "tied":               # 0.0 records of every (lines, state size), with seeds
+        base.setdefault(f'{r["n"]}_{r["d"]}', []).append(dict(ind=r["acc_in_dist"], deep=r["acc_deep"], byr=r.get("acc_deep_by_squarings"), seed=r["seed"]))
+open("dashboard/problems.txt", "w").write("\n".join(problems))
+limits_md = open("notes/한계 현황.md").read() if os.path.exists("notes/한계 현황.md") else ""
+json.dump(dict(updated=now, gpus=g, runs=runs, notes=notes, baseline=base, limits_md=limits_md), open("dashboard/status.json.tmp", "w"), ensure_ascii=False)
+import os; os.replace("dashboard/status.json.tmp", "dashboard/status.json")
+PY
+  sleep 30
+done
