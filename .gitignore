@@ -23,3 +23,6 @@ dashboard/problems.txt
 dashboard/.runs_*.json
 dashboard/index.html.tmp
 tmp/
+dashboard/.auth
+dashboard/.public_pids
+dashboard/public_*.log

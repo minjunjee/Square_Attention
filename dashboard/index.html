@@ -159,6 +159,14 @@ header p { margin:2px 0 0; color:var(--muted); font-size:13px; }
 .md p { margin:0 0 8px; font-size:14px; color:var(--ink2); line-height:1.7; white-space:normal; }
 .md ul { margin:4px 0 10px; padding-left:20px; font-size:14px; color:var(--ink2); line-height:1.7; }
 .md code { font-size:12.5px; background:var(--soft, rgba(127,127,127,.12)); padding:1px 5px; border-radius:4px; }
+.md ol { margin:4px 0 10px; padding-left:22px; font-size:14px; color:var(--ink2); line-height:1.7; }
+.md h5 { margin:12px 0 4px; font-size:13.5px; font-weight:800; color:var(--ink); }
+.md pre { margin:6px 0 12px; padding:10px 12px; background:var(--soft, rgba(127,127,127,.08)); border-radius:8px; overflow-x:auto; font-size:12.5px; line-height:1.55; }
+.md pre code { background:none; padding:0; }
+.md a { color:var(--accent); }
+.md .tex { font-family:ui-monospace, Menlo, monospace; font-size:13px; }
+.md .tex[data-done] { font-family:inherit; font-size:inherit; }
+.md div.tex { margin:8px 0 12px; overflow-x:auto; }
 .md table { border-collapse:collapse; width:100%; margin:6px 0 12px; font-size:13px; }
 .md th, .md td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; color:var(--ink2); }
 .md th { font-weight:800; color:var(--ink); background:var(--soft, rgba(127,127,127,.06)); }
@@ -173,6 +181,8 @@ header p { margin:2px 0 0; color:var(--muted); font-size:13px; }
 @media (max-width: 760px) { .lims { grid-template-columns:1fr 1fr; } }
 .lim-conc { font-size:16px; font-weight:700; letter-spacing:-.01em; line-height:1.55; margin:2px 0 10px; }
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" onload="texify(document.getElementById('mbody'))"></script>
 </head>
 <body>
 <div class="wrap">
@@ -445,7 +455,10 @@ function bundle(n) {
 function render() {
   const C = D.notes.filter(n => n.type === "candidate");
   const periods = [...new Set(C.map(n => n.version.split("_")[0]))].sort();
-  const cur = periods[periods.length - 1];
+  const hasRes = p => C.some(n => n.version.startsWith(p + "_") && D.runs.some(r => r.tag === n.version && r.status === "done" && r.result));
+  const cur = [...periods].reverse().find(hasRes) || periods[periods.length - 1];
+  const newer = periods.filter(p => p > cur).reverse();     // periods started after it: no finished results yet
+  const mineOf = p => C.filter(n => n.version.startsWith(p + "_")).sort((a, b) => a.version.localeCompare(b.version)).map(n => ({ n, s: stats(n) }));
   CURP = cur;
   const mine = C.filter(n => n.version.startsWith(cur + "_")).sort((a, b) => a.version.localeCompare(b.version)).map(n => ({ n, s: stats(n) }));
   const live = mine.filter(x => x.s.total), running = mine.filter(x => x.s.running);
@@ -488,10 +501,9 @@ function render() {
   const VCH = { "채택": "ok", "우위 확인": "ok", "일부 채택": "mid", "기각": "bad", "오류로 중단": "bad", "다시 실행": "idea", "진행 중": "gray" };
   $("board").innerHTML = `<h2>후보별 판정 · 기존보다 나아졌는가</h2><div class="sub">후보는 서로 겨루는 것이 아니다. 후보마다 한 가지를 바꿔 보고, 기존보다 나아진 것만 모아 다음 버전에 합친다. 후보를 누르면 자세한 결과가 열린다.</div>
     <div class="md"><table><thead><tr><th style="width:24%">후보</th><th style="width:13%">진행</th><th style="width:24%">달라진 것</th><th style="width:9%">판정</th><th>다음 버전에 가져갈 것</th></tr></thead><tbody>
-    ${mine.map(({ n, s }) => { const [sl, sc] = stg(n); return `<tr data-v="${esc(n.version)}" style="cursor:pointer"><td><b style="color:var(--accent)">${esc(n.version)}</b> ${esc(short(n))}</td><td><span class="st ${sc}" style="white-space:nowrap">${esc(sl)}</span>${s.total ? `<div style="font-size:11px;color:var(--ink3, #8a8f98);margin-top:3px">끝난 실행 ${s.done} / ${s.total}${s.err ? ` · 오류 ${s.err}` : ""}</div>` : ""}</td><td>${esc(n.gain_s || "아직 결과 없음")}</td><td>${n.verdict ? `<span class="st ${VCH[n.verdict] || "gray"}" style="white-space:nowrap">${esc(n.verdict)}</span>` : ""}</td><td>${esc(n.adopt_s || "")}</td></tr>`; }).join("")}
+    ${[...newer, cur].map(p => (newer.length ? `<tr><td colspan="5" style="background:var(--soft);font-weight:800;font-size:12px">${p} 기간${p === cur ? "" : " · 지금 진행"}</td></tr>` : "") + mineOf(p).map(({ n, s }) => { const [sl, sc] = stg(n); return `<tr data-v="${esc(n.version)}" style="cursor:pointer"><td><b style="color:var(--accent)">${esc(n.version)}</b> ${esc(short(n))}</td><td><span class="st ${sc}" style="white-space:nowrap">${esc(sl)}</span>${s.total ? `<div style="font-size:11px;color:var(--ink3, #8a8f98);margin-top:3px">${s.running && s.prog != null ? `${pct(s.prog)} 진행 · ` : ""}끝난 실행 ${s.done} / ${s.total}${s.err ? ` · 오류 ${s.err}` : ""}</div>` : ""}</td><td>${esc(n.gain_s || "아직 결과 없음")}</td><td>${n.verdict ? `<span class="st ${VCH[n.verdict] || "gray"}" style="white-space:nowrap">${esc(n.verdict)}</span>` : ""}</td><td>${esc(n.adopt_s || "")}</td></tr>`; }).join("")).join("")}
     </tbody></table></div>`;
   // candidate cards
-  const pn = D.notes.find(n => n.type === "period" && n.version === cur);
   const line = (label, k, text) => `<div class="st-row"><span class="lab l${k}">${label}</span><span class="txt${text ? "" : " empty"}">${text ? esc(text) : "결과가 나오면 적는다"}</span></div>`;
   const resLine = s => { if (!s.total) return null; if (s.lm) return lmLine(s);
     if (s.note.version === "0.4_B") { const k = keyData(s.note), rows = k.rows.filter(r => !r.basel && r.a != null);   // our model and the best baseline, never averaged together
@@ -503,16 +515,16 @@ function render() {
     const a = s.by[64];
     const sc = score(s.note), S0c = sc0();
     return `<div class="rs"><div class="rl rl-sc"><span class="n">종합</span>${barHtml(sc == null ? null : sc / 100, a.final, S0c / 100).replace('<i class="g" style="left:90%"></i>', "")}<span class="v">${sc == null ? "–" : Math.round(sc)}</span><span class="d">${sc == null ? "" : ppS(sc - S0c)}</span></div>${one(64, b64)}${one(32, b32)}<div class="rx">64줄 학습 성공 ${a.n ? `${a.ok}/${a.n}` : "–"}${a.stuck ? ` · 요령에 갇힘 ${a.stuck}` : ""}${a.n && !a.final ? " · 학습 중" : ""}</div></div>`; };
-  const curHtml = `<div class="sec-h"><span class="tag">${cur}</span><h2>${esc(pn ? pn.title.replace(cur + " ", "") : "")}</h2><span class="c">후보 ${mine.length}개</span></div>
-    <div class="cards">${mine.map(({ n, s }) => { const [sl, sc] = stg(n); const r = n.headline ? `<span class="txt">${esc(n.headline)}</span>` : resLine(s);
+  const cardsOf = p => { const pn = D.notes.find(n => n.type === "period" && n.version === p), mineP = mineOf(p); return `<div class="sec-h"><span class="tag">${p}</span><h2>${esc(pn ? pn.title.replace(p + " ", "") : "")}</h2><span class="c">후보 ${mineP.length}개</span></div>
+    <div class="cards">${mineP.map(({ n, s }) => { const [sl, sc] = stg(n); const r = n.headline ? `<span class="txt">${esc(n.headline)}</span>` : resLine(s);
       return `<article class="card cc" data-v="${esc(n.version)}"><div class="cc-h"><span class="ver">${esc(n.version)}</span><span class="st ${sc}">${esc(sl)}</span><span class="host">${esc(s.hosts.join(" · "))}${s.err ? ` · <b class="down">오류 ${s.err}</b>` : ""}</span></div>
         <div class="cc-t">${esc(short(n))}</div>
         ${prHtml(s)}
         <div class="flow">${line("아이디어", 0, n.idea_s)}${line("실험", 1, n.exp_s)}
           <div class="st-row"><span class="lab l2">결과</span>${r || `<span class="txt">${esc(n.analysis_s ? n.headline || "" : n.headline || "")}</span>`}</div>
-          ${n.analysis_s || n.next_s ? line("분석", 3, n.analysis_s) + line("개선점", 4, n.next_s) : `<div class="st-row"><span class="lab l3">분석 · 개선점</span><span class="txt empty">학습이 끝나면 적는다</span></div>`}</div><div class="more">자세히 보기 →</div></article>`; }).join("")}</div>`;
+          ${n.analysis_s || n.next_s ? line("분석", 3, n.analysis_s) + line("개선점", 4, n.next_s) : `<div class="st-row"><span class="lab l3">분석 · 개선점</span><span class="txt empty">학습이 끝나면 적는다</span></div>`}</div><div class="more">자세히 보기 →</div></article>`; }).join("")}</div>`; };
   perfPanel(live);
-  $("periodPanes").innerHTML = `<div class="pane" data-pane="p${cur}">${curHtml}</div>` + periods.slice(0, -1).reverse().map(p => `<div class="pane" data-pane="p${p}">${periodCards(p, C, true)}</div>`).join("");
+  $("periodPanes").innerHTML = [...newer, cur].map(p => `<div class="pane" data-pane="p${p}">${cardsOf(p)}</div>`).join("") + periods.filter(p => p < cur).reverse().map(p => `<div class="pane" data-pane="p${p}">${periodCards(p, C, true)}</div>`).join("");
   const tabs = [["overview", "한눈에"], ["lineage", "발전 경로"], ...periods.slice().reverse().map(p => [`p${p}`, `${p} 후보`, C.filter(n => n.version.startsWith(p + "_")).length])];
   $("tabs").innerHTML = tabs.map(([k, l, c]) => `<button class="tab${k === TAB ? " on" : ""}" data-tab="${k}">${l}${c ? `<span class="tc">${c}</span>` : ""}</button>`).join("");
   document.querySelectorAll(".pane").forEach(p => p.classList.toggle("on", p.dataset.pane === TAB));
@@ -627,13 +639,13 @@ function openLimit(i) {
   $("mbody").innerHTML = `<div class="mh"><span class="st ${limChip(x.st)}">${esc(x.st)}</span></div><div class="mt">${esc(x.name)}</div>
     <div class="mgrid" style="grid-template-columns:1fr"><div class="tile"><div class="k">핵심 숫자</div><div class="v">${esc(x.num)}</div></div></div>
     <div class="msec l2"><h4>근거</h4><div class="md">${mdHtml(x.why)}</div></div><div class="msec l4"><h4>다음</h4><div class="md">${mdHtml(x.next)}</div></div>`;
-  $("modal").classList.add("on");
+  $("modal").classList.add("on"); texify($("mbody"));
 }
 function openModal(v) {
   if (/^lim\d+$/.test(v)) return openLimit(+v.slice(3));
   const n = D.notes.find(x => x.version === v); if (!n) return;
   OPEN = v; location.hash = `tab=${TAB}&open=${v}`;
-  const s = stats(n), [sl, sc] = STATUS[n.status] || [n.status, "gray"], b64 = base(64), b32 = base(32);
+  const s = stats(n), [sl, sc] = stg(n), b64 = base(64), b32 = base(32);
   const par = [...n.parent.matchAll(/\[\[(.+?)\]\]/g)].map(m => m[1]).join(" + ");
   const rs = D.runs.filter(r => r.tag === v && r.status !== "superseded");
   const tile = (k, val, sub) => `<div class="tile"><div class="k">${k}</div><div class="v">${val}<small>${sub || ""}</small></div></div>`;
@@ -645,12 +657,21 @@ function openModal(v) {
     <div class="chart"><h4>학습 곡선 · seed 평균, 가로축은 학습 step</h4>${lineChart(rs, n.steps || 30000, b64, b32)}
       <div class="legend"><span><i style="width:16px;height:3px;background:var(--accent)"></i>64줄 점수</span><span><i style="width:16px;height:3px;background:var(--accent2)"></i>32줄 점수</span><span><i style="width:16px;border-top:2px dashed var(--muted)"></i>학습과 같은 문제 정답률</span><span><i style="width:16px;border-top:2px dotted var(--muted)"></i>출발점</span><span><i style="width:16px;border-top:2px dashed var(--good)"></i>목표 90%</span></div></div>` :
     (n.headline ? `<div class="mgrid" style="grid-template-columns:1fr">${tile("핵심 결과", `<span style="font-size:16px">${esc(n.headline)}</span>`)}</div>` : "");
-  const sec = (k, label, t) => t ? `<div class="msec l${k}"><h4>${label}</h4><p>${esc(t.replace(/\[\[(.+?)\]\]/g, "$1"))}</p></div>` : "";
-  $("mbody").innerHTML = `<div class="mh"><span class="ver">${esc(v)}</span><span class="st ${sc}">${esc(sl)}</span>${s.hosts.length ? `<span class="host">${esc(s.hosts.join(" · "))}</span>` : ""}</div>
-    <div class="mt">${esc(short(n))}</div>${par ? `<div class="mfrom">출발: ${esc(par)}</div>` : ""}${nums}
-    ${sec(0, "아이디어", n.idea)}${sec(1, "실험", n.exp)}${sec(2, "결과", n.result)}${sec(3, "결과 분석", n.analysis || "학습이 끝나면 적는다.")}${sec(4, "개선점", n.next || "학습이 끝나면 적는다.")}
+  const sec = (k, label, t) => t ? `<div class="msec l${k}"><h4>${label}</h4><div class="md">${mdHtml(t)}</div></div>` : "";
+  const isNew = n.version.split("_")[0] >= "0.4";               // from 0.4 on: what changed, the result in one sentence, the figure, what is carried over
+  const VCHm = { "채택": "ok", "우위 확인": "ok", "일부 채택": "mid", "기각": "bad", "오류로 중단": "bad", "다시 실행": "idea", "진행 중": "gray" };
+  const box = (k, t, hl) => t ? `<div style="flex:1 1 0;min-width:0;background:${hl ? "var(--accent-bg)" : "var(--soft)"};border-radius:12px;padding:10px 12px"><div style="font-size:11px;font-weight:800;color:var(--muted);margin-bottom:4px">${k}</div><div style="font-size:13.5px;line-height:1.5;color:var(--ink)">${esc(t)}</div></div>` : "";
+  const arrow = '<div style="flex:0 0 auto;align-self:center;color:var(--muted);font-size:18px">→</div>';
+  const flowParts = [box("출발점", par), box("바꾼 것", n.exp_s), box("달라진 것", n.gain_s, true)].filter(Boolean);
+  const numsNew = (flowParts.length ? `<div class="chart"><h4>무엇을 바꿨나</h4><div style="display:flex;gap:8px;align-items:stretch">${flowParts.join(arrow)}</div></div>` : "") +
+    (n.headline ? `<div class="mgrid" style="grid-template-columns:1fr">${tile("결과", `<span style="font-size:15.5px;font-weight:600;line-height:1.6">${esc(n.headline)}</span>`)}</div>` : "") +
+    (typeof figFor === "function" ? figFor(D, v) : "") +
+    (n.adopt_s ? `<div class="mgrid" style="grid-template-columns:1fr">${tile("다음 버전에 가져갈 것", `<span style="font-size:14px;font-weight:500;line-height:1.6">${esc(n.adopt_s)}</span>`)}</div>` : "");
+  $("mbody").innerHTML = `<div class="mh"><span class="ver">${esc(v)}</span><span class="st ${sc}">${esc(sl)}</span>${s.running && s.prog != null ? `<span style="font-size:12px;color:var(--muted)">${pct(s.prog)} 진행 · 끝난 실행 ${s.done} / ${s.total}</span>` : ""}${n.verdict ? `<span class="st ${VCHm[n.verdict] || "gray"}">${esc(n.verdict)}</span>` : ""}${s.hosts.length ? `<span class="host">${esc(s.hosts.join(" · "))}</span>` : ""}</div>
+    <div class="mt">${esc(short(n))}</div>${par && !isNew ? `<div class="mfrom">출발: ${esc(par)}</div>` : ""}${isNew ? numsNew : nums}
+    ${sec(0, "아이디어", n.idea)}${sec(1, "실험", n.exp)}${sec(2, "결과", n.result)}${sec(3, "결과 분석", n.analysis || (isNew ? "" : "학습이 끝나면 적는다."))}${sec(4, "개선점", n.next || (isNew ? "" : "학습이 끝나면 적는다."))}
     ${n.notebook ? `<div class="mnb">노트북: ${esc(n.notebook)}</div>` : ""}`;
-  $("modal").classList.add("on");
+  $("modal").classList.add("on"); texify($("mbody"));
 }
 function closeModal() { OPEN = null; $("modal").classList.remove("on"); location.hash = `tab=${TAB}`; }
 document.addEventListener("click", e => {
@@ -662,16 +683,32 @@ document.addEventListener("click", e => {
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
 // markdown of the note sections -> HTML: pipe tables, bullet lists, paragraphs, `code`, **bold**, [[wiki links]] as plain text
 function mdInline(s) {
-  return esc(s.replace(/\[\[(.+?)\]\]/g, "$1"))
-    .replace(/`([^`]+)`/g, '<code>$1</code>')
-    .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+  const keep = [], hold = h => { keep.push(h); return `\u0000${keep.length - 1}\u0000`; };
+  s = String(s).replace(/\[\[(.+?)\]\]/g, "$1");
+  s = s.replace(/\$\$([^$]+)\$\$|\$([^$\n]+?)\$/g, (m, a, b) => hold(`<span class="tex"${a != null ? ' data-d="1"' : ""}>${esc(a != null ? a : b)}</span>`));   // math is kept away from the markdown rules
+  s = s.replace(/`([^`]+)`/g, (m, a) => hold(`<code>${esc(a)}</code>`));
+  s = esc(s).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  return s.replace(/\u0000(\d+)\u0000/g, (m, i) => keep[+i]);
 }
 function mdHtml(t) {
   const lines = String(t).split("\n"), out = [];
   let i = 0;
   const cells = l => l.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(c => c.trim());
+  const special = l => /^\s*\|/.test(l) || /^\s*[-*] /.test(l) || /^\s*\d+[.)] /.test(l) || /^\s*#{1,4} /.test(l) || /^\s*```/.test(l) || /^\s*\$\$/.test(l);
   while (i < lines.length) {
     const l = lines[i];
+    if (/^\s*```/.test(l)) {                                         // fenced code
+      const code = []; i++;
+      while (i < lines.length && !/^\s*```/.test(lines[i])) { code.push(lines[i]); i++; }
+      i++; out.push(`<pre><code>${esc(code.join("\n"))}</code></pre>`); continue;
+    }
+    if (/^\s*\$\$/.test(l)) {                                        // display math, one or several lines
+      let tex = l.replace(/^\s*\$\$/, "");
+      if (/\$\$\s*$/.test(tex)) { tex = tex.replace(/\$\$\s*$/, ""); i++; }
+      else { i++; while (i < lines.length && !/\$\$\s*$/.test(lines[i])) { tex += "\n" + lines[i]; i++; } if (i < lines.length) { tex += "\n" + lines[i].replace(/\$\$\s*$/, ""); i++; } }
+      out.push(`<div class="tex" data-d="1">${esc(tex)}</div>`); continue;
+    }
+    if (/^\s*#{1,4} /.test(l)) { out.push(`<h5>${mdInline(l.replace(/^\s*#{1,4} /, ""))}</h5>`); i++; continue; }
     if (/^\s*\|/.test(l) && i + 1 < lines.length && /^\s*\|?\s*:?-{2,}/.test(lines[i + 1])) {   // table: header, separator, rows
       const head = cells(l); i += 2;
       const rows = [];
@@ -679,18 +716,23 @@ function mdHtml(t) {
       out.push(`<table><thead><tr>${head.map(h => `<th>${mdInline(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${mdInline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`);
       continue;
     }
-    if (/^\s*[-*] /.test(l)) {                                       // bullet list
-      const items = [];
-      while (i < lines.length && /^\s*[-*] /.test(lines[i])) { items.push(lines[i].replace(/^\s*[-*] /, "")); i++; }
-      out.push(`<ul>${items.map(x => `<li>${mdInline(x)}</li>`).join("")}</ul>`);
+    if (/^\s*[-*] /.test(l) || /^\s*\d+[.)] /.test(l)) {              // bullet or numbered list
+      const ol = /^\s*\d+[.)] /.test(l), re = ol ? /^\s*\d+[.)] / : /^\s*[-*] /, items = [];
+      while (i < lines.length && re.test(lines[i])) { items.push(lines[i].replace(re, "")); i++; }
+      out.push(`<${ol ? "ol" : "ul"}>${items.map(x => `<li>${mdInline(x)}</li>`).join("")}</${ol ? "ol" : "ul"}>`);
       continue;
     }
     if (!l.trim()) { i++; continue; }
     const para = [];
-    while (i < lines.length && lines[i].trim() && !/^\s*\|/.test(lines[i]) && !/^\s*[-*] /.test(lines[i])) { para.push(lines[i]); i++; }
+    while (i < lines.length && lines[i].trim() && !special(lines[i])) { para.push(lines[i]); i++; }
     out.push(`<p>${mdInline(para.join(" "))}</p>`);
   }
   return out.join("");
+}
+function texify(root) {                                           // math: KaTeX when it has loaded, readable source text otherwise
+  if (!window.katex || !root) return;
+  root.querySelectorAll(".tex").forEach(el => { if (el.dataset.done) return;
+    try { katex.render(el.textContent, el, { throwOnError: false, displayMode: !!el.dataset.d }); el.dataset.done = "1"; } catch (e) {} });
 }
 function staleHtml() {                                            // the collector must refresh status.json every ~30 s; say so loudly when it does not
   const t = Date.parse(D.updated.replace(" KST", "+09:00").replace(" ", "T"));
