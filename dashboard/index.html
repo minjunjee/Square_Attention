@@ -534,7 +534,7 @@ function render() {
   const hA = HS.find(x => x.n.version === "0.4_A"), hB = HS.find(x => x.n.version === "0.4_B");
   const lmK = HK.filter(x => x.k.kind === "lm" || x.k.kind === "chain"), lmRun = lmK.reduce((a, x) => a + x.k.nrun, 0);
   $("hero").innerHTML = `<div class="eyebrow">${cur} 끝난 실행 가운데 가장 좋은 결과</div>
-    <div class="big">${H ? pct(H.o.ours.a) : "–"}<small>${H && H.o.ref ? pp(H.o.ours.a - H.o.ref.a) : ""}</small></div>
+    <div class="big">${H ? pct(H.o.ours.a) : (() => { const bs = mine.map(x => x.n).filter(n => kindOf(n) === "chain").map(n => liveData(n)).filter(d => d && d.rows.length).flatMap(d => d.rows.filter(r => r.k !== "gdn").map(r => r.b)).filter(v => v != null); return bs.length ? pct(Math.max(...bs)) + `<small style="color:var(--muted)">긴 사슬 정답률</small>` : "–"; })()}<small>${H && H.o.ref ? pp(H.o.ours.a - H.o.ref.a) : ""}</small></div>
     <div class="who">${H ? `<b>${esc(H.n.version)}</b>${H.n.version === "0.4_B" ? "제안 모델" : esc(H.o.ours.label)}` : (mine.map(x => x.n).filter(n => liveOne(n)).map(n => `<b>${esc(n.version)}</b>${esc(liveOne(n))}`)[0] || "아직 끝난 실행이 없다")}</div>
     <div class="note">${H ? `${esc(H.o.ours.cond)}, 5~8단계 사슬 정답률${sdS(H.o.ours.aS)}, 끝난 seed ${H.o.ours.fin}개 평균 · ${H.o.ref ? `${H.o.refName}(${esc(H.o.ref.label)}) ${pct(H.o.ref.a)}` : ""}` : `평균 진행 ${pct(mean(cnt.map(x => mean(rowsOfTag(x.n.version).map(prog1)))))}`}</div>
     <div class="tiles">
@@ -673,7 +673,8 @@ function lineChart(rs, steps, b64, b32) {
 }
 function stg(n) {                                         // stage chip: a candidate with a written verdict and no live run is finished
   const fin = n.verdict && !/진행 중|다시 실행/.test(n.verdict), live = rowsOfTag(n.version).some(r => r.status === "running");
-  if (fin && !live) return rowsOfTag(n.version).some(r => r.status === "stopped") ? ["중간에 멈춤", "stop"] : ["끝남", "ok"];   // stopped early once the verdict was clear: say so
+  if (fin && !live) { const rs = rowsOfTag(n.version), okd = r => r.status === "done" || (r.kind === "nb" && ((r.verdict || []).length || (r.table || []).length)), nd = rs.filter(okd).length, ns = rs.filter(r => r.status === "stopped" && !okd(r)).length;
+    return ns > nd ? ["중간에 멈춤", "stop"] : ["끝남", "ok"]; }   // stopped early once the verdict was clear: say so
   if (n.status === "stopped" && rowsOfTag(n.version).some(r => r.status === "done" || (r.kind === "nb" && ((r.verdict || []).length || (r.table || []).length)))) return ["분석 중", "ana"];
   return STATUS[n.status] || [n.status, "gray"];
 }
@@ -740,7 +741,7 @@ function limAuto(x) {                                             // last line o
   const ns = limNotes(x).filter(n => !(stg(n)[0] === "끝남"));
   return `<div class="x">${esc(ns.length ? ns.map(n => `${n.version} ${stg(n)[0]}`).join(" · ") : x.next)}</div>`;
 }
-const headOf = n => (n.verdict && n.verdict !== "진행 중") ? n.headline : (liveOne(n) || n.headline);   // result sentence shown on cards, tables and windows
+const headOf = n => (n.verdict && n.verdict !== "진행 중") ? n.headline : (liveOne(n) || (rowsOfTag(n.version).some(r => r.status === "running") ? "실행 중이다. 첫 평가가 나오면 여기에 숫자가 자동으로 뜬다." : n.headline));   // result sentence shown on cards, tables and windows
 function liveOne(n) {                                             // one short line for the overview: the starting row against the best row
   const cr = costRatio(n); if (cr != null) return `학습 한 번에 걸리는 시간: 기존 층의 ${cr.toFixed(2)}배 (목표 2배 이하)`;
   const d = liveData(n); if (!d || !d.rows || !d.rows.length) return "";
