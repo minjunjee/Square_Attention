@@ -179,7 +179,7 @@ for f in sorted(glob.glob("notes/*/*.md")):
     title = re.search(r"^# (.+)$", body, re.M)
     sec = {}
     for k in ("아이디어", "실험", "결과", "분석", "개선점"):                # text after "**k.**" up to the next "**...**" heading; empty if none
-        m = re.search(rf"\*\*{k}\.\*\*[ \t]*(.*?)(?=\n\s*\*\*[^*\n]+\.\*\*|\Z)", body, re.S)
+        m = re.search(rf"\*\*{k}\.\*\*[ \t]*(.*?)(?=\n\s*\*\*(?:아이디어|실험|결과|분석|개선점)\.\*\*|\Z)", body, re.S)   # only the five fixed labels split sections
         sec[k] = m.group(1).strip() if m else ""
     kind = fm.get("type", "")
     for k in REQ.get(kind, []):
@@ -225,10 +225,17 @@ for f in sorted(glob.glob("notes/*/*.md")):
             cells = [x.strip() for x in l.strip().strip("|").split("|")]
             if re.match(r"^:?-{2,}", cells[0] or ""):
                 continue
-            m = re.match(r"^`([\w.\-]+)`$", cells[0])
+            ci = next((i for i, x in enumerate(cells) if re.match(r"^`[\w.\-]+`$", x)), None)   # the code may sit in any column
+            m = re.match(r"^`([\w.\-]+)`$", cells[ci]) if ci is not None else None
             if m and len(cells) > 1:
                 if m.group(1) not in models:
-                    e = dict(desc=cells[1][:200])
+                    if ci == 0:
+                        desc = cells[1]
+                    else:                                          # "| Square 층 + ③ | 반복 횟수 흔들기 | `square_rsample` |": the name, its circled number spelled out
+                        desc = cells[0]
+                        if re.search("[①-⑳]", desc) and ci > 1:
+                            desc = re.sub("[①-⑳]+", cells[1], desc, count=1)
+                    e = dict(desc=desc[:200])
                     si = next((i for i, h in enumerate(hdr or []) if re.search(r"seed", h, re.I)), None)
                     if si is not None and si < len(cells) and re.match(r"^\d+$", cells[si]):
                         e["seeds"] = int(cells[si])
@@ -279,7 +286,8 @@ for n in notes:                                                   # stage from f
     n["status_note"], n["status"] = n["status"], st
 import hashlib
 STAGE_CLS = {"실행 중": "run", "끝남": "ok", "중간에 멈춤": "stop", "문서만 있음 · 노트북 만드는 중": "idea", "독립 검증 중": "mid", "독립 검증 통과 · 실행 대기": "wait",
-             "독립 검증에서 문제가 나와 고치는 중": "fix", "검증 뒤 노트북이 바뀌어 다시 검증하는 중": "mid", "일부 끝남 · 나머지 대기": "wait", "분석 중": "ana", "오류로 멈춤": "bad", "멈춤": "stop"}
+             "독립 검증에서 문제가 나와 고치는 중": "fix", "검증 뒤 노트북이 바뀌어 다시 검증하는 중": "mid", "일부 끝남 · 나머지 대기": "wait", "분석 중": "ana", "오류로 멈춤": "bad", "멈춤": "stop",
+             "실행 대기": "wait", "다음 단계 대기": "wait"}
 def _sha256(path):
     h = hashlib.sha256()
     with open(path, "rb") as fh:
@@ -296,7 +304,8 @@ for n in notes:                                                   # the note's o
         live = any(r.get("status") == "running" for r in rs)
         verdict, note_st = n.get("verdict") or "", n.get("status_note", n["status"])
         decided = bool(verdict and not re.search("진행 중|다시 실행", verdict)) or (not verdict and note_st in FINAL)
-        between = (not live) and (not decided) and any(r.get("kind") == "nb" and r.get("status") == "idle" and r.get("mtime") and time.time() - float(r["mtime"]) < 3600 for r in rs)
+        between = False                                           # "실행 중" needs a live process; a notebook between two phases is waiting
+        earlier = bool(tr) or any(r.get("kind") == "nb" and (r.get("status") == "done" or r.get("verdict") or r.get("table")) for r in rs)
         okd = lambda r: r.get("status") == "done" or (r.get("kind") == "nb" and bool(r.get("verdict") or r.get("table")))
         vr = None
         if os.path.exists(f"dashboard/verify/{v}.json"):
@@ -308,8 +317,6 @@ for n in notes:                                                   # the note's o
         vv = str((vr or {}).get("verdict", "")).upper(); same = bool(vr) and vr.get("notebook_sha256") == sha
         if live:
             st, why = "실행 중", ""
-        elif between:
-            st, why = "실행 중", "노트북이 한 단계를 마치고 다음 단계를 시작하는 중이다."
         elif decided:
             nd = sum(1 for r in rs if okd(r)); ns_ = sum(1 for r in rs if r.get("status") == "stopped" and not okd(r))
             st, why = ("중간에 멈춤", "판정이 나서 남은 실행을 멈췄다.") if ns_ > nd else ("끝남", "판정이 났다.")
@@ -321,10 +328,12 @@ for n in notes:                                                   # the note's o
             st, why = "독립 검증에서 문제가 나와 고치는 중", "독립 검증에서 문제가 나와 노트북을 고치는 중이다."
         elif vv == "FAIL":
             st, why = "독립 검증 중", "검증에서 나온 문제를 고친 노트북을 다시 검증하는 중이다."
-        elif tr:
-            pend = (n.get("grid_main") or 0) - len(tr)
-            if pend > 0:
-                st, why = "일부 끝남 · 나머지 대기", f"학습 실행 {len(tr)}개를 돌렸고 나머지 {pend}개는 아직 시작하지 않았다."
+        elif earlier:
+            pend = (n.get("grid_main") or 0) - len([r for r in tr if r.get("status") == "done"]) if tr else 1
+            if any(r.get("status") == "error" for r in tr):
+                st, why = "오류로 멈춤", "실행이 오류로 멈췄다."
+            elif pend > 0:
+                st, why = "다음 단계 대기", "앞 단계 실행은 끝났고 다음 실행을 기다린다. 지금 도는 프로세스는 없다."
             elif any(r.get("status") == "error" for r in tr):
                 st, why = "오류로 멈춤", "실행이 오류로 멈췄다."
             elif all(r.get("status") == "done" for r in tr):
@@ -332,7 +341,7 @@ for n in notes:                                                   # the note's o
             else:
                 st, why = "멈춤", "실행이 멈췄고 지금 도는 것은 없다."
         elif vv == "PASS":
-            st, why = "독립 검증 통과 · 실행 대기", "독립 검증을 통과했고 실행을 기다린다."
+            st, why = "실행 대기", "독립 검증을 통과했고 실행을 기다린다."
         else:
             st, why = "독립 검증 중", "노트북을 독립 검증하는 중이다. 통과하면 실행한다."
         n.update(stage=st, stage_cls=STAGE_CLS.get(st, "gray"), stage_why=why, stage_between=bool(between), nb_sha256=sha)
