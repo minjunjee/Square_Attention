@@ -157,7 +157,7 @@
      const n = C.find(x => x.version === v); if (!n) continue; const c = candState(n);
      if (chip(h.split('<div class="mt">')[0]) !== c.stage[0]) fail("WINDOW stage differs", v);
      if (hasResult(c) && !/class="chart rfig"[\s\S]*?<svg/.test(h)) fail("WINDOW without a results figure", v);
-     if (c.decided && !/class="chart rfig"[\s\S]*?<svg/.test(h)) { if (periods.slice(-2).includes(v.split("_")[0])) fail("JUDGED candidate without a result figure in its window", v, c.verdict); else doc(`${v}: 판정(${c.verdict})이 났는데 상세 창에 기록에서 그린 결과 그림이 없다.`); }
+     if (c.decided && !/class="chart rfig"[\s\S]*?<svg/.test(h)) { if (periods.slice(-2).includes(v.split("_")[0])) fail("JUDGED candidate without a result figure in its window", v, c.verdict); else doc(rowsOfTag(v).some(r => r.status === "done") ? `${v}: 판정(${c.verdict})이 났는데 상세 창에 기록에서 그린 결과 그림이 없다.` : `${v}: 판정(${c.verdict})은 노트에만 있고 그림을 그릴 끝난 실행 기록이 없다.`); }
      { const ri = h.indexOf('<h4>결과</h4>'), fi = h.indexOf('class="chart rfig"', ri), mi = h.indexOf('<div class="md">', ri + 1);   // under 결과 the figure comes before the note's own text
        if (c.decided && ri >= 0 && fi > 0 && mi > 0 && mi < fi && !h.slice(ri, fi).includes("autores")) fail("RESULT text before the figure in the window", v); }
      for (const m of h.matchAll(/<div class="chart rfig"><h4>([^<]*)<\/h4>/g)) { const t = unesc(m[1]); if (!/ — .*\d/.test(t)) fail("FIGURE title does not give the answer in numbers", v, "|", t); checkTxt(`${v} figure title`, t); }

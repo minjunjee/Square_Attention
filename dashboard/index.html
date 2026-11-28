@@ -782,12 +782,13 @@ function figGroups(title, groups, lines, legend, unit) {
 // horizontal bars: rows [{lab, v, col, txt}], reference lines [{v, lab, col, dash}]
 function figRows(title, rows, lines, legend, fmt) {
   const W = 840, L = 250, R = 150, bh = 20, T = 6, H = rows.length * (bh + 8) + T + 16 + 15 * Math.max(1, lines.length), fs = 11;
-  const vmax = Math.max(...rows.filter(r => r.v != null).map(r => r.v), ...lines.map(l => l.v)) * 1.12, X = v => L + (W - L - R) * v / vmax;
+  const vmax = Math.max(...rows.filter(r => r.v != null && !r.clip).map(r => r.v), ...lines.map(l => l.v)) * 1.12, X = v => L + (W - L - R) * Math.min(v, vmax) / vmax;   // a row marked clip (far larger than the rest) is cut at the right edge and says so
   let g = "";
   rows.forEach((r, i) => { const y = T + i * (bh + 8);
     g += fTxt(L - 8, y + bh - 5, wclip(r.lab, L - 12, fs), { a: "end", fill: "var(--ink)", w: r.bold ? 700 : 500, fs });
     if (r.v == null) { g += fTxt(L + 6, y + bh - 5, r.txt || "–", { fill: "var(--bad)", w: 700, fs }); return; }
-    g += `<rect x="${L}" y="${y}" width="${F1(X(r.v) - L)}" height="${bh}" rx="3" fill="${r.col}"/>` + fTxt(X(r.v) + 6, y + bh - 5, fmt(r.v), { fill: "var(--ink)", w: 800, fs }); });
+    g += `<rect x="${L}" y="${y}" width="${F1(X(r.v) - L)}" height="${bh}" rx="3" fill="${r.col}"/>` + (r.clip && r.v > vmax ? `<path d="M${F1(X(r.v) - 14)} ${y - 2} l6 ${bh / 2 + 2} l-6 ${bh / 2 + 2} M${F1(X(r.v) - 8)} ${y - 2} l6 ${bh / 2 + 2} l-6 ${bh / 2 + 2}" stroke="var(--panel)" stroke-width="3" fill="none"/>` : "")
+      + fTxt(X(r.v) + 6, y + bh - 5, fmt(r.v) + (r.clip && r.v > vmax ? " (막대 잘림)" : ""), { fill: "var(--ink)", w: 800, fs }); });
   const yb = T + rows.length * (bh + 8);
   lines.forEach((l, i) => { g += `<line x1="${F1(X(l.v))}" x2="${F1(X(l.v))}" y1="${T - 4}" y2="${yb + 15 * i + 2}" stroke="${l.col}" stroke-width="1.6"${l.dash ? ` stroke-dasharray="${l.dash}"` : ""}/>` + hTxt(X(l.v) + 4, yb + 14 + 15 * i, l.lab, { fill: l.col, w: 700, fs }); });   // one label per line, stacked, so close lines never overlap
   return fBlock("rfig", title, fSvg(W, H, g, title), legend);
@@ -820,8 +821,18 @@ function wholeTable(c) {                                  // the same rows as nu
   const cell = x => !x ? "–" : x.v != null ? `<b>${fx2(x.v)}배</b> · ${fms(x.ms)} ms` : esc(x.stop);
   return `<div class="md"><div class="tw"><table class="wide"><thead><tr><th>모양</th><th>Square 층의 자리</th><th>반복</th><th>따로 주는 점수</th><th>느린 구현 (기존 모델 대비)</th><th>합친 구현 (기존 모델 대비)</th></tr></thead><tbody>${all.map(S =>
     `<tr><td>${esc(koShape(S.shape))}</td><td>기존 모델</td><td>–</td><td>–</td><td colspan="2">${fms(S.bms)} ms (처음과 끝에 잰 값의 평균)</td></tr>` + S.out.map(o => `<tr><td>${esc(koShape(S.shape))}</td><td>${esc(o.lab)}</td><td>${o.reps}번</td><td>${o.aux ? "포함" : "없음"}</td><td>${cell(o.slow)}</td><td>${cell(o.merged)}</td></tr>`).join("")).join("")}</tbody></table></div></div>`; }
+function figDecodeLines(c) {                              // generation time per token from a notebook's verdict lines ("graph, B=1, Square r=2: T에 따른 한 걸음 시간 0.0341~0.0343 ms"), one chart per batch size, graph mode
+  const nb = nbRec(c.n), ls = (nb ? nb.verdict || [] : []).map(String), by = {};
+  ls.forEach(l => { const m = l.match(/^- graph, B=(\d+), (GDN|Square r=(\d)): T에 따른 한 걸음 시간 ([\d.]+)~([\d.]+) ms/); if (m) (by[m[1]] = by[m[1]] || { rows: [], att: [] }).rows.push({ sq: m[3] != null ? 2 ** +m[3] : null, lo: +m[4], hi: +m[5] });
+    const a = l.match(/^- graph, B=(\d+): 어텐션은 T=(\d+)에서 ([\d.]+) ms, T=(\d+)에서 ([\d.]+) ms/); if (a) (by[a[1]] = by[a[1]] || { rows: [], att: [] }).att.push([+a[2], +a[3]], [+a[4], +a[5]]); });
+  const f4 = v => v < 1 ? v.toFixed(4) : fms(v), rng = r => f4(r.lo) === f4(r.hi) ? f4(r.lo) : `${f4(r.lo)}~${f4(r.hi)}`;   // the notebook prints four decimals
+  return Object.keys(by).map(Number).sort((p, q) => p - q).map(B => { const { rows, att } = by[B], g = rows.find(r => r.sq == null), sq = rows.filter(r => r.sq != null).sort((p, q) => p.sq - q.sq); if (!g || !sq.length) return "";
+    const R = [{ lab: "기존 층(Gated DeltaNet)", v: g.hi, col: PAL[0], t: rng(g) }].concat(sq.map(r => ({ lab: `Square 층 · 반복 ${r.sq}번`, v: r.hi, col: FIG_COL.main, bold: true, t: rng(r) })), att.map(([T, v]) => ({ lab: `어텐션 · 문맥 ${T.toLocaleString()} 토큰`, v, col: PAL[1], t: f4(v), clip: v > 4 * Math.max(...rows.map(r => r.hi)) })));
+    const title = `토큰 하나를 만들 때 층 하나에 드는 시간은 — 기존 층 ${rng(g)} ms, Square 층 ${sq.map(r => `반복 ${r.sq}번 ${rng(r)} ms`).join(", ")} (묶음 ${B})`;
+    const tx = {}; R.forEach(r => tx[r.v] = r.t);
+    return figRows(title, R, [], `<span>기존 층과 Square 층은 잰 문맥 길이 사이에서 가장 짧은 값과 가장 긴 값이고, 막대는 긴 쪽이다. 어텐션은 문맥이 길수록 느려진다.</span>`, v => `${tx[v] || f4(v)} ms`); }).join(""); }
 function figDecode(c) {                                   // generation: one token through one layer at batch 1 (graph mode, the faster implementation of each layer)
-  const b = BENCH(c.v); if (!b || !(b.decode || []).length) return "";
+  const b = BENCH(c.v); if (!b || !(b.decode || []).length) return figDecodeLines(c);
   const ok = b.decode.filter(r => typeof r.ms === "number"), best = {};
   ok.forEach(r => { const k = `${r.method}|${r.n}|${r.T}`; if (!best[k] || r.ms < best[k].ms) best[k] = r; });
   const xs = Object.values(best), med = a => { const s = [...a].sort((p, q) => p - q); return s.length ? (s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2) : null; };
@@ -1081,7 +1092,7 @@ function limCalcRaw(x) {                                             // a limit'
     return { num: pct(top.vals.a.m), goal: [`이름 수가 기억 표 크기와 같은 합성 프로그램 문제에서, 배운 것보다 긴 문제(대입을 5~8번 거슬러 가야 하는 문제)를 맞힌 비율이다.`,
       `${josa(base.name, "은", "는")} ${pct(base.vals.a.m)}, ${josa(named(top, top !== base), "은", "는")} ${pct(top.vals.a.m)}를 맞혔다(${e.v}, seed ${top.nFin}개 평균).`, `목표는 ${pct(goal)} 이상이다.`,
       ...(lmOpen.length ? [`이 숫자는 합성 문제의 것이고, 언어 모델에 넣는 층의 같은 확인(${lmOpen.map(c => c.v).join(", ")})은 따로 진행 중이다. 이 한계의 지표(합성 문제)는 끝난 실험에서 목표를 넘었으므로 해결됨으로 센다.`] : [])].join(" "), weak: false,
-      st: top.vals.a.m >= goal ? "달성" : top.vals.a.m >= goal - .15 ? "목표 근처" : "진행 중", meets: Math.round(100 * top.vals.a.m) >= Math.round(100 * goal), big: { a: { v: pct(base.vals.a.m), lab: base.name, key: "a@" + e.v }, b: { v: pct(top.vals.a.m), lab: "가장 나은 설정 · 합성 문제", key: "a@" + e.v } }, tag: `목표 ${pct(goal)} 이상${lmOpen.length ? " · 언어 모델용 층 확인 전" : ""}`, prog: cl(top.vals.a.m / goal), src: e.v }; }
+      st: top.vals.a.m >= goal ? "달성" : top.vals.a.m >= goal - .15 ? "목표 근처" : "진행 중", meets: Math.round(100 * top.vals.a.m) >= Math.round(100 * goal), big: { a: { v: pct(base.vals.a.m), lab: base.name, key: "a@" + e.v }, b: { v: pct(top.vals.a.m), lab: "가장 나은 설정 · 합성 문제", key: "a@" + e.v } }, tag: `목표 ${pct(goal)} 이상`, prog: cl(top.vals.a.m / goal), src: e.v }; }
   if (kind === "chain12" || kind === "lm") {                        // the small language model's chain test: the final layer's own row once 4 seeds have finished, else the best row with 4 finished seeds, each against the existing layer of the same experiment
     const es = cs.filter(c => c.kind === "chain"), key = kind === "lm" ? "d36" : "d12", need = r => Math.max(4, r.planned || 0), F = r => r.nFin >= need(r) && r.vals[key];
     const FF = r => r.k === "final" && r.nFin >= 4 && r.vals[key];   // the limit judges the final layer: its latest experiment once 4 seeds have finished (an interim value until all planned seeds have)
