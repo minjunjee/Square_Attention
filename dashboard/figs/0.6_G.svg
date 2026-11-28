@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 724" width="1000" height="724" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#868c96"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d9480f"/></marker>
+  </defs>
+  <rect width="1000" height="724" fill="#ffffff"/>
+  <!-- legend -->
+  <rect x="16" y="14" width="14" height="14" rx="3" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="38" y="26" font-size="13" fill="#454b55">1억 파라미터 실험에서 그대로 가져온 것</text>
+  <rect x="292" y="14" width="14" height="14" rx="3" fill="#fff1e6" stroke="#d9480f" stroke-width="1.6"/>
+  <text x="314" y="26" font-size="13" fill="#454b55">이 후보가 하는 것</text>
+  <rect x="452" y="14" width="14" height="14" rx="3" fill="#ffffff" stroke="#d9480f" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <text x="474" y="26" font-size="13" fill="#454b55">시험에만 나오는 더 긴 문제</text>
+  <!-- column titles -->
+  <text x="16" y="62" font-size="14" font-weight="700" fill="#0f1115">학습을 마친 체크포인트</text>
+  <text x="300" y="62" font-size="14" font-weight="700" fill="#0f1115">모든 모델에 같은 미세 조정</text>
+  <text x="540" y="62" font-size="14" font-weight="700" fill="#0f1115">네 과제, 따로 떼어 둔 시험 문제로 잰다</text>
+  <!-- left: the checkpoints of the 100M real-text experiment -->
+  <g fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2">
+    <rect x="16" y="80" width="246" height="44" rx="8"/>
+    <rect x="16" y="132" width="246" height="44" rx="8"/>
+    <rect x="16" y="184" width="246" height="44" rx="8"/>
+    <rect x="16" y="236" width="246" height="44" rx="8"/>
+    <rect x="16" y="288" width="246" height="44" rx="8"/>
+    <rect x="16" y="340" width="246" height="44" rx="8"/>
+    <rect x="16" y="392" width="246" height="44" rx="8"/>
+    <rect x="16" y="444" width="246" height="44" rx="8"/>
+    <rect x="16" y="496" width="246" height="44" rx="8"/>
+    <rect x="16" y="548" width="246" height="44" rx="8"/>
+  </g>
+  <g font-size="13.5" font-weight="700" fill="#0f1115">
+    <text x="28" y="99">기존 섞은 구조</text>
+    <text x="28" y="151">같은 학습 시간의 기존 구조</text>
+    <text x="28" y="203">새 층을 넣은 최종 모델</text>
+    <text x="28" y="255">새 층을 한 자리에만 둔 모델</text>
+    <text x="28" y="307">쓰기를 두 번 하는 층</text>
+    <text x="28" y="359">같은 자리에 어텐션</text>
+    <text x="28" y="411">트랜스포머</text>
+    <text x="28" y="463">트랜스포머에 새 층</text>
+    <text x="28" y="515">사슬 글 없이 학습한 기존 구조</text>
+    <text x="28" y="567">사슬 글 없이 학습한 최종 모델</text>
+  </g>
+  <g font-size="13" fill="#868c96">
+    <text x="28" y="117">gdn · seed 3개</text>
+    <text x="28" y="169">gdn_cm · seed 2개</text>
+    <text x="28" y="221">square_final · seed 3개</text>
+    <text x="28" y="273">square_one · seed 2개</text>
+    <text x="28" y="325">gdp2 · seed 2개</text>
+    <text x="28" y="377">attn2 · seed 2개</text>
+    <text x="28" y="429">tf · seed 2개</text>
+    <text x="28" y="481">tf_sq · seed 2개</text>
+    <text x="28" y="533">gdn_nomix · seed 1개</text>
+    <text x="28" y="585">square_nomix · seed 1개</text>
+  </g>
+  <g font-size="13" fill="#454b55">
+    <text x="16" y="618">끝난 체크포인트만 쓴다.</text>
+    <text x="16" y="637">모두 끝나면 20개 × 과제 7개 = 실행 140개</text>
+  </g>
+  <!-- left to middle -->
+  <g fill="none" stroke="#868c96" stroke-width="1.4">
+    <path d="M262 102 H280"/>
+    <path d="M262 154 H280"/>
+    <path d="M262 206 H280"/>
+    <path d="M262 258 H280"/>
+    <path d="M262 310 H280"/>
+    <path d="M262 362 H280"/>
+    <path d="M262 414 H280"/>
+    <path d="M262 466 H280"/>
+    <path d="M262 518 H280"/>
+    <path d="M262 570 H280"/>
+    <path d="M280 102 V570"/>
+  </g>
+  <path d="M280 300 H296" fill="none" stroke="#868c96" stroke-width="1.6" marker-end="url(#ah)"/>
+  <!-- middle: the same short fine-tuning -->
+  <rect x="300" y="196" width="200" height="214" rx="12" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="400" y="224" font-size="14.5" font-weight="700" fill="#d9480f" text-anchor="middle">같은 짧은 미세 조정</text>
+  <g font-size="13" fill="#0f1115" text-anchor="middle">
+    <text x="400" y="252">1,500 step</text>
+    <text x="400" y="274">step마다 글 16개</text>
+    <text x="400" y="296">답의 토큰에만 손실</text>
+    <text x="400" y="318">학습률 3개 가운데</text>
+    <text x="400" y="340">검증 문제로 고름</text>
+    <text x="400" y="362">미세 조정 seed 2개</text>
+    <text x="400" y="384">같은 seed는 같은 글 순서</text>
+  </g>
+  <g font-size="13" fill="#454b55" text-anchor="middle">
+    <text x="400" y="436">실행마다 미세 조정 6개</text>
+    <text x="400" y="455">(학습률 3개 × seed 2개)</text>
+    <text x="400" y="487">판정에 쓰는 묶음부터 돈다</text>
+  </g>
+  <!-- middle to right -->
+  <path d="M500 300 H520" fill="none" stroke="#d9480f" stroke-width="1.6"/>
+  <path d="M520 148 V592" fill="none" stroke="#d9480f" stroke-width="1.6"/>
+  <g fill="none" stroke="#d9480f" stroke-width="1.6" marker-end="url(#ao)">
+    <path d="M520 148 H536"/>
+    <path d="M520 296 H536"/>
+    <path d="M520 444 H536"/>
+    <path d="M520 592 H536"/>
+  </g>
+  <!-- right: the four task families -->
+  <g fill="#fafbfc" stroke="#c9ced6" stroke-width="1.2">
+    <rect x="540" y="80" width="444" height="136" rx="10"/>
+    <rect x="540" y="228" width="444" height="136" rx="10"/>
+    <rect x="540" y="376" width="444" height="136" rx="10"/>
+    <rect x="540" y="524" width="444" height="136" rx="10"/>
+  </g>
+  <g font-size="14" font-weight="700" fill="#0f1115">
+    <text x="556" y="104">가족 관계 추론 (CLUTRR)</text>
+    <text x="556" y="252">긴 글 속 사실 잇기 (BABILong, 질문 종류 셋)</text>
+    <text x="556" y="400">변수 추적 (RULER 방식, 노트북이 만든다)</text>
+    <text x="556" y="548">여러 단계 질문 (MuSiQue, 2WikiMultiHopQA)</text>
+  </g>
+  <g font-size="13" fill="#454b55">
+    <text x="556" y="126">Clarence's granddaughter, Emily, was busy helping her</text>
+    <text x="556" y="144">brother, Michael, move to college.</text>
+    <text x="556" y="162" fill="#0f1115">Question: How is Michael related to Clarence? → grandson</text>
+    <text x="556" y="274">John travelled to the hallway. Mary journeyed to the</text>
+    <text x="556" y="292">bathroom. Daniel went back to the bathroom. …</text>
+    <text x="556" y="310" fill="#0f1115">Question: Where is Mary? → bathroom</text>
+    <text x="556" y="422">The river ran slowly past the old stone bridge.</text>
+    <text x="556" y="440">VAR QPWKX = 73921. … VAR HZTRA = VAR QPWKX. …</text>
+    <text x="556" y="458" fill="#0f1115">Question: What is the value of VAR HZTRA? → 73921</text>
+    <text x="556" y="570">Polish-Russian War is a 2009 Polish film directed by</text>
+    <text x="556" y="588">Xawery Żuławski. … He is the son of Małgorzata Braunek.</text>
+    <text x="556" y="606" fill="#0f1115">Question: Who is the director's mother? → Małgorzata Braunek</text>
+  </g>
+  <!-- the split of each family: learned depth / longer than learned -->
+  <g fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2">
+    <rect x="556" y="174" width="180" height="30" rx="6"/>
+    <rect x="556" y="322" width="180" height="30" rx="6"/>
+    <rect x="748" y="322" width="220" height="30" rx="6"/>
+    <rect x="556" y="470" width="180" height="30" rx="6"/>
+  </g>
+  <g fill="#ffffff" stroke="#d9480f" stroke-width="1.6" stroke-dasharray="4 3">
+    <rect x="748" y="174" width="220" height="30" rx="6"/>
+    <rect x="748" y="470" width="220" height="30" rx="6"/>
+  </g>
+  <rect x="556" y="618" width="412" height="30" rx="6" fill="#ffffff" stroke="#c9ced6" stroke-width="1.2"/>
+  <g font-size="13" fill="#0f1115" text-anchor="middle">
+    <text x="646" y="194">배운 깊이: 관계 2~4번</text>
+    <text x="858" y="194" fill="#d9480f">더 긴 문제: 관계 5~10번</text>
+    <text x="646" y="342">사실만 있는 글</text>
+    <text x="858" y="342">1천 토큰 책 글 속에 흩음</text>
+    <text x="646" y="490">배운 길이: 대입 1~2번</text>
+    <text x="858" y="490" fill="#d9480f">더 긴 문제: 대입 3~6번</text>
+    <text x="762" y="638" fill="#454b55">이 크기에서 점수가 바닥인지 확인하는 용도, 판정에 쓰지 않는다</text>
+  </g>
+  <!-- the verdict -->
+  <path d="M16 680 H984" fill="none" stroke="#e3e6eb" stroke-width="1.2"/>
+  <text x="16" y="706" font-size="13.5" fill="#0f1115"><tspan font-weight="700">판정</tspan><tspan fill="#454b55" dx="8">가족 관계를 5~10번 잇는 문제에서 새 층을 넣은 모델이 기존 모델보다 높은가(95% 구간), 다른 과제에서 뚜렷이 지지 않는가</tspan></text>
+</svg>

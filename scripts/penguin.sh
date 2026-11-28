@@ -9,6 +9,10 @@
 #   scripts/penguin.sh mem                        memory in use on the machine and by this project
 set -eu
 REPO=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+# Pause switch: while the file penguin.paused exists in the repo root, nothing here opens a connection (the owner's order;
+# every caller goes through this script: the dashboard collector, backup, dashcheck, disk report, agents). Remove the file
+# only when the owner says penguin may be used again.
+[ ! -f "$REPO/penguin.paused" ] || { echo "[penguin] paused: $(head -1 "$REPO/penguin.paused")" >&2; exit 75; }
 PW_FILE="$REPO/../CREDENTIAL/DONOTREAD/PENGUIN"
 HOST=penguin; USER=penguin
 RR=/home/penguin/Square_Attention

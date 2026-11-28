@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 640" width="720" height="640" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#868c96"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d9480f"/></marker>
+  </defs>
+  <rect width="720" height="640" fill="#ffffff"/>
+  <!-- legend -->
+  <rect x="16" y="14" width="14" height="14" rx="3" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="38" y="26" font-size="13" fill="#454b55">학습을 마친 부분 (이미 학습됨)</text>
+  <rect x="250" y="14" width="14" height="14" rx="3" fill="#fff1e6" stroke="#d9480f" stroke-width="1.6"/>
+  <text x="272" y="26" font-size="13" fill="#454b55">덧붙인 가지 (이 후보가 더한 것)</text>
+
+  <!-- main panel: one block of the pretrained model with the new-read branch -->
+  <text x="16" y="64" font-size="15" font-weight="700" fill="#0f1115">학습을 마친 모델의 블록 하나 (2번과 6번 층에 같게 덧붙인다)</text>
+  <g fill="none" stroke="#868c96" stroke-width="1.6">
+    <path d="M100 178 H116" marker-end="url(#ah)"/>
+    <path d="M214 178 H226 M226 118 V260"/>
+    <path d="M226 118 H238" marker-end="url(#ah)"/>
+    <path d="M500 118 H548 V159" marker-end="url(#ah)"/>
+    <path d="M565 178 H586" marker-end="url(#ah)"/>
+    <path d="M646 206 V232" marker-end="url(#ah)"/>
+  </g>
+  <g fill="none" stroke="#d9480f" stroke-width="1.6">
+    <path d="M226 260 H238" marker-end="url(#ao)"/>
+    <path d="M484 316 H548 V197" marker-end="url(#ao)"/>
+  </g>
+  <g fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2">
+    <rect x="16" y="150" width="84" height="56" rx="10"/>
+    <rect x="118" y="153" width="96" height="50" rx="10"/>
+    <rect x="240" y="92" width="260" height="52" rx="10"/>
+    <rect x="588" y="150" width="116" height="56" rx="10"/>
+  </g>
+  <rect x="240" y="168" width="260" height="184" rx="12" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <rect x="256" y="294" width="228" height="44" rx="8" fill="#ffffff" stroke="#d9480f" stroke-width="1.6"/>
+  <circle cx="548" cy="178" r="17" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <g text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">
+    <text x="58" y="174">블록 입력</text>
+    <text x="166" y="174">정규화</text>
+    <text x="370" y="114">기존 층 (Gated DeltaNet)</text>
+    <text x="370" y="192" font-size="14">새 읽기 가지</text>
+    <text x="370" y="313">출력 투영</text>
+    <text x="646" y="174">잔차 + MLP</text>
+    <text x="548" y="184" font-size="18">+</text>
+  </g>
+  <g text-anchor="middle" fill="#454b55" font-size="13">
+    <text x="58" y="194">x</text>
+    <text x="166" y="192">RMSNorm</text>
+    <text x="370" y="133">이미 학습됨, 값을 그대로 쓴다</text>
+    <text x="646" y="193">이미 학습됨</text>
+    <text x="646" y="250">블록 출력</text>
+  </g>
+  <g text-anchor="middle" fill="#0f1115" font-size="13">
+    <text x="370" y="214">키·값·질문을 한 코드 c = W·x로</text>
+    <text x="370" y="235">자기 상태 S′에 쓰기 (델타 규칙)</text>
+    <text x="370" y="256">y ← unit(y + S′·y)를 8번</text>
+    <text x="370" y="277">o⁰ + g·‖o⁰‖·y (게이트 g)</text>
+    <text x="370" y="331" fill="#d9480f" font-weight="700">0에서 시작</text>
+  </g>
+  <text x="16" y="380" font-size="13" font-weight="700" fill="#d9480f">출력 투영이 0에서 시작하므로, 이어 학습을 시작할 때 이 블록은 학습을 마친 블록과 똑같은 값을 낸다.</text>
+  <text x="16" y="402" font-size="13" fill="#454b55">따로 주는 점수를 계산할 때는 기존 층의 출력과 가지의 한 번 읽기 o⁰를 막고, 여러 번 읽은 결과만 남긴다.</text>
+
+  <line x1="16" y1="422" x2="704" y2="422" stroke="#e3e6eb" stroke-width="1.2"/>
+
+  <!-- the two controls, drawn small -->
+  <text x="16" y="452" font-size="15" font-weight="700" fill="#0f1115">대조 모델 두 가지 (같은 자리, 같은 글, 같은 token 수)</text>
+  <text x="16" y="480" font-size="13.5" font-weight="700" fill="#0f1115">덧붙이지 않고 이어 학습</text>
+  <text x="376" y="480" font-size="13.5" font-weight="700" fill="#0f1115">기존 층 가지를 덧붙여 이어 학습</text>
+  <g fill="none" stroke="#868c96" stroke-width="1.6">
+    <path d="M92 525 H110" marker-end="url(#ah)"/>
+    <path d="M262 525 H298" marker-end="url(#ah)"/>
+    <path d="M446 525 H456 M456 503 V555"/>
+    <path d="M456 503 H470" marker-end="url(#ah)"/>
+    <path d="M612 503 H650 V508" marker-end="url(#ah)"/>
+    <path d="M665 525 H700" marker-end="url(#ah)"/>
+  </g>
+  <g fill="none" stroke="#d9480f" stroke-width="1.6">
+    <path d="M456 555 H470" marker-end="url(#ao)"/>
+    <path d="M612 555 H650 V542" marker-end="url(#ao)"/>
+  </g>
+  <g fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2">
+    <rect x="16" y="505" width="76" height="40" rx="8"/>
+    <rect x="112" y="505" width="150" height="40" rx="8"/>
+    <rect x="376" y="505" width="70" height="40" rx="8"/>
+    <rect x="472" y="488" width="140" height="30" rx="8"/>
+  </g>
+  <rect x="472" y="540" width="140" height="30" rx="8" fill="#fff1e6" stroke="#d9480f" stroke-width="1.6"/>
+  <circle cx="650" cy="525" r="15" fill="#fff1e6" stroke="#d9480f" stroke-width="1.6"/>
+  <g text-anchor="middle" fill="#0f1115" font-size="13">
+    <text x="54" y="530">정규화</text>
+    <text x="187" y="530" font-weight="700">기존 층</text>
+    <text x="411" y="530">정규화</text>
+    <text x="542" y="508" font-weight="700">기존 층</text>
+    <text x="542" y="560" font-weight="700">Gated DeltaNet 가지</text>
+    <text x="650" y="531" font-size="16" font-weight="700">+</text>
+    <text x="684" y="514" fill="#454b55">출력</text>
+  </g>
+  <text x="304" y="530" font-size="13" fill="#454b55">층 출력</text>
+  <text x="16" y="596" font-size="13" fill="#454b55">아무것도 덧붙이지 않는다</text>
+  <text x="376" y="596" font-size="13" fill="#454b55">head 수와 크기가 같고, 출력 투영이 0에서 시작</text>
+  <text x="16" y="624" font-size="13" fill="#454b55">가지만 학습하는 모델은 회색 부분을 모두 고정하고 덧붙인 가지만 학습한다.</text>
+</svg>

@@ -64,4 +64,11 @@ for v in sorted(live):                                            # (b) a notebo
 PY
 scripts/dashtest.sh >/dev/null 2>&1                               # the page's consistency test, at most every 3 minutes; its lines stay in dashboard/.test_problems
 [ -f dashboard/.test_problems ] && cat dashboard/.test_problems >> dashboard/sync_problems.txt.tmp
+D=dashboard/.disk_last                                            # disk report of every server (scripts/disk.sh), at most every 30 minutes, in the background
+if [ ! -f "$D" ] || [ $((now - $(cat "$D"))) -ge 1800 ]; then
+  echo "$now" > "$D"
+  ( TO 240 scripts/disk.sh all report > dashboard/disk_report.txt.tmp 2>&1 || echo "disk report failed or timed out at $(TZ=Asia/Seoul date '+%F %H:%M KST')" >> dashboard/disk_report.txt.tmp
+    mv dashboard/disk_report.txt.tmp dashboard/disk_report.txt ) > /dev/null 2>&1 < /dev/null &
+fi
+[ -f dashboard/disk_report.txt ] && sed -n 's/^ALARM \([^:]*\): /SYNC DISK \1: /p' dashboard/disk_report.txt >> dashboard/sync_problems.txt.tmp   # its ALARM lines, on every cycle
 mv dashboard/sync_problems.txt.tmp dashboard/sync_problems.txt
