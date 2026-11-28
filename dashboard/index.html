@@ -765,7 +765,8 @@ function limLive(x) {
   return `<div class="msec l1"><h4>이 한계를 다루는 후보 · 지금 상태와 숫자 (자동)</h4>${ns.map(n => { const [sl, sc] = stg(n);
     return `<div style="margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="ver">${esc(n.version)}</span><b style="font-size:13.5px">${esc(short(n))}</b><span class="st ${sc}">${esc(sl)}</span></div>${liveHtml(n, 6) || '<div class="au-m" style="margin-top:4px">아직 숫자가 없다</div>'}`; }).join("")}</div>`;
 }
-const costAtR = (n, r) => { const nb = rowsOfTag(n.version).find(x => x.kind === "nb"), re = new RegExp("r=" + r + "[^;]*?(\\d+(?:\\.\\d+)?)배"), l = nb && (nb.verdict || []).map(String).find(s => /T=4096/.test(s) && re.test(s)), mm = l && l.match(re); return mm ? +mm[1] : null; };   // training step of one layer against the existing layer at context 4096, for 2^r repetitions
+const costAtR = (n, r) => { const nb = rowsOfTag(n.version).find(x => x.kind === "nb"), vs = nb ? (nb.verdict || []).map(String) : [], re = new RegExp("r=" + r + "[^;]*?(\\d+(?:\\.\\d+)?)배"), l = vs.find(s => /T=4096/.test(s) && re.test(s)), mm = l && l.match(re); if (mm) return +mm[1];   // training step of one layer against the existing layer at context 4096, for 2^r repetitions
+  const l2 = vs.find(s => /문맥 4096/.test(s) && s.includes("곱 " + 2 ** +r + "번") && /합치면 \d/.test(s)), m2 = l2 && l2.match(/합치면 (\d+(?:\.\d+)?)배/); return m2 ? +m2[1] : null; };   // 0.6_A prints "문맥 4096, 곱 8번: … 합치면 3.47배"
 const costRatio = n => costAtR(n, "2");
 function limCalc(x) {                                             // a limit's number and position, computed from its candidates' runs; null when there is nothing to compute from
   const ns = limNotes(x), m = String(x.metric || "").match(/^(\w+)(?:(<=|>=)([\d.]+))?/); if (!m) return null;
@@ -773,7 +774,7 @@ function limCalc(x) {                                             // a limit's n
   if (kind === "cost") {                                            // training step of one layer against the existing layer at context 4096, at the repetition setting the final layer trains with (@r3 = 8), plus the whole model
     const rr = (String(x.metric).match(/@r(\d)/) || [])[1] || "2", at = r => ns.map(n => costAtR(n, r)).filter(v => v != null), def = at("2"), act = at(rr);
     if (!def.length && !act.length) return null;
-    const now = act.length ? Math.min(...act) : null, d4 = def.length ? Math.min(...def) : null, start = def.length ? def[0] : null, lead = now != null ? now : d4;
+    const now = act.length ? act[act.length - 1] : null, d4 = def.length ? def[def.length - 1] : null, start = def.length ? def[0] : null, lead = now != null ? now : d4;   // the latest measurement, not the smallest: earlier notebooks timed the repeated read alone, the latest times the whole layer
     const mcs = (D.model_cost || []).filter(e => String(e.hops_r) === rr && !e.aux && !/square0|aux|attn|gdp|tf/.test(String(e.row))), big = arr => arr.slice().sort((p, q) => (p.params || 0) - (q.params || 0) || (p.bs || 0) - (q.bs || 0)).pop();
     const per = k => { const by = {}; mcs.filter(e => e.n_square === k).forEach(e => { const q = by[e.params]; if (!q || (e.bs || 0) >= (q.bs || 0)) by[e.params] = e; }); return Object.values(by).sort((p, q) => p.params - q.params); };
     const m2 = per(2), m1 = per(1), par = e => `${(e.params / 1e8).toFixed(1)}억`, rng = arr => { const v = arr.map(e => e.ratio), lo = Math.min(...v), hi = Math.max(...v); return lo === hi ? `${lo.toFixed(2)}배` : `${lo.toFixed(2)}~${hi.toFixed(2)}배`; };

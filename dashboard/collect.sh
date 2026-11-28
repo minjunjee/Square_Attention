@@ -123,7 +123,7 @@ for f in glob.glob("logs/nb_[0-9]*.[0-9]*_[A-Z].out"):            # a notebook w
         while i >= 0 and pred(ls[i]):
             out.insert(0, ls[i][:300]); i -= 1
         return out[-40:]
-    key = [l[:300] for l in ls if l.startswith("- ") and re.search(r"판정|조건|^- 기준|T=4096", l)]   # the lines that carry a verdict or the headline measurement, wherever they are in the log
+    key = [l[:300] for l in ls if l.startswith("- ") and re.search(r"판정|조건|^- 기준|T=4096|문맥 4096", l)]   # the lines that carry a verdict or the headline measurement, wherever they are in the log
     verdict = (key[-25:] + [x for x in lastblock(lambda x: x.startswith("- ")) if x not in key])[-40:]
     table = lastblock(lambda x: x.startswith("|"))
     runs.append(dict(tag=tag, name="notebook", group="", kind="nb", status=st, step=0, total=None, err="", result=None, verdict=verdict, table=table[:30]))
