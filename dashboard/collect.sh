@@ -183,7 +183,7 @@ for f in sorted(glob.glob("notes/*/*.md")):
     for k in REQ.get(kind, []):
         if not fm.get(k) and not (k == "parent" and kind == "period"):
             problems.append(f"{f}: frontmatter에 {k}가 없다")
-    nb, steps, grid, grid_main = None, None, None, None
+    nb, steps, grid, grid_main, src = None, None, None, None, ""
     if kind == "candidate":
         cands = glob.glob(f"code/{fm.get('version', 'x')[:3]}/{fm.get('version', 'x')} *.ipynb")
         if fm.get("status") not in ("planned", "building") and not cands and fm.get("version", "").split("_")[0] != "0.0":
@@ -201,9 +201,48 @@ for f in sorted(glob.glob("notes/*/*.md")):
                     grid_main = sum(1 for x in gl if x.get("seed", 0) < 5) if gl else None
                 except Exception:
                     grid = None
+    task, models = None, {}
+    try:                                                          # what the notebook trains or measures, from its flags: the page's fallback before any run exists
+        if nb:
+            if re.search(r'^FLAGS = ""', src, re.M) and not re.search(r"^GRID = ", src, re.M):
+                task = "cost"
+            elif "--preset" in src:
+                task = "lm"
+            elif "--square_layers" in src or "--tokens_per_step" in src:
+                task = "chain"
+            elif "--n_names" in src or re.search(r"--model (tied|gdn|gdp|tf|delta)", src):
+                task = "synth"
+    except Exception:
+        task = None
+    try:                                                          # the note's model tables: `code` | plain description | ... (| seed |) -> {code: {desc, seeds}}
+        hdr = None
+        for l in body.splitlines():
+            if not l.lstrip().startswith("|"):
+                hdr = None
+                continue
+            cells = [x.strip() for x in l.strip().strip("|").split("|")]
+            if re.match(r"^:?-{2,}", cells[0] or ""):
+                continue
+            m = re.match(r"^`([\w.\-]+)`$", cells[0])
+            if m and len(cells) > 1:
+                if m.group(1) not in models:
+                    e = dict(desc=cells[1][:200])
+                    si = next((i for i, h in enumerate(hdr or []) if re.search(r"seed", h, re.I)), None)
+                    if si is not None and si < len(cells) and re.match(r"^\d+$", cells[si]):
+                        e["seeds"] = int(cells[si])
+                    models[m.group(1)] = e
+            elif hdr is None:
+                hdr = cells
+    except Exception:
+        models = {}
+    try:
+        import os as _os
+        diagram = _os.path.exists(f"dashboard/figs/{fm.get('version', '')}.svg")
+    except Exception:
+        diagram = False
     notes.append(dict(file=f, type=kind, version=fm.get("version", ""), status=fm.get("status", ""), parent=fm.get("parent", ""), conds=fm.get("conds", "64:64,32:64"), seeds=fm.get("seeds", "0,1,2,3,4"),
                       title=title.group(1) if title else f, headline=fm.get("headline", ""), verdict=fm.get("verdict", ""), gain_s=fm.get("gain_s", ""), adopt_s=fm.get("adopt_s", ""), idea_s=fm.get("idea_s", ""), exp_s=fm.get("exp_s", ""), analysis_s=fm.get("analysis_s", ""), next_s=fm.get("next_s", ""), idea=sec["아이디어"], exp=sec["실험"],
-                      result=sec["결과"], analysis=sec["분석"], next=sec["개선점"], notebook=nb, steps=steps, grid=grid, grid_main=grid_main if grid_main is not None else (int(fm["runs_planned"]) if str(fm.get("runs_planned", "")).isdigit() else None)))
+                      result=sec["결과"], analysis=sec["분석"], next=sec["개선점"], notebook=nb, steps=steps, grid=grid, grid_main=grid_main if grid_main is not None else (int(fm["runs_planned"]) if str(fm.get("runs_planned", "")).isdigit() else None), task=task, models=models, diagram=diagram))
 for nbp in sorted(glob.glob("code/*/*.ipynb")):
     v = nbp.split("/")[-1].split(" ")[0]
     if "_" in v and not any(n["version"] == v for n in notes) and not v.startswith("0.0"):
