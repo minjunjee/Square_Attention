@@ -512,7 +512,7 @@ function render() {
   const curP = [...periods].reverse().find(hasRes) || periods[periods.length - 1];
   const newerP = periods.filter(p => p > curP).reverse();
   const cur = OVP && periods.includes(OVP) ? OVP : periods[periods.length - 1], newer = [];   // the overview shows one period: the chosen one, else the newest
-  $("ovp").innerHTML = `<span>기간</span>` + periods.slice().reverse().map(p => `<button class="pb${p === cur ? " on" : ""}" data-ovp="${p}">${p}</button>`).join("");     // periods started after it: no finished results yet
+  $("ovp").innerHTML = `<span>기간</span>` + periods.slice().reverse().map(p => { const rn = p === cur ? 0 : C.filter(n => n.version.startsWith(p + "_") && stats(n).running).length; return `<button class="pb${p === cur ? " on" : ""}" data-ovp="${p}">${p}${rn ? ` · 실행 중 ${rn}` : ""}</button>`; }).join("");     // periods started after it: no finished results yet
   const mineOf = p => C.filter(n => n.version.startsWith(p + "_")).sort((a, b) => a.version.localeCompare(b.version)).map(n => ({ n, s: stats(n) }));
   CURP = cur;
   const mine = C.filter(n => n.version.startsWith(cur + "_")).sort((a, b) => a.version.localeCompare(b.version)).map(n => ({ n, s: stats(n) }));
