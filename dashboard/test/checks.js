@@ -100,7 +100,9 @@
    if (/\(/.test(t)) fail("TILE contains parentheses", m[2], "|", t);
    checkTxt(`tile ${m[2]}`, t); }
  // ---- a tile's comparison: both sides from the same metric and the same setting
- limItems().forEach((x, i) => { const c = limCalc(x); if (c && c.big && c.big.a && c.big.a.key && c.big.b && c.big.a.key !== c.big.b.key) fail("TILE compares different settings", x.name, c.big.a.key, c.big.b.key); });
+ limItems().forEach((x, i) => { const c = limCalc(x); if (c && c.big && c.big.a && c.big.a.key && c.big.b && c.big.b.key && c.big.a.key !== c.big.b.key) fail("TILE compares different settings", x.name, c.big.a.key, c.big.b.key); });
+ limItems().forEach(x => { const c = limCalc(x), bigs = c && c.big ? [c.big.a, c.big.b].filter(Boolean).map(b => b.v) : [x.num];   // a tile's big text is a number or "비교 대기", never a phrase
+   bigs.forEach(v => { if (!/\d/.test(String(v)) && v !== "비교 대기") fail("TILE big text is a phrase without a number", x.name, "|", v); }); });
  // ---- limit detail tables: each limit's own metric
  limItems().forEach((x, i) => { const k = (String(x.metric).match(/^(\w+)/) || [])[1]; limNotes(x).forEach(n => { const t = limRowNum(x, n);
    if (k === "cost" && t !== "–" && !/배/.test(t)) fail("LIMIT table shows another metric", x.name, n.version, t);
@@ -146,8 +148,9 @@
  // ---- fixture: one server unreachable. Its runs are "lost": no candidate of it renders "실행 중", the counts exclude them, its chip says "응답 없음"
  try { const D0 = D; D = JSON.parse(JSON.stringify(D0)); const host = "penguin";
    D.hosts = Object.assign({}, D.hosts || {}, { [host]: { unreachable: true, ok_at: "20:45", ok_ts: 0 } }); D.gpus_penguin = "";
-   let tag = (D.runs.find(r => r.host === host && (r.status === "running" || r.status === "lost")) || {}).tag;
-   if (!tag) { const n = D.notes.filter(n => n.type === "candidate" && !isDecided(n)).pop(); tag = n.version; D.runs.push({ tag, name: "notebook", group: "", kind: "nb", status: "running", host, step: 0, verdict: [], table: [] }); }
+   const onlyHere = t => D.runs.filter(r => r.tag === t && r.status === "running").every(r => r.host === host);   // a candidate whose live runs are all on this server
+   let tag = (D.runs.find(r => r.host === host && (r.status === "running" || r.status === "lost") && onlyHere(r.tag)) || {}).tag;
+   if (!tag) { const n = D.notes.filter(n => n.type === "candidate" && !isDecided(n) && !D.runs.some(r => r.tag === n.version && r.status === "running")).pop(); tag = n.version; D.runs.push({ tag, name: "notebook", group: "", kind: "nb", status: "running", host, step: 0, verdict: [], table: [] }); }
    D.runs.forEach(r => { if (r.host === host && r.status === "running") { r.orig_status = "running"; r.status = "lost"; } });
    D.notes.forEach(n => { if (n.type === "candidate" && D.runs.some(r => r.tag === n.version && r.status === "lost") && !D.runs.some(r => r.tag === n.version && r.status === "running") && !isDecided(n)) Object.assign(n, { stage: "서버 응답 없음", stage_cls: "bad", stage_why: `${host} 응답 없음 · 마지막 확인 20:45` }); });
    OVP = tag.split("_")[0]; TAB = "overview"; render();

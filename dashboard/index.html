@@ -895,11 +895,19 @@ function limCalc(x) {                                             // a limit's s
     let src = [...es].reverse().find(c => c.rows.some(r => r.k === "final" && F(r))) || null, best = src ? src.rows.find(r => r.k === "final") : null;
     if (!best) for (const c of es) for (const r of c.rows) if (!/^gdn/.test(r.k) && F(r) && (!best || r.vals[key].m > best.vals[key].m)) { best = r; src = c; }
     const g = src && src.rows.find(r => r.k === "gdn" && r.nFin > 0 && r.vals[key]), isBest = best && best.k !== "final";
-    if (kind === "lm") {                                            // limit 5 is about real text: until a real-text run has finished, it is at the start
-      const real = cs.filter(c => c.kind === "lm"), done = real.some(c => c.done > 0), live = real.some(c => c.liveTrain > 0);
-      const S = ["목표는 실제 글로 학습한 모델이 실제 과제에서 기존 층보다 낫고, 글 예측은 나빠지지 않는 것이다."];
+    if (kind === "lm") {                                            // real text: a comparison only when our layer and the existing layer of the SAME experiment have all their planned seeds finished
+      const real = cs.filter(c => c.kind === "lm"), fullR = r => r && r.nFin > 0 && r.nFin >= (r.planned || r.nAll) && r.vals.ppl;
+      const e = [...real].reverse().find(c => c.rows.some(r => r.nFin > 0 && r.vals.ppl)) || null, ours = e && e.main, ref = e && e.ref && e.ref.vals.ppl ? e.ref : null;
+      const both = e && fullR(ours) && fullR(ref), oursRuns = real.some(c => c.rows.some(r => !r.old && r.nAll > 0));
+      const S = ["실제 글로 학습한 모델에서 새 층이 기존 층보다 글을 더 잘 예측하는지(검증 perplexity가 낮은지) 본다."];
+      if (both) S.push(`${e.v}에서 기존 층은 ${lmNum(ref.vals.ppl.m)}, 새 층은 ${lmNum(ours.vals.ppl.m)}다(seed ${ours.nFin}개 평균, 낮을수록 좋다).`);
+      else { if (ref) S.push(`${e.v}에서 기존 층은 검증 perplexity ${lmNum(ref.vals.ppl.m)}다(seed ${ref.nFin}개).`); S.push("새 층을 넣은 모델은 계획한 seed가 아직 다 끝나지 않아 비교를 기다린다."); }
       if (best && g) S.push(`참고로 작은 언어 모델에서 배우지 않은 긴 문제(연결을 세 번에서 여섯 번 따라가야 하는 문제)는 ${josa(g.name, "이", "가")} ${pct(g.vals.d36.m)}, ${josa(named(best, isBest), "이", "가")} ${pct(best.vals.d36.m)}를 맞혔다(${src.v}, seed ${best.nFin}개 평균).`);
-      return { num: done ? "실제 글 결과 나옴" : live ? "실제 글로 학습 중" : "실제 글 결과 아직 없음", goal: S.join(" "), st: done || live ? "진행 중" : "시작 단계", big: { a: null, b: { v: done ? "결과 있음" : live ? "학습 중" : "아직 없음", lab: "실제 글 결과" } }, tag: "목표 기존 층보다 나음", prog: done ? .5 : 0, src: best ? src.v : null }; }
+      S.push("목표는 실제 글로 학습한 모델이 실제 과제에서 기존 층보다 낫고, 글 예측은 나빠지지 않는 것이다.");
+      const k = e ? "ppl@" + e.v : "";
+      return { num: both ? `${lmNum(ref.vals.ppl.m)} 대 ${lmNum(ours.vals.ppl.m)}` : "비교 대기", goal: S.join(" "), st: oursRuns ? "확인 중" : "시작 단계",
+        big: { a: ref ? { v: lmNum(ref.vals.ppl.m), lab: "기존 층, 낮을수록 좋음", key: k } : { v: "비교 대기", lab: "기존 층" }, b: both ? { v: lmNum(ours.vals.ppl.m), lab: "새 층", key: k } : { v: "비교 대기", lab: "새 층" } },
+        tag: "목표 기존 층보다 나음", prog: both && ours.vals.ppl.m <= ref.vals.ppl.m ? 1 : 0, src: e ? e.v : best ? src.v : null }; }
     if (!best) return null; const pend = cs.some(c => !c.decided);      // confirmations still open: not yet counted as reached
     const S = ["작은 언어 모델이 배운 길이의 문제(연결을 한두 번 따라가면 답이 나오는 문제)를 맞힌 비율이다.",
       `${g ? `${josa(g.name, "은", "는")} ${pct(g.vals.d12.m)}, ` : ""}${josa(named(best, isBest), "은", "는")} ${pct(best.vals.d12.m)}를 맞혔다(${src.v}, seed ${best.nFin}개 평균).`,
