@@ -333,8 +333,7 @@ function perfCell(c, col) {                              // -> {val, html} or nu
   const fmt = key === "ppl" ? lmNum : pct, mv = c.main && c.main.nFin > 0 && c.main.vals[key], rv = c.ref && c.ref !== c.main && c.ref.nFin > 0 && c.ref.vals[key];
   if (!mv && !rv) return null;
   const nm = r => r.k === "gdn_cm" ? "같은 시간 학습한 기존 층" : r.name.length > 16 ? r.name.slice(0, 15) + "…" : r.name;
-  const extra = c.rows.filter(r => c.critKeys && c.critKeys.has(r.k) && r.old && r !== c.ref && r.nFin > 0 && r.vals[key]);
-  return { val: mv ? mv.m : null, ref: rv ? rv.m : null, html: `<b>${mv ? fmt(mv.m) : "–"}</b>${mv ? `<small>seed ${c.main.nFin}개</small>` : ""}${rv ? `<small>${esc(nm(c.ref))} ${fmt(rv.m)} · seed ${c.ref.nFin}개</small>` : ""}${extra.map(r => `<small>${esc(nm(r))} ${fmt(r.vals[key].m)} · seed ${r.nFin}개</small>`).join("")}` };
+  return { val: mv ? mv.m : null, ref: rv ? rv.m : null, html: `<b>${mv ? fmt(mv.m) : "–"}</b>${mv ? `<small>seed ${c.main.nFin}개</small>` : ""}${rv ? `<small>${esc(nm(c.ref))} ${fmt(rv.m)} · seed ${c.ref.nFin}개</small>` : ""}` };   // our number and ONE comparison: the existing layer of the same experiment; every other baseline is in the detail table
 }
 function perfPanel(cur, P) {                             // one row per candidate of the shown period: stage, and a column per kind of number from candState
   const kinds = [...new Set(P.map(c => c.kind).filter(k => KIND_SUB[k]))];
