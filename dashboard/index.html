@@ -601,82 +601,101 @@ const fSvg = (w, h, body, label) => `<svg viewBox="0 0 ${w} ${h}" width="100%" r
 const fTxt = (x, y, s, o = {}) => `<text x="${F1(x)}" y="${F1(y)}" font-size="${o.fs || 11}" fill="${o.fill || "var(--muted)"}" text-anchor="${o.a || "start"}"${o.w ? ` font-weight="${o.w}"` : ""}>${esc(s)}</text>`;
 const fBlock = (cls, title, body, legend) => `<div class="chart ${cls}"><h4>${esc(title)}</h4>${body}${legend ? `<div class="legend">${legend}</div>` : ""}</div>`;
 const fClip = (s, px, fs) => { s = String(s); const max = Math.max(4, Math.floor(px / (fs * 0.92))); return s.length > max ? s.slice(0, max - 1) + "…" : s; };
-const BAND_RANGE = { d12: [1, 2], d36: [3, 6], a: [5, 8] };
-function figAcc(c, compact, rest) {                      // accuracy by depth, one small panel per compared setting: per-seed points, the seed mean, the existing layer in grey, guessing as a dashed line
-  const acc = c.bands.filter(b => !b.low); if (!acc.length) return "";
-  let rows = c.rows.filter(r => r.nFin > 0 && Object.keys(r.depth || {}).length);
-  if (compact) rows = [c.main, c.ref].filter(r => r && rows.includes(r)); else rows = rest ? rows.filter(r => !c.keyRows.includes(r)).slice(0, 15) : rows.filter(r => c.keyRows.includes(r));
-  if (!rows.length) return "";
-  const depths = [...new Set(rows.flatMap(r => Object.keys(r.depth).map(Number)))].sort((a, b) => a - b); if (!depths.length) return "";
-  const trained = c.kind === "synth" ? 4 : 2, ref = c.ref && c.ref.nFin > 0 && Object.keys(c.ref.depth || {}).length ? c.ref : null;
-  const W = compact ? 360 : 840, cols = compact ? Math.min(2, rows.length) : rows.length <= 4 ? rows.length : 3, gap = compact ? 10 : 16;
-  const pw = (W - gap * (cols - 1)) / cols, ph = compact ? 92 : 130, T = compact ? 40 : 46, B = 20, L = 30, R = 8, bh = T + ph + B + (compact ? 6 : 12);
-  const nr = Math.ceil(rows.length / cols), H = nr * bh, fs = compact ? 10 : 11;
-  const hb = b => b.key === "b" ? (/17/.test(b.phrase) ? [17, 32] : [9, 16]) : BAND_RANGE[b.key];
+// ---- result figures, readable on their own: a question-and-answer title, only the comparison that matters, every bar named and numbered, axes in plain words ----
+const BAND_Q = { d12: "배운 길이의 문제(연결 1~2번)", d36: "배우지 않은 긴 문제(연결 3~6번)", a: "배운 것보다 긴 문제(대입 5~8번)" };
+const bandQ = b => BAND_Q[b.key] || (b.key === "b" ? (/훨씬/.test(b.label) ? "훨씬 긴 문제(대입 17~32번)" : "더 긴 문제(대입 9~16번)") : b.label);
+const figName = (c, r) => {                             // a short name that still tells the settings apart: fixed names for the two references, the curated short name, else the plain name without its learning-rate suffix
+  const s = r.k === "final" ? "최종 층" : r.k === "__all" ? "이 후보의 모델" : r.k === "gdn" ? "기존 층" : r.k === "__base" ? "출발점(0.0)" : r.k === "gdn_cm" ? "같은 시간 학습한 기존 층"
+    : c.kind === "synth" && /^(tied|ours)/.test(r.k) ? (r.k === "tied" ? "제안 모델(추가 감독 있음)" : "제안 모델") : ROWN[r.k] || r.name;
+  const t = s.replace(/\(학습률 [^()]*\)$/, "").replace(/\((쓰기 \d번)\)$/, " $1").trim(); return t.length > 26 ? t.slice(0, 25) + "…" : t; };
+const FIG_COL = { main: "var(--accent)", ref: "#8a8f98", other: "#0b96b0" };
+const wclip = (s, px, fs) => { s = String(s); let w = 0, i = 0; for (; i < s.length; i++) { w += /[가-힣]/.test(s[i]) ? fs * .98 : /\s/.test(s[i]) ? fs * .32 : fs * .6; if (w > px) break; } return i < s.length ? s.slice(0, Math.max(1, i - 1)) + "…" : s; };   // clip by estimated pixel width
+const hTxt = (x, y, t, o = {}) => fTxt(x, y, t, o).replace("<text ", '<text stroke="var(--panel)" stroke-width="3.5" paint-order="stroke" ');   // a label with a halo, readable over lines
+function figBars(c, compact) {                          // accuracy: per kind of question, one bar per compared setting (ours, the existing layer, the criteria's settings), each named and numbered
+  const acc = c.bands.filter(b => !b.low), m = c.main; if (!acc.length || !m || !(m.nFin > 0) || !acc.some(b => m.vals[b.key])) return "";
+  const ref = c.ref && c.ref !== m && c.ref.nFin > 0 ? c.ref : null;
+  let rows = [m, ref].filter(Boolean); if (!compact) rows = rows.concat(c.keyRows.filter(r => !rows.includes(r) && r.nFin > 0).slice(0, 2));
+  const head = acc.find(b => b.key === "d36") || acc.find(b => b.key === "a") || acc[acc.length - 1];
+  const subj = c.kind === "synth" ? "제안 모델" : "새 층", ans = [m, ref].filter(r => r && r.vals[head.key]).map(r => `${figName(c, r)} ${pct(r.vals[head.key].m)}`).join(", ");
+  const title = `${bandQ(head)}에서 ${josa(subj, "이", "가")} ${ref ? `${figName(c, ref)}보다 ` : ""}더 맞히는가 — ${ans}`;
+  const W = compact ? 360 : 840, L = compact ? 140 : 270, R = compact ? 44 : 120, fs = compact ? 10.5 : 12, bh = compact ? 13 : 17, gap = compact ? 5 : 7, gh = compact ? 18 : 22, top = 20;
+  const X = v => L + (W - L - R) * Math.max(0, Math.min(1, v)), nm = r => wclip(figName(c, r), L - 12, fs);
+  let y = top, g = ""; const spans = [];
+  acc.forEach(b => { g += fTxt(4, y + 12, bandQ(b), { fill: "var(--ink)", w: 800, fs }); y += gh; const y0 = y;
+    rows.forEach(r => { const v = r.vals[b.key], col = r === m ? FIG_COL.main : r === ref ? FIG_COL.ref : FIG_COL.other;
+      g += fTxt(L - 8, y + bh - 3, nm(r), { a: "end", fill: r === m ? "var(--ink)" : "var(--ink2)", w: r === m ? 700 : 500, fs });
+      g += `<rect x="${L}" y="${F1(y)}" width="${W - L - R}" height="${bh}" rx="3" fill="var(--soft)"/>`;
+      if (v) g += `<rect x="${L}" y="${F1(y)}" width="${F1(X(v.m) - L)}" height="${bh}" rx="3" fill="${col}"/>` + hTxt(X(v.m) + 6, y + bh - 3, `${pct(v.m)}${compact ? "" : ` · seed ${r.nFin}개`}`, { fill: "var(--ink)", w: 800, fs });
+      else g += fTxt(L + 6, y + bh - 3, "아직 끝난 실행 없음", { fs: fs - 1 });
+      y += bh + gap; });
+    spans.push([y0 - 2, y - gap + 2]); y += compact ? 4 : 8; });
+  const yb = y;
+  [0, .25, .5, .75, 1].forEach(v => { g += `<line x1="${F1(X(v))}" x2="${F1(X(v))}" y1="${top}" y2="${F1(yb)}" stroke="var(--line)" stroke-width="${v ? 1 : 1.5}"/>` + fTxt(X(v), yb + 14, `${Math.round(v * 100)}`, { a: "middle", fs: fs - 1 }); });
+  g += fTxt((L + W - R) / 2, yb + 30, "정답률 (%)", { a: "middle", fill: "var(--ink2)", w: 600, fs });
+  if (c.chance != null) g += spans.map(([a, b]) => `<line x1="${F1(X(c.chance))}" x2="${F1(X(c.chance))}" y1="${F1(a)}" y2="${F1(b)}" stroke="var(--bad)" stroke-width="1.6" stroke-dasharray="4 3"/>`).join("") + fTxt(X(c.chance), 9, `찍으면 ${pct(c.chance)}`, { a: "middle", fill: "var(--bad)", w: 700, fs: fs - 1 });   // only across the bars, named above them
+  return fBlock("rfig", compact ? title.replace(/^.*?— /, `${bandQ(head).replace(/\(.*\)/, "")}: `) : title, fSvg(W, yb + 38, g, title), "");
+}
+function figDepth2(c) {                                   // detail view only: accuracy against question length, ours and the existing layer, both lines named at their ends
+  const m = c.main, ref = c.ref && c.ref !== c.main && c.ref.nFin > 0 && Object.keys(c.ref.depth || {}).length ? c.ref : null;
+  if (!m || !(m.nFin > 0) || !Object.keys(m.depth || {}).length) return "";
+  const rows = [m, ref].filter(Boolean), depths = [...new Set(rows.flatMap(r => Object.keys(r.depth).map(Number)))].sort((a, b) => a - b); if (depths.length < 2) return "";
+  const last = depths[depths.length - 1], trained = c.kind === "synth" ? 4 : 2, unit = c.kind === "synth" ? "거슬러 가야 하는 대입 수" : "따라가야 하는 연결 수";
+  const ans = rows.filter(r => r.depth[last]).map(r => `${figName(c, r)} ${pct(r.depth[last].m)}`).join(", ");
+  const title = `문제가 길어지면 정답률이 어떻게 바뀌는가 — 가장 긴 문제(${last}번)에서 ${ans}`;
+  const W = 840, H = 270, L = 52, R = 230, T = 22, B = 48, n = depths.length;
+  const X = d => L + (W - L - R) * depths.indexOf(d) / (n - 1), Y = v => T + (H - T - B) * (1 - v);
   let g = "";
-  rows.forEach((r, i) => {
-    const x0 = (i % cols) * (pw + gap), y0 = Math.floor(i / cols) * bh, n = depths.length;
-    const X = d => x0 + L + (pw - L - R) * (n > 1 ? depths.indexOf(d) / (n - 1) : .5), Y = v => y0 + T + ph * (1 - v), step = n > 1 ? (pw - L - R) / (n - 1) : 20;
-    const col = r.old ? "var(--ink2)" : "var(--accent)";
-    const td = depths.filter(d => d <= trained);
-    if (td.length) g += `<rect x="${F1(X(td[0]) - step / 2)}" y="${F1(Y(1))}" width="${F1(X(td[td.length - 1]) - X(td[0]) + step)}" height="${ph}" fill="var(--accent)" fill-opacity=".07"/>`;
-    [0, .5, 1].forEach(v => { g += `<line x1="${F1(x0 + L)}" x2="${F1(x0 + pw - R)}" y1="${F1(Y(v))}" y2="${F1(Y(v))}" stroke="var(--line)"/>` + fTxt(x0 + L - 4, Y(v) + 3.5, `${v * 100}%`, { a: "end", fs: fs - 1 }); });
-    if (c.chance != null) g += `<line x1="${F1(x0 + L)}" x2="${F1(x0 + pw - R)}" y1="${F1(Y(c.chance))}" y2="${F1(Y(c.chance))}" stroke="var(--muted)" stroke-dasharray="4 4"/>`;
-    if (ref && ref !== r) g += `<polyline fill="none" stroke="var(--faint)" stroke-width="2" points="${depths.filter(d => ref.depth[d]).map(d => `${F1(X(d))},${F1(Y(ref.depth[d].m))}`).join(" ")}"/>`;
-    depths.forEach(d => { const st = r.depth[d]; if (!st) return; st.s.forEach((v, j) => { g += `<circle cx="${F1(X(d) + (j - (st.s.length - 1) / 2) * Math.min(3, step / 6))}" cy="${F1(Y(v))}" r="${compact ? 1.8 : 2.3}" fill="${col}" fill-opacity=".38"/>`; }); });
-    g += `<polyline fill="none" stroke="${col}" stroke-width="${compact ? 2 : 2.4}" stroke-linejoin="round" points="${depths.filter(d => r.depth[d]).map(d => `${F1(X(d))},${F1(Y(r.depth[d].m))}`).join(" ")}"/>`;
-    acc.forEach(b => { const v = r.vals[b.key], rg = hb(b); if (!v || !rg) return; const ds = depths.filter(d => d >= rg[0] && d <= rg[1]); if (!ds.length) return;   // the band mean the sentences quote, drawn over its range
-      const xa = X(ds[0]) - (ds.length === 1 ? 6 : 0), xb = X(ds[ds.length - 1]) + (ds.length === 1 ? 6 : 0);
-      g += `<line x1="${F1(xa)}" x2="${F1(xb)}" y1="${F1(Y(v.m))}" y2="${F1(Y(v.m))}" stroke="var(--ink)" stroke-width="2.4"/>` + fTxt((xa + xb) / 2, Y(v.m) - 5, pct(v.m), { a: "middle", fill: "var(--ink)", w: 800, fs }); });
-    const lab = depths.filter((d, j) => n <= 8 || j === 0 || d === trained || j === n - 1 || d % 8 === 0);
-    lab.forEach(d => { g += fTxt(X(d), y0 + T + ph + 14, String(d), { a: "middle", fs: fs - 1 }); });
-    g += fTxt(x0 + 2, y0 + 12, fClip(r.name, pw - 4, fs + 1), { fill: "var(--ink)", w: 700, fs: fs + 1 }) + fTxt(x0 + 2, y0 + 25, `seed ${r.nFin}개 평균${r === c.ref ? " · 비교 기준" : ""}`, { fs: fs - 1 });
-  });
-  const what = c.kind === "synth" ? "대입을 거슬러 가야 하는 횟수" : "연결을 따라가야 하는 횟수";
-  const legend = `<span>가로축은 ${what}, 세로축은 정답률이다.</span><span><i style="width:16px;height:3px;background:var(--accent)"></i>굵은 선은 그 설정의 seed 평균이다.</span><span>옅은 점은 seed 하나하나다.</span>${ref ? `<span><i style="width:16px;height:2px;background:var(--faint)"></i>회색 선은 비교 기준(${esc(ref.name)})이다.</span>` : ""}<span><i style="width:16px;height:2px;background:var(--ink)"></i>검은 막대와 숫자는 글에 적은 구간 평균이다.</span>${c.chance != null ? `<span><i style="width:16px;border-top:2px dashed var(--muted)"></i>점선은 찍어서 맞히는 수준(${pct(c.chance)})이다.</span>` : ""}<span>옅은 띠는 학습한 길이다.</span>`;
-  return fBlock("rfig", compact ? "질문 길이별 정답률" : rest ? `${c.v}의 나머지 설정, 질문 길이별 정답률` : `${c.v} ${short(c.n)} · 질문 길이별 정답률`, fSvg(W, H, g, "질문 길이별 정답률"), compact || rest ? "" : legend);
+  const td = depths.filter(d => d <= trained);
+  if (td.length) g += `<rect x="${F1(X(td[0]))}" y="${T}" width="${F1(Math.max(6, X(td[td.length - 1]) - X(td[0])))}" height="${H - T - B}" fill="var(--accent)" fill-opacity=".08"/>` + fTxt(X(td[0]) + 4, Y(0) - 6, "학습한 길이", { fill: "var(--accent)", w: 700 });
+  [0, .25, .5, .75, 1].forEach(v => { g += `<line x1="${L}" x2="${W - R}" y1="${F1(Y(v))}" y2="${F1(Y(v))}" stroke="var(--line)"/>` + fTxt(L - 6, Y(v) + 4, `${Math.round(v * 100)}`, { a: "end" }); });
+  depths.filter((d, i) => n <= 10 || i === 0 || i === n - 1 || d % 4 === 0).forEach(d => { g += fTxt(X(d), H - B + 16, String(d), { a: "middle" }); });
+  g += fTxt((L + W - R) / 2, H - 8, `문제 길이: ${unit}`, { a: "middle", fill: "var(--ink2)", w: 600 }) + fTxt(L - 40, T - 8, "정답률 (%)", { fill: "var(--ink2)", w: 600 });
+  const ends = [];
+  if (c.chance != null) { g += `<line x1="${L}" x2="${W - R}" y1="${F1(Y(c.chance))}" y2="${F1(Y(c.chance))}" stroke="var(--bad)" stroke-width="1.5" stroke-dasharray="4 3"/>`; ends.push({ y: Y(c.chance), t: `찍으면 ${pct(c.chance)}`, col: "var(--bad)" }); }
+  rows.forEach(r => { const col = r === m ? FIG_COL.main : FIG_COL.ref, ds = depths.filter(d => r.depth[d]);
+    g += `<polyline fill="none" stroke="${col}" stroke-width="${r === m ? 3 : 2.4}" stroke-linejoin="round" points="${ds.map(d => `${F1(X(d))},${F1(Y(r.depth[d].m))}`).join(" ")}"/>`;
+    g += ds.map(d => `<circle cx="${F1(X(d))}" cy="${F1(Y(r.depth[d].m))}" r="3.5" fill="${col}"><title>${esc(`${figName(c, r)} · ${d}번: ${pct(r.depth[d].m)}`)}</title></circle>`).join("");
+    const e = ds[ds.length - 1]; ends.push({ y: Y(r.depth[e].m), t: `${wclip(figName(c, r), R - 50, 12)} ${pct(r.depth[e].m)}`, col }); });
+  ends.sort((a, b) => a.y - b.y).forEach((e, i, arr) => { if (i && e.y - arr[i - 1].y < 15) e.y = arr[i - 1].y + 15; g += fTxt(W - R + 6, e.y + 4, e.t, { fill: e.col, w: 800 }); });
+  return fBlock("rfig", title, fSvg(W, H, g, title), "");
 }
 const COST_LAB = { "층을 따로 만들면": "두 읽기를 따로 계산한 층", "합치면": "두 읽기를 한 번에 계산한 층", "읽기만": "여러 번 읽기 부분만" };
-function costLines(c) {                                   // the series the figure draws; the first is exactly the one the sentences use (costAtR)
+function costLines(c) {                                   // the series the figure and the table use; the first is exactly the one the sentences use (costAtR)
   const by = c.cost.byR, ser = c.cost.series || {}, same = o => Object.keys(by).length && Object.entries(by).every(([r, v]) => o[r] === v);
   const ml = Object.keys(ser).find(l => same(ser[l])), nm = l => COST_LAB[l] || (/[가-힣]/.test(l) ? l : "다른 구현");
   const out = Object.keys(by).length ? [{ lab: `${ml ? nm(ml) : "새 층"}(판정에 쓰는 값)`, vals: by, main: true }] : [];
   Object.entries(ser).filter(([l]) => l !== ml).forEach(([l, v]) => out.push({ lab: nm(l), vals: v }));
   return out;
 }
-function figCostC(c, compact) {                           // training-step time against the existing layer, per number of repeated reads, with the goal line
-  if (!c.cost) return ""; let ls = costLines(c); if (compact && ls.some(l => l.main)) ls = ls.filter(l => l.main); if (!ls.length) return "";
-  const reps = [...new Set(ls.flatMap(l => Object.keys(l.vals).map(Number)))].sort((a, b) => a - b), goal = c.cost.rule.goal, jr = c.cost.rule.reps;
-  const vmax = Math.max(goal * 1.25, ...ls.flatMap(l => Object.values(l.vals))) * 1.12;
-  const W = compact ? 360 : 840, H = compact ? 150 : 250, L = 38, R = compact ? 8 : 70, T = 16, B = 34, fs = compact ? 10 : 11;
-  const gw = (W - L - R) / reps.length, bw = Math.min(compact ? 30 : 46, (gw - 16) / ls.length), X = i => L + gw * i, Y = v => T + (H - T - B) * (1 - v / vmax);
+function figCostC(c, compact) {                           // cost: one bar per repetition setting with its multiple on it; the existing layer at 1 and the goal drawn and named
+  if (!c.cost) return ""; const ls = costLines(c), main = ls.find(l => l.main) || ls[0]; if (!main) return "";
+  const reps = Object.keys(main.vals).map(Number).sort((a, b) => a - b), goal = c.cost.rule.goal, jr = c.cost.rule.reps, what = main.main ? "새 층 하나" : main.lab;
+  const title = main.main && c.cost.val != null ? `새 층 하나의 학습 시간은 기존 층의 몇 배인가 — 상태 ${jr}번 거듭 읽기에서 ${c.cost.val.toFixed(2)}배 (목표 ${goal}배 이하)`
+    : `${what}의 학습 시간은 기존 층의 몇 배인가 — ${reps.map(r => `${r}번 ${main.vals[r].toFixed(2)}배`).join(", ")}`;
+  const vmax = Math.max(goal * 1.3, ...reps.map(r => main.vals[r])) * 1.15, W = compact ? 360 : 840, H = compact ? 170 : 260, L = compact ? 36 : 60, R = compact ? 70 : 130, T = 16, B = compact ? 30 : 44, fs = compact ? 10.5 : 12;
+  const gw = (W - L - R) / reps.length, bw = Math.min(compact ? 46 : 90, gw * .55), X = i => L + gw * i + gw / 2, Y = v => T + (H - T - B) * (1 - v / vmax);
   let g = "";
-  reps.forEach((r, i) => { if (r === jr) g += `<rect x="${F1(X(i) + 2)}" y="${T}" width="${F1(gw - 4)}" height="${H - T - B}" fill="var(--accent)" fill-opacity=".06"/>`; });
-  [0, 1, goal].concat(vmax > goal * 2 ? [goal * 2] : []).forEach(v => { g += `<line x1="${L}" x2="${W - R}" y1="${F1(Y(v))}" y2="${F1(Y(v))}" stroke="${v === goal ? "var(--good)" : "var(--line)"}"${v === goal ? ' stroke-dasharray="5 4" stroke-width="1.6"' : ""}/>` + fTxt(L - 5, Y(v) + 3.5, `${v}배`, { a: "end", fs: fs - 1 }); });
-  if (!compact) g += fTxt(W - R + 4, Y(goal) + 4, `목표 ${goal}배`, { fill: "var(--good)", w: 700 }) + fTxt(W - R + 4, Y(1) + 4, "기존 층", {});
-  reps.forEach((r, i) => { const x0 = X(i) + (gw - bw * ls.length) / 2;
-    ls.forEach((l, j) => { const v = l.vals[r]; if (v == null) return; const col = l.main ? "var(--accent)" : ["#0b96b0", "var(--warn)", "#9c6ade"][j % 3];
-      g += `<rect x="${F1(x0 + j * bw + 2)}" y="${F1(Y(v))}" width="${F1(bw - 4)}" height="${F1(Y(0) - Y(v))}" rx="3" fill="${col}"${l.main ? "" : ' fill-opacity=".75"'}><title>${esc(`${l.lab}, 상태 ${r}번 거듭 읽기: 기존 층의 ${v.toFixed(2)}배`)}</title></rect>`;
-      if (l.main || !compact) g += fTxt(x0 + j * bw + bw / 2, Y(v) - 4, `${v.toFixed(2)}배`, { a: "middle", fill: "var(--ink)", w: l.main ? 800 : 600, fs: fs - (l.main ? 0 : 1) }); });
-    g += fTxt(X(i) + gw / 2, H - B + 15, compact ? `${r}번${r === jr ? " · 판정" : ""}` : `상태 ${r}번 거듭 읽기${r === jr ? " · 판정 설정" : ""}`, { a: "middle", fill: r === jr ? "var(--accent)" : "var(--ink2)", w: r === jr ? 700 : 0, fs }); });
-  const legend = ls.map((l, j) => `<span><i style="width:12px;height:10px;border-radius:2px;background:${l.main ? "var(--accent)" : ["#0b96b0", "var(--warn)", "#9c6ade"][j % 3]}"></i>${esc(l.lab)}</span>`).join("") + `<span>막대는 문맥 4천 토큰에서 학습 한 step에 걸린 시간을 기존 층(Gated DeltaNet)으로 나눈 값이다.</span><span><i style="width:16px;border-top:2px dashed var(--good)"></i>초록 점선이 목표(${goal}배)다.</span>`;
-  return fBlock("rfig", compact ? "층 하나의 학습 시간" : `${c.v} ${short(c.n)} · 층 하나의 학습 시간, 기존 층의 몇 배인가`, fSvg(W, H, g, "층 하나의 학습 시간"), compact ? "" : legend);
+  [0, 1, goal, Math.floor(vmax)].filter((v, i, a) => a.indexOf(v) === i && v <= vmax).forEach(v => { g += `<line x1="${L}" x2="${W - R}" y1="${F1(Y(v))}" y2="${F1(Y(v))}" stroke="var(--line)"/>` + fTxt(L - 6, Y(v) + 4, `${v}`, { a: "end", fs: fs - 1 }); });
+  reps.forEach((r, i) => { const v = main.vals[r], col = r === jr ? "var(--accent)" : "var(--accent2)";
+    g += `<rect x="${F1(X(i) - bw / 2)}" y="${F1(Y(v))}" width="${F1(bw)}" height="${F1(Y(0) - Y(v))}" rx="4" fill="${col}"><title>${esc(`상태 ${r}번 거듭 읽기: 기존 층의 ${v.toFixed(2)}배`)}</title></rect>`;
+    g += fTxt(X(i), Y(v) - 6, `${v.toFixed(2)}배`, { a: "middle", fill: "var(--ink)", w: 800, fs: fs + 1 });
+    g += fTxt(X(i), H - B + 15, compact ? `${r}번 반복` : `상태 ${r}번 거듭 읽기`, { a: "middle", fill: r === jr ? "var(--accent)" : "var(--ink2)", w: r === jr ? 700 : 500, fs }); });
+  g += `<line x1="${L}" x2="${W - R}" y1="${F1(Y(1))}" y2="${F1(Y(1))}" stroke="var(--ink)" stroke-width="1.6"/>` + fTxt(W - R + 6, Y(1) + 4, "기존 층(1배)", { fill: "var(--ink)", w: 700, fs });
+  g += `<line x1="${L}" x2="${W - R}" y1="${F1(Y(goal))}" y2="${F1(Y(goal))}" stroke="var(--good)" stroke-width="1.8" stroke-dasharray="6 4"/>` + fTxt(W - R + 6, Y(goal) + 4, `목표 ${goal}배 이하`, { fill: "var(--good)", w: 700, fs });
+  if (!compact) g += fTxt(L - 52, T - 4, "기존 층 대비 학습 시간 (배)", { fill: "var(--ink2)", w: 600, fs });
+  return fBlock("rfig", compact ? title.replace(/^.*?— /, "학습 시간: ") : title, fSvg(W, H, g, title), "");
 }
-function figPpl(c, compact) {                             // real-text models: validation perplexity per setting, per-seed points, the existing layer as a line
-  const b = c.bands.find(x => x.key === "ppl"); if (!b) return "";
-  let rows = c.rows.filter(r => r.vals.ppl && r.nFin > 0); if (compact) rows = [c.main, c.ref].filter(r => r && rows.includes(r)); if (!rows.length) return "";
-  const all = rows.flatMap(r => r.vals.ppl.s), lo = Math.min(...all) * .97, hi = Math.max(...all) * 1.03, W = compact ? 360 : 840, rh = compact ? 22 : 26, L = compact ? 130 : 260, R = 50, T = 8;
-  const X = v => L + (W - L - R) * (hi > lo ? (v - lo) / (hi - lo) : .5), H = T + rows.length * rh + 22; let g = "";
-  if (c.ref && rows.includes(c.ref)) g += `<line x1="${F1(X(c.ref.vals.ppl.m))}" x2="${F1(X(c.ref.vals.ppl.m))}" y1="${T}" y2="${T + rows.length * rh}" stroke="var(--faint)" stroke-width="2"/>`;
-  rows.forEach((r, i) => { const y = T + i * rh + rh / 2, col = r.old ? "var(--ink2)" : "var(--accent)";
-    g += fTxt(L - 8, y + 4, fClip(r.name, L - 10, 11), { a: "end", fill: "var(--ink)" });
-    r.vals.ppl.s.forEach(v => { g += `<circle cx="${F1(X(v))}" cy="${F1(y)}" r="3" fill="${col}" fill-opacity=".4"/>`; });
-    g += `<line x1="${F1(X(r.vals.ppl.m))}" x2="${F1(X(r.vals.ppl.m))}" y1="${F1(y - 8)}" y2="${F1(y + 8)}" stroke="${col}" stroke-width="3"/>` + fTxt(W - R + 6, y + 4, lmNum(r.vals.ppl.m), { fill: "var(--ink)", w: 700 }); });
-  g += fTxt(L, H - 4, lmNum(lo), { fs: 10 }) + fTxt(W - R, H - 4, lmNum(hi), { a: "end", fs: 10 });
-  return fBlock("rfig", "글 예측의 검증 perplexity · 낮을수록 좋다", fSvg(W, H, g, "검증 perplexity"), compact ? "" : `<span>짧은 막대는 seed 평균, 옅은 점은 seed 하나하나다.</span>${c.ref ? `<span>회색 세로선은 비교 기준(${esc(c.ref.name)})이다.</span>` : ""}`);
+function figPpl(c, compact) {                             // real text: validation perplexity of ours and the existing layer, lower is better
+  const b = c.bands.find(x => x.key === "ppl"), m = c.main; if (!b || !m || !m.vals.ppl) return "";
+  const ref = c.ref && c.ref !== m && c.ref.vals.ppl ? c.ref : null, rows = [m, ref].filter(Boolean), vmax = Math.max(...rows.map(r => r.vals.ppl.m)) * 1.15;
+  const title = `글 예측이 기존 층보다 나빠지지 않는가 — ${rows.map(r => `${figName(c, r)} ${lmNum(r.vals.ppl.m)}`).join(", ")} (낮을수록 좋다)`;
+  const W = compact ? 360 : 840, L = compact ? 110 : 260, R = 80, bh = 18, H = rows.length * (bh + 8) + 40; let g = "";
+  rows.forEach((r, i) => { const y = 10 + i * (bh + 8), w = (W - L - R) * r.vals.ppl.m / vmax;
+    g += fTxt(L - 8, y + bh - 4, wclip(figName(c, r), L - 12, 12), { a: "end", fill: "var(--ink)" }) + `<rect x="${L}" y="${y}" width="${F1(w)}" height="${bh}" rx="3" fill="${r === m ? FIG_COL.main : FIG_COL.ref}"/>` + fTxt(L + w + 6, y + bh - 4, lmNum(r.vals.ppl.m), { fill: "var(--ink)", w: 800 }); });
+  g += fTxt((L + W - R) / 2, H - 6, "검증 perplexity (낮을수록 좋다)", { a: "middle", fill: "var(--ink2)", w: 600 });
+  return fBlock("rfig", title, fSvg(W, H, g, title), "");
 }
-const figResults = (c, compact) => { if (c.kind === "cost") return figCostC(c, compact); const main = figAcc(c, compact), rest = compact ? "" : figAcc(c, false, true), n = c.rows.filter(r => r.nFin > 0 && Object.keys(r.depth || {}).length && !c.keyRows.includes(r)).length;
-  return main + (rest ? `<details class="more2"><summary>나머지 설정 ${n}개의 그림 펼치기</summary>${rest}</details>` : "") + (compact && c.bands.some(b => !b.low) ? "" : figPpl(c, compact)); };
+const figResults = (c, compact) => c.kind === "cost" ? figCostC(c, compact) : figBars(c, compact) + (compact ? "" : figDepth2(c) + figPpl(c, false));
 function figLive(c) {                                     // while runs train: their curves so far (clearly marked as values of unfinished runs), else how far each run has come
   if (!c.liveTrain || !c.keyOf) return "";
   const rs = rowsOfTag(c.v).filter(r => r.kind !== "nb" && (r.status === "running" || r.status === "done")), nm = k => (c.rows.find(r => r.k === k) || { name: rowLabel(k, c.n) }).name;
@@ -698,7 +717,7 @@ function figLive(c) {                                     // while runs train: t
   const rh = 20, L = 300, H = live.length * rh + 6; let g = "";
   live.forEach((r, i) => { const p = Math.min(1, (r.step || 0) / (r.total || c.n.steps || 30000)), y = i * rh + 4, ev = p >= 1;
     g += fTxt(L - 8, y + 12, fClip(`seed ${r.seed ?? "?"} · ${nm(c.keyOf(r))}`, L - 10, 11), { a: "end", fill: "var(--ink2)" }) + `<rect x="${L}" y="${y + 3}" width="${W - L - 60}" height="10" rx="5" fill="var(--soft)"/>${ev ? "" : `<rect x="${L}" y="${y + 3}" width="${F1((W - L - 60) * p)}" height="10" rx="5" fill="var(--accent2)"/>`}` + (ev ? fTxt(L + 8, y + 12, "학습 끝 · 평가 중", { fill: "var(--ink2)", w: 600 }) : fTxt(W - 52, y + 12, `${Math.min(99, Math.floor(100 * p))}%`, { fill: "var(--ink)", w: 700 })); });
-  return fBlock("lfig", `${c.v} · 학습 중인 실행의 진행`, fSvg(W, H, g, "학습 진행"), "<span>막대는 계획한 step 가운데 지금까지 돈 비율이다. 학습 step을 다 돈 실행은 평가가 끝날 때까지 '평가 중'으로 보인다.</span>");
+  return fBlock("lfig", "학습 중인 값 · 아직 끝나지 않은 실행이 계획한 step 가운데 어디까지 왔나", fSvg(W, H, g, "학습 진행"), "<span>막대는 계획한 step 가운데 지금까지 돈 비율이다. 학습 step을 다 돈 실행은 평가가 끝날 때까지 '평가 중'으로 보인다.</span>");
 }
 function numTable(c) {                                    // the detail window's numbers: one row per compared setting with its plain name, one column per number, finished seeds out of planned
   if (c.kind === "cost") { const ls = c.cost ? costLines(c) : [], reps = [...new Set(ls.flatMap(l => Object.keys(l.vals).map(Number)))].sort((a, b) => a - b); if (!ls.length) return "";

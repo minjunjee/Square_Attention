@@ -17,7 +17,7 @@
  const BADTXT = [[/`/, "backtick"], [/\b[a-z][a-z0-9]*_[a-z0-9_]+\b/, "internal row code"], [/찾는 문제/, "shorthand '찾는 문제'"], [/\d+%\s*\/\s*\d+%/, "'A% / B%'"], [/\S+\s*\/\s*\S+\s*→\s*\S+\s*\/\s*\S+/, "arrow between slash pairs"], [/undefined|NaN/, "undefined/NaN"], [/[①-⑳]/, "circled number needing a legend"]];
  const checkTxt = (where, t) => { for (const [re, what] of BADTXT) if (re.test(String(t))) fail("TEXT", where, what, "|", String(t).slice(0, 160)); };
  const checkSent = (where, t) => { checkTxt(where, t); if (!/다\.$|다\([^()]*\)\.$/.test(String(t).trim())) fail("SENTENCE does not end in '다.'", where, "|", String(t).slice(-80)); };
- const hasResult = c => c.kind === "cost" ? !!(c.cost && (Object.keys(c.cost.byR).length || Object.keys(c.cost.series || {}).length)) : c.rows.some(r => r.nFin > 0 && c.bands.some(b => r.vals[b.key]) && (Object.keys(r.depth || {}).length || r.vals.ppl));
+ const hasResult = c => c.kind === "cost" ? !!(c.cost && (Object.keys(c.cost.byR).length || Object.keys(c.cost.series || {}).length)) : !!(c.main && c.main.nFin > 0 && c.bands.some(b => c.main.vals[b.key]));   // our own setting has finished numbers
  for (const n of C) { const c = candState(n);
    [...c.brief, ...c.full, ...c.progSents].forEach((s, i) => checkSent(`${n.version} sentence ${i + 1}`, s));
    if (!c.decided && !c.hasData) checkSent(`${n.version} stage sentence`, c.sentence);
@@ -123,6 +123,7 @@
      const n = C.find(x => x.version === v); if (!n) continue; const c = candState(n);
      if (chip(h.split('<div class="mt">')[0]) !== c.stage[0]) fail("WINDOW stage differs", v);
      if (hasResult(c) && !/class="chart rfig"[\s\S]*?<svg/.test(h)) fail("WINDOW without a results figure", v);
+     for (const m of h.matchAll(/<div class="chart rfig"><h4>([^<]*)<\/h4>/g)) { const t = unesc(m[1]); if (!/ — .*\d/.test(t)) fail("FIGURE title does not give the answer in numbers", v, "|", t); checkTxt(`${v} figure title`, t); }
      if (c.liveTrain && !/class="chart lfig"/.test(h)) fail("WINDOW without a learning-curve or progress figure while training", v);
      for (const m of h.matchAll(/<div class="chart [rl]fig">[\s\S]*?<\/svg>/g)) for (const t of m[0].matchAll(/<text[^>]*>([^<]*)<\/text>/g)) checkTxt(`${v} figure label`, unesc(t[1]));
      if (n.diagram === false && !/구조 그림 없음/.test(h)) fail("WINDOW without diagram and without the notice", v);
