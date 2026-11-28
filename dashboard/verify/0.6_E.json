@@ -1,9 +1,8 @@
 {
  "version": "0.6_E",
  "notebook": "code/0.6/0.6_E 제대로 학습된 다른 구조와 다시 비교.ipynb",
- "notebook_sha256": "e7054649725f7bea43b17b1e97f003e0099a126a98e7be7f52aee55b77a48a2b",
+ "notebook_sha256": "b5d4a9dac9c6132a5099f7474105f01709cff1bf5d24bd2f3830be6aa98e64a4",
  "verdict": "PASS",
- "how": "2차 PASS",
- "recorded": "2026-11-28 20:12 KST",
- "recorded_by": "main session from the verifiers' reports (backfill)"
+ "how": "3차 PASS (2026-11-28, 고친 트랜스포머 판): v1(e7054649) 대비 셀 0/8/9/12/15 diff 검토. 기본값에서 ours/gdn2/gdp2와 옛 TF 경로·플래그·초기화 순서 동일; CausalDW 인과, RoPE 쌍·위치·is_causal, pre-LN 구조, FLOP(RoPEBlock 4T^2dm, bmm/sdpa 제거, conv는 counter) 확인; --stop_at 재개 포함; pilot_choice가 노트 규칙과 일치(검증 문제만); TF_FIXED 보류·건너뜀·판정 보류; 15개 probe 키; GRID 40개 이름 충돌 없음; ast/pyflakes 경고 33개 동일, 정의 안 된 이름 없음",
+ "recorded": "2026-11-28 23:13 KST"
 }

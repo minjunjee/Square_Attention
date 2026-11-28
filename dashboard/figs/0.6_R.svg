@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 600" width="720" height="600" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <rect width="720" height="600" fill="#ffffff"/>
+  <!-- legend -->
+  <line x1="16" y1="21" x2="34" y2="21" stroke="#868c96" stroke-width="3"/>
+  <text x="40" y="26" font-size="13" fill="#454b55">지금의 최종 층</text>
+  <line x1="170" y1="21" x2="188" y2="21" stroke="#d9480f" stroke-width="5"/>
+  <text x="194" y="26" font-size="13" fill="#454b55">이 후보가 시험하는 범위</text>
+  <rect x="370" y="14" width="14" height="14" rx="3" fill="#e8f0fe" stroke="#3b6fd8" stroke-width="1.4"/>
+  <text x="390" y="26" font-size="13" fill="#454b55">잰 값에서 계산한 비용</text>
+  <text x="16" y="62" font-size="15" font-weight="700" fill="#0f1115">head는 그대로 두고, 학습만 싸게 바꾼다</text>
+  <path d="M68.0 178.0 A62 62 0 0 1 192.0 178.0" fill="none" stroke="#e3e6eb" stroke-width="12" stroke-linecap="round"/>
+  <path d="M68.0 178.0 A62 62 0 0 1 192.0 178.0" fill="none" stroke="#d9480f" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="68.0" cy="178.0" r="5" fill="#ffffff" stroke="#d9480f" stroke-width="2"/>
+  <text x="54.0" y="183.0" font-size="13" fill="#0f1115" text-anchor="end">늘 8번</text>
+  <circle cx="130.0" cy="116.0" r="5" fill="#ffffff" stroke="#d9480f" stroke-width="2"/>
+  <text x="130.0" y="98.0" font-size="13" fill="#0f1115" text-anchor="middle">2·4번 가운데</text>
+  <circle cx="192.0" cy="178.0" r="5" fill="#ffffff" stroke="#d9480f" stroke-width="2"/>
+  <text x="206.0" y="183.0" font-size="13" fill="#0f1115" text-anchor="start">늘 4번</text>
+  <line x1="130" y1="178" x2="82.0" y2="178.0" stroke="#868c96" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="130" cy="178" r="5" fill="#868c96"/>
+  <text x="130" y="208" font-size="14" font-weight="700" fill="#0f1115" text-anchor="middle">학습 때 반복 횟수</text>
+  <text x="130" y="228" font-size="13" fill="#454b55" text-anchor="middle">시험은 8번 (늘 4번이면 4번)</text>
+  <path d="M310.0 178.0 A62 62 0 0 1 434.0 178.0" fill="none" stroke="#e3e6eb" stroke-width="12" stroke-linecap="round"/>
+  <path d="M318.3 147.0 A62 62 0 0 1 425.7 147.0" fill="none" stroke="#d9480f" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="318.3" cy="147.0" r="5" fill="#ffffff" stroke="#d9480f" stroke-width="2"/>
+  <text x="306.2" y="138.0" font-size="13" fill="#0f1115" text-anchor="end">모두</text>
+  <circle cx="425.7" cy="147.0" r="5" fill="#ffffff" stroke="#d9480f" stroke-width="2"/>
+  <text x="437.8" y="138.0" font-size="13" fill="#0f1115" text-anchor="start">뒤쪽 절반</text>
+  <line x1="372" y1="178" x2="330.4" y2="154.0" stroke="#868c96" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="372" cy="178" r="5" fill="#868c96"/>
+  <text x="372" y="208" font-size="14" font-weight="700" fill="#0f1115" text-anchor="middle">기울기를 받는 반복</text>
+  <text x="372" y="228" font-size="13" fill="#454b55" text-anchor="middle">앞쪽 절반의 역전파가 빠진다</text>
+  <text x="600" y="96" font-size="14" font-weight="700" fill="#0f1115" text-anchor="middle">층의 head</text>
+  <rect x="520" y="108" width="160" height="24" rx="7" fill="#e8f0fe" stroke="#3b6fd8" stroke-width="1.4"/>
+  <text x="600" y="125" font-size="13" fill="#0f1115" text-anchor="middle">여러 번 읽는 head</text>
+  <rect x="520" y="138" width="160" height="24" rx="7" fill="#e8f0fe" stroke="#3b6fd8" stroke-width="1.4"/>
+  <text x="600" y="155" font-size="13" fill="#0f1115" text-anchor="middle">여러 번 읽는 head</text>
+  <rect x="520" y="168" width="160" height="24" rx="7" fill="#e8f0fe" stroke="#3b6fd8" stroke-width="1.4"/>
+  <text x="600" y="185" font-size="13" fill="#0f1115" text-anchor="middle">여러 번 읽는 head</text>
+  <rect x="520" y="198" width="160" height="24" rx="7" fill="#e8f0fe" stroke="#3b6fd8" stroke-width="1.4"/>
+  <text x="600" y="215" font-size="13" fill="#0f1115" text-anchor="middle">여러 번 읽는 head</text>
+  <text x="600" y="246" font-size="13" fill="#454b55" text-anchor="middle">넷 모두 그대로 둔다</text>
+  <line x1="16" y1="266" x2="704" y2="266" stroke="#e3e6eb" stroke-width="1.2"/>
+  <text x="16" y="296" font-size="15" font-weight="700" fill="#0f1115">층 하나의 학습 비용 (기존 층 = 1배)</text>
+  <text x="16" y="316" font-size="13" fill="#454b55">합친 계산의 전체 측정(문맥 4,096)으로 계산했다. 정답률이 그대로인지는 이 실험이 잰다</text>
+  <text x="252" y="356" font-size="13" fill="#0f1115" text-anchor="end">지금의 최종 층, 늘 8번</text>
+  <rect x="262" y="338" width="312.6" height="26" rx="5" fill="#f2f3f6" stroke="#868c96" stroke-width="1.4"/>
+  <text x="582.5" y="356" font-size="13" font-weight="700" fill="#0f1115">3.29배 <tspan font-weight="400" fill="#454b55">잰 값</tspan></text>
+  <text x="252" y="396" font-size="13" fill="#0f1115" text-anchor="end">2·4번 가운데 뽑기</text>
+  <rect x="262" y="378" width="178.6" height="26" rx="5" fill="#e8f0fe" stroke="#3b6fd8" stroke-width="1.4"/>
+  <text x="460.0" y="396" font-size="13" font-weight="700" fill="#0f1115">1.88배 <tspan font-weight="400" fill="#454b55">계산</tspan></text>
+  <text x="252" y="436" font-size="13" fill="#0f1115" text-anchor="end">늘 4번 + 뒤쪽 절반만 미분</text>
+  <rect x="262" y="418" width="184.3" height="26" rx="5" fill="#e8f0fe" stroke="#3b6fd8" stroke-width="1.4"/>
+  <text x="460.0" y="436" font-size="13" font-weight="700" fill="#0f1115">1.94배 <tspan font-weight="400" fill="#454b55">계산</tspan></text>
+  <text x="252" y="476" font-size="13" fill="#0f1115" text-anchor="end">2·4번 뽑기 + 뒤쪽 절반만 미분</text>
+  <rect x="262" y="458" width="167.2" height="26" rx="5" fill="#e8f0fe" stroke="#3b6fd8" stroke-width="1.4"/>
+  <text x="460.0" y="476" font-size="13" font-weight="700" fill="#0f1115">1.76배 <tspan font-weight="400" fill="#454b55">계산</tspan></text>
+  <line x1="452.0" y1="330" x2="452.0" y2="492" stroke="#d9480f" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="452.0" y="510" font-size="13" font-weight="700" fill="#d9480f" text-anchor="middle">목표 2배</text>
+  <line x1="357.0" y1="330" x2="357.0" y2="492" stroke="#868c96" stroke-width="1.4" stroke-dasharray="3 4"/>
+  <text x="357.0" y="510" font-size="13" fill="#454b55" text-anchor="middle">기존 층 1배</text>
+  <text x="16" y="540" font-size="13" fill="#454b55">아래 세 막대는 2026-11-28 22:26의 측정 기록으로 미리 계산한 값이다.</text>
+  <text x="16" y="560" font-size="13" fill="#454b55">판정은 결과를 낼 때 그 기록에서 다시 읽은 값으로 한다.</text>
+</svg>

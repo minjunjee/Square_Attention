@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 616" width="760" height="616" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#868c96"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d9480f"/></marker>
+  </defs>
+  <rect width="760" height="616" fill="#ffffff"/>
+  <!-- legend -->
+  <rect x="16" y="14" width="14" height="14" rx="3" fill="#f2f3f6" stroke="#c9ced6"/>
+  <text x="38" y="26" font-size="13" fill="#454b55">지금 그대로</text>
+  <rect x="136" y="14" width="14" height="14" rx="3" fill="#fff1e6" stroke="#d9480f" stroke-width="1.6"/>
+  <text x="158" y="26" font-size="13" fill="#454b55">이 후보가 새로 시험하는 읽기</text>
+  <text x="744" y="26" text-anchor="end" font-size="13" fill="#454b55">막대와 %: 8번 읽은 결과 속 각 항목의 몫</text>
+  <!-- the chain written in the text -->
+  <g fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2">
+    <rect x="50" y="48" width="80" height="32" rx="8"/>
+    <rect x="166" y="48" width="80" height="32" rx="8"/>
+    <rect x="282" y="48" width="80" height="32" rx="8"/>
+    <rect x="398" y="48" width="80" height="32" rx="8"/>
+    <rect x="514" y="48" width="80" height="32" rx="8"/>
+    <rect x="630" y="48" width="80" height="32" rx="8" fill="#fff1e6" stroke="#d9480f"/>
+  </g>
+  <g fill="none" stroke="#868c96" stroke-width="1.6" marker-end="url(#ah)">
+    <path d="M132 64 H162"/>
+    <path d="M248 64 H278"/>
+    <path d="M364 64 H394"/>
+    <path d="M480 64 H510"/>
+    <path d="M596 64 H626"/>
+  </g>
+  <g text-anchor="middle" fill="#0f1115" font-size="14" font-weight="700">
+    <text x="90" y="69">Tom</text>
+    <text x="206" y="69">Eve</text>
+    <text x="322" y="69">Ann</text>
+    <text x="438" y="69">Max</text>
+    <text x="554" y="69">Joe</text>
+    <text x="670" y="69">1971</text>
+  </g>
+  <text x="380" y="104" text-anchor="middle" font-size="13" fill="#454b55">질문은 Tom의 출생 연도다. 연결을 다섯 번 따라가야 1971에 닿는다.</text>
+  <rect x="16" y="124" width="728" height="152" rx="12" fill="#fafbfc" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="32" y="148" font-size="15" font-weight="700" fill="#0f1115">지금의 읽기: y ← unit(y + S·y)를 8번</text>
+  <text x="32" y="168" font-size="13" fill="#454b55">고정된 섞임이라 지나온 항목이 남는다. 답(1971)보다 바로 앞의 Joe가 크다.</text>
+  <path d="M40 246 H720" stroke="#c9ced6" stroke-width="1"/>
+  <rect x="72" y="245.0" width="36" height="1.0" rx="3" fill="#c9ced6"/>
+  <text x="90" y="239.0" text-anchor="middle" font-size="13" fill="#0f1115">0.5%</text>
+  <text x="90" y="264" text-anchor="middle" font-size="13" fill="#454b55">Tom</text>
+  <rect x="188" y="243.7" width="36" height="2.3" rx="3" fill="#c9ced6"/>
+  <text x="206" y="237.7" text-anchor="middle" font-size="13" fill="#0f1115">3.7%</text>
+  <text x="206" y="264" text-anchor="middle" font-size="13" fill="#454b55">Eve</text>
+  <rect x="304" y="238.1" width="36" height="7.9" rx="3" fill="#c9ced6"/>
+  <text x="322" y="232.1" text-anchor="middle" font-size="13" fill="#0f1115">12.8%</text>
+  <text x="322" y="264" text-anchor="middle" font-size="13" fill="#454b55">Ann</text>
+  <rect x="420" y="230.1" width="36" height="15.9" rx="3" fill="#c9ced6"/>
+  <text x="438" y="224.1" text-anchor="middle" font-size="13" fill="#0f1115">25.6%</text>
+  <text x="438" y="264" text-anchor="middle" font-size="13" fill="#454b55">Max</text>
+  <rect x="536" y="226.2" width="36" height="19.8" rx="3" fill="#5c636e"/>
+  <text x="554" y="220.2" text-anchor="middle" font-size="13" fill="#0f1115" font-weight="700">32.0%</text>
+  <text x="554" y="264" text-anchor="middle" font-size="13" fill="#454b55">Joe</text>
+  <rect x="652" y="230.1" width="36" height="15.9" rx="3" fill="#c9ced6"/>
+  <text x="670" y="224.1" text-anchor="middle" font-size="13" fill="#0f1115" font-weight="700">25.6%</text>
+  <text x="670" y="264" text-anchor="middle" font-size="13" fill="#454b55">1971</text>
+  <rect x="16" y="286" width="728" height="152" rx="12" fill="#fff8f3" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="32" y="310" font-size="15" font-weight="700" fill="#d9480f">옮겨 가는 읽기: y ← unit((1 − m)·y + m·unit(S·y))</text>
+  <text x="32" y="330" font-size="13" fill="#454b55">연결이 있으면 옮겨 가며 지금 항목을 버리고(m ≈ 1), 끝에서는 머문다(m ≈ 0).</text>
+  <path d="M40 408 H720" stroke="#c9ced6" stroke-width="1"/>
+  <rect x="72" y="407.0" width="36" height="1.0" rx="3" fill="#f3b58f"/>
+  <text x="90" y="401.0" text-anchor="middle" font-size="13" fill="#0f1115">0.0%</text>
+  <text x="90" y="426" text-anchor="middle" font-size="13" fill="#454b55">Tom</text>
+  <rect x="188" y="407.0" width="36" height="1.0" rx="3" fill="#f3b58f"/>
+  <text x="206" y="401.0" text-anchor="middle" font-size="13" fill="#0f1115">0.0%</text>
+  <text x="206" y="426" text-anchor="middle" font-size="13" fill="#454b55">Eve</text>
+  <rect x="304" y="407.0" width="36" height="1.0" rx="3" fill="#f3b58f"/>
+  <text x="322" y="401.0" text-anchor="middle" font-size="13" fill="#0f1115">0.0%</text>
+  <text x="322" y="426" text-anchor="middle" font-size="13" fill="#454b55">Ann</text>
+  <rect x="420" y="407.0" width="36" height="1.0" rx="3" fill="#f3b58f"/>
+  <text x="438" y="401.0" text-anchor="middle" font-size="13" fill="#0f1115">0.0%</text>
+  <text x="438" y="426" text-anchor="middle" font-size="13" fill="#454b55">Max</text>
+  <rect x="536" y="407.0" width="36" height="1.0" rx="3" fill="#f3b58f"/>
+  <text x="554" y="401.0" text-anchor="middle" font-size="13" fill="#0f1115">0.0%</text>
+  <text x="554" y="426" text-anchor="middle" font-size="13" fill="#454b55">Joe</text>
+  <rect x="652" y="346.0" width="36" height="62.0" rx="3" fill="#d9480f"/>
+  <text x="670" y="340.0" text-anchor="middle" font-size="13" fill="#0f1115" font-weight="700">100.0%</text>
+  <text x="670" y="426" text-anchor="middle" font-size="13" fill="#454b55">1971</text>
+  <g fill="none" stroke="#d9480f" stroke-width="1.8" marker-end="url(#ao)">
+    <path d="M100 400 C130 350 154 350 184 398"/>
+    <path d="M216 400 C246 350 270 350 300 398"/>
+    <path d="M332 400 C362 350 386 350 416 398"/>
+    <path d="M448 400 C478 350 502 350 532 398"/>
+    <path d="M564 400 C594 350 618 350 648 398"/>
+  </g>
+  <g text-anchor="middle" font-size="13" font-weight="700" fill="#d9480f">
+    <text x="142" y="358">1</text>
+    <text x="258" y="358">2</text>
+    <text x="374" y="358">3</text>
+    <text x="490" y="358">4</text>
+    <text x="606" y="358">5</text>
+  </g>
+  <text x="728" y="310" text-anchor="end" font-size="13" font-weight="700" fill="#d9480f">6~8번째는 머문다</text>
+  <rect x="16" y="448" width="728" height="152" rx="12" fill="#fff8f3" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="32" y="472" font-size="15" font-weight="700" fill="#d9480f">가장 깊은 항을 앞세우는 읽기: z ← q + 4·S·z를 8번, y = unit(z)</text>
+  <text x="32" y="492" font-size="13" fill="#454b55">j걸음 간 항에 4의 j제곱이 붙어, 끝의 1971이 바로 앞보다 4배 크다.</text>
+  <path d="M40 570 H720" stroke="#c9ced6" stroke-width="1"/>
+  <rect x="72" y="569.0" width="36" height="1.0" rx="3" fill="#f3b58f"/>
+  <text x="90" y="563.0" text-anchor="middle" font-size="13" fill="#0f1115">0.1%</text>
+  <text x="90" y="588" text-anchor="middle" font-size="13" fill="#454b55">Tom</text>
+  <rect x="188" y="569.0" width="36" height="1.0" rx="3" fill="#f3b58f"/>
+  <text x="206" y="563.0" text-anchor="middle" font-size="13" fill="#0f1115">0.3%</text>
+  <text x="206" y="588" text-anchor="middle" font-size="13" fill="#454b55">Eve</text>
+  <rect x="304" y="569.0" width="36" height="1.0" rx="3" fill="#f3b58f"/>
+  <text x="322" y="563.0" text-anchor="middle" font-size="13" fill="#0f1115">1.2%</text>
+  <text x="322" y="588" text-anchor="middle" font-size="13" fill="#454b55">Ann</text>
+  <rect x="420" y="567.1" width="36" height="2.9" rx="3" fill="#f3b58f"/>
+  <text x="438" y="561.1" text-anchor="middle" font-size="13" fill="#0f1115">4.7%</text>
+  <text x="438" y="588" text-anchor="middle" font-size="13" fill="#454b55">Max</text>
+  <rect x="536" y="558.4" width="36" height="11.6" rx="3" fill="#f3b58f"/>
+  <text x="554" y="552.4" text-anchor="middle" font-size="13" fill="#0f1115">18.8%</text>
+  <text x="554" y="588" text-anchor="middle" font-size="13" fill="#454b55">Joe</text>
+  <rect x="652" y="523.5" width="36" height="46.5" rx="3" fill="#d9480f"/>
+  <text x="670" y="517.5" text-anchor="middle" font-size="13" fill="#0f1115" font-weight="700">75.0%</text>
+  <text x="670" y="588" text-anchor="middle" font-size="13" fill="#454b55">1971</text>
+  <text x="380" y="608" text-anchor="middle" font-size="13" fill="#454b55">몫은 읽은 결과를 이루는 항의 계수를 합이 100%가 되게 맞춘 값이다.</text>
+</svg>

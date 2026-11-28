@@ -1,0 +1,8 @@
+{
+ "version": "0.6_P",
+ "notebook": "code/0.6/0.6_P 긴 사슬에서 정답률이 떨어지지 않는 읽기.ipynb",
+ "notebook_sha256": "9e04a1064949be9674f78c068aa465925a0f4fc2396a126bbd59ddcbc247824f",
+ "verdict": "PASS",
+ "how": "Narrow re-verification of v1->v3 diff (cells 0,4,6,11,13,15 + note): reeval skip of unrecorded checkpoints; deep-first 2-application assert; unsaturated per-head gated-move check (expected cos 0.0183/0.4099/0.0407 recomputed; catches m*s, joint-head norm and shared t); GPU main requires --mem_cap_gb>0 before first GPU tensor; reeval caps (0->8 GiB) before self-tests; resident PIDs from NB_GPU_IGNORE_PIDS, no 13553; deep_learn measured itself (5 probe rows, MEM_OF, texts); one number per table cell with per-seed lists in print lines; launcher functions identical to 0.6_L; ast.parse and pyflakes clean (same warnings as L).",
+ "recorded": "2026-11-28 22:31 KST"
+}

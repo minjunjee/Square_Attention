@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" width="1000" height="470" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <defs>
+    <marker id="ao" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d9480f"/></marker>
+  </defs>
+  <rect width="1000" height="470" fill="#ffffff"/>
+  <rect x="16" y="14" width="14" height="14" rx="3" fill="#f2f3f6" stroke="#c9ced6"/>
+  <text x="38" y="26" font-size="13" fill="#454b55">앞선 구현(0.6_K의 K3)</text>
+  <rect x="206" y="14" width="14" height="14" rx="3" fill="#fff1e6" stroke="#d9480f" stroke-width="1.6"/>
+  <text x="228" y="26" font-size="13" fill="#454b55">이 후보(칩 안에서 반복)</text>
+  <text x="16" y="62" font-size="14" fill="#0f1115" font-weight="700">반복 한 번(문맥 4천 토큰, 0.89 ms)마다 GPU 프로그램 하나가 칩 밖 메모리와 주고받는 양</text>
+
+  <text x="16" y="98" font-size="13" fill="#0f1115" font-weight="700">순전파 0.26 ms</text>
+  <rect x="150" y="80" width="370" height="56" rx="10" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="335" y="103" text-anchor="middle" fill="#0f1115" font-size="14" font-weight="700">288 KB</text>
+  <text x="335" y="125" text-anchor="middle" fill="#454b55" font-size="13">반복 벡터를 칩 밖에서 3~6번 다시 읽음</text>
+  <path d="M528 108 H588" stroke="#d9480f" stroke-width="1.8" fill="none" marker-end="url(#ao)"/>
+  <rect x="596" y="80" width="388" height="56" rx="10" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="790" y="103" text-anchor="middle" fill="#0f1115" font-size="14" font-weight="700">약 64 KB</text>
+  <text x="790" y="125" text-anchor="middle" fill="#454b55" font-size="13">반복 벡터는 레지스터에, 한 번만 씀</text>
+
+  <text x="16" y="176" font-size="13" fill="#0f1115" font-weight="700">역전파 0.64 ms</text>
+  <rect x="150" y="158" width="370" height="56" rx="10" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="335" y="181" text-anchor="middle" fill="#0f1115" font-size="14" font-weight="700">880 KB</text>
+  <text x="335" y="203" text-anchor="middle" fill="#454b55" font-size="13">기울기 벡터 둘을 칩 밖 작업 공간에 둠</text>
+  <path d="M528 186 H588" stroke="#d9480f" stroke-width="1.8" fill="none" marker-end="url(#ao)"/>
+  <rect x="596" y="158" width="388" height="56" rx="10" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="790" y="181" text-anchor="middle" fill="#0f1115" font-size="14" font-weight="700">약 256~384 KB</text>
+  <text x="790" y="203" text-anchor="middle" fill="#454b55" font-size="13">기울기 벡터는 레지스터에, 반복 벡터 둘만 읽음</text>
+
+  <text x="16" y="250" font-size="13" fill="#d9480f" font-weight="700">Q1 순전파만 바꾼다 · Q2 역전파도 바꾼다</text>
+  <text x="16" y="272" font-size="13" fill="#d9480f" font-weight="700">Q2r 기울기 합 일부도 레지스터에(넘치지 않을 때만) · Q2b 저장 벡터 16비트(정확하지 않음, 따로 적음)</text>
+  <text x="16" y="302" font-size="13" fill="#454b55">반복은 위치마다 따로 돈다. 다음 벡터는 그 위치의 상태와 지금 벡터만 있으면 된다.</text>
+  <text x="16" y="324" font-size="13" fill="#454b55">그래서 상태를 한 번 읽어 두고 모든 반복을 칩 안에서 돈다.</text>
+  <text x="16" y="346" font-size="13" fill="#454b55">계산하는 값은 그대로다(32비트 덧셈 순서만 다르다). 64비트 기준 계산과 앞선 구현에 맞춰 본 뒤,</text>
+  <text x="16" y="368" font-size="13" fill="#454b55">같은 실행에서 기존 층·앞선 구현과 함께 잰다.</text>
+  <path d="M16 384 H984" stroke="#c9ced6" stroke-width="1.2" fill="none"/>
+  <text x="16" y="408" font-size="13" fill="#0f1115" font-weight="700">기준: 반복 2·4·8번을 고르게 뽑는 학습의 평균이 기존 층의 2.0배 이하 (지금 2.35배)</text>
+  <text x="16" y="430" font-size="13" fill="#454b55">그러려면 반복 한 번이 0.66 ms 이하(26% 이상 감소). 반복 8번까지 2.0배 이하이려면 0.38 ms 이하(57% 이상 감소)</text>
+  <text x="16" y="452" font-size="13" fill="#454b55">반복 한 번의 행렬곱은 이 GPU에서 0.1~0.2 ms 거리다. 지금 시간의 대부분은 칩 밖 메모리를 오가는 데 든다</text>
+</svg>
