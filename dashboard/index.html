@@ -384,7 +384,7 @@ const jong = s => { const t = String(s).replace(/\([^()]*\)\s*$/, "").trim(), c 
   if (x >= 0xAC00 && x <= 0xD7A3) return (x - 0xAC00) % 28 !== 0; if (/[013678]/.test(c)) return true; if (/[2459]/.test(c)) return false; return /[lmnrkpbt]/i.test(c); };
 const josa = (w, a, b) => w + (jong(w) ? a : b);
 function plainDesc(desc) {                                            // a row's description from the note's model table -> a noun phrase ("따로 주는 점수를 뺀다" -> "따로 주는 점수를 뺀 모델")
-  let s = String(desc || "").replace(/`([^`]+)`/g, (m, c) => c === "final" ? "최종 층" : c === "gdn" ? "기존 층" : ROWN[c] || PLAIN[c] || c).split(/\.\s/)[0].replace(/\.$/, "").replace(/\s*\([^()]*\)\s*$/, "").trim();
+  let s = String(desc || "").replace(/`([^`]+)`/g, (m, c) => c === "final" ? "최종 층" : c === "gdn" ? "기존 층" : ROWN[c] || PLAIN[c] || c).split(/\.\s/)[0].replace(/\.$/, "").replace(/\s*\([^()]*\)\s*$/, "").replace(/\s*\([^)]*$/, "").trim();   // also a parenthesis the first sentence cut open
   if (!/[가-힣]{2}/.test(s) || /^없음/.test(s) || s.length < 3 || /_/.test(s)) return "";
   if (/는다$/.test(s)) return s.replace(/는다$/, "은") + " 모델";
   const c = s.charCodeAt(s.length - 2); if (/다$/.test(s) && c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 === 4) return s.slice(0, -1) + " 모델";
@@ -452,10 +452,12 @@ function rowState(n, kind, tr) {
   if (kind === "lm") { const bs = tr.filter(r => r.status === "done").map(budgetOf), top = bs.length ? Math.max(...bs) : null; if (top != null) tr = tr.filter(r => budgetOf(r) === top || r.status === "running"); }   // results only from the largest finished budget                                      // rows of compared settings with per-seed values for the kind's main numbers
   const out = { bands: [], rows: [], ref: null, main: null, chance: null, cond: "" };
   if (kind === "chain" || kind === "lm") {
-    const nm = r => r.name.replace(/^.*\//, "").replace(/_s\d+$/, "") || String(r.variant || "?"), g = {}; out.keyOf = nm;
+    const multi = tr.some(r => r.lm_result && r.lm_result.problem);   // a candidate that trains one model per problem ("chain_final_s0"): only its chain problem is the chain test
+    if (multi) tr = tr.filter(r => (r.lm_result ? r.lm_result.problem === "chain" : /^chain_/.test(r.name.replace(/^.*\//, ""))));
+    const nm = r => r.name.replace(/^.*\//, "").replace(/_s\d+$/, "").replace(multi ? /^chain_/ : /^$/, "") || String(r.variant || "?"), g = {}; out.keyOf = nm;
     tr.forEach(r => (g[nm(r)] = g[nm(r)] || []).push(r));
     let keys = Object.keys(g); if (keys.some(k => !/^short_/.test(k))) keys = keys.filter(k => !/^short_/.test(k)); else if (keys.length) out.cond = "짧은 문장 틀";
-    const fin = r => r.status === "done", probes = l => l.filter(fin).sort((a, b) => (a.seed ?? 0) - (b.seed ?? 0)).map(r => ({ r, by: chainBy(r.lm_result), p: chainProbe(r.lm_result) })).filter(x => x.p);
+    const fin = r => r.status === "done", probes = l => l.filter(fin).sort((a, b) => (a.seed ?? 0) - (b.seed ?? 0)).map(r => ({ r, by: chainBy(r.lm_result), p: chainProbe(r.lm_result) || (multi && typeof (r.lm_result || {}).acc_train === "number" ? { d12: r.lm_result.acc_train, d36: null } : null) })).filter(x => x.p);   // per-problem records: the trained range's accuracy
     const anyPpl = kind === "lm" && tr.some(r => fin(r) && r.ppl != null), anyProbe = keys.some(k => probes(g[k]).length);
     if (anyPpl) out.bands.push({ key: "ppl", label: "검증 perplexity", phrase: "글 예측의 검증 perplexity(낮을수록 좋다)", fmt: lmNum, low: true });
     if (kind === "chain" || anyProbe) { out.bands.push({ key: "d12", label: "배운 길이의 문제 정답률", phrase: "배운 길이의 문제(연결을 한두 번 따라가면 답이 나오는 문제)", fmt: pct }, { key: "d36", label: "배우지 않은 긴 문제 정답률", phrase: "배우지 않은 긴 문제(연결을 세 번에서 여섯 번 따라가야 하는 문제)", fmt: pct });
@@ -579,7 +581,7 @@ function buildState(n) {
   const ms = metricSents(st); st.brief = ms.brief; st.full = ms.full;
   st.metric = ms.brief.join(" ");
   st.hasData = ms.brief.length > 0;
-  const head = st.bands.find(b => b.key === "d36") || st.bands.find(b => !b.low) || null;       // the number a single best-result view would compare: the deepest accuracy band
+  const mv_ = b => st.main && st.main.vals[b.key], head = st.bands.find(b => b.key === "d36" && mv_(b)) || st.bands.find(b => !b.low && mv_(b)) || st.bands.find(b => b.key === "d36") || st.bands.find(b => !b.low) || null;       // the number a single best-result view would compare: the deepest accuracy band
   st.headBand = head; st.headVal = head && st.main && st.main.vals[head.key] ? st.main.vals[head.key].m : null;
   const has_ = r => r && r.nFin > 0 && st.bands.some(b => r.vals[b.key]);       // the comparisons a window shows first: the candidate's setting, the reference and the best other setting
   { const txt = [n.idea, n.exp].join("\n"), i = txt.search(/^#{2,4}[^\n]*판정 기준/m), seg = i < 0 ? "" : txt.slice(i).split(/\n#{2,4} /).slice(0, 2).join("\n");   // the rows the note's criteria name stay open in the window
@@ -624,7 +626,7 @@ const FIG_COL = { main: "var(--accent)", ref: "#8a8f98", other: "#0b96b0" };
 const wclip = (s, px, fs) => { s = String(s); let w = 0, i = 0; for (; i < s.length; i++) { w += /[가-힣]/.test(s[i]) ? fs * .98 : /\s/.test(s[i]) ? fs * .32 : fs * .6; if (w > px) break; } return i < s.length ? s.slice(0, Math.max(1, i - 1)) + "…" : s; };   // clip by estimated pixel width
 const hTxt = (x, y, t, o = {}) => fTxt(x, y, t, o).replace("<text ", '<text stroke="var(--panel)" stroke-width="3.5" paint-order="stroke" ');   // a label with a halo, readable over lines
 function figBars(c, compact) {                          // accuracy: per kind of question, one bar per compared setting (ours, the existing layer, the criteria's settings), each named and numbered
-  const acc = c.bands.filter(b => !b.low), m = c.main; if (!acc.length || !m || !(m.nFin > 0) || !acc.some(b => m.vals[b.key])) return "";
+  const acc = c.bands.filter(b => !b.low && [c.main, c.ref].some(r => r && r.vals[b.key])), m = c.main; if (!acc.length || !m || !(m.nFin > 0) || !acc.some(b => m.vals[b.key])) return "";   // only the kinds of question this candidate measured
   const ref = c.ref && c.ref !== m && c.ref.nFin > 0 ? c.ref : null;
   let rows = [m, ref].filter(Boolean); if (!compact) rows = rows.concat(c.keyRows.filter(r => !rows.includes(r) && r.nFin > 0).slice(0, 2));
   const head = acc.find(b => b.key === "d36") || acc.find(b => b.key === "a") || acc[acc.length - 1];
