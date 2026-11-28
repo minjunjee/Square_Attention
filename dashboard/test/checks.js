@@ -72,7 +72,8 @@
  if (!hm || +hm[1] !== all) fail("HEADER model count", hm && hm[1], all);
  if (D.gpus_penguin && /(\d+) %/.test(D.gpus_penguin) && !/data-host="penguin">penguin \d+%/.test(H("hr"))) fail("HEADER penguin GPU use missing");
  { const vis = strip(H("hr").replace(/<span class="upd[^"]*"[^>]*>[\s\S]*?<\/span>/g, ""));   // the header stays one short line: at most about 60 characters besides the update time
-   if (vis.length > 62) fail("HEADER too long", vis.length, "|", vis); if (/[가-힣]{2,}\s*\d*\s*개?\s*실행 중|메모리|GiB|GPU\d/.test(vis.replace(/^.*?모델 \d+개/, ""))) fail("HEADER shows per-server detail", "|", vis); }
+   if (vis.length > 160) fail("HEADER too long", vis.length, "|", vis); if (/\d+\.\d+_[A-Z]|실행 중/.test(vis.replace(/^.*?모델 \d+개/, ""))) fail("HEADER shows notebook names or run states per server", "|", vis);
+   if (/data-gpu="(0|4|5)"/.test(H("hr"))) fail("HEADER shows a GPU that is not ours (0, 4 or 5)"); }
  // ---- metrics panel: every number cell is the state's number (finished runs only), "–" only where the state has none
  for (const p of periods) { OVP = p; TAB = "overview"; render(); const perfH = H("perf");
    for (const [v, row] of Object.entries(rowsOf(perfH))) { const c = candState(C.find(n => n.version === v));
@@ -89,7 +90,7 @@
    if (/undefined|NaN/.test(strip(lin))) fail("LINEAGE undefined/NaN"); } } catch (e) { fail("RENDER ERROR lineage", e.stack.split("\n").slice(0, 3).join(" | ")); }
  TAB = "overview"; render();
  // ---- server lines: a server with a running run is never shown as waiting or idle
- for (const h of ["cs103", "penguin"]) { const pill = strip((H("hr").match(new RegExp(`<span class="pill[^"]*" data-host="${h}">([\\s\\S]*?)</span>`)) || [])[1] || "");
+ for (const h of ["cs103", "penguin"]) { const pill = strip((H("hr").match(new RegExp(`<span class="pill[^"]*" data-host="${h}"[^>]*>([\\s\\S]*?)</span>`)) || [])[1] || "");
    if (!pill) fail("HEADER chip missing for", h);
    if (D.runs.some(r => r.host === h && r.status === "running") && /대기|쉬는 중|없음/.test(pill)) fail("HEADER shows a busy server as waiting", h, "|", pill); }
  // ---- limit tiles: glanceable (no sentences, no explanations in parentheses, short); the sentences live in the detail view
@@ -146,7 +147,7 @@
    const b = rowsOf(H("board"))[tag], hr = H("hr"), hero = H("hero"), Pp = D.notes.filter(n => n.type === "candidate" && n.version.startsWith(OVP + "_")).map(candState);
    if (!b || chip(b) !== "서버 응답 없음") fail("FIXTURE unreachable host: stage is not '서버 응답 없음'", tag, b && chip(b));
    if (b && !strip(b).includes(`${host} 응답 없음 · 마지막 확인 20:45`)) fail("FIXTURE unreachable host: progress text missing", tag);
-   if (!new RegExp(`data-host="${host}">${host} 응답 없음<`).test(hr)) fail("FIXTURE unreachable host: chip does not say 응답 없음");
+   if (!new RegExp(`data-host="${host}"[^>]*>${host} 응답 없음<`).test(hr)) fail("FIXTURE unreachable host: chip does not say 응답 없음");
    const liveC = Pp.filter(c => D.runs.some(r => r.tag === c.v && r.status === "running")).length, run = +((hero.match(/data-run="(\d+)"/) || [])[1]);
    if (run !== liveC) fail("FIXTURE unreachable host: running count includes lost runs", run, liveC);
    const hm2 = strip(hr).match(/학습 중 모델 (\d+)개/); if (!hm2 || +hm2[1] !== D.runs.filter(r => r.status === "running" && r.kind !== "nb").length) fail("FIXTURE unreachable host: model count includes lost runs");

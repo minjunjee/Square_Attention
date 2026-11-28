@@ -139,13 +139,24 @@ write() { .venv_dash/bin/python - dashboard/.runs_cs103.json dashboard/.runs_pen
 sed -n '/^  .venv_dash\/bin\/python - dashboard\/.runs_cs103.json dashboard\/.runs_penguin.json "$G" <<.PY.$/,/^PY$/p' "$0" | sed '1d;$d' > dashboard/.writer.py
 write                                                             # notes and the last known runs at once, before any server answers
 ok() { case "$1" in \[*\]) [ "$1" != "[]" ];; *) false;; esac; }   # keep the last good list when a server does not answer
+cs103_uuids() {                                                   # GPUs 6 and 7, plus every GPU with an unexpired line in gpu_grant.txt: the only cs103 GPUs whose numbers are read
+  u=$(grep -E '^GPU[67]=' scripts/cs103.sh | cut -d= -f2 | tr '\n' '|'); now=$(date +%s)
+  if [ -f gpu_grant.txt ]; then
+    while read -r id d t _; do
+      case "$id" in GPU-*) ;; *) continue ;; esac
+      end=$(TZ=Asia/Seoul date -j -f "%Y-%m-%d %H:%M" "$d $t" +%s 2>/dev/null) || continue
+      [ "$end" -gt "$now" ] && u="$u$id|"
+    done < gpu_grant.txt
+  fi
+  printf '%s' "${u%|}"
+}
 fetch() {                                                         # fetch <host>: one server's run list and GPU line, in the background, so a server that hangs never delays the page
   h=$1
   if [ -f "dashboard/.fetch_$h.pid" ] && kill -0 "$(cat "dashboard/.fetch_$h.pid")" 2>/dev/null; then return; fi   # its previous fetch is still waiting for its timeout
   (
     X=$(TO 90 "scripts/$h.sh" run "$REMOTE" 2>/dev/null); rc=$?
     if [ $rc -eq 0 ] && ok "$X"; then printf '%s' "$X" > "dashboard/.runs_$h.json.tmp" && mv "dashboard/.runs_$h.json.tmp" "dashboard/.runs_$h.json"; date +%s > "dashboard/.ok_$h"; fi   # .ok_<host>: the last successful contact
-    if [ "$h" = cs103 ]; then Y=$(TO 40 scripts/cs103.sh gpus 2>/dev/null | head -2 | tr '\n' ';')
+    if [ "$h" = cs103 ]; then U=$(cs103_uuids); Y=$(TO 40 scripts/cs103.sh run "nvidia-smi --query-gpu=index,uuid,memory.used,memory.total,utilization.gpu --format=csv,noheader | grep -E '$U'" 2>/dev/null | grep -E '^[0-9]+, GPU-' | tr '\n' ';')   # "1, GPU-…, 1234 MiB, 81559 MiB, 45 %;" for the allowed GPUs only
     else Y=$(TO 40 "scripts/$h.sh" run "nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader | head -1; free -g | sed -n 2p" 2>/dev/null | head -2 | tr '\n' ';'); fi
     printf '%s' "$Y" > "dashboard/.gpus_$h"                         # empty when the server did not answer: no stale utilisation
   ) &
