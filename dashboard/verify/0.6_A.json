@@ -1,0 +1,9 @@
+{
+ "version": "0.6_A",
+ "notebook": "code/0.6/0.6_A 역전파를 한 번으로 합치기.ipynb",
+ "notebook_sha256": "0a836fa1b8829cb6f9f51a304ff0230a9ab07852147d59a1b00da23fcd32de7b",
+ "verdict": "PASS",
+ "how": "1차 FAIL 뒤 수정, 재검증 PASS",
+ "recorded": "2026-11-28 20:12 KST",
+ "recorded_by": "main session from the verifiers' reports (backfill)"
+}

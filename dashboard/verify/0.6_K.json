@@ -1,0 +1,9 @@
+{
+ "version": "0.6_K",
+ "notebook": "code/0.6/0.6_K 반복과 무관하게 드는 시간 줄이기.ipynb",
+ "notebook_sha256": "5660ea906fafc6fa1924afc01ee232ea11ae91aaf9496154251b7b8d98f72c25",
+ "verdict": "PASS",
+ "how": "1차 PASS",
+ "recorded": "2026-11-28 20:12 KST",
+ "recorded_by": "main session from the verifiers' reports (backfill)"
+}

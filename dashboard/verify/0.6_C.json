@@ -1,0 +1,9 @@
+{
+ "version": "0.6_C",
+ "notebook": "code/0.6/0.6_C 문장 틀이 바뀌어도 사슬을 따라가는지.ipynb",
+ "notebook_sha256": "a2cf4b9b17d146ca1faa962368c2c2acf3ecee0103a2b33b038830dc44c9e322",
+ "verdict": "PASS",
+ "how": "3차 PASS, 측정 선택지 수정 재검증 PASS",
+ "recorded": "2026-11-28 20:12 KST",
+ "recorded_by": "main session from the verifiers' reports (backfill)"
+}

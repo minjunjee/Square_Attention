@@ -1,0 +1,9 @@
+{
+ "version": "0.6_D",
+ "notebook": "code/0.6/0.6_D 언어 모델용 층의 용량.ipynb",
+ "notebook_sha256": "d0d71226c48923ed7fe641fcfdbbf6983a04f234c34817de5f6d92e8671cc5cb",
+ "verdict": "PASS",
+ "how": "1차 FAIL 뒤 수정, 재검증 PASS",
+ "recorded": "2026-11-28 20:12 KST",
+ "recorded_by": "main session from the verifiers' reports (backfill)"
+}

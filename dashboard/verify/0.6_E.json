@@ -1,0 +1,9 @@
+{
+ "version": "0.6_E",
+ "notebook": "code/0.6/0.6_E 제대로 학습된 다른 구조와 다시 비교.ipynb",
+ "notebook_sha256": "e7054649725f7bea43b17b1e97f003e0099a126a98e7be7f52aee55b77a48a2b",
+ "verdict": "PASS",
+ "how": "2차 PASS",
+ "recorded": "2026-11-28 20:12 KST",
+ "recorded_by": "main session from the verifiers' reports (backfill)"
+}
