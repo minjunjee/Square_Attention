@@ -733,7 +733,7 @@ function render() {
   const waiting = C.some(n => /실행 대기|다음 단계 대기|나머지 대기/.test(candState(n).stage[0]));   // a server chip warns only when it idles while candidates wait to run
   const hostPill = h => { const us = h === "cs103" ? (String(D.gpus || "").match(/(\d+) %/g) || []).map(x => +x.replace(" %", "")) : (String(D.gpus_penguin || "").match(/(\d+) %/) || []).slice(1, 2).map(Number), u = us.length ? Math.round(mean(us)) : null;
     if (D.hosts && D.hosts[h] && D.hosts[h].unreachable) return `<span class="pill warnp" data-host="${h}">${h} 응답 없음</span>`;   // never a stale utilisation
-    return `<span class="pill${u != null && u < 30 && waiting ? " warnp" : ""}" data-host="${h}">${h} ${u == null ? "–" : u + "%"}</span>`; };
+    return `<span class="pill" data-host="${h}">${h} ${u == null ? "–" : u + "%"}</span>`; };
   $("hr").innerHTML = `<span class="pill"><i class="dot"></i>실험 중 ${runAll.length}개 · 학습 중 모델 ${runsOn()}개</span>${hostPill("cs103")}${hostPill("penguin")}<span class="upd">${D.updated.slice(11, 16)} 갱신 · 자동</span>${staleHtml()}`;
   const P = mine.map(x => candState(x.n));
   $("hero").innerHTML = heroHtml(cur, P);
