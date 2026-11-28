@@ -1159,7 +1159,9 @@ function limFrames(R0) {                                          // 배운 깊�
     goal: R0.goal + ` 처음 보는 문장 틀에서는 ${pct(un)}를 맞혔다(0.6_C, seed ${rs.length}개, 찍으면 33%). 이 한계는 처음 보는 틀에서도 ${pct(goal)} 이상이어야 넘은 것으로 본다. 막대는 찍는 수준(33%)에서 ${pct(goal)}까지 가는 길에서 온 만큼이다.` });
 }
 function limCalc(x) {                                             // the status is two-way: the target is met (해결됨) or not yet (아직 부족함, also when nothing comparable exists); running experiments show only in the tile's bottom line
-  const c = limCalcRaw(x); if (!c) return null;
+  const c0 = limCalcRaw(x); if (!c0) return null;
+  const rm = String((D && D.limits_md) || "").match(new RegExp("- \\*\\*" + String(x.name || "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ":\\*\\* ([^\\n]+)")), rd = (String((D && D.limits_md) || "").match(/상태를 정하는 규칙 \(([^)]*?)에 고정/) || [])[1];
+  const c = rm ? Object.assign({}, c0, { goal: `해결 기준(${rd || "고정"}): ${rm[1]} ` + (c0.goal || "") }) : c0;   // the rule that decides 해결됨 for this limit, with the date it was fixed, read from notes/한계 현황.md and shown first in the detail view
   const m = !c.weak && (c.meets === true || (c.meets == null && /달성/.test(c.st || "")));   // weak evidence (one or two seeds of an unfinished experiment, or only half of the limit's condition measured) never counts as 해결됨
   return Object.assign({}, c, { st: m ? "해결됨" : "아직 부족함", tag: c.tag && c.src ? `${c.tag} · ${c.src}${c.interim && !/중간/.test(JSON.stringify(c.big || {})) ? " · 중간" : ""}` : c.tag });   // the tile names the candidate its number comes from
 }
