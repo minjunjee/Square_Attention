@@ -433,8 +433,9 @@ for n in notes:                                                   # the note's o
                 st, why = "분석 중", "실행이 모두 끝나 결과를 분석하는 중이다."
             else:
                 st, why = "멈춤", "실행이 멈췄고 지금 도는 것은 없다."
-        elif vv == "PASS":
-            st, why = "실행 대기", "독립 검증을 통과했고 실행을 기다린다."
+        elif vv == "PASS":                                           # waiting to start: the note's headline when it states when and where it starts ("검증을 통과했고 곧 시작한다. …")
+            hl = str(n.get("headline", "")).strip()
+            st, why = "실행 대기", (hl if hl.startswith("검증을 통과") else "독립 검증을 통과했고 실행을 기다린다.")
         else:
             st, why = "독립 검증 중", "노트북을 독립 검증하는 중이다. 통과하면 실행한다."
         n.update(stage=st, stage_cls=STAGE_CLS.get(st, "gray"), stage_why=why, stage_between=bool(between), nb_sha256=sha)
