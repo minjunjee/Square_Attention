@@ -108,8 +108,8 @@ LIVE, PAUSED = set(), set()                                         # notebooks 
 for _l in PS.splitlines():
     _p = _l.strip().split(None, 1)
     if len(_p) == 2:
-        for _t in re.findall(r"nbrun/nb_([0-9]+\.[0-9]+_[A-Z])_", _p[1]):
-            (PAUSED if _p[0].startswith("T") else LIVE).add(_t)
+        for _tag in re.findall(r"nbrun/nb_([0-9]+\.[0-9]+_[A-Z])_", _p[1]):   # (not _t: that name is the time module below)
+            (PAUSED if _p[0].startswith("T") else LIVE).add(_tag)
 PAUSED -= LIVE
 for f in glob.glob("logs/nb_[0-9]*.[0-9]*_[A-Z].out"):            # a notebook without per-run logs (e.g. a benchmark): its own log tells whether it runs
     tag = os.path.basename(f)[3:-4]
@@ -135,7 +135,7 @@ for f in glob.glob("logs/nb_[0-9]*.[0-9]*_[A-Z].out"):            # a notebook w
     runs.append(dict(tag=tag, name="notebook", group="", kind="nb", status=st, step=0, total=None, err="", result=None, verdict=verdict, table=table[:30], mtime=int(os.path.getmtime(f))))
 for tag in sorted(PAUSED):                                         # a paused launcher: shown as waiting, never as running
     runs.append(dict(tag=tag, name="launcher", group="", kind="nb", status="paused", step=0, total=None, err="", result=None, verdict=[], table=[]))
-for tag in sorted(LIVE - {r["tag"] for r in runs}):                # a notebook with a live process but no log this script recognises (a probe, a data preparation): still running
+for tag in sorted(LIVE - {r["tag"] for r in runs if r.get("status") == "running"}):   # a live notebook without a running record (a probe, a data preparation, the next phase before its log appears): running
     if tuple(int(x) for x in tag.split("_")[0].split(".")) >= (0, 4):
         runs.append(dict(tag=tag, name="notebook", group="", kind="nb", status="running", step=0, total=None, err="", result=None, verdict=[], table=[]))
 print(json.dumps(runs))
