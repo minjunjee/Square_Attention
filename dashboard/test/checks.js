@@ -154,6 +154,9 @@
      const n = C.find(x => x.version === v); if (!n) continue; const c = candState(n);
      if (chip(h.split('<div class="mt">')[0]) !== c.stage[0]) fail("WINDOW stage differs", v);
      if (hasResult(c) && !/class="chart rfig"[\s\S]*?<svg/.test(h)) fail("WINDOW without a results figure", v);
+     if (c.decided && !/class="chart rfig"[\s\S]*?<svg/.test(h)) { if (periods.slice(-2).includes(v.split("_")[0])) fail("JUDGED candidate without a result figure in its window", v, c.verdict); else doc(`${v}: 판정(${c.verdict})이 났는데 상세 창에 기록에서 그린 결과 그림이 없다.`); }
+     { const ri = h.indexOf('<h4>결과</h4>'), fi = h.indexOf('class="chart rfig"', ri), mi = h.indexOf('<div class="md">', ri + 1);   // under 결과 the figure comes before the note's own text
+       if (c.decided && ri >= 0 && fi > 0 && mi > 0 && mi < fi && !h.slice(ri, fi).includes("autores")) fail("RESULT text before the figure in the window", v); }
      for (const m of h.matchAll(/<div class="chart rfig"><h4>([^<]*)<\/h4>/g)) { const t = unesc(m[1]); if (!/ — .*\d/.test(t)) fail("FIGURE title does not give the answer in numbers", v, "|", t); checkTxt(`${v} figure title`, t); }
      if (c.liveTrain && !/class="chart lfig"/.test(h)) fail("WINDOW without a learning-curve or progress figure while training", v);
      for (const m of h.matchAll(/<div class="chart [rl]fig">[\s\S]*?<\/svg>/g)) for (const t of m[0].matchAll(/<text[^>]*>([^<]*)<\/text>/g)) checkTxt(`${v} figure label`, unesc(t[1]));
@@ -163,6 +166,18 @@
      { const txt = String(h).replace(/<[^>]+>/g, " ");                     // rendered document: no raw markdown or markup left in the visible text
        for (const [re, what] of [[/\*\*/, "**"], [/\|\s*:?-{3,}/, "|---|"], [/!\[[^\]]*\]\(/, "![...]("], [/\$[^$\s]/, "$...$"], [/&lt;\/?[a-z]/i, "raw <tag>"], [/^#{1,4} |\n#{1,4} /, "# heading"]]) if (re.test(txt)) fail("WINDOW shows raw markup", v, what, "|", (txt.match(re) || [""])[0]); }
    } catch (e) { fail("MODAL ERROR", v, e.stack.split("\n").slice(0, 3).join(" | ")); } }
+ // ---- runs: a run shown as running has a fresh log; a run counts once (no stale copy from another server); a paused launcher is never "측정 중"
+ { const now = Date.now() / 1000;
+   D.runs.filter(r => r.status === "running" && r.kind !== "nb" && typeof r.mtime === "number" && now - r.mtime > (r.total && r.step >= r.total ? 3600 : 1800) + 120).forEach(r => fail("RUN shown as running but its log has been quiet", r.tag, r.name, r.host, Math.round((now - r.mtime) / 60) + " min"));
+   for (const n of C) { const c = candState(n), seeds = seedsPlanned(n);
+     if (periods.slice(-2).includes(n.version.split("_")[0])) c.rows.forEach(r => { const m = (n.models || {})[r.k], p = (m && +m.seeds) || seeds; if (p > 0 && r.nAll > p) fail("ROW counts more runs than the note plans", n.version, r.k, r.nAll, ">", p); });
+     const rs = rowsOfTag(n.version), names = rs.filter(r => r.kind !== "nb").map(r => `${r.group || ""}|${r.name}`); if (new Set(names).size !== names.length) fail("RUN counted twice", n.version);
+     if (rs.some(r => r.status === "paused") && !rs.some(r => r.status === "running") && /측정 중/.test(c.progShort + " " + c.stage[0])) fail("PAUSED launcher shown as measuring", n.version, c.progShort); } }
+ // ---- the header's update time: older than 2 minutes -> warning colour and "수집 멈춤"; fresh -> "자동"
+ { const D0 = D, kst = s => new Date(Date.now() - s * 1000 + 9 * 3600e3).toISOString().slice(0, 19).replace("T", " ") + " KST";
+   try { D = Object.assign({}, D0, { updated: kst(300) }); OVP = null; TAB = "overview"; render(); if (!/data-stale="1"[^>]*color:var\(--warn\)[^>]*>\d\d:\d\d 갱신 · 수집 멈춤</.test(H("hr"))) fail("HEADER does not say 수집 멈춤 for data 5 minutes old");
+     D = Object.assign({}, D0, { updated: kst(10) }); render(); if (/수집 멈춤/.test(H("hr")) || !/\d\d:\d\d 갱신 · 자동/.test(H("hr"))) fail("HEADER says 수집 멈춤 for fresh data"); } catch (e) { fail("HEADER staleness check error", String(e)); }
+   D = D0; render(); }
  // ---- missing pieces in the notes (DOC lines; not page failures): the newest two periods
  const recent = periods.slice(-2);
  for (const n of C.filter(n => recent.includes(n.version.split("_")[0]))) { const c = candState(n);

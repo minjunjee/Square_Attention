@@ -302,7 +302,7 @@ const base = L => { const pc = pcond(CURP), b = ((D.baseline || {})[`${L}_${pc.c
 
 let RF = null;                                           // optional run filter (one setting of a candidate)
 function stats(note) {                                   // one notebook; its seeds are only summarized
-  const all = D.runs.filter(r => r.tag === note.version && r.status !== "superseded" && (!RF || RF(r))), steps = note.steps || 30000;
+  const all = rowsOfTag(note.version).filter(r => !RF || RF(r)), steps = note.steps || 30000;
   const seedOf = r => r.seed ?? +((r.name.match(/_s(\d+)$/) || [])[1]);
   const pseeds = pcond(note.version.split("_")[0]).seeds;
   const rs = all.filter(r => r.kind === "nb" || pseeds.has(seedOf(r)));                     // compare the same seeds as the starting point (0..4); extra seeds shown separately
@@ -327,7 +327,7 @@ const PERF_COLS = [                                       // the metrics panel's
   { k: "ppl", h: "검증 perplexity", key: c => c.bands.some(b => b.key === "ppl") ? "ppl" : null }];
 function perfCell(c, col) {                              // -> {val, html} or null when the candidate does not have this number
   if (col.cost) { const k = c.cost; if (!k) return null; const rs = Object.keys(k.byR).map(Number).sort((a, b) => b - a);
-    if (k.val != null) return { val: k.val, html: `<b>기존 층의 ${k.val.toFixed(2)}배</b><small>상태 ${k.rule.reps}번 거듭 읽기 · 목표 ${k.rule.goal}배 이하</small>` };
+    if (k.val != null) return { val: k.val, html: `<b>기존 층의 ${k.val.toFixed(2)}배</b><small>상태 ${k.rule.reps}번 거듭 읽기 · ${c.judgedCost ? `판정은 ${c.judgedCost.reps}번에서 ${c.judgedCost.lim}배 이하` : `목표 ${k.rule.goal}배 이하`}</small>` };
     return rs.length ? { val: k.byR[rs[0]], html: `<b>기존 층의 ${k.byR[rs[0]].toFixed(2)}배</b><small>상태 ${rs[0]}번 거듭 읽기 · 판정 설정(${k.rule.reps}번)은 재지 않음</small>` } : null; }
   if (col.whole) { const w = c.whole; if (!w) return null; return { val: w.lo, ref: w.slow ?? null, html: `<b>기존 모델의 ${w.lo.toFixed(2)}${w.hi > w.lo ? `~${w.hi.toFixed(2)}` : ""}배</b><small>${w.reps ? `${w.reps}번 반복` : "측정한 모델들"}${w.places ? ` · ${w.places === 2 ? "두" : "한"} 자리` : ""}</small>${w.slow != null ? `<small>느린 구현 ${w.slow.toFixed(2)}배</small>` : ""}` }; }
   const key = col.key(c); if (!key) return null;
@@ -348,7 +348,12 @@ const LMV = ["gdn", "square", "square0", "square_untied", "square_tied", "square
 const dmean = (deep, lo, hi) => deep ? mean(Object.entries(deep).filter(([k]) => +k >= lo && +k <= hi).map(([, v]) => v)) : null;
 const fmtLr = x => { const v = Number(x); return isFinite(v) ? v.toExponential(0).replace("e-", "e-") : String(x); };
 const prog1 = r => r.status === "done" ? 1 : Math.min(1, (r.step || 0) / (r.total || 30000));
-const rowsOfTag = v => D.runs.filter(r => r.tag === v && r.status !== "superseded");
+const RUN_RANK = { done: 0, running: 1, lost: 2, error: 3, paused: 4, stopped: 5, idle: 6 };
+function dedupRuns(rs) {                                  // one row per run: the same run name on two servers (a stale stopped copy and the real one) counts once, the most final state wins; a notebook's idle or stopped row goes when another row of it finished or runs
+  const best = {}, nbOk = rs.some(r => r.kind === "nb" && (r.status === "done" || r.status === "running"));
+  rs.forEach(r => { if (r.kind === "nb") return; const k = `${r.group || ""}|${r.name}`, o = best[k]; if (!o || (RUN_RANK[r.status] ?? 9) < (RUN_RANK[o.status] ?? 9)) best[k] = r; });
+  return rs.filter(r => r.kind === "nb" ? !(nbOk && (r.status === "idle" || r.status === "stopped")) : best[`${r.group || ""}|${r.name}`] === r); }
+const rowsOfTag = v => dedupRuns(D.runs.filter(r => r.tag === v && r.status !== "superseded"));
 const SUPER = { v1untied: "키·값 분리" };
 const supHtml = v => { const g = {}; D.runs.filter(r => r.tag === v && r.status === "superseded").forEach(r => g[r.group] = (g[r.group] || 0) + 1);
   return Object.entries(g).map(([k, c]) => `<div class="rx" style="margin-top:6px">${esc(k.match(/^v(\d+)/)[1])}차(${esc(SUPER[k] || k)}, 고쳐서 다시 돌림): ${c}개 실행 보관</div>`).join(""); };
@@ -445,10 +450,13 @@ function costState(n) {
   if (val != null) sents.push(`새 층 하나를 학습하는 데 걸리는 시간이 기존 층(Gated DeltaNet)의 ${val.toFixed(2)}배다(${rp(rule.reps)}, 목표는 ${rule.goal}배 이하).`);
   else if (other.length) sents.push(`${rp(rule.reps)}은 아직 재지 않았다.`, `${rp(other[0])}에서는 새 층 하나를 학습하는 데 기존 층(Gated DeltaNet)의 ${byR[other[0]].toFixed(2)}배가 걸린다(목표는 ${rule.goal}배 이하).`);
   if (wtxt) sents.push(`새 층을 넣은 모델 전체를 학습하는 데는 기존 모델의 ${wtxt.replace(" · 모델 전체 ", "")}가 걸린다.`);
+  { const jc = isDecided(n) ? judgedCost(n) : null, jv = jc ? byR[jc.reps] : null;
+    if (jv != null) sents.push(`판정할 때의 기준은 상태를 ${jc.reps}번 거듭 읽는 설정에서 ${jc.lim}배 이하였고, 그 설정에서 ${jv.toFixed(2)}배였다.`); }
   return { rule, byR, val, sents: { brief: sents.slice(0, 2), full: sents }, series: costSeries(n), whole: mc }; }
 const pplOf = r => { const lr = r.lm_result || {};                 // a finished run's FINAL validation (its RESULT line), not the last periodic eval in the log
   return typeof lr.val_ppl === "number" ? lr.val_ppl : typeof lr.val_loss === "number" ? Math.exp(lr.val_loss) : r.ppl; };
 const budgetOf = r => { const m = String(r.group || "").match(/tok([\d.]+e\d+)/); return m ? +m[1] : Infinity; };   // token budget of a real-text run group ("tok1.5e8"); no tag = the full run
+const seedsPlanned = n => { const m = (String(n.exp_s || "") + "\n" + String(n.exp || "")).match(/seed (\d+)개씩|seed는 (?:모델마다 )?(\d+)개/); return m ? +(m[1] || m[2]) : 0; };   // the note's "seed 4개씩": seeds per compared model when its model table has no seed column
 function rowState(n, kind, tr) {
   if (kind === "lm") { const bs = tr.filter(r => r.status === "done").map(budgetOf), top = bs.length ? Math.max(...bs) : null; if (top != null) tr = tr.filter(r => budgetOf(r) === top || r.status === "running"); }   // results only from the largest finished budget                                      // rows of compared settings with per-seed values for the kind's main numbers
   const out = { bands: [], rows: [], ref: null, main: null, chance: null, cond: "" };
@@ -458,7 +466,7 @@ function rowState(n, kind, tr) {
     const nm = r => r.name.replace(/^.*\//, "").replace(/_s\d+$/, "").replace(multi ? /^chain_/ : /^$/, "") || String(r.variant || "?"), g = {}; out.keyOf = nm;
     tr.forEach(r => (g[nm(r)] = g[nm(r)] || []).push(r));
     let keys = Object.keys(g); if (keys.some(k => !/^short_/.test(k))) keys = keys.filter(k => !/^short_/.test(k)); else if (keys.length) out.cond = "짧은 문장 틀";
-    const fin = r => r.status === "done", probes = l => l.filter(fin).sort((a, b) => (a.seed ?? 0) - (b.seed ?? 0)).map(r => ({ r, by: chainBy(r.lm_result), p: chainProbe(r.lm_result) || (multi && typeof (r.lm_result || {}).acc_train === "number" ? { d12: r.lm_result.acc_train, d36: null } : null) })).filter(x => x.p);   // per-problem records: the trained range's accuracy
+    const fin = r => r.status === "done", probes = l => l.filter(fin).sort((a, b) => (a.seed ?? 0) - (b.seed ?? 0)).map(r => ({ r, by: chainBy(r.lm_result), p: chainProbe(r.lm_result) || (multi && typeof (r.lm_result || {}).acc_train === "number" ? { d12: r.lm_result.acc_train, d36: typeof r.lm_result.acc_hard === "number" ? r.lm_result.acc_hard : null } : null) })).filter(x => x.p);   // per-problem records: the trained range's accuracy
     const anyPpl = kind === "lm" && tr.some(r => fin(r) && r.ppl != null), anyProbe = keys.some(k => probes(g[k]).length);
     if (anyPpl) out.bands.push({ key: "ppl", label: "검증 perplexity", phrase: "글 예측의 검증 perplexity(낮을수록 좋다)", fmt: lmNum, low: true });
     if (kind === "chain" || anyProbe) { out.bands.push({ key: "d12", label: "배운 길이의 문제 정답률", phrase: "배운 길이의 문제(연결을 한두 번 따라가면 답이 나오는 문제)", fmt: pct }, { key: "d36", label: "배우지 않은 긴 문제 정답률", phrase: "배우지 않은 긴 문제(연결을 세 번에서 여섯 번 따라가야 하는 문제)", fmt: pct });
@@ -485,7 +493,7 @@ function rowState(n, kind, tr) {
       if (bl.length) out.rows.push({ k: "__base", name: rowLabel("__base", n), old: true, nAll: bl.length, nFin: bl.length, nLive: 0, vals: { a: statOf(bl.map(r => dmean(r.deep, 5, 8))), b: hi ? statOf(bl.map(r => dmean(r.deep, hi[0], hi[1]))) : null, ind: statOf(bl.map(r => r.ind ? mean(Object.values(r.ind)) : null)) }, seeds: bl.map(r => r.seed), depth: depthStat(bl.map(r => r.deep)) }); }
   }
   const cnt = {}; out.rows.forEach(r => cnt[r.name] = (cnt[r.name] || 0) + 1); { const seen = {}; out.rows.forEach(r => { if (cnt[r.name] > 1) { seen[r.name] = (seen[r.name] || 0) + 1; r.name += ` ${seen[r.name]}`; } }); }
-  const sd = n.models || {}; out.rows.forEach(r => { const m = sd[r.k] || sd[String(r.k).replace(/_hs[\d-]+$/, "")], p = m && +m.seeds; r.planned = Math.max(r.nAll, p > 0 ? p : 0); });
+  const sd = n.models || {}, sAll = seedsPlanned(n); out.rows.forEach(r => { const m = sd[r.k] || sd[String(r.k).replace(/_hs[\d-]+$/, "")], p = (m && +m.seeds) || sAll; r.planned = Math.max(r.nAll, p > 0 ? p : 0); });
   const has = r => r && out.bands.some(b => r.vals[b.key]);
   const sc = r => { const acc = out.bands.filter(b => !b.low && r.vals[b.key]); return acc.length ? acc.reduce((s, b) => s + r.vals[b.key].m, 0) : r.vals.ppl ? -r.vals.ppl.m : -1; };
   const rs = out.rows;
@@ -602,7 +610,11 @@ function buildState(n) {
       : pv ? `검증 perplexity ${lmNum(pv.m)}${st.ref && st.ref.vals.ppl ? ` · ${st.ref.name} ${lmNum(st.ref.vals.ppl.m)}` : ""}` : ""; }
   const clip = (t, k) => { t = String(t || ""); return t.length > k ? t.slice(0, k - 1) + "…" : t; };
   { const k = st.cost, jr = k && k.rule.reps, ls = k ? costLines(st) : [], before = ls.filter(l => !l.main && l.vals[jr] != null && k.val != null && l.vals[jr] > k.val).sort((a, b) => b.vals[jr] - a.vals[jr])[0];
-    st.costLine = k && k.val != null ? `${before ? `${before.vals[jr].toFixed(2)}배 → ` : ""}${k.val.toFixed(2)}배 · ${jr}번 반복 · ${k.val <= k.rule.goal ? "목표 달성" : `목표 ${k.rule.goal}배 미달`}` : ""; }
+    const jc = decided && k ? judgedCost(n) : null, jv = jc ? k.byR[jc.reps] : null, jb = jv != null ? ls.filter(l => !l.main && l.vals[jc.reps] != null && l.vals[jc.reps] > jv).sort((a, b) => b.vals[jc.reps] - a.vals[jc.reps])[0] : null;
+    st.judgedCost = jv != null ? { reps: jc.reps, lim: jc.lim, val: jv } : null;
+    st.costLine = jv != null ? `${jb ? `${jb.vals[jc.reps].toFixed(2)}배 → ` : ""}${jv.toFixed(2)}배 · ${jc.reps}번 반복 · 판정 기준 ${jc.lim}배 ${jv <= jc.lim ? "충족" : "미달"}`
+      : k && k.val != null ? `${before ? `${before.vals[jr].toFixed(2)}배 → ` : ""}${k.val.toFixed(2)}배 · ${jr}번 반복 · ${k.val <= k.rule.goal ? "목표 달성" : `목표 ${k.rule.goal}배 미달`}` : "";
+    if (st.judgedCost && isCost) st.keyShort = `층 하나 ${jv.toFixed(2)}배 · ${jc.reps}번 반복 · 판정 기준 ${jc.lim}배 이하`; }
   st.line = st.costLine || (decided ? (!placeholderTxt(n.gain_s) ? shortOf(n.gain_s) : st.keyShort || shortOf(n.headline)) : st.keyShort || "아직 결과 없음");   // one short line: main screen
   st.lineLong = decided ? (!placeholderTxt(n.gain_s) ? n.gain_s : n.headline || st.line) : st.line;                                     // the same in full: detail view
   st.adoptShort = decided && !placeholderTxt(n.adopt_s) ? shortOf(n.adopt_s) : "–";
@@ -697,6 +709,7 @@ function figCostC(c, compact) {                           // cost: one bar per r
     g += fTxt(X(i), H - B + 15, compact ? `${r}번 반복` : `상태 ${r}번 거듭 읽기`, { a: "middle", fill: r === jr ? "var(--accent)" : "var(--ink2)", w: r === jr ? 700 : 500, fs }); });
   g += `<line x1="${L}" x2="${W - R}" y1="${F1(Y(1))}" y2="${F1(Y(1))}" stroke="var(--ink)" stroke-width="1.6"/>` + fTxt(W - R + 6, Y(1) + 4, "기존 층(1배)", { fill: "var(--ink)", w: 700, fs });
   g += `<line x1="${L}" x2="${W - R}" y1="${F1(Y(goal))}" y2="${F1(Y(goal))}" stroke="var(--good)" stroke-width="1.8" stroke-dasharray="6 4"/>` + fTxt(W - R + 6, Y(goal) + 4, `목표 ${goal}배 이하`, { fill: "var(--good)", w: 700, fs });
+  { const jc = !compact && c.decided ? judgedCost(c.n) : null; if (jc && jc.lim !== goal && jc.lim <= vmax) g += `<line x1="${L}" x2="${W - R}" y1="${F1(Y(jc.lim))}" y2="${F1(Y(jc.lim))}" stroke="#c2410c" stroke-width="1.6" stroke-dasharray="3 3"/>` + fTxt(W - R + 6, Y(jc.lim) + 4, `판정 기준 ${jc.lim}배 (${jc.reps}번)`, { fill: "#c2410c", w: 700, fs }); }
   if (!compact) g += fTxt(L - 52, T - 4, "기존 층 대비 학습 시간 (배)", { fill: "var(--ink2)", w: 600, fs });
   return fBlock("rfig", compact ? title.replace(/^.*?— /, "학습 시간: ") : title, fSvg(W, H, g, title), "");
 }
@@ -734,6 +747,147 @@ function figLive(c) {                                     // while runs train: t
     g += fTxt(L - 8, y + 12, fClip(`seed ${r.seed ?? "?"} · ${nm(c.keyOf(r))}`, L - 10, 11), { a: "end", fill: "var(--ink2)" }) + `<rect x="${L}" y="${y + 3}" width="${W - L - 60}" height="10" rx="5" fill="var(--soft)"/>${ev ? "" : `<rect x="${L}" y="${y + 3}" width="${F1((W - L - 60) * p)}" height="10" rx="5" fill="var(--accent2)"/>`}` + (ev ? fTxt(L + 8, y + 12, "학습 끝 · 평가 중", { fill: "var(--ink2)", w: 600 }) : fTxt(W - 52, y + 12, `${Math.min(99, Math.floor(100 * p))}%`, { fill: "var(--ink)", w: 700 })); });
   return fBlock("lfig", "학습 중인 값 · 아직 끝나지 않은 실행이 계획한 step 가운데 어디까지 왔나", fSvg(W, H, g, "학습 진행"), "<span>막대는 계획한 step 가운데 지금까지 돈 비율이다. 학습 step을 다 돈 실행은 평가가 끝날 때까지 '평가 중'으로 보인다.</span>");
 }
+// ---- result figures drawn from a candidate's own measurement records (status.json "bench": the judged run's verdict record, its whole-model
+//      rows and its one-token generation rows, copied back from the server) and from its per-problem runs; nothing here is typed by hand ----
+const BENCH = v => (D.bench || {})[v] || null;
+const koShape = s => { const m = String(s).match(/^(\d+)M$/); if (!m) return String(s); const x = +m[1]; return x >= 100 ? `${+(x / 100).toFixed(2)}억` : `${+(x / 10).toFixed(1)}천만`; };   // "100M" -> "1억", "60M" -> "6천만"
+const fx2 = v => v.toFixed(2), fms = v => v >= 1 ? v.toFixed(1) : v.toFixed(3);
+const PAL = ["#8a8f98", "#0b96b0", "#9c6ade", "#c2410c", "#d6409f", "#a16207", "var(--accent)"];
+function critsOf(n) {                                    // the criteria the notebook judged with, from its verdict lines: "조건 3 (반복 4번에서 층이 GDN의 2.0배 이하): 2.15배 -> 못 지켰다"
+  const nb = nbRec(n); return (nb ? nb.verdict || [] : []).map(String).map(l => { const m = l.match(/조건 \d+ \(([^()]*?(\d+(?:\.\d+)?)배 이하)\)\s*:\s*(.*)$/); if (!m) return null;
+    const r = m[1].match(/(?:곱|반복) (\d+)번/), v = m[3].match(/^(?:[^\d]*?)(\d+(?:\.\d+)?)배/);
+    return { txt: m[1], lim: +m[2], reps: r ? +r[1] : null, val: v ? +v[1] : null, ok: /지켰다/.test(m[3]) && !/못 지켰다/.test(m[3]), whole: /모델/.test(m[1]), fixed: /무관한 몫/.test(m[1]) }; }).filter(Boolean); }
+const judgedCost = n => critsOf(n).find(x => !x.whole && !x.fixed && x.reps) || null;   // the layer-cost criterion a decided cost candidate was judged with
+function hLine(L, R, y, lab, col, dash, fs) { return `<line x1="${L}" x2="${R}" y1="${F1(y)}" y2="${F1(y)}" stroke="${col}" stroke-width="1.6"${dash ? ` stroke-dasharray="${dash}"` : ""}/>` + hTxt(R + 6, y + 4, lab, { fill: col, w: 700, fs }); }
+// grouped vertical bars: groups [{lab: [line1, line2], bars: [{v, col, stop}]}], reference lines [{v, lab, col, dash}]
+function figGroups(title, groups, lines, legend, unit) {
+  const W = 840, H = 300, L = 54, R = 150, T = 18, B = 60, fs = 11;
+  const vals = groups.flatMap(g => g.bars.filter(b => b.v != null).map(b => b.v)), vmax = Math.max(...vals, ...lines.map(l => l.v)) * 1.12;
+  const gw = (W - L - R) / groups.length, nb = Math.max(...groups.map(g => g.bars.length)), bw = Math.min(34, gw * .8 / nb), Y = v => T + (H - T - B) * (1 - v / vmax);
+  let g = "";
+  [0, Math.floor(vmax)].filter((v, i, a) => a.indexOf(v) === i).forEach(v => { g += `<line x1="${L}" x2="${W - R}" y1="${F1(Y(v))}" y2="${F1(Y(v))}" stroke="var(--line)"/>` + fTxt(L - 6, Y(v) + 4, `${v}`, { a: "end", fs: fs - 1 }); });
+  groups.forEach((gr, i) => { const x0 = L + gw * i + (gw - bw * gr.bars.length) / 2;
+    gr.bars.forEach((b, j) => { const x = x0 + j * bw;
+      if (b.v == null) { g += hTxt(x + bw / 2, Y(0) - 8, b.stop || "–", { a: "middle", fill: "var(--bad)", w: 800, fs: fs - 1 }); return; }
+      g += `<rect x="${F1(x + 1)}" y="${F1(Y(b.v))}" width="${F1(bw - 2)}" height="${F1(Y(0) - Y(b.v))}" rx="3" fill="${b.col}"><title>${esc(`${gr.lab.join(" ")}: ${fx2(b.v)}${unit}`)}</title></rect>`;
+      g += fTxt(x + bw / 2, Y(b.v) - 5, fx2(b.v), { a: "middle", fill: "var(--ink)", w: 700, fs: fs - 1 }); });
+    gr.lab.forEach((t, k) => { g += fTxt(L + gw * i + gw / 2, H - B + 16 + k * 14, t, { a: "middle", fill: k ? "var(--muted)" : "var(--ink2)", w: k ? 500 : 600, fs: fs - (k ? 1 : 0) }); }); });
+  lines.forEach(l => { g += hLine(L, W - R, Y(l.v), l.lab, l.col, l.dash, fs); });
+  return fBlock("rfig", title, fSvg(W, H, g, title), legend);
+}
+// horizontal bars: rows [{lab, v, col, txt}], reference lines [{v, lab, col, dash}]
+function figRows(title, rows, lines, legend, fmt) {
+  const W = 840, L = 250, R = 150, bh = 20, T = 6, H = rows.length * (bh + 8) + T + 16 + 15 * Math.max(1, lines.length), fs = 11;
+  const vmax = Math.max(...rows.filter(r => r.v != null).map(r => r.v), ...lines.map(l => l.v)) * 1.12, X = v => L + (W - L - R) * v / vmax;
+  let g = "";
+  rows.forEach((r, i) => { const y = T + i * (bh + 8);
+    g += fTxt(L - 8, y + bh - 5, wclip(r.lab, L - 12, fs), { a: "end", fill: "var(--ink)", w: r.bold ? 700 : 500, fs });
+    if (r.v == null) { g += fTxt(L + 6, y + bh - 5, r.txt || "–", { fill: "var(--bad)", w: 700, fs }); return; }
+    g += `<rect x="${L}" y="${y}" width="${F1(X(r.v) - L)}" height="${bh}" rx="3" fill="${r.col}"/>` + fTxt(X(r.v) + 6, y + bh - 5, fmt(r.v), { fill: "var(--ink)", w: 800, fs }); });
+  const yb = T + rows.length * (bh + 8);
+  lines.forEach((l, i) => { g += `<line x1="${F1(X(l.v))}" x2="${F1(X(l.v))}" y1="${T - 4}" y2="${yb + 15 * i + 2}" stroke="${l.col}" stroke-width="1.6"${l.dash ? ` stroke-dasharray="${l.dash}"` : ""}/>` + hTxt(X(l.v) + 4, yb + 14 + 15 * i, l.lab, { fill: l.col, w: 700, fs }); });   // one label per line, stacked, so close lines never overlap
+  return fBlock("rfig", title, fSvg(W, H, g, title), legend);
+}
+const stopTxt = e => { const m = String(e || "").match(/step (\d+)/); return /non-finite|nan/i.test(String(e)) ? `멈춤${m ? ` · step ${m[1]}` : ""}` : "멈춤"; };
+function wholeRows(b) {                                  // per shape: the model without Square layers (mean of its first and last timing) and every measured setting with both implementations
+  return [...new Set((b.model || []).map(r => r.shape))].map(sh => { const rs = b.model.filter(r => r.shape === sh), base = rs.filter(r => r.spec === "none" && r.step_ms_median);
+    const bms = base.length ? mean(base.map(r => r.step_ms_median)) : null, places = r => String(r.spec || "").split(",").length, out = [];
+    if (!bms) return null;
+    [false, true].forEach(aux => [...new Set(rs.filter(r => r.spec !== "none" && !!r.aux === aux).map(r => r.r))].sort((a, b2) => a - b2).forEach(rr => {
+      const at = rs.filter(r => r.spec !== "none" && !!r.aux === aux && r.r === rr), labs = [...new Set(at.map(r => r.label))].sort((x, y) => places(at.find(r => r.label === y)) - places(at.find(r => r.label === x)));
+      labs.forEach(lab => { const get = impl => at.find(r => r.label === lab && r.impl === impl), one = x => !x ? null : x.step_ms_median ? { v: x.step_ms_median / bms, ms: x.step_ms_median } : { stop: stopTxt(x.error) };
+        out.push({ lab, reps: 2 ** rr, aux, slow: one(get("slow")), merged: one(get("merged")) }); }); }));
+    return { shape: sh, bms, out }; }).filter(Boolean); }
+function figWhole(c) {                                    // whole model: one training step with Square layers against the model without them, slow and merged implementation per setting
+  const b = BENCH(c.v); if (!b || !(b.model || []).length) return "";
+  const js = b.verdict && b.verdict.shape, all = wholeRows(b).sort((x, y) => (y.shape === js) - (x.shape === js)), crit = critsOf(c.n).find(x => x.whole);
+  return all.map((S, si) => { const top = Math.max(...S.out.filter(o => !o.aux).map(o => o.reps)), at = S.out.filter(o => !o.aux && o.reps === top && o.slow && o.merged && o.slow.v != null && o.merged.v != null);
+    const ans = at.map(o => `${o.lab} ${fx2(o.slow.v)}배 → ${fx2(o.merged.v)}배`).join(", "), stops = S.out.filter(o => [o.slow, o.merged].some(x => x && x.stop));
+    const title = si === 0 ? `Square 층을 넣은 모델 전체의 학습 한 step은 기존 모델의 몇 배인가 — ${koShape(S.shape)} 모양, 반복 ${top}번: ${ans} (느린 구현 → 합친 구현)`
+      : `${koShape(S.shape)} 모양에서도 같은가 — 반복 ${top}번: ${ans}${stops.length ? `, 멈춘 행 ${stops.length}개` : ""}`;
+    const groups = S.out.map(o => ({ lab: [o.lab, `반복 ${o.reps}번`, o.aux ? "+ 따로 주는 점수" : ""].filter(Boolean),
+      bars: [o.slow ? { v: o.slow.v ?? null, stop: o.slow.stop, col: PAL[0] } : { v: null, stop: "–" }, o.merged ? { v: o.merged.v ?? null, stop: o.merged.stop, col: FIG_COL.main } : { v: null, stop: "–" }] }));
+    const lines = [{ v: 1, lab: `기존 모델(1배, ${fms(S.bms)} ms)`, col: "var(--ink)" }].concat(si === 0 && crit ? [{ v: crit.lim, lab: `판정 기준 ${crit.lim}배 이하`, col: "var(--good)", dash: "6 4" }] : []);
+    const leg = `<span><i style="width:12px;height:12px;border-radius:2px;background:${PAL[0]}"></i>느린 구현</span><span><i style="width:12px;height:12px;border-radius:2px;background:${FIG_COL.main}"></i>합친 구현</span>` + (stops.length ? `<span>멈춤: 학습 중 손실이나 기울기가 수가 아니게 되어 그 행의 측정이 멈췄다(막대 없음).</span>` : "")
+      + `<span>${koShape(S.shape)} 모양, 같은 실행에서 잰 기존 모델 대비 배수다.</span>`;
+    return figGroups(title, groups, lines, leg, "배"); }).join(""); }
+function wholeTable(c) {                                  // the same rows as numbers
+  const b = BENCH(c.v); if (!b || !(b.model || []).length) return ""; const js = b.verdict && b.verdict.shape, all = wholeRows(b).sort((x, y) => (y.shape === js) - (x.shape === js)); if (!all.length) return "";
+  const cell = x => !x ? "–" : x.v != null ? `<b>${fx2(x.v)}배</b> · ${fms(x.ms)} ms` : esc(x.stop);
+  return `<div class="md"><div class="tw"><table class="wide"><thead><tr><th>모양</th><th>Square 층의 자리</th><th>반복</th><th>따로 주는 점수</th><th>느린 구현 (기존 모델 대비)</th><th>합친 구현 (기존 모델 대비)</th></tr></thead><tbody>${all.map(S =>
+    `<tr><td>${esc(koShape(S.shape))}</td><td>기존 모델</td><td>–</td><td>–</td><td colspan="2">${fms(S.bms)} ms (처음과 끝에 잰 값의 평균)</td></tr>` + S.out.map(o => `<tr><td>${esc(koShape(S.shape))}</td><td>${esc(o.lab)}</td><td>${o.reps}번</td><td>${o.aux ? "포함" : "없음"}</td><td>${cell(o.slow)}</td><td>${cell(o.merged)}</td></tr>`).join("")).join("")}</tbody></table></div></div>`; }
+function figDecode(c) {                                   // generation: one token through one layer at batch 1 (graph mode, the faster implementation of each layer)
+  const b = BENCH(c.v); if (!b || !(b.decode || []).length) return "";
+  const ok = b.decode.filter(r => typeof r.ms === "number"), best = {};
+  ok.forEach(r => { const k = `${r.method}|${r.n}|${r.T}`; if (!best[k] || r.ms < best[k].ms) best[k] = r; });
+  const xs = Object.values(best), med = a => { const s = [...a].sort((p, q) => p - q); return s.length ? (s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2) : null; };
+  const gdn = med(xs.filter(r => r.method === "GDN").map(r => r.ms)), ns = [...new Set(xs.filter(r => r.method === "Square").map(r => r.n))].sort((p, q) => p - q);
+  const sq = ns.map(n => ({ n, v: med(xs.filter(r => r.method === "Square" && r.n === n).map(r => r.ms)) })), Ts = [...new Set(xs.filter(r => r.method === "attention").map(r => r.T))].sort((p, q) => p - q);
+  if (gdn == null || !sq.length) return "";
+  const rows = [{ lab: "기존 층(Gated DeltaNet)", v: gdn, col: PAL[0] }].concat(sq.map(s => ({ lab: `Square 층 · 반복 ${s.n}번`, v: s.v, col: FIG_COL.main, bold: true })),
+    Ts.map(T => ({ lab: `어텐션 · 문맥 ${T.toLocaleString()} 토큰`, v: xs.find(r => r.method === "attention" && r.T === T).ms, col: PAL[1] })));
+  const title = `토큰 하나를 만들 때 층 하나에 드는 시간은 — 기존 층 ${fms(gdn)} ms, Square 층 ${sq.map(s => `반복 ${s.n}번 ${fms(s.v)} ms`).join(", ")} (묶음 1)`;
+  return figRows(title, rows, [], `<span>기존 층과 Square 층은 문맥 길이와 무관하게 거의 같은 시간이라, 잰 문맥 ${Ts.map(T => T.toLocaleString()).join("·")} 토큰의 가운데 값을 적었다. 어텐션은 문맥이 길수록 느려진다.</span>`, v => `${fms(v)} ms`); }
+const implName = (l, judged) => { const m = l.match(/^([A-Z])(\d)\s*\((.*)\)$/); if (m) return `${m[2]}단계: ${m[3].replace(/^[A-Z]\d\s*\+\s*/, "앞 단계 + ")}${judged && judged === m[1] + m[2] ? " (판정한 구현)" : ""}`;
+  return l.replace(/^0\.(\d+)_([A-Z])의 /, "0.$1_$2의 "); };
+function costImpls(b) {                                   // the verdict record's ratios against the existing layer: {implementation: {repetitions: ratio}}, the existing layer and attention apart
+  const out = {}, ref = {}, layer = new Set(); Object.entries((b.verdict || {}).ratios || {}).forEach(([k, v]) => { const m = k.match(/^(.*?)\s*r=(\d)$/); if (!m || typeof v !== "number") return;
+    const lab = m[1].replace(/^층:\s*/, ""); if (/^층:/.test(m[1])) layer.add(lab); if (+m[2] === 0) { ref[lab] = v; return; } (out[lab] = out[lab] || {})[2 ** +m[2]] = v; }); return { out, ref, layer }; }
+const shortImpl = l => { const m = l.match(/^[A-Z](\d)\s*\(/); return m ? `${m[1]}단계 구현` : implName(l); };
+function figCostSteps(c) {                                // cost per implementation step, one group per repetition setting; goal and the criterion it was judged with drawn
+  const b = BENCH(c.v); if (!b || !b.verdict || !b.verdict.ratios) return ""; const { out, ref, layer } = costImpls(b), labs = Object.keys(out); if (labs.length < 2) return "";
+  const judged = b.verdict.judged, jl = labs.find(l => judged && l.startsWith(judged + " ")) || labs.find(l => /이 후보/.test(l)) || labs[labs.length - 1], first = labs.find(l => l !== jl && layer.has(l)) || labs.find(l => l !== jl);
+  const reps = [...new Set(labs.flatMap(l => Object.keys(out[l]).map(Number)))].sort((p, q) => p - q), top = reps[reps.length - 1];
+  const col = l => l === jl ? FIG_COL.main : PAL[(labs.indexOf(l)) % (PAL.length - 1)];
+  const groups = reps.map(r => ({ lab: [`상태 ${r}번 거듭 읽기`], bars: labs.filter(l => out[l][r] != null).map(l => ({ v: out[l][r], col: col(l) })) }));
+  const cr = judgedCost(c.n), goal = c.cost ? c.cost.rule.goal : null, att = Object.entries(ref).find(([l]) => /attention|어텐션/.test(l));
+  const lines = [{ v: 1, lab: "기존 층(1배)", col: "var(--ink)" }].concat(goal != null ? [{ v: goal, lab: `지금 목표 ${goal}배 이하`, col: "var(--good)", dash: "6 4" }] : [],
+    cr && cr.lim !== goal ? [{ v: cr.lim, lab: `판정 기준 ${cr.lim}배 이하 (${cr.reps}번)`, col: "var(--warn)", dash: "3 3" }] : []);
+  const title = `구현을 바꿀 때 층 하나의 학습 시간은 기존 층의 몇 배인가 — 반복 ${top}번에서 ${shortImpl(first)} ${fx2(out[first][top])}배 → ${shortImpl(jl)} ${fx2(out[jl][top])}배`;
+  const leg = labs.map(l => `<span><i style="width:12px;height:12px;border-radius:2px;background:${col(l)}"></i>${esc(implName(l, judged))}</span>`).join("") + "<span>문맥 4,096 토큰, 같은 실행에서 잰 기존 층(Gated DeltaNet) 대비 배수다.</span>";
+  return figGroups(title, groups, lines, leg, "배"); }
+function figFixed(c) {                                    // the part that does not grow with the repetitions, before and after
+  const b = BENCH(c.v), v = b && b.verdict; if (!v || v.fixed_ratio == null || !v.gdn_ms) return "";
+  const prev = Object.keys(v).map(k => k.match(/^fixed_ms_(\d+)_(\d+)_([A-Z])$/)).filter(Boolean)[0], judged = v.judged || "", { out } = costImpls(b), jl = Object.keys(out).find(l => judged && l.startsWith(judged + " "));
+  const rows = (prev ? [{ lab: `0.${prev[2]}_${prev[3]}의 구현`, v: v[prev[0]] / v.gdn_ms, col: PAL[0], pa: v[`per_app_ms_${prev[1]}_${prev[2]}_${prev[3]}`] }] : [])
+    .concat([{ lab: jl ? implName(jl).replace(/:.*$/, "") + " 구현" : "판정한 구현", v: v.fixed_ratio, col: FIG_COL.main, bold: true, pa: v.per_app_ms }]);
+  const cr = critsOf(c.n).find(x => x.fixed), lines = [{ v: 1, lab: "기존 층(1배)", col: "var(--ink)" }].concat(cr ? [{ v: cr.lim, lab: `판정 기준 ${cr.lim}배 이하`, col: "var(--good)", dash: "6 4" }] : []);
+  const title = `반복과 무관하게 드는 몫은 기존 층의 몇 배인가 — ${rows.map(r => `${r.lab} ${fx2(r.v)}배`).join(" → ")}`;
+  const pa = rows.filter(r => typeof r.pa === "number");
+  return figRows(title, rows, lines, pa.length ? `<span>반복 한 번마다 더 드는 시간: ${pa.map(r => `${esc(r.lab)} ${fms(r.pa)} ms`).join(", ")}.</span>` : "", v2 => `${fx2(v2)}배`); }
+// ---- a candidate that trains one model per problem: the new layer against the existing layer on every problem (trained range and the harder condition)
+function problemStats(c) {
+  const P = c.n.problems; if (!Array.isArray(P) || P.length < 2) return null;
+  const rs = rowsOfTag(c.v).filter(r => r.status === "done" && r.lm_result && r.lm_result.problem), main = c.main && c.main.k, ref = c.ref && c.ref.k; if (!main || !ref || !rs.length) return null;
+  const thr = +((String(c.n.exp || "") + String(c.n.result || "")).match(/학습 범위에서 (\d+)%에 못 미친/) || [0, 90])[1] / 100;
+  const st = (p, k, key) => statOf(rs.filter(r => r.lm_result.problem === p && (r.lm_result.label || r.name.replace(/^[^_]+_/, "").replace(/_s\d+$/, "")) === k).map(r => r.lm_result[key]).filter(x => typeof x === "number"));
+  return { thr, list: P.map(([p, name]) => { const a = st(p, main, "acc_train"), b = st(p, ref, "acc_train"), ah = st(p, main, "acc_hard"), bh = st(p, ref, "acc_hard");
+    return { p, name, a, b, ah, bh, judged: !!(a && b) && !(a.m < thr && b.m < thr) }; }).filter(x => x.a || x.b) }; }
+const ptsTxt = d => Math.abs(100 * d) < .05 ? "0.0점" : `${d >= 0 ? "+" : "−"}${Math.abs(100 * d).toFixed(1)}점`;
+function figPair(title, rows, an, bn, legExtra) {         // paired horizontal bars per problem, the difference written at the end
+  const W = 840, L = 220, R = 90, bh = 13, gh = 2 * bh + 14, T = 6, H = rows.length * gh + T + 26, fs = 11, X = v => L + (W - L - R) * v;
+  let g = [0, .5, 1].map(v => `<line x1="${F1(X(v))}" x2="${F1(X(v))}" y1="${T - 2}" y2="${H - 22}" stroke="var(--line)"/>` + fTxt(X(v), H - 8, pct(v), { a: "middle", fs: fs - 1 })).join("");
+  rows.forEach((r, i) => { const y = T + i * gh;
+    g += fTxt(L - 8, y + bh + 4, wclip(r.name, L - 12, fs), { a: "end", fill: "var(--ink)", w: 600, fs });
+    [[r.a, FIG_COL.main], [r.b, PAL[0]]].forEach(([s, col], j) => { if (!s) return; const yy = y + j * (bh + 2);
+      g += `<rect x="${L}" y="${F1(yy)}" width="${F1(X(s.m) - L)}" height="${bh}" rx="2" fill="${col}"/>` + fTxt(X(s.m) + 4, yy + bh - 2, pct(s.m), { fill: "var(--ink)", w: 700, fs: fs - 1 }); });
+    if (r.a && r.b) g += fTxt(W - 4, y + bh + 4, ptsTxt(r.a.m - r.b.m), { a: "end", fill: r.a.m >= r.b.m ? "var(--good)" : "var(--bad)", w: 800, fs }); });
+  return fBlock("rfig", title, fSvg(W, H, g, title), `<span><i style="width:12px;height:12px;border-radius:2px;background:${FIG_COL.main}"></i>${esc(an)}</span><span><i style="width:12px;height:12px;border-radius:2px;background:${PAL[0]}"></i>${esc(bn)}</span>${legExtra || ""}`); }
+function figProblems(c) {
+  const S = problemStats(c); if (!S) return ""; const J = S.list.filter(x => x.judged), U = S.list.filter(x => !x.judged); if (!J.length) return "";
+  const an = figName(c, c.main), bn = figName(c, c.ref), seeds = Math.max(...J.map(x => x.a.s.length));
+  const t1 = `문제마다 새 층이 기존 층보다 나은가 — 판정한 ${J.length}문제에서 ${J.map(x => `${x.name} ${ptsTxt(x.a.m - x.b.m)}`).join(", ")}`;
+  const ex1 = U.length ? `<span>둘 다 학습 안 됨(학습 범위 정답률이 둘 다 ${Math.round(100 * S.thr)}% 미만이라 판정에서 뺐다): ${esc(U.map(x => `${x.name} ${x.a ? pct(x.a.m) : "–"} 대 ${x.b ? pct(x.b.m) : "–"}`).join(", "))}.</span>` : "";
+  let out = figPair(t1, J, an, bn, ex1 + `<span>학습 범위의 정답률, seed ${seeds}개 평균이다.</span>`);
+  const H2 = J.filter(x => x.ah && x.bh);
+  if (H2.length) out += figPair(`더 어려운 조건에서는 — ${H2.map(x => `${x.name} ${ptsTxt(x.ah.m - x.bh.m)}`).join(", ")}`, H2.map(x => ({ name: x.name, a: x.ah, b: x.bh })), an, bn, `<span>학습 범위보다 어려운 조건의 정답률, seed ${seeds}개 평균이다.</span>`);
+  return out; }
+function problemTable(c) {
+  const S = problemStats(c); if (!S) return ""; const an = figName(c, c.main), bn = figName(c, c.ref);
+  return `<div class="md"><div class="tw"><table class="wide"><thead><tr><th>문제</th><th>${esc(an)}</th><th>${esc(bn)}</th><th>차이</th><th>더 어려운 조건 (${esc(an)} 대 ${esc(bn)})</th><th>판정</th></tr></thead><tbody>${S.list.map(x =>
+    `<tr><td>${esc(x.name)}</td><td>${x.a ? `<b>${pct(x.a.m)}</b>` : "–"}</td><td>${x.b ? pct(x.b.m) : "–"}</td><td>${x.a && x.b ? ptsTxt(x.a.m - x.b.m) : "–"}</td><td>${x.ah && x.bh ? `${pct(x.ah.m)} 대 ${pct(x.bh.m)}` : "–"}</td><td>${x.judged ? "판정함" : "둘 다 학습 안 됨"}</td></tr>`).join("")}</tbody></table></div></div>`; }
+const recFigs = c => [figProblems(c), figWhole(c), figCostSteps(c), figFixed(c), figDecode(c)].join("");
+const recTables = c => [problemTable(c), wholeTable(c)].join("");
 function numTable(c) {                                    // the detail window's numbers: one row per compared setting with its plain name, one column per number, finished seeds out of planned
   if (c.kind === "cost") { const ls = c.cost ? costLines(c) : [], reps = [...new Set(ls.flatMap(l => Object.keys(l.vals).map(Number)))].sort((a, b) => a - b); if (!ls.length) return "";
     return `<div class="md"><div class="tw"><table><thead><tr><th>구현</th>${reps.map(r => `<th>상태 ${r}번 거듭 읽기</th>`).join("")}</tr></thead><tbody>${ls.map(l => `<tr><td>${esc(l.lab)}</td>${reps.map(r => `<td>${l.vals[r] != null ? `기존 층의 ${l.vals[r].toFixed(2)}배` : "–"}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`; }
@@ -771,7 +925,7 @@ function render() {
     const s = String(D.gpus_penguin || ""), u = s.match(/(\d+) %/), m = s.match(/Mem:\s+(\d+)\s+(\d+)/);   // penguin: GPU use and the machine's unified memory in use against its 115 GiB limit
     const hw = D.penguin_hw || {}, hot = typeof hw.hottest_zone_c === "number" && (hw.age_s == null || hw.age_s <= 60) ? hw.hottest_zone_c : null;   // the hottest zone of the hardware log; older than 60 s = unknown
     return `<span class="pill${hot != null && Math.round(hot) > 86 ? " warnp" : ""}" data-host="${h}">${h} ${u ? u[1] + "%" : "–"}${m ? ` · ${m[2]}/115 GiB` : ""} · ${hot != null ? `${Math.round(hot)}°C` : "온도 –"}</span>`; };
-  $("hr").innerHTML = `<span class="pill"><i class="dot"></i>실험 중 ${runAll.length}개 · 학습 중 모델 ${runsOn()}개</span>${hostPill("cs103")}${hostPill("penguin")}<span class="upd">${D.updated.slice(11, 16)} 갱신 · 자동</span>${staleHtml()}`;
+  $("hr").innerHTML = `<span class="pill"><i class="dot"></i>실험 중 ${runAll.length}개 · 학습 중 모델 ${runsOn()}개</span>${hostPill("cs103")}${hostPill("penguin")}${updHtml()}`;
   const P = mine.map(x => candState(x.n));
   $("hero").innerHTML = heroHtml(cur, P);
   const LM = String(D.limits_md || ""), LC = (LM.split("\n").find(l => /^결론:/.test(l.trim())) || "").trim().replace(/^결론:\s*/, "");
@@ -1048,11 +1202,11 @@ function openModal(v) {
   const sec = (k, label, t, extra) => t || extra ? `<div class="msec l${k}"><h4>${label}</h4>${t ? `<div class="md">${mdHtml(t)}</div>` : ""}${extra || ""}</div>` : "";
   const fc = c.kind === "cost" && typeof figCost === "function" ? figCost(D, v) : "", dg = diagramHtml(n), real = !placeholderTxt(String(n.result || "").trim());
   const said = c.full.concat(c.decided ? [] : c.progSents);
-  const auto = [said.length ? `<div class="md"><p>${esc(said.join(" "))}</p></div>` : "", numTable(c), figResults(c, false), figLive(c), fc].join("");
-  const resultExtra = (real ? "" : c.decided ? `<div class="md"><p>${esc(n.headline || c.lineLong)}</p></div>` : auto ? "" : `<div class="md"><p>${esc(c.result)}</p></div>`) + (auto ? `<div class="autores"><div class="au-h">실행 기록에서 자동으로 계산한 숫자와 그림 · 끝난 실행만</div>${auto}</div>` : "");
+  const auto = [figProblems(c), figResults(c, false), figWhole(c), figCostSteps(c), figFixed(c), figDecode(c), numTable(c), recTables(c), said.length ? `<div class="md"><p>${esc(said.join(" "))}</p></div>` : "", figLive(c), fc].join("");
+  const resultExtra = (auto ? `<div class="autores"><div class="au-h">실행 기록에서 자동으로 계산한 숫자와 그림 · 끝난 실행만</div>${auto}</div>` : "") + (real ? "" : c.decided ? `<div class="md"><p>${esc(n.headline || c.lineLong)}</p></div>` : auto ? "" : `<div class="md"><p>${esc(c.result)}</p></div>`);
   const MH = `<div class="mh"><span class="ver">${esc(v)}</span><span class="st ${sc}">${esc(sl)}</span>${c.verdictShow ? `<span class="st ${c.verdictCls}">${esc(c.verdict)}</span>` : ""}${c.hosts.length ? `<span class="host">${esc(c.hosts.join(" · "))}</span>` : ""}</div>
     <div class="mt">${esc(short(n))}</div>${par ? `<div class="mfrom">출발: ${esc(par)}</div>` : ""}
-    ${sec(0, "아이디어", n.idea)}${dg ? `<div class="msec l0"><h4>구조 그림</h4>${dg}</div>` : ""}${sec(1, "실험", n.exp)}${sec(2, "결과", real ? n.result : "", resultExtra)}${sec(3, "결과 분석", n.analysis)}${sec(4, "개선점", n.next)}
+    ${sec(0, "아이디어", n.idea)}${dg ? `<div class="msec l0"><h4>구조 그림</h4>${dg}</div>` : ""}${sec(1, "실험", n.exp)}${real || resultExtra ? `<div class="msec l2"><h4>결과</h4>${resultExtra}${real ? `<div class="md">${mdHtml(n.result)}</div>` : ""}</div>` : ""}${sec(3, "결과 분석", n.analysis)}${sec(4, "개선점", n.next)}
     ${n.adopt_s && !placeholderTxt(n.adopt_s) ? sec(4, "다음 버전에 가져갈 것", n.adopt_s) : ""}
     ${n.notebook ? `<div class="mnb">노트북: ${esc(n.notebook)}</div>` : ""}`;
   setModal(MH);
@@ -1121,6 +1275,10 @@ function texify(root) {                                           // math: KaTeX
   if (!window.katex || !root) return;
   root.querySelectorAll(".tex").forEach(el => { if (el.dataset.done) return;
     try { katex.render(el.textContent, el, { throwOnError: false, displayMode: !!el.dataset.d }); el.dataset.done = "1"; } catch (e) {} });
+}
+function updHtml() {                                              // the collector refreshes status.json about every 30 s; older than 2 minutes: the update time in the warning colour with "수집 멈춤"
+  const age = (Date.now() - Date.parse(String(D.updated).replace(" KST", "+09:00").replace(" ", "T"))) / 1000;
+  return isFinite(age) && age > 120 ? `<span class="upd" data-stale="1" style="color:var(--warn);font-weight:700">${D.updated.slice(11, 16)} 갱신 · 수집 멈춤</span>` : `<span class="upd">${D.updated.slice(11, 16)} 갱신 · 자동</span>`;
 }
 function staleHtml() {                                            // the collector must refresh status.json every ~30 s; say so loudly when it does not
   const t = Date.parse(D.updated.replace(" KST", "+09:00").replace(" ", "T"));

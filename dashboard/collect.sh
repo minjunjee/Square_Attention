@@ -5,7 +5,28 @@ cd "$(dirname "$0")/.."
 REMOTE='python3 - <<"PY"
 import glob, json, os, re
 runs = []
-ERR = r"Traceback|Killed|out of memory|OutOfMemoryError"
+ERR = r"Traceback|Killed|out of memory|OutOfMemoryError|non-finite|\bexit(?: code)? [1-9][0-9]*\b"   # a log whose tail carries one of these after its last step line has failed
+import time as _t, getpass, subprocess
+try:
+    PS = subprocess.run(["ps", "-u", getpass.getuser(), "-o", "pid=,ppid=,stat=,args="], capture_output=True, text=True, timeout=10).stdout
+except Exception:
+    PS = ""
+LIVE, PAUSED, CHILD = set(), set(), set()                           # runner alive / runner stopped (SIGSTOP, state T) / a child process of a runner alive
+_procs = []
+for _l in PS.splitlines():
+    _p = _l.strip().split(None, 3)
+    if len(_p) == 4:
+        _m = re.search(r"nbrun/nb_([0-9]+\.[0-9]+_[A-Z])_\w+\.py", _p[3])
+        if _m:
+            _procs.append((_p[0], _p[1], _p[2], _m.group(1)))
+_pids = {(_pid, _tag) for _pid, _pp, _st, _tag in _procs}
+for _pid, _pp, _st, _tag in _procs:                                  # the runner is the notebook process whose parent is not a process of the same notebook (it may carry arguments); the others are its children
+    if (_pp, _tag) in _pids:
+        if not _st.startswith("T"):
+            CHILD.add(_tag)
+    else:
+        (PAUSED if _st.startswith("T") else LIVE).add(_tag)
+PAUSED -= LIVE
 for f in sorted(glob.glob("logs/[0-9]*.[0-9]*/*/*.log")):
     if "/smoke/" in f:
         continue
@@ -65,6 +86,14 @@ for f in sorted(glob.glob("logs/[0-9]*.[0-9]*/*/*.log")):
         sp = [x.end() for x in re.finditer(r"stopped by signal", txt)]
         if st == "running" and sp and (not s_ or sp[-1] > s_[-1]):
             st = "stopped"
+        if st == "running":                                           # no process can be writing it: its notebook is gone (log quiet 5 min) or the log has been quiet for 30 min
+            _age = _t.time() - os.path.getmtime(f)
+            try:
+                _lim = 3600 if total and step >= total else 1800              # after the last step the final evaluation can keep the log quiet for a long time
+            except Exception:
+                _lim = 1800
+            if _age > _lim or (tag not in LIVE and tag not in PAUSED and tag not in CHILD and _age > 300):
+                st = "stopped"
     else:
         st = "error" if re.search(ERR, txt) else "running"
     res, r = None, {}
@@ -91,26 +120,13 @@ for f in sorted(glob.glob("logs/[0-9]*.[0-9]*/*/*.log")):
         runs.append(dict(tag=tag, name=(group + "/" if group else "") + name, group=group, kind="lm", status=st, step=step, total=total, loss=float(last.group(3)) if last else None,
                          tps=int(tps.group(1).replace(",", "")) if tps else None, sec=int(sec.group(1)) if sec else 0,
                          val_loss=float(ev[-1][1]) if ev else None, ppl=float(ev[-1][2]) if ev else None,
-                         curve=[[int(a), float(b), float(c)] for a, b, c in ev], err=err, result=None, lm_result=scal or None, **keys))
+                         curve=[[int(a), float(b), float(c)] for a, b, c in ev], err=err, result=None, lm_result=scal or None, mtime=int(os.path.getmtime(f)), **keys))
     else:
         runs.append(dict(tag=tag, name=(group + "/" if group else "") + name, group=group, status=st, step=int(steps[-1][0]) if steps else 0, loss=float(steps[-1][1]) if steps else None,
                          acc=float(steps[-1][2]) if steps else None, sec=int(steps[-1][3]) if steps else 0,
                          curve=[[int(s), [float(x) for x in a.split(",") if x.strip()], [float(x) for x in b.split(",") if x.strip()]] for s, a, b in evals],
-                         err=err, result=res, total=total, **keys))
-import time as _t
+                         err=err, result=res, total=total, mtime=int(os.path.getmtime(f)), **keys))
 seen = {r["tag"] for r in runs}
-import getpass, subprocess
-try:
-    PS = subprocess.run(["ps", "-u", getpass.getuser(), "-o", "stat=,args="], capture_output=True, text=True, timeout=10).stdout
-except Exception:
-    PS = ""
-LIVE, PAUSED = set(), set()                                         # notebooks with a live process on this server; a stopped (SIGSTOP, state T) launcher is paused, not live
-for _l in PS.splitlines():
-    _p = _l.strip().split(None, 1)
-    if len(_p) == 2:
-        for _tag in re.findall(r"nbrun/nb_([0-9]+\.[0-9]+_[A-Z])_", _p[1]):   # (not _t: that name is the time module below)
-            (PAUSED if _p[0].startswith("T") else LIVE).add(_tag)
-PAUSED -= LIVE
 for f in glob.glob("logs/nb_[0-9]*.[0-9]*_[A-Z].out"):            # a notebook without per-run logs (e.g. a benchmark): its own log tells whether it runs
     tag = os.path.basename(f)[3:-4]
     if tag in seen or tuple(int(x) for x in tag.split("_")[0].split(".")) < (0, 4):
@@ -129,7 +145,7 @@ for f in glob.glob("logs/nb_[0-9]*.[0-9]*_[A-Z].out"):            # a notebook w
         while i >= 0 and pred(ls[i]):
             out.insert(0, ls[i][:300]); i -= 1
         return out[-40:]
-    key = [l[:300] for l in ls if l.startswith("- ") and re.search(r"판정|조건|^- 기준|T=4096|문맥 4096", l)]   # the lines that carry a verdict or the headline measurement, wherever they are in the log
+    key = [l[:300] for l in ls if l.startswith("- ") and re.search(r"판정|조건|^- 기준|T=4096|문맥 4096|모양, \S+ 자리", l)]   # the lines that carry a verdict or the headline measurement, wherever they are in the log
     verdict = (key[-25:] + [x for x in lastblock(lambda x: x.startswith("- ")) if x not in key])[-40:]
     table = lastblock(lambda x: x.startswith("|"))
     runs.append(dict(tag=tag, name="notebook", group="", kind="nb", status=st, step=0, total=None, err="", result=None, verdict=verdict, table=table[:30], mtime=int(os.path.getmtime(f))))
@@ -303,9 +319,24 @@ for f in sorted(glob.glob("notes/*/*.md")):
         diagram = _os.path.exists(f"dashboard/figs/{fm.get('version', '')}.svg")
     except Exception:
         diagram = False
+    probs = []
+    try:                                                          # a notebook that trains one model per problem: its problem codes in order (PROBLEM_NAMES = ["chain"] + list(PROBLEM_GEN)), named by the note's numbered list of the same length
+        pm = re.search(r"^PROBLEM_NAMES = \[([^\]]*)\](?:\s*\+\s*list\((\w+)\))?", src, re.M)
+        if pm:
+            codes = re.findall(r'"(\w+)"', pm.group(1))
+            if pm.group(2):
+                dm = re.search(r"^" + pm.group(2) + r" = \{(.*?)^\}", src, re.M | re.S)
+                codes += re.findall(r'^    "(\w+)":', dm.group(1), re.M) if dm else []
+            for blk in re.findall(r"((?:^\d+\. \*\*[^*\n]+\*\*.*\n?)+)", body, re.M):
+                names = [x.strip().rstrip(".") for x in re.findall(r"^\d+\. \*\*([^*\n]+)\*\*", blk, re.M)]
+                if len(codes) > 1 and len(names) == len(codes):
+                    probs = [[a, b] for a, b in zip(codes, names)]
+                    break
+    except Exception:
+        probs = []
     notes.append(dict(file=f, type=kind, version=fm.get("version", ""), status=fm.get("status", ""), parent=fm.get("parent", ""), conds=fm.get("conds", "64:64,32:64"), seeds=fm.get("seeds", "0,1,2,3,4"),
                       title=title.group(1) if title else f, headline=fm.get("headline", ""), verdict=fm.get("verdict", ""), gain_s=fm.get("gain_s", ""), adopt_s=fm.get("adopt_s", ""), idea_s=fm.get("idea_s", ""), exp_s=fm.get("exp_s", ""), analysis_s=fm.get("analysis_s", ""), next_s=fm.get("next_s", ""), idea=sec["아이디어"], exp=sec["실험"],
-                      result=sec["결과"], analysis=sec["분석"], next=sec["개선점"], notebook=nb, steps=steps, grid=grid, grid_main=grid_main if grid_main is not None else (int(fm["runs_planned"]) if str(fm.get("runs_planned", "")).isdigit() else None), task=task, models=models, diagram=diagram))
+                      result=sec["결과"], analysis=sec["분석"], next=sec["개선점"], notebook=nb, steps=steps, grid=grid, grid_main=grid_main if grid_main is not None else (int(fm["runs_planned"]) if str(fm.get("runs_planned", "")).isdigit() else None), task=task, models=models, diagram=diagram, problems=probs))
 for nbp in sorted(glob.glob("code/*/*.ipynb")):
     v = nbp.split("/")[-1].split(" ")[0]
     if "_" in v and not any(n["version"] == v for n in notes) and not v.startswith("0.0"):
@@ -458,11 +489,52 @@ def model_cost():
                     out.append(dict(x, ratio=round(x["ms"] / base[-1]["ms"], 3), kind=key[0]))
     return out
 
+def bench_recs():
+    """Per candidate, its judged measurement run as recorded on the server (backup/<host>/results/cost_<tag>_<host>.jsonl, copied back
+    by the backup): the last verdict record, and the whole-model rows (kind model) and one-token generation rows (kind decode, batch 1,
+    graph mode) of the same code written up to that verdict. Quick and smoke runs are left out."""
+    out = {}
+    for f in sorted(glob.glob("backup/*/results/cost_*.jsonl")):
+        host = f.split("/")[1]
+        try:
+            recs = []
+            for l in open(f, errors="replace").read().splitlines():
+                try:
+                    r = json.loads(l)
+                except Exception:
+                    continue
+                if isinstance(r, dict) and r.get("tag") and not r.get("quick") and not r.get("smoke"):
+                    recs.append(r)
+            vs = [r for r in recs if r.get("kind") == "verdict"]
+            if not vs:
+                continue
+            v = vs[-1]
+            tag, vt = v["tag"], str(v.get("time", ""))
+            if tag in out and out[tag]["time"] >= vt:
+                continue
+            ch = v.get("code_hash")
+            same = [r for r in recs if r.get("tag") == tag and (ch is None or r.get("code_hash") == ch) and str(r.get("time", "")) <= vt]
+            model, dec = {}, {}
+            for r in same:
+                if r.get("kind") == "model":
+                    model[(r.get("shape"), r.get("label"), r.get("r"), r.get("impl"), bool(r.get("aux")))] = {k: r.get(k) for k in ("shape", "label", "spec", "r", "impl", "aux", "step_ms_median", "error", "time")}
+                elif r.get("kind") == "decode" and r.get("B") == 1 and r.get("mode") == "graph":
+                    dec[(r.get("method"), r.get("impl"), r.get("n"), r.get("T"))] = {k: r.get(k) for k in ("method", "impl", "n", "T", "ms", "error")}
+            vv = {k: x for k, x in v.items() if (not isinstance(x, (dict, list)) or k in ("ratios", "level_ok")) and k not in ("notebook",)}
+            out[tag] = dict(host=host, time=vt, verdict=vv, model=list(model.values()), decode=list(dec.values()))
+        except Exception:
+            continue
+    return out
+
+try:
+    bench = bench_recs()
+except Exception:
+    bench = {}
 try:
     mcost = model_cost()
 except Exception:
     mcost = []
-json.dump(dict(updated=now, gpus=g, gpus_penguin=gp, penguin_hw=penguin_hw, hosts=HOSTS, runs=runs, notes=notes, baseline=base, limits_md=limits_md, model_cost=mcost), open("dashboard/status.json.tmp", "w"), ensure_ascii=False)
+json.dump(dict(updated=now, gpus=g, gpus_penguin=gp, penguin_hw=penguin_hw, hosts=HOSTS, runs=runs, notes=notes, baseline=base, limits_md=limits_md, model_cost=mcost, bench=bench), open("dashboard/status.json.tmp", "w"), ensure_ascii=False)
 import os; os.replace("dashboard/status.json.tmp", "dashboard/status.json")
 PY
   sleep 5
