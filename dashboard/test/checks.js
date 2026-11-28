@@ -13,6 +13,8 @@
  const chip = h => { const m = String(h).match(/<span class="st [^"]*"[^>]*>([^<]*)<\/span>/); return m ? unesc(m[1]) : null; };
  const cardsOf = html => { const out = {}; for (const m of String(html).matchAll(/<article class="card cc" data-v="([^"]+)">([\s\S]*?)<\/article>/g)) out[m[1]] = m[2]; return out; };
  const RUNWORDS = /실행 중|학습 중|해당 없음/;
+ // a value the page computed is never "undefined" or NaN: in an attribute (figure coordinates, data-*) or as a number with its unit. A note may still mention "NaN" in its prose.
+ const genBad = h => /undefined/.test(String(h)) || /="[^"]*\bNaN\b|[\d.,]\s*NaN|\bNaN\s*(%|배|ms|GiB|°C|개|step)/.test(String(h));
  // ---- wording rules for every generated sentence: no internal codes, no slash-packed numbers, no shorthand defined elsewhere
  const BADTXT = [[/`/, "backtick"], [/\b[a-z][a-z0-9]*_[a-z0-9_]+\b/, "internal row code"], [/찾는 문제/, "shorthand '찾는 문제'"], [/\d+%\s*\/\s*\d+%/, "'A% / B%'"], [/\S+\s*\/\s*\S+\s*→\s*\S+\s*\/\s*\S+/, "arrow between slash pairs"], [/undefined|NaN/, "undefined/NaN"], [/[①-⑳]/, "circled number needing a legend"]];
  const checkTxt = (where, t) => { for (const [re, what] of BADTXT) if (re.test(String(t))) fail("TEXT", where, what, "|", String(t).slice(0, 160)); };
@@ -66,7 +68,7 @@
        if (nLiveT !== liveC || nLiveB !== liveC || perfRun !== liveC) fail("RUNNING count differs from live processes", p, "| summary", nLiveT, "| table", nLiveB, "| metrics", perfRun, "| live", liveC); }
      const tm = heroT.match(/학습 실행 · [\d.]+ (\d+) \/ (\d+)개 끝남 · (\d+)개 학습 중/), liveRuns = D.runs.filter(r => r.status === "running" && r.kind !== "nb" && C.some(n => n.version === r.tag && n.version.startsWith(p + "_"))).length;
      if (!tm) fail("HERO training tile not found", p); else if (+tm[3] !== liveRuns) fail("HERO live trainings differ from the run records", p, tm[3], liveRuns);
-     checkTxt(`summary card ${p}`, heroT); ["board", "perf", "limits", "ovp", "hr"].forEach(id => { if (/undefined|NaN/.test(strip(H(id)))) fail("TEXT undefined/NaN in", id, p); });
+     checkTxt(`summary card ${p}`, heroT); ["board", "perf", "limits", "ovp", "hr"].forEach(id => { if (genBad(H(id))) fail("TEXT undefined/NaN in", id, p); });
    } catch (e) { fail("RENDER ERROR overview", p, e.stack.split("\n").slice(0, 3).join(" | ")); } }
  OVP = null; TAB = "overview"; render();
  const hdr = strip(H("hr")), hm = hdr.match(/학습 중 모델 (\d+)개/), all = D.runs.filter(r => r.status === "running" && r.kind !== "nb").length;
@@ -92,7 +94,7 @@
  { const lin = H("lineage"), order = [...lin.matchAll(/class="glab" data-p="([\d.]+)"/g)].map(m => m[1]);
    if (order.join() !== periods.slice().reverse().join()) fail("LINEAGE period order is not newest first", order.join());
    for (const m of lin.matchAll(/<div class="nd" data-v="([^"]+)"[^>]*>([\s\S]*?)<\/div><div class="tt">/g)) { const c = candState(C.find(n => n.version === m[1])); if (chip(m[2]) !== c.stage[0]) fail("LINEAGE stage differs", m[1]); }
-   if (/undefined|NaN/.test(strip(lin))) fail("LINEAGE undefined/NaN"); } } catch (e) { fail("RENDER ERROR lineage", e.stack.split("\n").slice(0, 3).join(" | ")); }
+   if (genBad(lin)) fail("LINEAGE undefined/NaN"); } } catch (e) { fail("RENDER ERROR lineage", e.stack.split("\n").slice(0, 3).join(" | ")); }
  TAB = "overview"; render();
  // ---- server lines: a server with a running run is never shown as waiting or idle
  for (const h of ["cs103", "penguin"]) { const pill = strip((H("hr").match(new RegExp(`<span class="pill[^"]*" data-host="${h}"[^>]*>([\\s\\S]*?)</span>`)) || [])[1] || "");
@@ -120,13 +122,13 @@
  const cards = cardsOf(H("periodPanes"));
  for (const n of C) { const c = candState(n), h = cards[n.version]; if (!h) { fail("CARD missing", n.version); continue; }
    if (chip(h) !== c.stage[0]) fail("CARD stage differs", n.version, chip(h), c.stage[0]);
-   if (/undefined|NaN/.test(h)) fail("CARD undefined/NaN", n.version);
+   if (genBad(h)) fail("CARD undefined/NaN", n.version);
    if (hasResult(c) && !/class="chart rfig"[\s\S]*?<svg/.test(h)) fail("CARD without a results figure", n.version); }
  if (/아이디어<\/span><span class="txt empty">결과가 나오면/.test(H("periodPanes"))) fail("CARD results placeholder on an idea line");
  // ---- detail windows of every candidate and every limit
  const vs = C.map(n => n.version).concat(limItems().map((_, i) => "lim" + i));
  for (const v of vs) { try { document.getElementById("mbody")._h = null; openModal(v); const h = String(document.getElementById("mbody")._h || "");
-     if (/undefined|NaN/.test(h)) fail("WINDOW undefined/NaN", v);
+     if (genBad(h)) fail("WINDOW undefined/NaN", v);
      const n = C.find(x => x.version === v); if (!n) continue; const c = candState(n);
      if (chip(h.split('<div class="mt">')[0]) !== c.stage[0]) fail("WINDOW stage differs", v);
      if (hasResult(c) && !/class="chart rfig"[\s\S]*?<svg/.test(h)) fail("WINDOW without a results figure", v);
