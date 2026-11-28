@@ -157,7 +157,7 @@ fetch() {                                                         # fetch <host>
     X=$(TO 90 "scripts/$h.sh" run "$REMOTE" 2>/dev/null); rc=$?
     if [ $rc -eq 0 ] && ok "$X"; then printf '%s' "$X" > "dashboard/.runs_$h.json.tmp" && mv "dashboard/.runs_$h.json.tmp" "dashboard/.runs_$h.json"; date +%s > "dashboard/.ok_$h"; fi   # .ok_<host>: the last successful contact
     if [ "$h" = cs103 ]; then U=$(cs103_uuids); Y=$(TO 40 scripts/cs103.sh run "nvidia-smi --query-gpu=index,uuid,memory.used,memory.total,utilization.gpu --format=csv,noheader | grep -E '$U'" 2>/dev/null | grep -E '^[0-9]+, GPU-' | tr '\n' ';')   # "1, GPU-…, 1234 MiB, 81559 MiB, 45 %;" for the allowed GPUs only
-    else Y=$(TO 40 "scripts/$h.sh" run "nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader | head -1; free -g | sed -n 2p" 2>/dev/null | head -2 | tr '\n' ';'); fi
+    else Y=$(TO 40 "scripts/$h.sh" run "nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader | head -1; free -g | sed -n 2p; tail -1 ~/Square_Attention/logs/hw_penguin.log" 2>/dev/null | head -3 | tr '\n' ';'); fi   # GPU use, memory, the hardware log's last line (temperatures, written every 2 s)
     printf '%s' "$Y" > "dashboard/.gpus_$h"                         # empty when the server did not answer: no stale utilisation
   ) &
   echo $! > "dashboard/.fetch_$h.pid"
@@ -202,6 +202,14 @@ for r in runs:                                                    # a run last s
         r["orig_status"], r["status"] = "running", "lost"
 if HOSTS["penguin"]["unreachable"]:
     gp = ""
+penguin_hw = {}
+try:                                                              # "2026-11-28T22:11:34+0900 gpu_temp_c=70 … hottest_zone_c=74.8 …": temperatures and the line's age
+    _m = re.search(r"(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d[+-]\d{4}) ([^;]*)", gp)
+    if _m:
+        _t = datetime.strptime(_m.group(1), "%Y-%m-%dT%H:%M:%S%z").timestamp(); _kv = dict(re.findall(r"(\w+)=([-\w.]+)", _m.group(2)))
+        penguin_hw = dict(ts=int(_t), age_s=int(time.time() - _t), hottest_zone_c=float(_kv["hottest_zone_c"]) if "hottest_zone_c" in _kv else None, gpu_temp_c=float(_kv["gpu_temp_c"]) if "gpu_temp_c" in _kv else None)
+except Exception:
+    penguin_hw = {}
 if HOSTS["cs103"]["unreachable"]:
     g = ""
 for r in runs:                                                    # v1..., v2... = superseded versions (fixed and rerun under a new group): kept, never counted
@@ -445,7 +453,7 @@ try:
     mcost = model_cost()
 except Exception:
     mcost = []
-json.dump(dict(updated=now, gpus=g, gpus_penguin=gp, hosts=HOSTS, runs=runs, notes=notes, baseline=base, limits_md=limits_md, model_cost=mcost), open("dashboard/status.json.tmp", "w"), ensure_ascii=False)
+json.dump(dict(updated=now, gpus=g, gpus_penguin=gp, penguin_hw=penguin_hw, hosts=HOSTS, runs=runs, notes=notes, baseline=base, limits_md=limits_md, model_cost=mcost), open("dashboard/status.json.tmp", "w"), ensure_ascii=False)
 import os; os.replace("dashboard/status.json.tmp", "dashboard/status.json")
 PY
   sleep 5
