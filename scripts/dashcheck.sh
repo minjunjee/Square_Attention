@@ -15,7 +15,7 @@ TO() { perl -e 'alarm shift; exec @ARGV' "$@"; }
 out=""
 for h in cs103 penguin; do
   # the pattern is a regular expression that does not match its own text, so the remote shell is not counted
-  tags=$(TO 40 "scripts/$h.sh" run 'echo "TAGS $(ps -u "$(id -un)" -o args= | grep -oE "nbrun/nb_[0-9]+[.][0-9]+_[A-Z]" | sort -u | sed "s#nbrun/nb_##" | tr "\n" " ")"' 2>/dev/null | grep '^TAGS' | tail -1)
+  tags=$(TO 40 "scripts/$h.sh" run 'echo "TAGS $(ps -u "$(id -un)" -o stat=,args= | grep -v "^ *T" | grep -oE "nbrun/nb_[0-9]+[.][0-9]+_[A-Z]" | sort -u | sed "s#nbrun/nb_##" | tr "\n" " ")"' 2>/dev/null | grep '^TAGS' | tail -1)
   [ -n "$tags" ] && out="$out$h:${tags#TAGS };"          # a server that did not answer is skipped, not reported as empty
 done
 python3 - "$out" > dashboard/sync_problems.txt.tmp <<'PY'

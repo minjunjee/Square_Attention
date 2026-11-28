@@ -101,10 +101,16 @@ import time as _t
 seen = {r["tag"] for r in runs}
 import getpass, subprocess
 try:
-    PS = subprocess.run(["ps", "-u", getpass.getuser(), "-o", "args="], capture_output=True, text=True, timeout=10).stdout
+    PS = subprocess.run(["ps", "-u", getpass.getuser(), "-o", "stat=,args="], capture_output=True, text=True, timeout=10).stdout
 except Exception:
     PS = ""
-LIVE = set(re.findall(r"nbrun/nb_([0-9]+\.[0-9]+_[A-Z])_", PS))   # notebooks with a live process on this server
+LIVE, PAUSED = set(), set()                                         # notebooks with a live process on this server; a stopped (SIGSTOP, state T) launcher is paused, not live
+for _l in PS.splitlines():
+    _p = _l.strip().split(None, 1)
+    if len(_p) == 2:
+        for _t in re.findall(r"nbrun/nb_([0-9]+\.[0-9]+_[A-Z])_", _p[1]):
+            (PAUSED if _p[0].startswith("T") else LIVE).add(_t)
+PAUSED -= LIVE
 for f in glob.glob("logs/nb_[0-9]*.[0-9]*_[A-Z].out"):            # a notebook without per-run logs (e.g. a benchmark): its own log tells whether it runs
     tag = os.path.basename(f)[3:-4]
     if tag in seen or tuple(int(x) for x in tag.split("_")[0].split(".")) < (0, 4):
@@ -127,6 +133,8 @@ for f in glob.glob("logs/nb_[0-9]*.[0-9]*_[A-Z].out"):            # a notebook w
     verdict = (key[-25:] + [x for x in lastblock(lambda x: x.startswith("- ")) if x not in key])[-40:]
     table = lastblock(lambda x: x.startswith("|"))
     runs.append(dict(tag=tag, name="notebook", group="", kind="nb", status=st, step=0, total=None, err="", result=None, verdict=verdict, table=table[:30], mtime=int(os.path.getmtime(f))))
+for tag in sorted(PAUSED):                                         # a paused launcher: shown as waiting, never as running
+    runs.append(dict(tag=tag, name="launcher", group="", kind="nb", status="paused", step=0, total=None, err="", result=None, verdict=[], table=[]))
 for tag in sorted(LIVE - {r["tag"] for r in runs}):                # a notebook with a live process but no log this script recognises (a probe, a data preparation): still running
     if tuple(int(x) for x in tag.split("_")[0].split(".")) >= (0, 4):
         runs.append(dict(tag=tag, name="notebook", group="", kind="nb", status="running", step=0, total=None, err="", result=None, verdict=[], table=[]))
@@ -309,7 +317,7 @@ FINAL = {"keep", "best-so-far", "partial", "rejected", "done", "adopted", "repla
 for n in notes:                                                   # stage from facts: notebook, verification log, server runs
     if n["type"] != "candidate" or n["status"] in FINAL or n["version"].startswith("0.0"):
         continue
-    cur = [r for r in runs if r["tag"] == n["version"] and not re.match(r"v\d", r.get("group", "")) and r.get("status") != "idle"]   # v1... = superseded versions, shown but not counted
+    cur = [r for r in runs if r["tag"] == n["version"] and not re.match(r"v\d", r.get("group", "")) and r.get("status") not in ("idle", "paused")]   # v1... = superseded versions, shown but not counted
     ver = [x for x in LOG if x["kind"] == "verify" and x["exp"] == n["version"]]
     inc = [x for x in LOG if x["kind"] == "incident" and x["exp"] == n["version"] and x.get("status") != "done"]   # resolved incidents do not count
     # an incident logged after the last passed verification: the code is being fixed, whatever the old runs say
@@ -383,7 +391,8 @@ for n in notes:                                                   # the note's o
             if any(r.get("status") == "error" for r in tr):
                 st, why = "오류로 멈춤", "실행이 오류로 멈췄다."
             elif pend > 0:
-                st, why = "다음 단계 대기", "앞 단계 실행은 끝났고 다음 실행을 기다린다. 지금 도는 프로세스는 없다."
+                st, why = "다음 단계 대기", ("실행을 맡은 노트북이 일시 정지되어 있다. 이미 시작한 실행은 끝났고 다음 실행을 기다린다." if any(r.get("status") == "paused" for r in rs)
+                                            else "앞 단계 실행은 끝났고 다음 실행을 기다린다. 지금 도는 프로세스는 없다.")
             elif any(r.get("status") == "error" for r in tr):
                 st, why = "오류로 멈춤", "실행이 오류로 멈췄다."
             elif all(r.get("status") == "done" for r in tr):
