@@ -230,6 +230,7 @@ header p { margin:2px 0 0; color:var(--muted); font-size:13px; }
 .ovp span { font-size:12px; font-weight:700; color:var(--muted); margin-right:4px; }
 .pb { border:1px solid var(--line); background:var(--panel); border-radius:999px; padding:4px 13px; font:inherit; font-size:12.5px; font-weight:700; color:var(--ink2); cursor:pointer; }
 .pb.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+.pill.warnp { color:var(--warn); background:var(--warn-bg); border-color:var(--warn-bg); }
 .psub { font-size:11.5px; color:var(--muted); margin-top:4px; line-height:1.45; }
 .pmet { font-size:13px; color:var(--ink2); line-height:1.6; }
 .pmet.none { color:var(--muted); }
@@ -705,12 +706,10 @@ function render() {
   const liveRuns = D.runs.filter(r => r.status === "running"), runAll = [...new Set(liveRuns.map(r => r.tag))];
   const onHost = h => new Set(liveRuns.filter(r => r.host === h).map(r => r.tag)).size;
   const runsOn = h => D.runs.filter(r => r.status === "running" && r.kind !== "nb" && (!h || r.host === h)).length, gpuUse = (String(D.gpus || "").match(/(\d+) %/g) || []).map(x => x.replace(" ", ""));   // runs, not only notebooks: one notebook can be sixty runs
-  const hostPill = h => { const tags = [...new Set(liveRuns.filter(r => r.host === h).map(r => r.tag))].sort(), models = runsOn(h);
-    let use = "";
-    if (h === "cs103") use = (String(D.gpus || "").match(/GPU\d, \d+ MiB, \d+ MiB, \d+ %/g) || []).map(s => { const m = s.match(/GPU(\d), (\d+) MiB, (\d+) MiB, (\d+) %/); return `GPU${m[1]} ${m[4]}% · ${Math.round(m[2] / 1024)}/${Math.round(m[3] / 1024)} GB`; }).join(" · ");
-    else { const s = String(D.gpus_penguin || ""), u = s.match(/(\d+) %/), m = s.match(/Mem:\s+(\d+)\s+(\d+)/); use = [u ? `GPU ${u[1]}%` : "", m ? `메모리 ${m[2]}/${m[1]} GiB` : ""].filter(Boolean).join(" · "); }
-    return `<span class="pill" data-host="${h}">${h} · ${tags.length ? `${tags.join(", ")} 실행 중` : "도는 노트북 없음"}${models ? ` · 학습 중인 모델 ${models}개` : ""}${use ? ` · ${use}` : ""}</span>`; };
-  $("hr").innerHTML = `<span class="pill"><i class="dot"></i>실험 중인 노트북 ${runAll.length}개 · 지금 학습 중인 모델 ${runsOn()}개</span>${hostPill("cs103")}${hostPill("penguin")}<span class="upd">${D.updated.slice(11, 16)} 갱신 · 자동</span>${staleHtml()}`;
+  const waiting = C.some(n => /실행 대기|나머지 대기/.test(candState(n).stage[0]));   // a server chip warns only when it idles while candidates wait to run
+  const hostPill = h => { const us = h === "cs103" ? (String(D.gpus || "").match(/(\d+) %/g) || []).map(x => +x.replace(" %", "")) : (String(D.gpus_penguin || "").match(/(\d+) %/) || []).slice(1, 2).map(Number), u = us.length ? Math.round(mean(us)) : null;
+    return `<span class="pill${u != null && u < 30 && waiting ? " warnp" : ""}" data-host="${h}">${h} ${u == null ? "–" : u + "%"}</span>`; };
+  $("hr").innerHTML = `<span class="pill"><i class="dot"></i>실험 중 ${runAll.length}개 · 학습 중 모델 ${runsOn()}개</span>${hostPill("cs103")}${hostPill("penguin")}<span class="upd">${D.updated.slice(11, 16)} 갱신 · 자동</span>${staleHtml()}`;
   const P = mine.map(x => candState(x.n));
   $("hero").innerHTML = heroHtml(cur, P);
   const LM = String(D.limits_md || ""), LC = (LM.split("\n").find(l => /^결론:/.test(l.trim())) || "").trim().replace(/^결론:\s*/, "");

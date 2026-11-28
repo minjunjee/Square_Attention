@@ -62,9 +62,11 @@
      checkTxt(`summary card ${p}`, heroT); ["board", "perf", "limits", "ovp", "hr"].forEach(id => { if (/undefined|NaN/.test(strip(H(id)))) fail("TEXT undefined/NaN in", id, p); });
    } catch (e) { fail("RENDER ERROR overview", p, e.stack.split("\n").slice(0, 3).join(" | ")); } }
  OVP = null; TAB = "overview"; render();
- const hdr = strip(H("hr")), hm = hdr.match(/지금 학습 중인 모델 (\d+)개/), all = D.runs.filter(r => r.status === "running" && r.kind !== "nb").length;
+ const hdr = strip(H("hr")), hm = hdr.match(/학습 중 모델 (\d+)개/), all = D.runs.filter(r => r.status === "running" && r.kind !== "nb").length;
  if (!hm || +hm[1] !== all) fail("HEADER model count", hm && hm[1], all);
- if (D.gpus_penguin && /(\d+) %/.test(D.gpus_penguin) && !/data-host="penguin">[^<]*GPU \d+%/.test(H("hr"))) fail("HEADER penguin GPU use missing");
+ if (D.gpus_penguin && /(\d+) %/.test(D.gpus_penguin) && !/data-host="penguin">penguin \d+%/.test(H("hr"))) fail("HEADER penguin GPU use missing");
+ { const vis = strip(H("hr").replace(/<span class="upd[^"]*">[\s\S]*?<\/span>/g, ""));   // the header stays one short line: at most about 60 characters besides the update time
+   if (vis.length > 62) fail("HEADER too long", vis.length, "|", vis); if (/[가-힣]{2,}\s*\d*\s*개?\s*실행 중|메모리|GiB|GPU\d/.test(vis.replace(/^.*?모델 \d+개/, ""))) fail("HEADER shows per-server detail", "|", vis); }
  // ---- metrics panel: every number cell is the state's number (finished runs only), "–" only where the state has none
  for (const p of periods) { OVP = p; TAB = "overview"; render(); const perfH = H("perf");
    for (const [v, row] of Object.entries(rowsOf(perfH))) { const c = candState(C.find(n => n.version === v));
@@ -82,7 +84,7 @@
  TAB = "overview"; render();
  // ---- server lines: a server with a running run is never shown as waiting or idle
  for (const h of ["cs103", "penguin"]) { const pill = strip((H("hr").match(new RegExp(`<span class="pill" data-host="${h}">([\\s\\S]*?)</span>`)) || [])[1] || "");
-   if (!pill) fail("HEADER line missing for", h);
+   if (!pill) fail("HEADER chip missing for", h);
    if (D.runs.some(r => r.host === h && r.status === "running") && /대기|쉬는 중|없음/.test(pill)) fail("HEADER shows a busy server as waiting", h, "|", pill); }
  // ---- limit tiles: glanceable (no sentences, no explanations in parentheses, short); the sentences live in the detail view
  for (const m of H("limits").matchAll(/<div class="lim" data-v="lim(\d+)"><div class="k">([^<]*)<\/div>([\s\S]*?)<\/div><\/div>(?=<div class="lim"|$)/g)) { const t = strip(m[3]);
