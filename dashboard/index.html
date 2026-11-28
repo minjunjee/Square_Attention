@@ -952,7 +952,7 @@ function limCalcRaw(x) {                                             // a limit'
     if (best.k === "final" && best.nFin < need(best)) S.push(`${src.v}의 최종 층은 계획한 seed ${need(best)}개 가운데 ${best.nFin}개가 끝난 중간 값이다.`);
     const other = !src || best.k !== "final" ? [...es].sort((p, q) => q.v.localeCompare(p.v)).find(c => c !== src && c.rows.some(r => r.k === "final" && r.nFin > 0 && r.vals.d12)) : null;
     if (other) { const r = other.rows.find(r => r.k === "final"); S.push(`${other.v}의 최종 층은 계획한 seed ${need(r)}개 가운데 ${r.nFin}개가 끝났고 지금까지 ${pct(r.vals.d12.m)}를 맞혔다.`, `seed ${need(r)}개가 다 끝나면 그 값과 같은 실험의 기존 층 값이 이 칸의 숫자가 된다.`); }
-    return { num: pct(best.vals.d12.m), goal: S.join(" "), st: best.vals.d12.m >= goal ? (pend ? "확인 중" : "달성") : best.vals.d12.m >= goal - .1 ? "목표 근처" : "진행 중", meets: Math.round(100 * best.vals.d12.m) >= Math.round(100 * goal), big: { a: g ? { v: pct(g.vals.d12.m), lab: "기존 층", key: "d12@" + src.v } : null, b: { v: pct(best.vals.d12.m), lab: isBest ? "가장 나은 설정" : `최종 층 · seed ${best.nFin}개${best.nFin < need(best) ? " · 중간" : ""}`, key: "d12@" + src.v } }, interim: best.nFin < need(best), weak: pend, tag: `목표 ${pct(goal)} 이상${pend ? " · 틀·실제 글 확인 전" : ""}`, prog: cl(best.vals.d12.m / goal), src: src.v }; }   // weak: this limit also asks that the result holds for unseen sentence frames and in real text; while those confirmations are open it is not counted as 해결됨
+    const R0 = { num: pct(best.vals.d12.m), goal: S.join(" "), st: best.vals.d12.m >= goal ? (pend ? "확인 중" : "달성") : best.vals.d12.m >= goal - .1 ? "목표 근처" : "진행 중", meets: Math.round(100 * best.vals.d12.m) >= Math.round(100 * goal), big: { a: g ? { v: pct(g.vals.d12.m), lab: "기존 층", key: "d12@" + src.v } : null, b: { v: pct(best.vals.d12.m), lab: isBest ? "가장 나은 설정" : `최종 층 · seed ${best.nFin}개${best.nFin < need(best) ? " · 중간" : ""}`, key: "d12@" + src.v } }, interim: best.nFin < need(best), weak: pend, tag: `목표 ${pct(goal)} 이상${pend ? " · 틀·실제 글 확인 전" : ""}`, prog: cl(best.vals.d12.m / goal), src: src.v }; return limFrames(R0); }   // weak: this limit also asks that the result holds for unseen sentence frames and in real text; while those confirmations are open it is not counted as 해결됨
   if (kind === "vs") {                                              // ours without extra supervision against the best properly trained other architecture, the same experiment; a finished experiment first, else the latest one's finished rows (interim)
     const ok = r => r.nFin > 0 && r.vals.a, ours_ = r => /^(tied|ours)/.test(r.k), fair = r => /^(tied_noaux|ours)/.test(r.k);
     const learned = r => !r.vals.ind || r.vals.ind.m >= .6;          // a competitor that did not learn its trained range (below 60% there) is not a proper comparison
@@ -976,6 +976,16 @@ function limCalcRaw(x) {                                             // a limit'
       big: { a: tV != null ? { v: pct(tV), lab: `다른 구조 · seed ${top.nFin}개`, key: (useB ? "b@" : "a@") + eo.v } : { v: "비교 대기", lab: "다른 구조" }, b: { v: pct(oV), lab: `제안 모델 · seed ${ours.nFin}개`, key: (useB || (bb && ours.vals.b) ? "b@" : "a@") + eo.v } },
       tag: "목표 20점 이상 앞섬", prog: tV != null ? Math.max(0, Math.min(1, (oV - tV) / .2)) : 0, src: eo.v }; }
   return null;
+}
+
+function limFrames(R0) {                                          // 배운 깊이 정답률: the binding condition is the unseen sentence frame, so the tile shows trained frame -> unseen frame and that target (0.6_C's finished final-layer runs)
+  const rs = ((D && D.runs) || []).filter(r => r.tag === "0.6_C" && r.status === "done" && /(^|\/)final_s\d+$/.test(r.name || "") && r.lm_result && typeof r.lm_result.deep_d12 === "number" && typeof r.lm_result.deep_train_d12 === "number");
+  if (!rs.length) return R0;
+  const mean = k => rs.reduce((t, r) => t + r.lm_result[k], 0) / rs.length, tr = mean("deep_train_d12"), un = mean("deep_d12"), goal = .8;
+  return Object.assign({}, R0, { num: `${pct(tr)} 대 ${pct(un)}`, meets: Math.round(100 * un) >= 80, weak: false, interim: rs.length < 3,
+    big: { a: { v: pct(tr), lab: "학습한 틀", key: "frame@0.6_C" }, b: { v: pct(un), lab: `처음 보는 틀 · seed ${rs.length}개`, key: "frame@0.6_C" } },
+    tag: "목표 처음 보는 틀 80% 이상", prog: Math.max(0, Math.min(1, (un - 1 / 3) / (goal - 1 / 3))), src: "0.6_C",
+    goal: R0.goal + ` 처음 보는 문장 틀에서는 ${pct(un)}를 맞혔다(0.6_C, seed ${rs.length}개, 찍으면 33%). 이 한계는 처음 보는 틀에서도 80% 이상이어야 넘은 것으로 본다. 막대는 찍는 수준(33%)에서 80%까지 가는 길에서 온 만큼이다.` });
 }
 function limCalc(x) {                                             // the status is two-way: the target is met (해결됨) or not yet (아직 부족함, also when nothing comparable exists); running experiments show only in the tile's bottom line
   const c = limCalcRaw(x); if (!c) return null;
