@@ -122,6 +122,19 @@
  limItems().forEach((x, i) => { const k = (String(x.metric).match(/^(\w+)/) || [])[1]; limNotes(x).forEach(n => { const t = limRowNum(x, n);
    if (k === "cost" && t !== "–" && !/배/.test(t)) fail("LIMIT table shows another metric", x.name, n.version, t);
    if (/^(chain12|synth58|vs)$/.test(k) && t !== "–" && !/%/.test(t)) fail("LIMIT table shows another metric", x.name, n.version, t); checkTxt(`limit table ${x.name}`, t); }); });
+ // ---- a decided candidate's row in its limit table: a number from its own record (run records or its recorded verdict); "–" only when the record has no number of that limit's metric
+ limItems().forEach(x => { const k = (String(x.metric).match(/^(\w+)/) || [])[1], rr = (String(x.metric).match(/@r(\d)/) || [])[1] || "2";
+   limNotes(x).forEach(n => { const c = candState(n); if (!/^(채택|일부 채택|기각)$/.test(n.verdict || "")) return;
+     const t = limRowNum(x, n), nums = new Set();
+     c.rows.forEach(r => Object.values(r.vals || {}).forEach(v => { if (v && r.nFin > 0) { nums.add(pct(v.m)); nums.add(lmNum(v.m)); } }));
+     ["1", "2", "3"].forEach(r => { const v = costAtR(n, r); if (v != null) nums.add(`${v.toFixed(2)}배`); });
+     wholeRecs(n).forEach(e => nums.add(`${e.fused.toFixed(2)}배`)); if (c.whole) nums.add(`${c.whole.lo.toFixed(2)}배`);
+     const has = k === "cost" ? ["1", "2", "3"].some(r => costAtR(n, r) != null) || !!c.whole : k === "chain12" ? c.rows.some(r => r.nFin > 0 && r.vals.d12) : k === "synth58" ? c.kind === "synth" && c.rows.some(r => r.nFin > 0 && r.vals.a)
+       : k === "vs" ? c.kind === "synth" && c.rows.some(r => /^(tied_noaux|ours)/.test(r.k) && r.nFin > 0) : k === "lm" ? c.kind === "lm" && c.rows.some(r => r.nFin > 0 && r.vals.ppl) : false;
+     const verdictTxt = String((n.gain_s || "") + " " + (n.headline || "")), shown = (String(t).match(/\d+(?:\.\d+)?(?:%|배)?/g) || []).filter(s => /%|배/.test(s));
+     if (t === "–" && has) fail("LIMIT row of a decided candidate shows – although its record has the number", x.name, n.version);
+     if (/다\.?$/.test(String(t).trim())) fail("LIMIT row of a decided candidate is a sentence", x.name, n.version, "|", t);
+     shown.forEach(s => { if (!nums.has(s) && !verdictTxt.includes(s.replace(/%$/, "")) && !verdictTxt.includes(s)) fail("LIMIT row number not in the candidate's record", x.name, n.version, s); }); }); });
  // ---- limit tiles' detail text: short number, plain sentences, computed from finished runs
  limItems().forEach((x, i) => { const c = limCalc(x); if (!c) return; checkTxt(`limit ${i + 1} number`, c.num); checkTxt(`limit ${i + 1} text`, c.goal);
    String(c.goal).split(/(?<=다\.|다\([^()]*\)\.)\s+/).forEach(s => checkSent(`limit ${i + 1}`, s)); });

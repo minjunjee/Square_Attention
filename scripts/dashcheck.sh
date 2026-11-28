@@ -61,6 +61,10 @@ for v in sorted(live):                                            # (b) a notebo
         print(f"SYNC {v}: 판정({n['verdict']})이 났는데 노트북 프로세스나 실행이 아직 돈다.")
     if not n and re.match(r"^\d+\.\d+_[A-Z]$", v):
         print(f"SYNC {v}: 서버에서 노트북이 도는데 이 후보의 노트가 없다.")
+for v in sorted(real):                                            # a notebook alive on a server whose candidate the 0.6-style tab does not show as running
+    n = byv.get(v)
+    if n and n.get("stage") and n.get("stage") != "실행 중":
+        print(f"SYNC {v}: 서버에서 노트북이 도는데 화면의 단계는 '{n.get('stage')}'다.")
 PY
 scripts/dashtest.sh >/dev/null 2>&1                               # the page's consistency test, at most every 3 minutes; its lines stay in dashboard/.test_problems
 [ -f dashboard/.test_problems ] && cat dashboard/.test_problems >> dashboard/sync_problems.txt.tmp
