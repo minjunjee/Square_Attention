@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 984" width="720" height="984" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <rect width="720" height="984" fill="#ffffff"/>
+  <!-- header -->
+  <text x="16" y="30" font-size="18" font-weight="700" fill="#0f1115">여덟 가지 문제 (모델마다 한 문제씩 따로 학습)</text>
+  <text x="16" y="48" font-size="13" fill="#5b6270">칸마다 입력과 질문의 예, 답은 주황색 · 오른쪽 위: 학습 범위 → 더 어려운 조건</text>
+
+  <!-- panels -->
+  <g fill="#f7f8fa" stroke="#dde1e7" stroke-width="1.2">
+    <rect x="16" y="56" width="688" height="84" rx="10"/>
+    <rect x="16" y="148" width="688" height="84" rx="10"/>
+    <rect x="16" y="240" width="688" height="84" rx="10"/>
+    <rect x="16" y="332" width="688" height="84" rx="10"/>
+    <rect x="16" y="424" width="688" height="84" rx="10"/>
+    <rect x="16" y="516" width="688" height="84" rx="10"/>
+    <rect x="16" y="608" width="688" height="84" rx="10"/>
+    <rect x="16" y="700" width="688" height="84" rx="10"/>
+  </g>
+  <g fill="#3b6fd8">
+    <circle cx="36" cy="78" r="12"/>
+    <circle cx="36" cy="170" r="12"/>
+    <circle cx="36" cy="262" r="12"/>
+    <circle cx="36" cy="354" r="12"/>
+    <circle cx="36" cy="446" r="12"/>
+    <circle cx="36" cy="538" r="12"/>
+    <circle cx="36" cy="630" r="12"/>
+    <circle cx="36" cy="722" r="12"/>
+  </g>
+  <g fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">
+    <text x="36" y="83">1</text>
+    <text x="36" y="175">2</text>
+    <text x="36" y="267">3</text>
+    <text x="36" y="359">4</text>
+    <text x="36" y="451">5</text>
+    <text x="36" y="543">6</text>
+    <text x="36" y="635">7</text>
+    <text x="36" y="727">8</text>
+  </g>
+  <!-- problem titles -->
+  <g fill="#0f1115" font-size="17" font-weight="700">
+    <text x="58" y="84">사슬 따라가기</text>
+    <text x="58" y="176">여러 쌍 기억하기</text>
+    <text x="58" y="268">끼어든 토큰 속 쌍 기억하기</text>
+    <text x="58" y="360">골라 베끼기</text>
+    <text x="58" y="452">바뀌는 값 따라가기</text>
+    <text x="58" y="544">자리 바꾸기 추적</text>
+    <text x="58" y="636">홀짝 세기</text>
+    <text x="58" y="728">반복 패턴 이어 쓰기</text>
+  </g>
+  <!-- trained range -> harder condition -->
+  <g fill="#5b6270" font-size="14" text-anchor="end">
+    <text x="692" y="84">깊이 1~2 → 3~6</text>
+    <text x="692" y="176">쌍 16~64개 → 128개</text>
+    <text x="692" y="268">사이 토큰 1~3개 → 4~8개</text>
+    <text x="692" y="360">베낄 토큰 8~16개 → 24~32개</text>
+    <text x="692" y="452">대입 1~4번 → 8~12번</text>
+    <text x="692" y="544">바꾸기 1~8번 → 16~32번</text>
+    <text x="692" y="636">길이 1~16 → 32~64</text>
+    <text x="692" y="728">패턴 8~32개 → 64~128개</text>
+  </g>
+  <!-- examples: input line and question line -->
+  <g fill="#262a31" font-size="15">
+    <text x="58" y="108"><tspan fill="#868c96">입력</tspan>  Eve는 1971년에 태어났다. Tom은 Eve와 같은 해에 태어났다.</text>
+    <text x="58" y="130"><tspan fill="#868c96">질문</tspan>  Tom은 몇 년에 태어났나? → <tspan fill="#d9480f" font-weight="700">1971</tspan><tspan fill="#868c96">  (보기 셋 가운데 고른다)</tspan></text>
+
+    <text x="58" y="200"><tspan fill="#868c96">입력</tspan>  K12 V40   K7 V3   K99 V18   …</text>
+    <text x="58" y="222"><tspan fill="#868c96">질문</tspan>  …  K7 → <tspan fill="#d9480f" font-weight="700">V3</tspan>    K99 → <tspan fill="#d9480f" font-weight="700">V18</tspan>    K12 → <tspan fill="#d9480f" font-weight="700">V40</tspan></text>
+
+    <text x="58" y="292"><tspan fill="#868c96">입력</tspan>  K12 n n V40  n  K7 n V3  n n  K99 n n n V18  …</text>
+    <text x="58" y="314"><tspan fill="#868c96">질문</tspan>  …  K7 → <tspan fill="#d9480f" font-weight="700">V3</tspan><tspan fill="#868c96">   (n은 끼어든 잡음 토큰)</tspan></text>
+
+    <text x="58" y="384"><tspan fill="#868c96">입력</tspan>  _ _ c5 _ _ _ c2 _ c9 _ _ …  [베끼기]</text>
+    <text x="58" y="406"><tspan fill="#868c96">질문</tspan>  → <tspan fill="#d9480f" font-weight="700">c5 c2 c9</tspan><tspan fill="#868c96">   (빈칸이 아닌 토큰을 나온 순서대로)</tspan></text>
+
+    <text x="58" y="476"><tspan fill="#868c96">입력</tspan>  x=3   y=5   x=8   x=2   y=1   …   [구분]</text>
+    <text x="58" y="498"><tspan fill="#868c96">질문</tspan>  x → <tspan fill="#d9480f" font-weight="700">2</tspan>    y → <tspan fill="#d9480f" font-weight="700">1</tspan><tspan fill="#868c96">   (마지막에 넣은 값)</tspan></text>
+
+    <text x="58" y="568"><tspan fill="#868c96">입력</tspan>  1~5번 자리에 가 나 다 라 마 · 바꾸기 (1↔3) (2↔5) (1↔2)</text>
+    <text x="58" y="590"><tspan fill="#868c96">질문</tspan>  지금 1번 자리에는? → <tspan fill="#d9480f" font-weight="700">마</tspan></text>
+
+    <text x="58" y="660"><tspan fill="#868c96">입력</tspan>  ●  n  ●  ●  n  ●<tspan fill="#868c96">   (●는 세는 토큰, n은 잡음)</tspan></text>
+    <text x="58" y="682"><tspan fill="#868c96">질문</tspan>  지금까지 ●의 개수는 짝? 홀? → <tspan fill="#d9480f" font-weight="700">짝</tspan></text>
+
+    <text x="58" y="752"><tspan fill="#868c96">입력</tspan>  [시작] 4 9 2 7 5 1   [시작] 4 9</text>
+    <text x="58" y="774"><tspan fill="#868c96">질문</tspan>  이어 쓰기 → <tspan fill="#d9480f" font-weight="700">2 7 5 1</tspan><tspan fill="#868c96">   (앞에서 본 패턴을 잇는다)</tspan></text>
+  </g>
+
+  <!-- the four compared models -->
+  <line x1="16" y1="800" x2="704" y2="800" stroke="#e3e6eb" stroke-width="1.2"/>
+  <text x="16" y="826" font-size="17" font-weight="700" fill="#0f1115">비교하는 네 모델 (모두 4층, 문제마다 따로 같은 조건으로 학습)</text>
+  <g fill="#ffffff" stroke="#c9ced6" stroke-width="1.2">
+    <rect x="16" y="838" width="166" height="104" rx="10"/>
+    <rect x="190" y="838" width="166" height="104" rx="10"/>
+    <rect x="364" y="838" width="166" height="104" rx="10"/>
+    <rect x="538" y="838" width="166" height="104" rx="10"/>
+  </g>
+  <g text-anchor="middle" fill="#0f1115" font-size="15" font-weight="700">
+    <text x="99" y="863">기존 층</text>
+    <text x="273" y="863">새 층</text>
+    <text x="447" y="863">둘째 층만 새 층</text>
+    <text x="621" y="863">Transformer</text>
+  </g>
+  <!-- layers 1 -> 4, left to right: gray = ordinary GDN, blue = Square, green = attention -->
+  <g fill="#f2f3f6" stroke="#868c96" stroke-width="1.2">
+    <rect x="30" y="876" width="30" height="24" rx="5"/>
+    <rect x="66" y="876" width="30" height="24" rx="5"/>
+    <rect x="102" y="876" width="30" height="24" rx="5"/>
+    <rect x="138" y="876" width="30" height="24" rx="5"/>
+    <rect x="378" y="876" width="30" height="24" rx="5"/>
+    <rect x="450" y="876" width="30" height="24" rx="5"/>
+    <rect x="486" y="876" width="30" height="24" rx="5"/>
+  </g>
+  <g fill="#e8f0fe" stroke="#3b6fd8" stroke-width="1.6">
+    <rect x="204" y="876" width="30" height="24" rx="5"/>
+    <rect x="240" y="876" width="30" height="24" rx="5"/>
+    <rect x="276" y="876" width="30" height="24" rx="5"/>
+    <rect x="312" y="876" width="30" height="24" rx="5"/>
+    <rect x="414" y="876" width="30" height="24" rx="5"/>
+  </g>
+  <g fill="#e6f4ea" stroke="#2f9e44" stroke-width="1.6">
+    <rect x="552" y="876" width="30" height="24" rx="5"/>
+    <rect x="588" y="876" width="30" height="24" rx="5"/>
+    <rect x="624" y="876" width="30" height="24" rx="5"/>
+    <rect x="660" y="876" width="30" height="24" rx="5"/>
+  </g>
+  <g text-anchor="middle" fill="#454b55" font-size="13">
+    <text x="99" y="926">키·값·질문을 따로</text>
+    <text x="273" y="926">따로 주는 점수 없이</text>
+    <text x="447" y="926">나머지 셋은 기존 층</text>
+    <text x="621" y="926">학습률 0.001</text>
+  </g>
+  <!-- legend -->
+  <rect x="16" y="958" width="14" height="14" rx="3" fill="#f2f3f6" stroke="#868c96"/>
+  <text x="36" y="970" font-size="13" fill="#454b55">기존 층 (Gated DeltaNet)</text>
+  <rect x="220" y="958" width="14" height="14" rx="3" fill="#e8f0fe" stroke="#3b6fd8" stroke-width="1.6"/>
+  <text x="240" y="970" font-size="13" fill="#454b55">새 층 (같은 코드 + 8번 거듭 읽기)</text>
+  <rect x="478" y="958" width="14" height="14" rx="3" fill="#e6f4ea" stroke="#2f9e44" stroke-width="1.6"/>
+  <text x="498" y="970" font-size="13" fill="#454b55">어텐션 층 · 왼쪽이 1층</text>
+</svg>

@@ -11,7 +11,7 @@
   <text x="191.2" y="26" font-size="13" fill="#454b55">부품: 비교 모델이 하나씩 빼거나 바꾼다</text>
   <!-- frame: the final layer -->
   <rect x="16" y="46" width="412" height="584" rx="12" fill="#ffffff" stroke="#c9ced6" stroke-width="1.2" stroke-dasharray="6 4"/>
-  <text x="32" y="72" font-size="14" font-weight="700" fill="#0f1115"><tspan font-weight="700">최종 층</tspan><tspan fill="#454b55" font-weight="400">  기준 모델 </tspan><tspan fill="#868c96" font-weight="400">final</tspan></text>
+  <text x="32" y="72" font-size="14" font-weight="700" fill="#0f1115"><tspan font-weight="700">최종 층</tspan><tspan fill="#454b55" font-weight="400">  기준 모델</tspan></text>
   <!-- arrows -->
   <path d="M216 118 V134" fill="none" stroke="#868c96" stroke-width="1.6" marker-end="url(#ah)"/>
   <path d="M216 192 V210" fill="none" stroke="#868c96" stroke-width="1.6" marker-end="url(#ah)"/>
@@ -60,18 +60,18 @@
   <path d="M340 546 H444" fill="none" stroke="#d9480f" stroke-width="1.6"/>
   <path d="M444 528 V566" fill="none" stroke="#d9480f" stroke-width="1.6"/>
   <text x="454" y="76" font-size="13" fill="#0f1115"><tspan fill="#d9480f" font-weight="700">층 전체를 기존 층(Gated DeltaNet)으로</tspan></text>
-  <text x="454" y="96" font-size="13" fill="#0f1115"><tspan fill="#454b55" font-weight="400">같은 6,000 step</tspan><tspan fill="#868c96" font-weight="400" dx="8">gdn</tspan></text>
-  <text x="454" y="115" font-size="13" fill="#0f1115"><tspan fill="#454b55" font-weight="400">최종 층과 같은 학습 시간</tspan><tspan fill="#868c96" font-weight="400" dx="8">gdn_cm</tspan></text>
-  <text x="454" y="160" font-size="13" fill="#0f1115"><tspan fill="#d9480f" font-weight="700">같은 코드를 뺀다</tspan><tspan fill="#868c96" font-weight="400" dx="8">final_untied</tspan></text>
+  <text x="454" y="96" font-size="13" fill="#0f1115"><tspan fill="#454b55" font-weight="400">같은 6,000 step</tspan></text>
+  <text x="454" y="115" font-size="13" fill="#0f1115"><tspan fill="#454b55" font-weight="400">최종 층과 같은 학습 시간</tspan></text>
+  <text x="454" y="160" font-size="13" fill="#0f1115"><tspan fill="#d9480f" font-weight="700">같은 코드를 뺀다</tspan></text>
   <text x="454" y="179" font-size="13" fill="#0f1115"><tspan fill="#454b55" font-weight="400">키·값·질문을 따로 만든다</tspan></text>
-  <text x="454" y="292" font-size="13" fill="#0f1115"><tspan fill="#d9480f" font-weight="700">여러 번 따라가기를 뺀다</tspan><tspan fill="#868c96" font-weight="400" dx="8">final_r0</tspan></text>
+  <text x="454" y="292" font-size="13" fill="#0f1115"><tspan fill="#d9480f" font-weight="700">여러 번 따라가기를 뺀다</tspan></text>
   <text x="454" y="311" font-size="13" fill="#0f1115"><tspan fill="#454b55" font-weight="400">따로 주는 점수도 함께 빠진다</tspan></text>
   <text x="454" y="341" font-size="13" fill="#0f1115"><tspan fill="#d9480f" font-weight="700">학습 때만 횟수를 뽑는다</tspan><tspan fill="#454b55" font-weight="400"> (시험은 8번)</tspan></text>
-  <text x="454" y="360" font-size="13" fill="#0f1115"><tspan fill="#454b55" font-weight="400">2·4·8번 가운데서</tspan><tspan fill="#868c96" font-weight="400" dx="8">final_s248</tspan></text>
-  <text x="454" y="379" font-size="13" fill="#0f1115"><tspan fill="#454b55" font-weight="400">4·8·16번 가운데서</tspan><tspan fill="#868c96" font-weight="400" dx="8">final_s4816</tspan></text>
-  <text x="454" y="451" font-size="13" fill="#0f1115"><tspan fill="#d9480f" font-weight="700">따로 주는 점수를 뺀다</tspan><tspan fill="#868c96" font-weight="400" dx="8">final_noaux</tspan></text>
-  <text x="454" y="472" font-size="13" fill="#0f1115"><tspan fill="#d9480f" font-weight="700">글의 5%에만 건다</tspan><tspan fill="#868c96" font-weight="400" dx="8">final_aux5</tspan></text>
-  <text x="454" y="542" font-size="13" fill="#0f1115"><tspan fill="#d9480f" font-weight="700">닫고 시작 (0.12)</tspan><tspan fill="#868c96" font-weight="400" dx="8">final_gate0</tspan></text>
+  <text x="454" y="360" font-size="13" fill="#0f1115"><tspan fill="#454b55" font-weight="400">2·4·8번 가운데서</tspan></text>
+  <text x="454" y="379" font-size="13" fill="#0f1115"><tspan fill="#454b55" font-weight="400">4·8·16번 가운데서</tspan></text>
+  <text x="454" y="451" font-size="13" fill="#0f1115"><tspan fill="#d9480f" font-weight="700">따로 주는 점수를 뺀다</tspan></text>
+  <text x="454" y="472" font-size="13" fill="#0f1115"><tspan fill="#d9480f" font-weight="700">글의 5%에만 건다</tspan></text>
+  <text x="454" y="542" font-size="13" fill="#0f1115"><tspan fill="#d9480f" font-weight="700">닫고 시작 (0.12)</tspan></text>
   <text x="454" y="561" font-size="13" fill="#0f1115"><tspan fill="#454b55" font-weight="400">처음에는 거의 섞지 않는다</tspan></text>
   <text x="16" y="654" font-size="13" fill="#454b55">모두 4층 작은 언어 모델(약 400만 파라미터)을 사슬 글로 학습한다</text>
 </svg>

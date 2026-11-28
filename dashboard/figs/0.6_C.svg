@@ -169,7 +169,7 @@
   <text x="16" y="544" font-size="13" fill="#868c96">막대 높이: 그 토큰을 키에 섞는 몫</text>
   <!-- D1: fixed-distance mixing -->
   <text x="16" y="590" font-size="14" font-weight="700" fill="#0f1115">고정 거리 섞기</text>
-  <text x="16" y="610" font-size="13" fill="#0f1115"><tspan fill="#868c96" font-weight="400">final</tspan><tspan fill="#454b55" font-weight="400" dx="8">지금 방식</tspan></text>
+  <text x="16" y="610" font-size="13" fill="#0f1115"><tspan fill="#454b55" font-weight="400">지금 최종 층의 방식</tspan></text>
   <text x="16" y="630" font-size="13" fill="#454b55">숫자 12개가 모든 글에 같다</text>
   <rect x="222" y="590" width="38" height="24" rx="4" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
   <text x="241" y="607" font-size="13" fill="#868c96" text-anchor="middle">…</text>
@@ -245,7 +245,7 @@
   <rect x="671" y="640" width="20" height="5" rx="2" fill="#868c96"/>
   <!-- D2: choosing the position by content -->
   <text x="16" y="716" font-size="14" font-weight="700" fill="#d9480f">내용으로 고르기</text>
-  <text x="16" y="736" font-size="13" fill="#0f1115"><tspan fill="#868c96" font-weight="400">final_tapattn</tspan></text>
+  <text x="16" y="736" font-size="13" fill="#0f1115"><tspan fill="#454b55" font-weight="400">최종 층에서 이것만 바꾼다</tspan></text>
   <text x="16" y="756" font-size="13" fill="#454b55">토큰을 보고 자리를 고른다</text>
   <rect x="222" y="716" width="38" height="24" rx="4" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
   <text x="241" y="733" font-size="13" fill="#868c96" text-anchor="middle">…</text>

@@ -1,0 +1,8 @@
+{
+ "version": "0.6_I",
+ "notebook": "code/0.6/0.6_I 같은 계산을 쓰는 다른 방법과 비교.ipynb",
+ "notebook_sha256": "17dfcd1517207c580849779882d49897bff41b59fd61f6dde54b193e8194cfbb",
+ "verdict": "PASS",
+ "how": "전체 검증 2회차 통과 뒤 바쁜 GPU 측정 조건을 옮겨 넣고 재검증: 코드 통과. 검증자가 지정한 설명 구절 하나를 markdown 칸 0에 넣고 그 구절만 바뀐 것을 기계적으로 대조",
+ "recorded": "2026-11-28 20:39 KST"
+}

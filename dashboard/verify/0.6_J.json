@@ -1,0 +1,8 @@
+{
+ "version": "0.6_J",
+ "notebook": "code/0.6/0.6_J 합친 구현을 언어 모델 층에 넣기.ipynb",
+ "notebook_sha256": "1256c97c6a47faebd33a2d8862d3786f6a382eed34ca5c741640acf52bab89c7",
+ "verdict": "PASS",
+ "how": "ieee 확인 경로 수정 뒤 좁힌 재검증 2회: 문턱과 확인 행은 그대로, 같은 코드의 ieee 확인 기록이 있을 때만 판정, Jupyter 실행에서는 허가 없음",
+ "recorded": "2026-11-28 20:36 KST"
+}

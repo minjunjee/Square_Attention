@@ -12,7 +12,7 @@
   <text x="512" y="26" font-size="13" fill="#454b55">이 후보가 바꾼 곳</text>
 
   <!-- panel 1: the current layer, all four heads square -->
-  <text x="16" y="64" font-size="15" font-weight="700" fill="#0f1115">지금 방식 (final): 네 head 모두 여러 번 따라가는 읽기</text>
+  <text x="16" y="64" font-size="15" font-weight="700" fill="#0f1115">지금 방식 (최종 층): 네 head 모두 여러 번 따라가는 읽기</text>
   <g fill="none" stroke="#868c96" stroke-width="1.6">
     <path d="M108 151 H126" marker-end="url(#ah)"/>
     <path d="M252 151 H264 M264 97 V205"/>
@@ -54,8 +54,8 @@
 
   <line x1="16" y1="240" x2="704" y2="240" stroke="#e3e6eb" stroke-width="1.2"/>
 
-  <!-- panel 2: the mixed layer (sq2 shown) -->
-  <text x="16" y="270" font-size="15" font-weight="700" fill="#d9480f">새 방식 (그림은 sq2): 두 head만 여러 번 따라가는 읽기, 나머지 둘은 보통 head</text>
+  <!-- panel 2: the mixed layer (two Square heads shown) -->
+  <text x="16" y="270" font-size="15" font-weight="700" fill="#d9480f">새 방식 (그림은 한 예): 두 head만 여러 번 따라가는 읽기, 나머지 둘은 보통 head</text>
   <g fill="none" stroke="#868c96" stroke-width="1.6">
     <path d="M108 363 H118 V321 H126" marker-end="url(#ah)"/>
     <path d="M108 383 H118 V425 H126" marker-end="url(#ah)"/>
@@ -97,7 +97,7 @@
   <g text-anchor="middle" fill="#454b55" font-size="13">
     <text x="62" y="387">정규화한 x</text>
     <text x="190" y="335">c = W·x</text>
-    <text x="190" y="439">키·값·질문 + conv</text>
+    <text x="190" y="439">키·값·질문 + 합성곱</text>
     <text x="685" y="363">층 출력</text>
   </g>
   <g text-anchor="middle" fill="#0f1115" font-size="13">
@@ -108,9 +108,9 @@
   </g>
   <!-- notes -->
   <g font-size="13" font-weight="700" fill="#d9480f">
-    <text x="122" y="488">보통 head 묶음: 기존 층(gdn)과 같은 방식으로 만들고, 출력 투영도 따로 둔다</text>
+    <text x="122" y="488">보통 head 묶음: 기존 층과 같은 방식으로 만들고, 출력 투영도 따로 둔다</text>
     <text x="16" y="516">따로 주는 점수, 경로 끊기, 시험 때 횟수 바꾸기는 Square head에만 걸린다.</text>
     <text x="16" y="536">보통 head는 늘 그대로 계산하고, 층의 출력은 두 묶음의 출력을 더한 것이다.</text>
   </g>
-  <text x="16" y="562" font-size="13" fill="#454b55">sq1은 Square 1 + 보통 3이다. sq1_l2는 둘째 층만 이렇게 바꾸고, 다른 세 층은 보통 head 4개(기존 층)다.</text>
+  <text x="16" y="562" font-size="13" fill="#454b55">Square 1개 + 보통 3개인 층도 잰다. 그 층을 둘째 층에만 두고 나머지는 기존 층으로 둔 모델도 잰다.</text>
 </svg>
