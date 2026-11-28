@@ -329,7 +329,7 @@ function perfCell(c, col) {                              // -> {val, html} or nu
   if (col.cost) { const k = c.cost; if (!k) return null; const rs = Object.keys(k.byR).map(Number).sort((a, b) => b - a);
     if (k.val != null) return { val: k.val, html: `<b>기존 층의 ${k.val.toFixed(2)}배</b><small>상태 ${k.rule.reps}번 거듭 읽기 · 목표 ${k.rule.goal}배 이하</small>` };
     return rs.length ? { val: k.byR[rs[0]], html: `<b>기존 층의 ${k.byR[rs[0]].toFixed(2)}배</b><small>상태 ${rs[0]}번 거듭 읽기 · 판정 설정(${k.rule.reps}번)은 재지 않음</small>` } : null; }
-  if (col.whole) { const w = c.whole; if (!w) return null; return { val: w.lo, html: `<b>기존 모델의 ${w.lo.toFixed(2)}${w.hi > w.lo ? `~${w.hi.toFixed(2)}` : ""}배</b><small>${w.reps ? `상태 ${w.reps}번 거듭 읽기` : "측정한 모델들"}</small>` }; }
+  if (col.whole) { const w = c.whole; if (!w) return null; return { val: w.lo, ref: w.slow ?? null, html: `<b>기존 모델의 ${w.lo.toFixed(2)}${w.hi > w.lo ? `~${w.hi.toFixed(2)}` : ""}배</b><small>${w.reps ? `${w.reps}번 반복` : "측정한 모델들"}${w.places ? ` · ${w.places === 2 ? "두" : "한"} 자리` : ""}</small>${w.slow != null ? `<small>느린 구현 ${w.slow.toFixed(2)}배</small>` : ""}` }; }
   const key = col.key(c); if (!key) return null;
   const fmt = key === "ppl" ? lmNum : pct, mv = c.main && c.main.nFin > 0 && c.main.vals[key], rv = c.ref && c.ref !== c.main && c.ref.nFin > 0 && c.ref.vals[key];
   if (!mv && !rv) return null;
@@ -417,9 +417,12 @@ function costRule(n) {                                                // the rep
   const ls = limItems().filter(l => /^cost/.test(l.metric)), x = ls.find(l => l.cands.includes(n.version)) || ls[0];
   const m = String(x ? x.metric : "").match(/^cost(?:<=([\d.]+))?(?:@r(\d))?/) || [];
   return { r: m[2] || "2", reps: 2 ** +(m[2] || 2), goal: m[1] != null ? +m[1] : 2 }; }
+const nbRec = n => rowsOfTag(n.version).filter(x => x.kind === "nb").sort((a, b) => (b.status === "done") - (a.status === "done") || (b.verdict || []).length - (a.verdict || []).length)[0];
 function costSeries(n) {                                              // every "<implementation> X배" pair of the notebook's context-4096 lines, by repetition count, for the figure
-  const nb = rowsOfTag(n.version).find(x => x.kind === "nb"), out = {};
+  const nb = nbRec(n), out = {};
   (nb ? nb.verdict || [] : []).map(String).forEach(l => {
+    const k = l.match(/문맥 4096, 반복 (\d+)번:\s*(\S+)\s+(\d+(?:\.\d+)?)배\s*->\s*(\S+)\s+(\d+(?:\.\d+)?)배/);   // "문맥 4096, 반복 8번: 0.6_A 4.02배 -> K3 3.29배": two implementations timed in the same run
+    if (k) { (out[k[2]] = out[k[2]] || {})[+k[1]] = +k[3]; (out[k[4]] = out[k[4]] || {})[+k[1]] = +k[5]; return; }
     let reps = null, body = l, readOnly = false;
     const a = l.match(/문맥 4096, 곱 (\d+)번:(.*)$/); if (a) { reps = +a[1]; body = a[2]; }
     if (reps == null) { const b = l.match(/T=4096/) && l.match(/\br=(\d)\b/); if (b && (l.match(/\br=\d\b/g) || []).length === 1) { reps = 2 ** +b[1]; readOnly = true; } }
@@ -428,6 +431,9 @@ function costSeries(n) {                                              // every "
       const lab = readOnly ? "여러 번 읽기 부분만" : (m[1] || "").replace(/^(T=4096에서|기준 \d+:)\s*/, "").replace(/\s*(은|는)$/, "").trim() || "새 층"; if (/GDN|기존/.test(lab) && !/만들면/.test(lab)) return;
       (out[lab] = out[lab] || {})[reps] = +m[2]; }); });
   return out; }
+function wholeRecs(n) {                                              // whole-model training step against the model without the new layer, as a notebook prints it
+  const nb = nbRec(n); return (nb ? nb.verdict || [] : []).map(String).map(l => l.match(/(\d+)M 모양, (두|한) 자리, 반복 (\d+)번: 느린 구현 (\d+(?:\.\d+)?)배, 합친 구현 (\d+(?:\.\d+)?)배/))
+    .filter(Boolean).map(m => ({ shape: +m[1], places: m[2] === "두" ? 2 : 1, reps: +m[3], slow: +m[4], fused: +m[5] })); }
 function costState(n) {
   const rule = costRule(n), byR = {};
   [1, 2, 3, 4].forEach(r => { const x = costAtR(n, String(r)); if (x != null) byR[2 ** r] = x; });     // the same reader the limit tile uses
@@ -581,6 +587,8 @@ function buildState(n) {
     const crit = st.rows.filter(r => st.critKeys.has(r.k) && has_(r));
     st.keyRows = [...new Set([st.main, st.ref, ...(crit.length ? crit : [st.rows.find(r => r !== st.main && r !== st.ref && !r.old && has_(r))])])].filter(has_); }
   { const rr = st.cost ? st.cost.rule.r : costRule(n).r, mc = (D.model_cost || []).filter(e => e.tag === v && !e.aux && e.ratio != null), mr = mc.filter(e => String(e.hops_r) === rr), use = mr.length ? mr : mc;
+    const wr = wholeRecs(n).filter(e => e.reps === 2 ** +rr).sort((p, q) => q.places - p.places || q.shape - p.shape)[0];   // a notebook's own whole-model lines (two places first, the larger model first)
+    if (!use.length && wr) st.whole = { lo: wr.fused, hi: wr.fused, reps: wr.reps, places: wr.places, slow: wr.slow }; else
     st.whole = use.length ? { lo: Math.min(...use.map(e => e.ratio)), hi: Math.max(...use.map(e => e.ratio)), reps: use.every(e => String(e.hops_r) === rr) ? 2 ** +rr : null } : null; }
   const pb = st.bands.find(b => b.low), pv = pb && st.main && st.main.vals.ppl;
   st.keyNum = st.headVal != null ? `${head.label} ${pct(st.headVal)}` : isCost && st.cost && st.cost.val != null ? `학습 시간 기존 층의 ${st.cost.val.toFixed(2)}배` : pv ? `검증 perplexity ${lmNum(pv.m)}` : "";
@@ -666,7 +674,7 @@ function figDepth2(c) {                                   // detail view only: a
 const COST_LAB = { "층을 따로 만들면": "두 읽기를 따로 계산한 층", "합치면": "두 읽기를 한 번에 계산한 층", "읽기만": "여러 번 읽기 부분만" };
 function costLines(c) {                                   // the series the figure and the table use; the first is exactly the one the sentences use (costAtR)
   const by = c.cost.byR, ser = c.cost.series || {}, same = o => Object.keys(by).length && Object.entries(by).every(([r, v]) => o[r] === v);
-  const ml = Object.keys(ser).find(l => same(ser[l])), nm = l => COST_LAB[l] || (/[가-힣]/.test(l) ? l : "다른 구현");
+  const ml = Object.keys(ser).find(l => same(ser[l])), nm = l => COST_LAB[l] || (/^\d+\.\d+_[A-Z]$/.test(l) ? `${l}의 구현` : /[가-힣]/.test(l) ? l : "이 후보의 구현");
   const out = Object.keys(by).length ? [{ lab: `${ml ? nm(ml) : "새 층"}(판정에 쓰는 값)`, vals: by, main: true }] : [];
   Object.entries(ser).filter(([l]) => l !== ml).forEach(([l, v]) => out.push({ lab: nm(l), vals: v }));
   return out;
@@ -865,15 +873,16 @@ function limAuto(x) {                                             // last line o
   const ns = limNotes(x).filter(n => !candState(n).decided);       // candidates still open: a decided one is not remaining work
   return `<div class="x">${esc(ns.length ? `아직 남은 후보는 ${ns.map(n => `${n.version}(${candState(n).stage[0]})`).join(", ")}다.` : x.next)}</div>`;
 }
-const costAtR = (n, r) => { const nb = rowsOfTag(n.version).find(x => x.kind === "nb"), vs = nb ? (nb.verdict || []).map(String) : [];   // the training step of one WHOLE layer against the existing layer at context 4096, for 2^r repetitions
-  const l2 = vs.find(s => /문맥 4096/.test(s) && s.includes("곱 " + 2 ** +r + "번") && /합치면 \d/.test(s)), m2 = l2 && l2.match(/합치면 (\d+(?:\.\d+)?)배/); return m2 ? +m2[1] : null; };   // earlier notebooks ("T=4096 … r=2 … X배") timed the repeated read alone: a different quantity, drawn in their own figure only
+const costAtR = (n, r) => { const nb = nbRec(n), vs = nb ? (nb.verdict || []).map(String) : [], reps = 2 ** +r;   // the training step of one WHOLE layer against the existing layer at context 4096, for 2^r repetitions
+  const l2 = vs.find(s => /문맥 4096/.test(s) && s.includes("곱 " + reps + "번") && /합치면 \d/.test(s)), m2 = l2 && l2.match(/합치면 (\d+(?:\.\d+)?)배/); if (m2) return +m2[1];   // 0.6_A: "문맥 4096, 곱 8번: … 합치면 3.84배"
+  const l3 = vs.find(s => new RegExp("문맥 4096, 반복 " + reps + "번:").test(s) && /->/.test(s)), m3 = l3 && l3.match(/->\s*\S+\s+(\d+(?:\.\d+)?)배/); return m3 ? +m3[1] : null; };   // 0.6_K: "문맥 4096, 반복 8번: 0.6_A 4.02배 -> K3 3.29배"; earlier read-only timings ("T=4096 … r=…") are a different quantity
 const costRatio = n => costAtR(n, "2");
 function limCalc(x) {                                             // a limit's short number, its sentences and its position, computed from its candidates' states (finished runs only); null when there is nothing to compute from
   const ns = limNotes(x), m = String(x.metric || "").match(/^(\w+)(?:(<=|>=)([\d.]+))?/); if (!m) return null;
   const kind = m[1], goal = m[3] != null ? +m[3] : null, cs = ns.map(candState);
   const named = (r, best) => best ? `가장 나은 설정(${r.name})` : r.name, cl = v => Math.max(0, Math.min(1, v));   // tile: big = {a, b} numbers with tiny labels, tag = the target, prog = how far toward it, src = the candidate whose figure the detail view draws
   if (kind === "cost") {                                            // training step of one layer against the existing layer at context 4096, at the repetition setting the final layer trains with (@r3 = 8), plus the whole model
-    const rr = (String(x.metric).match(/@r(\d)/) || [])[1] || "2", reps = 2 ** +rr, at = r => ns.map(n => ({ v: n.version, x: costAtR(n, r) })).filter(e => e.x != null), def = at("2"), act = at(rr);
+    const rr = (String(x.metric).match(/@r(\d)/) || [])[1] || "2", reps = 2 ** +rr, at = r => ns.slice().sort((p, q) => p.version.localeCompare(q.version)).map(n => ({ v: n.version, x: costAtR(n, r) })).filter(e => e.x != null), def = at("2"), act = at(rr);
     if (!def.length && !act.length) return null;
     const now = act.length ? act[act.length - 1] : null, d4 = def.length ? def[def.length - 1] : null, lead = now || d4, rs = now ? rr : "2", rN = 2 ** +rs;   // both sides of the comparison: one notebook, one quantity, one repetition count
     const ser = (candState(D.notes.find(n => n.version === lead.v)).cost || {}).series || {};
@@ -885,8 +894,12 @@ function limCalc(x) {                                             // a limit's s
     if (now) S.push(`가장 최근 측정(${now.v})에서는 ${now.x.toFixed(2)}배다.`); else S.push(`이 설정은 아직 재지 않았고, 4번 거듭 읽으면 ${d4.x.toFixed(2)}배다(${d4.v}).`);
     if (now && d4 && rr !== "2") S.push(`4번 거듭 읽으면 ${d4.x.toFixed(2)}배다.`);
     if (bef) S.push(`같은 측정에서 ${befLab} 구현은 ${bef[1][rN].toFixed(2)}배였다.`);
-    if (m2.length) S.push(`새 층을 두 자리에 넣은 모델 전체는 기존 모델의 ${rng(m2)}가 걸린다(${m2.map(e => `파라미터 ${par(e)} 개에서 ${e.ratio.toFixed(2)}배`).join(", ")}).`);
-    if (m1.length) S.push(`한 자리에만 넣으면 ${m1.map(e => `${e.ratio.toFixed(2)}배(파라미터 ${par(e)} 개)`).join(", ")}다.`);
+    { const nb = nbRec(D.notes.find(n => n.version === lead.v)), fx = nb && (nb.verdict || []).map(String).map(l => l.match(/반복과 무관한 몫:.*?\((\d+(?:\.\d+)?)배\)\s*->.*?\((\d+(?:\.\d+)?)배\)/)).find(Boolean);
+      if (fx) S.push(`반복과 무관하게 드는 시간은 같은 측정에서 기존 층의 ${fx[1]}배에서 ${fx[2]}배로 줄었다.`); }
+    { const wj = ns.slice().sort((p, q) => q.version.localeCompare(p.version)).map(n => ({ v: n.version, w: wholeRecs(n).filter(e => e.reps === reps).sort((p, q) => q.places - p.places || q.shape - p.shape)[0] })).find(e => e.w);
+      if (wj) S.push(`새 층을 ${wj.w.places === 2 ? "두 자리" : "한 자리"}에 넣은 모델 전체(${wj.w.shape}M 모양)는 기존 모델의 ${wj.w.fused.toFixed(2)}배가 걸린다(${wj.v}, 느린 구현은 ${wj.w.slow.toFixed(2)}배).`); }
+    if (!ns.some(n => wholeRecs(n).some(e => e.reps === reps)) && m2.length) S.push(`새 층을 두 자리에 넣은 모델 전체는 기존 모델의 ${rng(m2)}가 걸린다(${m2.map(e => `파라미터 ${par(e)} 개에서 ${e.ratio.toFixed(2)}배`).join(", ")}).`);
+    if (!ns.some(n => wholeRecs(n).some(e => e.reps === reps)) && m1.length) S.push(`한 자리에만 넣으면 ${m1.map(e => `${e.ratio.toFixed(2)}배(파라미터 ${par(e)} 개)`).join(", ")}다.`);
     return { num: `층 하나 ${lead.x.toFixed(2)}배${m2.length ? ` · 모델 전체 ${rng(m2)}` : m1.length ? ` · 모델 전체 ${rng(m1)}` : ""}`, goal: S.join(" "), st: lead.x <= goal ? "달성" : lead.x <= goal * 1.5 ? "목표 근처" : "진행 중",
       big: { a: bef ? { v: `${bef[1][rN].toFixed(2)}배`, lab: befLab, key: `cost@${rs}@${lead.v}` } : null, b: { v: `${lead.x.toFixed(2)}배`, lab: "지금", key: `cost@${rs}@${lead.v}` } }, tag: `목표 ${goal}배 이하 · ${rN}번 반복`, prog: bef && bef[1][rN] > goal ? cl((bef[1][rN] - lead.x) / (bef[1][rN] - goal)) : lead.x <= goal ? 1 : 0, src: lead.v }; }
   if (kind === "synth58") {                                         // deep questions when the names fill the state: the starting setting against the best one
