@@ -1050,7 +1050,8 @@ const costAtR = (n, r) => { const nb = nbRec(n), vs = nb ? (nb.verdict || []).ma
   const l3 = vs.find(s => new RegExp("문맥 4096, 반복 " + reps + "번:").test(s) && /->/.test(s)), m3 = l3 && l3.match(/->\s*\S+\s+(\d+(?:\.\d+)?)배/); return m3 ? +m3[1] : null; };   // 0.6_K: "문맥 4096, 반복 8번: 0.6_A 4.02배 -> K3 3.29배"; earlier read-only timings ("T=4096 … r=…") are a different quantity
 const costRatio = n => costAtR(n, "2");
 function costNow() {                                             // the layer the next period trains: half of the heads read many times, repetitions drawn from 2, 4 and 8; from the newest cost record that timed that setting (2 repetitions on the straight line through 4 and 8 when not timed)
-  for (const t of Object.keys(D.bench || {}).sort().reverse()) { const { out } = costImpls(D.bench[t]), lab = Object.keys(out).find(l => /head의 절반/.test(l)); if (!lab) continue;
+  for (const t of Object.keys(D.bench || {}).sort().reverse()) { const nt = (D.notes || []).find(n => n.version === t); if (nt && /기각/.test(String(nt.verdict || ""))) continue;   // a rejected candidate's measurement never becomes the current value: the layer in use is the newest implementation that was not rejected
+    const { out } = costImpls(D.bench[t]), lab = Object.keys(out).find(l => /head의 절반/.test(l)); if (!lab) continue;
     const v = out[lab]; if (v[4] == null || v[8] == null) continue; const v2 = v[2] != null ? v[2] : v[4] - (v[8] - v[4]) / 2;
     return { v: mean([v2, v[4], v[8]]), v2, v4: v[4], v8: v[8], est2: v[2] == null, src: t }; }
   return null; }
