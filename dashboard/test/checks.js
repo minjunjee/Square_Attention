@@ -151,7 +151,7 @@
    const seen = new Set([...(JSON.stringify(D) + H("hr") + H("periodPanes") + H("board") + H("perf")).matchAll(/GPU-[0-9a-f]{8}-[0-9a-f-]{27}/g)].map(m => m[0]));
    [...seen].filter(u => !ok.has(u)).forEach(u => fail("GPU UUID that is not ours in status.json or on the page", u)); } catch (e) { fail("GPU UUID check error", String(e)); }
  // ---- fixture: one server unreachable. Its runs are "lost": no candidate of it renders "실행 중", the counts exclude them, its chip says "응답 없음"
- try { const D0 = D; D = JSON.parse(JSON.stringify(D0)); const host = "penguin";
+ if (!Object.entries(D.hosts || {}).some(([h, s]) => h !== "penguin" && s.unreachable)) try { const D0 = D; D = JSON.parse(JSON.stringify(D0)); const host = "penguin";   // (skipped while another server is down: the fixture assumes only this one is)
    D.hosts = Object.assign({}, D.hosts || {}, { [host]: { unreachable: true, ok_at: "20:45", ok_ts: 0 } }); D.gpus_penguin = "";
    const onlyHere = t => D.runs.filter(r => r.tag === t && r.status === "running").every(r => r.host === host);   // a candidate whose live runs are all on this server
    let tag = (D.runs.find(r => r.host === host && (r.status === "running" || r.status === "lost") && onlyHere(r.tag)) || {}).tag;
