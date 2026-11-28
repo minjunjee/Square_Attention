@@ -521,7 +521,8 @@ function render() {
   // header
   const liveRuns = D.runs.filter(r => r.status === "running"), runAll = [...new Set(liveRuns.map(r => r.tag))];
   const onHost = h => new Set(liveRuns.filter(r => r.host === h).map(r => r.tag)).size;
-  $("hr").innerHTML = `<span class="pill"><i class="dot"></i>실험 중인 노트북 ${runAll.length}개</span><span class="pill">cs103 ${onHost("cs103")}</span><span class="pill">penguin ${onHost("penguin")}</span><span class="upd">${D.updated.slice(11, 16)} 갱신 · 자동</span>${staleHtml()}`;
+  const runsOn = h => D.runs.filter(r => r.status === "running" && r.kind !== "nb" && (!h || r.host === h)).length, gpuUse = (String(D.gpus || "").match(/(\d+) %/g) || []).map(x => x.replace(" ", ""));   // runs, not only notebooks: one notebook can be sixty runs
+  $("hr").innerHTML = `<span class="pill"><i class="dot"></i>실험 중인 노트북 ${runAll.length}개 · 지금 학습 중인 모델 ${runsOn()}개</span><span class="pill">cs103 노트북 ${onHost("cs103")} · 모델 ${runsOn("cs103")}개${gpuUse.length ? ` · GPU 사용률 ${gpuUse.join(" · ")}` : ""}</span><span class="pill">penguin 노트북 ${onHost("penguin")} · 모델 ${runsOn("penguin")}개</span><span class="upd">${D.updated.slice(11, 16)} 갱신 · 자동</span>${staleHtml()}`;
   // hero: best composite score
   setActive(live.filter(x => !x.s.lm).map(x => x.n));                // language-model candidates have their own numbers, not these metrics
   const S0 = sc0();
