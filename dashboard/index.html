@@ -245,7 +245,7 @@ header p { margin:2px 0 0; color:var(--muted); font-size:13px; }
     <div class="card hero" id="hero"></div>
     <div class="card board" id="board"></div>
   </div>
-  <section class="card perf"><div class="lin-h"><h2>성능 지표</h2><span>문제는 이렇다. 프로그램에 "a = b" 같은 대입문이 여러 줄 있고, 변수 하나의 값을 물으면 대입을 거슬러 따라가야 답이 나온다. 따라가는 횟수가 단계다. 1~4단계까지만 가르치고, 그보다 깊은 질문으로 시험한다. 색이 진할수록 좋다.</span></div><div id="perf"></div></section></div>
+  <section class="card perf"><div class="lin-h"><h2>성능 지표</h2><span id="perfDesc"></span></div><div id="perf"></div></section></div>
   <div class="pane" data-pane="lineage"><section class="card lineage"><div class="lin-h"><h2>발전 경로</h2><span>위가 최신이다. 각 후보가 아래의 어느 후보에서 출발했는지 보여 준다. 색은 상태, 숫자는 종합 점수(0~100)이다. 노드를 누르면 자세한 내용이 열린다.</span></div><div class="lin" id="lineage"></div></section></div>
   <div id="periodPanes"></div>
   <div class="modal" id="modal"><div class="mbox"><button class="mx" id="mx" aria-label="닫기">×</button><div id="mbody"></div></div></div>
@@ -350,6 +350,15 @@ function perfPanel(live) {
   const line1 = r => { const st_ = r.n ? stats(r.n) : null; NA = !st_ ? "기록 없음" : "–"; return line0(r); };
   const line0 = r => r.n && (stats(r.n).lm || r.vals.every(v => v == null)) ? lmRow(r) : `<div class="nm2${r.n ? "" : " basel"}"${r.n ? ` data-v="${esc(r.n.version)}"` : ""}>${r.n ? `<b>${esc(r.n.version.split("_")[1])}</b>${esc(r.lab || short(r.n))}` : "출발점 (0.0의 가장 좋은 설정)"}<span class="sd">${r.seeds || !r.n ? `${r.seeds} seed` : `실행 ${stats(r.n).nrun}개`}${r.n ? " · " + stg(r.n)[0] : ""}</span></div>` +
     r.vals.map((v, i) => cell(v, METRICS[i])).join("") + cell(r.tot, null, true);
+  const plainPerf = rows.every(r => !r.n || stats(r.n).lm || r.vals.every(v => v == null));   // no candidate of this period has the fixed program-task columns: one line per candidate, no column header
+  if ($("perfDesc")) $("perfDesc").textContent = plainPerf ? "후보마다 실행 기록에서 자동으로 계산한 숫자다. 정답률은 그 후보에서 가장 나은 설정의 값이고, 아래 작은 글씨는 같은 실험에서 잰 기존 층의 값과 끝난 seed 수다. 사슬 문제는 보기가 셋이라 찍으면 33%다. –는 그 후보가 재지 않는 항목이다. 후보를 누르면 자세한 결과가 열린다." : "프로그램에 \"a = b\" 같은 대입문이 여러 줄 있고 변수 하나의 값을 묻는 문제의 지표다. 답을 찾으려면 대입을 거슬러 따라가야 하고, 그 횟수가 단계다. 1~4단계까지만 가르치고 그보다 깊은 질문으로 시험한다. 색이 진할수록 좋다.";
+  if (plainPerf) {                                                  // candidates of different kinds: one table, a column per kind of number, "–" where a candidate does not measure it
+    const cands = rows.filter(r => r.n).map(r => r.n).sort((p, q) => p.version.localeCompare(q.version)), none = `<span style="color:var(--muted)">–</span>`;
+    const acc = (v, base, fin) => v == null ? none : `<b>${pct(v)}</b><small style="display:block;color:var(--muted)">${base != null ? `기존 층 ${pct(base)} · ` : ""}seed ${fin || 0}개</small>`;
+    const tr = n => { const d = liveData(n), k = kindOf(n), [sl, sc] = stg(n), rs = d && d.rows && d.rows.length ? d.rows.filter(r => r.fin) : [], ch = k === "chain" && rs.length ? rs : null, sy = k === "synth" && rs.length ? rs : null;
+      const cb = ch && ch.find(r => r.k === "gdn"), ct = ch && (ch.find(r => r.k !== "gdn") || ch[0]), so = sy && (sy.find(r => r.k === "tied_noaux") || sy.find(r => r.k === "tied") || sy[0]), sb = sy && sy.find(r => r !== so && (r.k === "base" || !/^tied/.test(r.k))), c8 = costAtR(n, "3"), c4 = costAtR(n, "2");
+      return `<tr data-v="${esc(n.version)}"><td><b>${esc(n.version)}</b> ${esc(short(n))}</td><td><span class="st ${sc}">${esc(sl)}</span></td><td>${acc(ct && ct.a, cb && cb !== ct ? cb.a : null, ct && ct.fin)}</td><td>${acc(ct && ct.b, cb && cb !== ct ? cb.b : null, ct && ct.fin)}</td><td>${acc(so && so.a, sb ? sb.a : null, so && so.fin)}</td><td>${c8 != null || c4 != null ? `<b>${(c8 != null ? c8 : c4).toFixed(2)}배</b><small style="display:block;color:var(--muted)">${c8 != null ? "8번" : "4번"} 반복 · 목표 2배 이하</small>` : none}</td></tr>`; };
+    $("perf").innerHTML = `<div class="md"><table class="vt"><thead><tr><th style="width:26%">후보</th><th style="width:11%">진행</th><th>배운 길이의 사슬 문제 정답률</th><th>배우지 않은 긴 사슬 문제 정답률</th><th>배운 것보다 긴 프로그램 문제 정답률</th><th>새 층 하나의 학습 시간 (기존 층 대비)</th></tr></thead><tbody>${cands.map(tr).join("")}</tbody></table></div>`; return; }
   $("perf").innerHTML = `<div class="pm"><div class="hd">후보</div>${METRICS.map((m, i) => `<div class="hd${SORT === m.k ? " on" : ""}" data-sort="${m.k}">${m.label}<small>${m.sub}${ACTIVE.has(i) ? "" : " · 종합 제외(대기 중)"}</small></div>`).join("")}<div class="hd${SORT === "tot" ? " on" : ""}" data-sort="tot">종합 점수<small>지표 ${ACTIVE.size}개 평균, 0~100</small></div>
     ${line(baseR)}${rows.map(line).join("")}</div>`;
 }
@@ -751,16 +760,24 @@ function limAuto(x) {                                             // last line o
 }
 const notStarted = n => { const rs = rowsOfTag(n.version); return (n.grid_main || 0) > 0 && !rs.some(r => r.kind !== "nb") && !rs.some(r => r.status === "running"); };   // only a measurement has run; the planned runs have not started
 const headOf = n => (n.verdict && n.verdict !== "진행 중") ? n.headline : notStarted(n) && rowsOfTag(n.version).length ? "본 실행 전이다. 메모리와 속도 측정만 끝났다." : (liveOne(n) || (rowsOfTag(n.version).some(r => r.status === "running") ? "실행 중이다. 첫 평가가 나오면 여기에 숫자가 자동으로 뜬다." : rowsOfTag(n.version).length && /^준비 중이다/.test(n.headline || "") ? "일부 실행이 끝났다. 숫자는 자세히 보기에 있고, 결과 문장은 판정 때 적힌다." : n.headline));   // result sentence shown on cards, tables and windows
+const noteNames = n => { const m = {}; String((n && n.exp) || "").split("\n").forEach(l => { const x = l.match(/^\|\s*`([^`]+)`[^|]*\|\s*([^|]+)\|/); if (x) m[x[1]] = x[2].trim().replace(/\.$/, ""); }); return m; };   // a row's plain description, taken from the model table of the candidate's own note
+const rowName = (n, r) => r.k === "gdn" ? "기존 층" : r.k === "final" ? "최종 층" : r.k === "tied" ? "제안 모델" : r.k === "tied_noaux" ? "추가 감독 없는 제안 모델" : noteNames(n)[r.k] ? `'${noteNames(n)[r.k]}' 모델` : (PLAIN[r.k] || (/[a-z]_[a-z0-9]/.test(String(r.name || "")) ? "한 설정" : (r.name || "한 설정")));
 function liveOne(n) {                                             // one short line for the overview: the starting row against the best row
   const c8 = costAtR(n, "3"), cr = c8 != null ? c8 : costRatio(n); if (cr != null) return `층 하나의 학습 시간(${c8 != null ? "8번" : "4번"} 반복): 기존 층의 ${cr.toFixed(2)}배 (목표 2배 이하)`;
   const d = liveData(n); if (d && d.lines && d.lines.length) return d.lines[0].length > 120 ? d.lines[0].slice(0, 118) + "…" : d.lines[0];
   if (!d || !d.rows || !d.rows.length) return "";
-  const chain = kindOf(n) === "chain", part = d.rows.some(x => x.live) ? " · 학습 중" : "";
-  const lab = chain ? "1~2번 / 3~6번 찾는 문제 정답률" : d.rows[0].txt.includes(" / ") ? "5~8 / 17~32단계 정답률" : "5~8단계 정답률";
-  const top = d.rows[0], ours = !chain && d.rows.find(r => r.k === "tied");
-  if (ours) { const oth = d.rows.find(r => !/^tied/.test(r.k)); return `${lab}: 제안 모델 ${ours.txt}${oth ? `, ${oth.name} ${oth.txt}` : ""}${part}`; }
-  const base = d.rows.find(r => r.k === (chain ? "gdn" : "base"));
-  return base && base !== top ? `${lab}: ${base.txt} → ${top.txt} (${top.name})${part}` : `${lab}: ${top.txt} (${top.name})${part}`;
+  const chain = kindOf(n) === "chain", live = d.rows.some(x => x.live), top = d.rows[0];
+  const prog = r => `${r.fin ? ` seed ${r.fin}개가 끝난 값이다.` : ""}${live ? " 아직 학습 중인 실행이 있어 숫자가 바뀔 수 있다." : ""}`;
+  if (chain) {                                                      // full sentences that need no other text to be understood
+    const base = d.rows.find(r => r.k === "gdn"), q1 = "배운 길이의 문제(연결을 한두 번 따라가면 답이 나오는 문제)", q2 = "배우지 않은 긴 문제(연결을 세 번에서 여섯 번 따라가야 하는 문제)";
+    if (base && base !== top) return `${q1}를 기존 층은 ${pct(base.a)}, 가장 나은 설정(${rowName(n, top)})은 ${pct(top.a)} 맞혔다. ${q2}는 기존 층 ${pct(base.b)}, 그 설정 ${pct(top.b)}다. 보기가 셋이라 찍으면 33%다.${prog(top)}`;
+    return `${q1}를 ${rowName(n, top)}이 ${pct(top.a)}, ${q2}를 ${pct(top.b)} 맞혔다. 보기가 셋이라 찍으면 33%다.${prog(top)}`;
+  }
+  const two = top.b != null && String(top.txt || "").includes(" / "), p1 = "배운 것보다 긴 문제(대입을 5~8번 거슬러 가야 하는 문제)", p2 = "훨씬 긴 문제(17~32번)";
+  const ours = d.rows.find(r => r.k === "tied_noaux") || d.rows.find(r => r.k === "tied");
+  if (ours) { const oth = d.rows.find(r => !/^tied/.test(r.k)); return `${p1}를 ${rowName(n, ours)}은 ${pct(ours.a)}${oth ? `, ${rowName(n, oth)}은 ${pct(oth.a)}` : ""} 맞혔다.${two ? ` ${p2}는 ${pct(ours.b)}${oth && oth.b != null ? ` 대 ${pct(oth.b)}` : ""}다.` : ""}${prog(ours)}`; }
+  const base = d.rows.find(r => r.k === "base");
+  return base && base !== top ? `${p1}를 기본 설정은 ${pct(base.a)}, 가장 나은 설정(${rowName(n, top)})은 ${pct(top.a)} 맞혔다.${two ? ` ${p2}는 ${pct(base.b)} 대 ${pct(top.b)}다.` : ""}${prog(top)}` : `${p1}를 ${rowName(n, top)}이 ${pct(top.a)} 맞혔다.${prog(top)}`;
 }
 function limLive(x) {
   const ns = limNotes(x); if (!ns.length) return "";
@@ -799,7 +816,7 @@ function limCalc(x) {                                             // a limit's n
       const real = ns.some(n => rowsOfTag(n.version).some(r => r.kind === "lm" && r.ppl != null));
       return { num: real ? "실제 글 결과 나옴" : "실제 글 결과 아직 없음", goal: best && g ? `참고: 작은 모델의 배우지 않은 긴 사슬 ${pct(g.b)} → ${pct(best.b)} (${src.n.version})` : "실제 글에서 기존 층보다 낫거나 싸야 한다", st: real ? "진행 중" : "시작 단계" }; }
     if (!best) return null; const pend = ns.some(n => !n.verdict || n.verdict === "진행 중");      // confirmations still running: not yet counted as reached
-    return { num: `${g ? `${pct(g.a)} → ` : ""}${pct(best.a)}`, goal: `목표 ${pct(goal)} 이상 · ${src.n.version}, seed ${best.fin}개 · 작은 언어 모델, 학습과 같은 문장 틀의 문제${pend ? " · 문장 틀을 바꾼 시험과 실제 글 확인이 남았다" : ""}`, st: best.a >= goal ? (pend ? "확인 중" : "달성") : best.a >= goal - .1 ? "목표 근처" : "진행 중" }; }
+    return { num: `${g ? `${pct(g.a)} → ` : ""}${pct(best.a)}`, goal: `목표 ${pct(goal)} 이상 · ${src.n.version}, seed ${best.fin}개 · 작은 언어 모델, 학습과 같은 문장 틀의 문제${pend ? " · 문장 틀을 바꾼 시험과 실제 글 확인이 남았다" : ""}${(() => { const e = [...es].reverse().find(e => e !== src && e.d.rows.some(r => r.k === "final" && r.fin)); if (!e) return ""; const r = e.d.rows.find(r => r.k === "final"); return ` · ${e.n.version}의 최종 층은 seed ${r.fin}개가 끝났고 지금까지 ${pct(r.a)}다(4개가 끝나면 이 칸의 숫자가 된다)`; })()}`, st: best.a >= goal ? (pend ? "확인 중" : "달성") : best.a >= goal - .1 ? "목표 근처" : "진행 중" }; }
   if (kind === "vs") {                                              // the proposed model without extra supervision against the best other architecture; settled only by the verdict of the latest comparison
     const wr = datas.filter(e => e.d && e.d.rows && e.d.rows.length), ours_ = r => /^(tied|ours)/.test(r.k), fair = r => /^(tied_noaux|ours)/.test(r.k);
     const eo = [...wr].reverse().find(e => e.d.rows.some(fair)) || [...wr].reverse().find(e => e.d.rows.some(ours_)); if (!eo) return null;
