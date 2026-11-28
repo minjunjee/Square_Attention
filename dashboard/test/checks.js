@@ -110,6 +110,14 @@
  limItems().forEach((x, i) => { const c = limCalc(x); if (c && c.big && c.big.a && c.big.a.key && c.big.b && c.big.b.key && c.big.a.key !== c.big.b.key) fail("TILE compares different settings", x.name, c.big.a.key, c.big.b.key); });
  limItems().forEach(x => { const c = limCalc(x), bigs = c && c.big ? [c.big.a, c.big.b].filter(Boolean).map(b => b.v) : [x.num];   // a tile's big text is a number or "비교 대기", never a phrase
    bigs.forEach(v => { if (!/\d/.test(String(v)) && v !== "비교 대기") fail("TILE big text is a phrase without a number", x.name, "|", v); }); });
+ // ---- a tile's number is its source candidate's own recorded number; its status is one of four words from one rule
+ limItems().forEach(x => { const c = limCalc(x); if (!c) return;
+   if (!["해결", "확인 중", "진행 중", "미해결"].includes(limState(c.st))) fail("TILE status word", x.name, c.st);
+   const sn = c.src && D.notes.find(n => n.version === c.src); if (!sn || !c.big || !c.big.b || !/\d/.test(c.big.b.v)) return; const s = candState(sn), have = new Set();
+   s.rows.forEach(r => Object.values(r.vals || {}).forEach(v => { if (v) { have.add(pct(v.m)); have.add(lmNum(v.m)); } }));
+   if (s.cost) Object.values(s.cost.byR).forEach(v => have.add(`${v.toFixed(2)}배`)); ["1", "2", "3"].forEach(r => { const v = costAtR(sn, r); if (v != null) have.add(`${v.toFixed(2)}배`); });
+   if (!have.has(c.big.b.v)) fail("TILE number is not in its source candidate's record", x.name, c.big.b.v, c.src);
+   if (s.decided && !placeholderTxt(sn.gain_s) && !String(sn.gain_s + " " + sn.headline).includes(c.big.b.v.replace(/%$/, ""))) note("TILE number not in the source candidate's verdict text", x.name, c.big.b.v, c.src); });
  // ---- limit detail tables: each limit's own metric
  limItems().forEach((x, i) => { const k = (String(x.metric).match(/^(\w+)/) || [])[1]; limNotes(x).forEach(n => { const t = limRowNum(x, n);
    if (k === "cost" && t !== "–" && !/배/.test(t)) fail("LIMIT table shows another metric", x.name, n.version, t);
