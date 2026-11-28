@@ -3,8 +3,9 @@
 # At most once every two minutes it lists the notebooks that really have processes on each server and compares them
 # with the notebooks that dashboard/status.json shows as running there. Mismatches go to dashboard/sync_problems.txt
 # (one line each, "SYNC ..."; the file is empty when everything agrees). Nothing is printed on the dashboard itself.
-# The same file also gets "DOC ..." lines (a note of the newest two periods says running while no process runs, or the
-# reverse) and the lines of scripts/dashtest.sh ("TEST ..." page failures, "DOC ..." missing diagrams or result texts).
+# The same file also gets: "DOC ..." (a stage that fell back to the note's status field), "SYNC RULE ..." (a notebook runs
+# whose file changed after its verification passed), "SYNC ..." (a decided candidate still runs; a process without a note),
+# and the lines of scripts/dashtest.sh ("TEST ..." page failures, "DOC ..." missing diagrams or result texts).
 # The collector calls this in the background on every cycle; it can also be run by hand: scripts/dashcheck.sh force
 cd "$(dirname "$0")/.."
 F=dashboard/.dashcheck_last; now=$(date +%s)
@@ -36,18 +37,27 @@ for h, real in sorted(seen.items()):
         print(f"SYNC {h}: {t} 노트북이 서버에서 돌고 있는데 화면에는 실행 중으로 뜨지 않음")
     for t in sorted(shown - real):
         print(f"SYNC {h}: {t} 노트북이 화면에는 실행 중인데 서버에 프로세스가 없음")
-if len(seen) == 2:                                                # both servers answered: the notes' own status field against the real processes
-    real = set().union(*seen.values())
-    cands = [n for n in d["notes"] if n.get("type") == "candidate"]
-    recent = sorted({n["version"].split("_")[0] for n in cands})[-2:]
-    for n in cands:
-        v, st = n["version"], n.get("status_note", n.get("status"))
-        if v.split("_")[0] not in recent:
-            continue
-        if st == "running" and v not in real:
-            print(f"DOC {v}: 노트의 status는 running인데 두 서버 어디에도 이 노트북의 프로세스가 없다.")
-        elif v in real and st != "running":
-            print(f"DOC {v}: 서버에서 노트북이 도는데 노트의 status가 running이 아니다(지금 값: {st}).")
+import re
+cands = [n for n in d["notes"] if n.get("type") == "candidate"]
+byv = {n["version"]: n for n in cands}
+real = set().union(*seen.values()) if seen else set()
+live = real | {r["tag"] for r in d["runs"] if r.get("status") == "running"}
+decided = lambda n: bool(n.get("verdict") and not re.search("진행 중|다시 실행", n["verdict"]))
+for n in cands:                                                   # (a) the stage could not be derived from the records: the page falls back to the note's status field
+    if not n.get("stage"):
+        print(f"DOC {n['version']}: 단계를 기록에서 계산하지 못해 노트의 status 값({n.get('status')})을 쓰고 있다. dashboard/problems.txt를 본다.")
+for v in sorted(live):                                            # (b) a notebook runs whose file changed after its verification passed: a run of an unverified edit
+    n, rec = byv.get(v), None
+    try:
+        rec = json.load(open(f"dashboard/verify/{v}.json"))
+    except Exception:
+        rec = None
+    if n and rec and str(rec.get("verdict", "")).upper() == "PASS" and n.get("nb_sha256") and rec.get("notebook_sha256") != n.get("nb_sha256"):
+        print(f"SYNC RULE {v}: 검증을 통과한 뒤 바뀐 노트북이 돌고 있다. 검증 기록의 해시와 지금 노트북 파일의 해시가 다르다.")
+    if n and decided(n):                                          # (c) a decided candidate still has a live process; a live process without a note
+        print(f"SYNC {v}: 판정({n['verdict']})이 났는데 노트북 프로세스나 실행이 아직 돈다.")
+    if not n and re.match(r"^\d+\.\d+_[A-Z]$", v):
+        print(f"SYNC {v}: 서버에서 노트북이 도는데 이 후보의 노트가 없다.")
 PY
 scripts/dashtest.sh >/dev/null 2>&1                               # the page's consistency test, at most every 3 minutes; its lines stay in dashboard/.test_problems
 [ -f dashboard/.test_problems ] && cat dashboard/.test_problems >> dashboard/sync_problems.txt.tmp

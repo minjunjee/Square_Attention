@@ -117,7 +117,7 @@
  // ---- missing pieces in the notes (DOC lines; not page failures): the newest two periods
  const recent = periods.slice(-2);
  for (const n of C.filter(n => recent.includes(n.version.split("_")[0]))) { const c = candState(n);
-   if ((c.done > 0 || c.decided) && n.diagram === false) doc(`${n.version}: 끝난 실행이나 판정이 있는데 구조 그림 파일 dashboard/figs/${n.version}.svg가 없다.`);
+   if (n.notebook && n.diagram === false) doc(`${n.version}: 노트북은 있는데 구조 그림 파일 dashboard/figs/${n.version}.svg가 없다.`);
    if (c.decided && placeholderTxt(String(n.result || "").replace(/^\s+/, ""))) doc(`${n.version}: 판정(${c.verdict})이 났는데 노트의 결과 칸이 아직 비어 있다.`); }
  console.log(bad ? `TEST FAILED (${bad} failures, ${warn} warnings)` : `TEST PASSED (${warn} warnings)`, vs.length, "windows,", periods.length, "periods");
 })();
