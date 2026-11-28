@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 628" width="720" height="628" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#868c96"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d9480f"/></marker>
+  </defs>
+  <rect width="720" height="628" fill="#ffffff"/>
+  <!-- legend -->
+  <rect x="16" y="14" width="14" height="14" rx="3" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="38" y="26" font-size="13" fill="#454b55">Gated DeltaNet 층</text>
+  <rect x="170.66" y="14" width="14" height="14" rx="3" fill="#e6ecf5" stroke="#5c7cab" stroke-width="1.4"/>
+  <text x="192.66" y="26" font-size="13" fill="#454b55">어텐션 층</text>
+  <rect x="265.26" y="14" width="14" height="14" rx="3" fill="#fff1e6" stroke="#d9480f" stroke-width="1.6"/>
+  <text x="287.26" y="26" font-size="13" fill="#454b55">Square 층(새 층)</text>
+  <rect x="404.06" y="14" width="14" height="14" rx="3" fill="#ffffff" stroke="#d9480f" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <text x="426.06" y="26" font-size="13" fill="#454b55">모델마다 바꾸는 자리</text>
+  <!-- the 12-layer model -->
+  <text x="16" y="62" font-size="14" fill="#0f1115"><tspan fill="#0f1115" font-weight="700">12층 모델</tspan><tspan fill="#454b55" font-weight="400"> 약 1억 파라미터</tspan></text>
+  <path d="M126 104 V110" fill="none" stroke="#868c96" stroke-width="1.4"/>
+  <path d="M126 138 V144" fill="none" stroke="#868c96" stroke-width="1.4"/>
+  <path d="M126 172 V178" fill="none" stroke="#868c96" stroke-width="1.4"/>
+  <path d="M126 206 V212" fill="none" stroke="#868c96" stroke-width="1.4"/>
+  <path d="M126 240 V246" fill="none" stroke="#868c96" stroke-width="1.4"/>
+  <path d="M126 274 V280" fill="none" stroke="#868c96" stroke-width="1.4"/>
+  <path d="M126 308 V314" fill="none" stroke="#868c96" stroke-width="1.4"/>
+  <path d="M126 342 V348" fill="none" stroke="#868c96" stroke-width="1.4"/>
+  <path d="M126 376 V382" fill="none" stroke="#868c96" stroke-width="1.4"/>
+  <path d="M126 410 V416" fill="none" stroke="#868c96" stroke-width="1.4"/>
+  <path d="M126 444 V450" fill="none" stroke="#868c96" stroke-width="1.4"/>
+  <path d="M126 478 V484" fill="none" stroke="#868c96" stroke-width="1.4"/>
+  <path d="M126 512 V518" fill="none" stroke="#868c96" stroke-width="1.4"/>
+  <rect x="16" y="76" width="220" height="28" rx="8" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="126" y="95" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">입력 토큰</text>
+  <rect x="16" y="110" width="220" height="28" rx="8" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="126" y="129" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">층 0 · Gated DeltaNet</text>
+  <rect x="16" y="144" width="220" height="28" rx="8" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="126" y="163" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">층 1 · Gated DeltaNet</text>
+  <rect x="16" y="178" width="220" height="28" rx="8" fill="#ffffff" stroke="#d9480f" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <text x="126" y="197" font-size="13" font-weight="700" fill="#d9480f" text-anchor="middle">층 2 · 바꾸는 자리</text>
+  <rect x="16" y="212" width="220" height="28" rx="8" fill="#e6ecf5" stroke="#5c7cab" stroke-width="1.4"/>
+  <text x="126" y="231" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">층 3 · 어텐션</text>
+  <rect x="16" y="246" width="220" height="28" rx="8" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="126" y="265" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">층 4 · Gated DeltaNet</text>
+  <rect x="16" y="280" width="220" height="28" rx="8" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="126" y="299" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">층 5 · Gated DeltaNet</text>
+  <rect x="16" y="314" width="220" height="28" rx="8" fill="#ffffff" stroke="#d9480f" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <text x="126" y="333" font-size="13" font-weight="700" fill="#d9480f" text-anchor="middle">층 6 · 바꾸는 자리</text>
+  <rect x="16" y="348" width="220" height="28" rx="8" fill="#e6ecf5" stroke="#5c7cab" stroke-width="1.4"/>
+  <text x="126" y="367" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">층 7 · 어텐션</text>
+  <rect x="16" y="382" width="220" height="28" rx="8" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="126" y="401" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">층 8 · Gated DeltaNet</text>
+  <rect x="16" y="416" width="220" height="28" rx="8" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="126" y="435" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">층 9 · Gated DeltaNet</text>
+  <rect x="16" y="450" width="220" height="28" rx="8" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="126" y="469" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">층 10 · Gated DeltaNet</text>
+  <rect x="16" y="484" width="220" height="28" rx="8" fill="#e6ecf5" stroke="#5c7cab" stroke-width="1.4"/>
+  <text x="126" y="503" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">층 11 · 어텐션</text>
+  <rect x="16" y="518" width="220" height="28" rx="8" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="126" y="537" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">다음 토큰 예측</text>
+  <text x="16" y="576" font-size="13" fill="#0f1115"><tspan fill="#0f1115" font-weight="700">학습 글</tspan></text>
+  <text x="16" y="595" font-size="13" fill="#454b55">실제 글(FineWeb-Edu) 95%</text>
+  <text x="16" y="614" font-size="13" fill="#454b55">+ 사슬 글 5%</text>
+  <!-- what sits in layers 2 and 6 -->
+  <path d="M236 192 H266" fill="none" stroke="#d9480f" stroke-width="1.6"/>
+  <path d="M236 328 H266" fill="none" stroke="#d9480f" stroke-width="1.6"/>
+  <path d="M266 84 V328" fill="none" stroke="#d9480f" stroke-width="1.6"/>
+  <text x="280" y="62" font-size="14" fill="#0f1115"><tspan fill="#0f1115" font-weight="700">층 2와 층 6에 두는 것</tspan></text>
+  <path d="M266 89 H278" fill="none" stroke="#d9480f" stroke-width="1.6"/>
+  <rect x="280" y="74" width="156" height="30" rx="8" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="358" y="94" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">Gated DeltaNet</text>
+  <text x="448" y="94" font-size="13" fill="#0f1115"><tspan fill="#0f1115" font-weight="400">기존 모델 그대로</tspan><tspan fill="#868c96" font-weight="400" dx="8">gdn</tspan></text>
+  <path d="M266 129 H278" fill="none" stroke="#d9480f" stroke-width="1.6"/>
+  <rect x="280" y="114" width="156" height="30" rx="8" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="358" y="134" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">Square 층</text>
+  <text x="448" y="134" font-size="13" fill="#0f1115"><tspan fill="#0f1115" font-weight="400">오늘 고정한 새 층</tspan><tspan fill="#868c96" font-weight="400" dx="8">square_final</tspan></text>
+  <path d="M266 169 H278" fill="none" stroke="#d9480f" stroke-width="1.6"/>
+  <rect x="280" y="154" width="156" height="30" rx="8" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="358" y="174" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">따라가기 뺀 Square 층</text>
+  <text x="448" y="174" font-size="13" fill="#0f1115"><tspan fill="#0f1115" font-weight="400">같은 코드만 남긴다</tspan><tspan fill="#868c96" font-weight="400" dx="8">square0</tspan></text>
+  <path d="M266 209 H278" fill="none" stroke="#d9480f" stroke-width="1.6"/>
+  <rect x="280" y="194" width="156" height="30" rx="8" fill="#e6ecf5" stroke="#5c7cab" stroke-width="1.4"/>
+  <text x="358" y="214" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">어텐션</text>
+  <text x="448" y="214" font-size="13" fill="#0f1115"><tspan fill="#0f1115" font-weight="400">어텐션이 모두 다섯 층</tspan><tspan fill="#868c96" font-weight="400" dx="8">attn2</tspan></text>
+  <path d="M266 249 H278" fill="none" stroke="#d9480f" stroke-width="1.6"/>
+  <rect x="280" y="234" width="156" height="30" rx="8" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="358" y="254" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">Gated DeltaProduct</text>
+  <text x="448" y="254" font-size="13" fill="#0f1115"><tspan fill="#0f1115" font-weight="400">토큰마다 두 번 고쳐 쓴다</tspan><tspan fill="#868c96" font-weight="400" dx="8">gdp2</tspan></text>
+  <path d="M266 289 H278" fill="none" stroke="#d9480f" stroke-width="1.6"/>
+  <rect x="280" y="274" width="156" height="30" rx="8" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="358" y="294" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">층 6에만 Square 층</text>
+  <text x="448" y="294" font-size="13" fill="#0f1115"><tspan fill="#0f1115" font-weight="400">층 2는 기존 그대로</tspan><tspan fill="#868c96" font-weight="400" dx="8">square_one</tspan></text>
+  <!-- conditions changed instead of the layer -->
+  <path d="M280 330 H704" fill="none" stroke="#e3e6eb" stroke-width="1.2"/>
+  <text x="280" y="356" font-size="14" fill="#0f1115"><tspan fill="#0f1115" font-weight="700">학습 조건을 바꾼 대조</tspan></text>
+  <text x="280" y="382" font-size="13" font-weight="700" fill="#0f1115">더 오래 학습한 기존 모델</text>
+  <text x="280" y="401" font-size="13" fill="#0f1115"><tspan fill="#454b55" font-weight="400">새 모델과 같은 학습 시간이 되도록 글을 더 본다</tspan><tspan fill="#868c96" font-weight="400" dx="8">gdn_cm</tspan></text>
+  <text x="280" y="430" font-size="13" font-weight="700" fill="#0f1115">사슬 글 없이 실제 글만</text>
+  <text x="280" y="449" font-size="13" fill="#0f1115"><tspan fill="#454b55" font-weight="400">기존 모델과 새 모델 한 쌍</tspan><tspan fill="#868c96" font-weight="400" dx="8">gdn_nomix · square_nomix</tspan></text>
+  <text x="280" y="478" font-size="13" font-weight="700" fill="#0f1115">따로 주는 점수(보조 손실)를 거는 글</text>
+  <text x="280" y="497" font-size="13" fill="#454b55">기본은 글 종류와 무관하게 고른 5%</text>
+  <text x="280" y="516" font-size="13" fill="#0f1115"><tspan fill="#454b55" font-weight="400">사슬 글에만</tspan><tspan fill="#868c96" font-weight="400" dx="8">square_auxchain</tspan><tspan fill="#454b55" font-weight="400" dx="7">· 걸지 않음</tspan><tspan fill="#868c96" font-weight="400" dx="8">square_noaux</tspan></text>
+  <text x="280" y="545" font-size="13" font-weight="700" fill="#0f1115">바탕을 트랜스포머로 (모든 층이 어텐션)</text>
+  <text x="280" y="564" font-size="13" fill="#0f1115"><tspan fill="#454b55" font-weight="400">그대로</tspan><tspan fill="#868c96" font-weight="400" dx="8">tf</tspan><tspan fill="#454b55" font-weight="400" dx="7">· 층 2와 층 6을 Square 층으로</tspan><tspan fill="#868c96" font-weight="400" dx="8">tf_sq</tspan></text>
+</svg>

@@ -1,0 +1,326 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 866" width="720" height="866" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#868c96"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d9480f"/></marker>
+  </defs>
+  <rect width="720" height="866" fill="#ffffff"/>
+  <!-- legend -->
+  <rect x="16" y="14" width="14" height="14" rx="3" fill="#fff1e6" stroke="#d9480f" stroke-width="1.6"/>
+  <text x="38" y="26" font-size="13" fill="#454b55">두 이름 (키와 값으로 묶인다)</text>
+  <rect x="223.02" y="14" width="14" height="14" rx="3" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="245.02" y="26" font-size="13" fill="#454b55">다른 토큰</text>
+  <!-- A: the single template of the previous period -->
+  <text x="16" y="60" font-size="14" fill="#0f1115"><tspan fill="#0f1115" font-weight="700">앞 기간</tspan><tspan fill="#454b55" font-weight="400">: 문장 틀 하나, 거리가 늘 같다</tspan></text>
+  <text x="660" y="60" font-size="13" fill="#454b55" text-anchor="middle">두 이름 사이</text>
+  <rect x="32" y="70" width="35.14" height="24" rx="5" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="49.57" y="87" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">Tom</text>
+  <rect x="71.14" y="70" width="33.84" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="88.06" y="87" font-size="13" fill="#0f1115" text-anchor="middle">was</text>
+  <rect x="108.98" y="70" width="41.12" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="129.54" y="87" font-size="13" fill="#0f1115" text-anchor="middle">born</text>
+  <rect x="154.1" y="70" width="22.66" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="165.43" y="87" font-size="13" fill="#0f1115" text-anchor="middle">in</text>
+  <rect x="180.76" y="70" width="33.84" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="197.68" y="87" font-size="13" fill="#0f1115" text-anchor="middle">the</text>
+  <rect x="218.6" y="70" width="41.12" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="239.16" y="87" font-size="13" fill="#0f1115" text-anchor="middle">same</text>
+  <rect x="263.72" y="70" width="41.12" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="284.28" y="87" font-size="13" fill="#0f1115" text-anchor="middle">year</text>
+  <rect x="308.84" y="70" width="26.56" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="322.12" y="87" font-size="13" fill="#0f1115" text-anchor="middle">as</text>
+  <rect x="339.4" y="70" width="35.14" height="24" rx="5" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="356.97" y="87" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">Eve</text>
+  <rect x="378.54" y="70" width="18" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="387.54" y="87" font-size="13" fill="#0f1115" text-anchor="middle">.</text>
+  <path d="M49.57 98 V105 H356.97 V98" fill="none" stroke="#d9480f" stroke-width="1.6"/>
+  <text x="660" y="87" font-size="14" font-weight="700" fill="#d9480f" text-anchor="middle">8토큰</text>
+  <!-- B: training templates of this candidate -->
+  <text x="16" y="140" font-size="14" fill="#0f1115"><tspan fill="#d9480f" font-weight="700">이 후보의 학습 글</tspan><tspan fill="#454b55" font-weight="400">: 틀 여섯 가지, 거리 3~15토큰</tspan></text>
+  <rect x="32" y="150" width="35.14" height="24" rx="5" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="49.57" y="167" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">Tom</text>
+  <rect x="71.14" y="150" width="22.66" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="82.47" y="167" font-size="13" fill="#0f1115" text-anchor="middle">is</text>
+  <rect x="97.8" y="150" width="33.32" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="114.46" y="167" font-size="13" fill="#0f1115" text-anchor="middle">like</text>
+  <rect x="135.12" y="150" width="35.14" height="24" rx="5" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="152.69" y="167" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">Eve</text>
+  <rect x="174.26" y="150" width="22.66" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="185.59" y="167" font-size="13" fill="#0f1115" text-anchor="middle">in</text>
+  <rect x="200.92" y="150" width="33.84" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="217.84" y="167" font-size="13" fill="#0f1115" text-anchor="middle">age</text>
+  <rect x="238.76" y="150" width="18" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="247.76" y="167" font-size="13" fill="#0f1115" text-anchor="middle">.</text>
+  <path d="M49.57 178 V185 H152.69 V178" fill="none" stroke="#d9480f" stroke-width="1.6"/>
+  <text x="660" y="167" font-size="14" font-weight="700" fill="#d9480f" text-anchor="middle">3토큰</text>
+  <rect x="32" y="194" width="27.86" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="45.93" y="211" font-size="13" fill="#0f1115" text-anchor="middle">In</text>
+  <rect x="63.86" y="194" width="33.84" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="80.78" y="211" font-size="13" fill="#0f1115" text-anchor="middle">the</text>
+  <rect x="101.7" y="194" width="41.12" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="122.26" y="211" font-size="13" fill="#0f1115" text-anchor="middle">year</text>
+  <rect x="146.82" y="194" width="35.14" height="24" rx="5" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="164.39" y="211" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">Eve</text>
+  <rect x="185.96" y="194" width="33.84" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="202.88" y="211" font-size="13" fill="#0f1115" text-anchor="middle">was</text>
+  <rect x="223.8" y="194" width="41.12" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="244.36" y="211" font-size="13" fill="#0f1115" text-anchor="middle">born</text>
+  <rect x="268.92" y="194" width="18" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="277.92" y="211" font-size="13" fill="#0f1115" text-anchor="middle">,</text>
+  <rect x="290.92" y="194" width="35.14" height="24" rx="5" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="308.49" y="211" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">Tom</text>
+  <rect x="330.06" y="194" width="33.84" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="346.98" y="211" font-size="13" fill="#0f1115" text-anchor="middle">was</text>
+  <rect x="367.9" y="194" width="41.12" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="388.46" y="211" font-size="13" fill="#0f1115" text-anchor="middle">born</text>
+  <rect x="413.02" y="194" width="33.84" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="429.94" y="211" font-size="13" fill="#0f1115" text-anchor="middle">too</text>
+  <rect x="450.86" y="194" width="18" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="459.86" y="211" font-size="13" fill="#0f1115" text-anchor="middle">.</text>
+  <path d="M164.39 222 V229 H308.49 V222" fill="none" stroke="#d9480f" stroke-width="1.6"/>
+  <text x="660" y="211" font-size="14" font-weight="700" fill="#d9480f" text-anchor="middle">4토큰</text>
+  <rect x="32" y="238" width="35.14" height="24" rx="5" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="49.57" y="255" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">Tom</text>
+  <rect x="71.14" y="238" width="33.84" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="88.06" y="255" font-size="13" fill="#0f1115" text-anchor="middle">was</text>
+  <rect x="108.98" y="238" width="41.12" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="129.54" y="255" font-size="13" fill="#0f1115" text-anchor="middle">born</text>
+  <rect x="154.1" y="238" width="18" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="163.1" y="255" font-size="13" fill="#0f1115" text-anchor="middle">,</text>
+  <rect x="176.1" y="238" width="33.84" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="193.02" y="255" font-size="13" fill="#0f1115" text-anchor="middle">the</text>
+  <rect x="213.94" y="238" width="62.96" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="245.42" y="255" font-size="13" fill="#0f1115" text-anchor="middle">records</text>
+  <rect x="280.9" y="238" width="41.12" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="301.46" y="255" font-size="13" fill="#0f1115" text-anchor="middle">show</text>
+  <rect x="326.02" y="238" width="18" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="335.02" y="255" font-size="13" fill="#0f1115" text-anchor="middle">,</text>
+  <rect x="348.02" y="238" width="22.66" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="359.35" y="255" font-size="13" fill="#0f1115" text-anchor="middle">in</text>
+  <rect x="374.68" y="238" width="33.84" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="391.6" y="255" font-size="13" fill="#0f1115" text-anchor="middle">the</text>
+  <rect x="412.52" y="238" width="41.12" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="433.08" y="255" font-size="13" fill="#0f1115" text-anchor="middle">same</text>
+  <rect x="457.64" y="238" width="41.12" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="478.2" y="255" font-size="13" fill="#0f1115" text-anchor="middle">year</text>
+  <rect x="502.76" y="238" width="26.56" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="516.04" y="255" font-size="13" fill="#0f1115" text-anchor="middle">as</text>
+  <rect x="533.32" y="238" width="35.14" height="24" rx="5" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="550.89" y="255" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">Eve</text>
+  <rect x="572.46" y="238" width="18" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="581.46" y="255" font-size="13" fill="#0f1115" text-anchor="middle">.</text>
+  <path d="M49.57 266 V273 H550.89 V266" fill="none" stroke="#d9480f" stroke-width="1.6"/>
+  <text x="660" y="255" font-size="14" font-weight="700" fill="#d9480f" text-anchor="middle">13토큰</text>
+  <text x="32" y="296" font-size="13" fill="#454b55">· 나머지 세 틀도 함께 쓰고, 사실마다 끼우는 말(really, also …)을 0~2개 넣는다</text>
+  <text x="32" y="316" font-size="13" fill="#454b55">· 사실 사이에 무관한 문장을 0~3개 끼우고, 사실 순서는 끝부터·거꾸로·섞음</text>
+  <!-- C: held-out test -->
+  <text x="16" y="356" font-size="14" fill="#0f1115"><tspan fill="#d9480f" font-weight="700">시험에만 나오는 글</tspan><tspan fill="#454b55" font-weight="400">: 학습에 없던 틀과 거리</tspan></text>
+  <rect x="32" y="366" width="35.14" height="24" rx="5" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="49.57" y="383" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">Tom</text>
+  <rect x="71.14" y="366" width="41.12" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="91.7" y="383" font-size="13" fill="#0f1115" text-anchor="middle">came</text>
+  <rect x="116.26" y="366" width="37.22" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="134.87" y="383" font-size="13" fill="#0f1115" text-anchor="middle">into</text>
+  <rect x="157.48" y="366" width="33.84" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="174.4" y="383" font-size="13" fill="#0f1115" text-anchor="middle">the</text>
+  <rect x="195.32" y="366" width="44.5" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="217.57" y="383" font-size="13" fill="#0f1115" text-anchor="middle">world</text>
+  <rect x="243.82" y="366" width="22.66" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="255.15" y="383" font-size="13" fill="#0f1115" text-anchor="middle">in</text>
+  <rect x="270.48" y="366" width="33.84" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="287.4" y="383" font-size="13" fill="#0f1115" text-anchor="middle">the</text>
+  <rect x="308.32" y="366" width="41.12" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="328.88" y="383" font-size="13" fill="#0f1115" text-anchor="middle">same</text>
+  <rect x="353.44" y="366" width="41.12" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="374" y="383" font-size="13" fill="#0f1115" text-anchor="middle">year</text>
+  <rect x="398.56" y="366" width="26.56" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="411.84" y="383" font-size="13" fill="#0f1115" text-anchor="middle">as</text>
+  <rect x="429.12" y="366" width="35.14" height="24" rx="5" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="446.69" y="383" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">Eve</text>
+  <rect x="468.26" y="366" width="18" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="477.26" y="383" font-size="13" fill="#0f1115" text-anchor="middle">.</text>
+  <path d="M49.57 394 V401 H446.69 V394" fill="none" stroke="#d9480f" stroke-width="1.6"/>
+  <text x="660" y="383" font-size="14" font-weight="700" fill="#d9480f" text-anchor="middle">10토큰</text>
+  <text x="500" y="377" font-size="13" font-weight="700" fill="#0f1115">처음 보는 틀</text>
+  <text x="500" y="395" font-size="13" fill="#454b55">거리는 학습 범위 안</text>
+  <rect x="32" y="410" width="35.14" height="24" rx="5" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="49.57" y="427" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">Tom</text>
+  <rect x="71.14" y="410" width="33.84" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="88.06" y="427" font-size="13" fill="#0f1115" text-anchor="middle">and</text>
+  <rect x="108.98" y="410" width="35.14" height="24" rx="5" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="126.55" y="427" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">Eve</text>
+  <rect x="148.12" y="410" width="48.4" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="172.32" y="427" font-size="13" fill="#0f1115" text-anchor="middle">share</text>
+  <rect x="200.52" y="410" width="19.28" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="210.16" y="427" font-size="13" fill="#0f1115" text-anchor="middle">a</text>
+  <rect x="223.8" y="410" width="44.5" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="246.05" y="427" font-size="13" fill="#0f1115" text-anchor="middle">birth</text>
+  <rect x="272.3" y="410" width="41.12" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="292.86" y="427" font-size="13" fill="#0f1115" text-anchor="middle">year</text>
+  <rect x="317.42" y="410" width="18" height="24" rx="5" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="326.42" y="427" font-size="13" fill="#0f1115" text-anchor="middle">.</text>
+  <path d="M49.57 438 V445 H126.55 V438" fill="none" stroke="#d9480f" stroke-width="1.6"/>
+  <text x="660" y="427" font-size="14" font-weight="700" fill="#d9480f" text-anchor="middle">2토큰</text>
+  <text x="500" y="421" font-size="13" font-weight="700" fill="#0f1115">처음 보는 틀</text>
+  <text x="500" y="439" font-size="13" fill="#454b55">학습보다 짧은 거리</text>
+  <text x="32" y="472" font-size="13" fill="#454b55">· 학습한 틀에 끼우는 말을 늘려 거리를 16~19토큰으로 (학습보다 먼 거리)</text>
+  <!-- D: two ways of making the key -->
+  <path d="M16 494 H704" fill="none" stroke="#e3e6eb" stroke-width="1.2"/>
+  <text x="16" y="522" font-size="14" fill="#0f1115"><tspan fill="#0f1115" font-weight="700">키를 만드는 두 방식</tspan><tspan fill="#454b55" font-weight="400">: 값(Eve) 자리에서 최근 12토큰 가운데 키(Tom)를 찾는다</tspan></text>
+  <text x="16" y="544" font-size="13" fill="#868c96">막대 높이: 그 토큰을 키에 섞는 몫</text>
+  <!-- D1: fixed-distance mixing -->
+  <text x="16" y="590" font-size="14" font-weight="700" fill="#0f1115">고정 거리 섞기</text>
+  <text x="16" y="610" font-size="13" fill="#0f1115"><tspan fill="#868c96" font-weight="400">final</tspan><tspan fill="#454b55" font-weight="400" dx="8">지금 방식</tspan></text>
+  <text x="16" y="630" font-size="13" fill="#454b55">숫자 12개가 모든 글에 같다</text>
+  <rect x="222" y="590" width="38" height="24" rx="4" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="241" y="607" font-size="13" fill="#868c96" text-anchor="middle">…</text>
+  <rect x="231" y="585" width="20" height="2" rx="2" fill="#868c96"/>
+  <rect x="262" y="590" width="38" height="24" rx="4" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="281" y="607" font-size="13" fill="#868c96" text-anchor="middle">…</text>
+  <rect x="271" y="585" width="20" height="2" rx="2" fill="#868c96"/>
+  <rect x="302" y="590" width="38" height="24" rx="4" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="321" y="607" font-size="13" fill="#868c96" text-anchor="middle">…</text>
+  <rect x="311" y="584" width="20" height="3" rx="2" fill="#868c96"/>
+  <rect x="342" y="590" width="38" height="24" rx="4" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="361" y="607" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">Tom</text>
+  <rect x="351" y="565" width="20" height="22" rx="2" fill="#868c96"/>
+  <rect x="382" y="590" width="38" height="24" rx="4" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="401" y="607" font-size="13" fill="#0f1115" text-anchor="middle">was</text>
+  <rect x="391" y="583" width="20" height="4" rx="2" fill="#868c96"/>
+  <rect x="422" y="590" width="38" height="24" rx="4" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="441" y="607" font-size="13" fill="#0f1115" text-anchor="middle">born</text>
+  <rect x="431" y="584" width="20" height="3" rx="2" fill="#868c96"/>
+  <rect x="462" y="590" width="38" height="24" rx="4" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="481" y="607" font-size="13" fill="#0f1115" text-anchor="middle">in</text>
+  <rect x="471" y="585" width="20" height="2" rx="2" fill="#868c96"/>
+  <rect x="502" y="590" width="38" height="24" rx="4" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="521" y="607" font-size="13" fill="#0f1115" text-anchor="middle">the</text>
+  <rect x="511" y="585" width="20" height="2" rx="2" fill="#868c96"/>
+  <rect x="542" y="590" width="38" height="24" rx="4" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="561" y="607" font-size="13" fill="#0f1115" text-anchor="middle">same</text>
+  <rect x="551" y="585" width="20" height="2" rx="2" fill="#868c96"/>
+  <rect x="582" y="590" width="38" height="24" rx="4" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="601" y="607" font-size="13" fill="#0f1115" text-anchor="middle">year</text>
+  <rect x="591" y="584" width="20" height="3" rx="2" fill="#868c96"/>
+  <rect x="622" y="590" width="38" height="24" rx="4" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="641" y="607" font-size="13" fill="#0f1115" text-anchor="middle">as</text>
+  <rect x="631" y="584" width="20" height="3" rx="2" fill="#868c96"/>
+  <rect x="662" y="590" width="38" height="24" rx="4" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="681" y="607" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">Eve</text>
+  <rect x="671" y="582" width="20" height="5" rx="2" fill="#868c96"/>
+  <rect x="222" y="648" width="38" height="24" rx="4" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="241" y="665" font-size="13" fill="#868c96" text-anchor="middle">…</text>
+  <rect x="231" y="643" width="20" height="2" rx="2" fill="#868c96"/>
+  <rect x="262" y="648" width="38" height="24" rx="4" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="281" y="665" font-size="13" fill="#868c96" text-anchor="middle">…</text>
+  <rect x="271" y="643" width="20" height="2" rx="2" fill="#868c96"/>
+  <rect x="302" y="648" width="38" height="24" rx="4" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="321" y="665" font-size="13" fill="#868c96" text-anchor="middle">…</text>
+  <rect x="311" y="642" width="20" height="3" rx="2" fill="#868c96"/>
+  <rect x="342" y="648" width="38" height="24" rx="4" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="361" y="665" font-size="13" fill="#868c96" text-anchor="middle">…</text>
+  <rect x="351" y="623" width="20" height="22" rx="2" fill="#868c96"/>
+  <rect x="382" y="648" width="38" height="24" rx="4" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="401" y="665" font-size="13" fill="#868c96" text-anchor="middle">…</text>
+  <rect x="391" y="641" width="20" height="4" rx="2" fill="#868c96"/>
+  <rect x="422" y="648" width="38" height="24" rx="4" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="441" y="665" font-size="13" fill="#868c96" text-anchor="middle">…</text>
+  <rect x="431" y="642" width="20" height="3" rx="2" fill="#868c96"/>
+  <rect x="462" y="648" width="38" height="24" rx="4" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="481" y="665" font-size="13" fill="#868c96" text-anchor="middle">…</text>
+  <rect x="471" y="643" width="20" height="2" rx="2" fill="#868c96"/>
+  <rect x="502" y="648" width="38" height="24" rx="4" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="521" y="665" font-size="13" fill="#868c96" text-anchor="middle">…</text>
+  <rect x="511" y="643" width="20" height="2" rx="2" fill="#868c96"/>
+  <rect x="542" y="648" width="38" height="24" rx="4" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="561" y="665" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">Tom</text>
+  <rect x="551" y="643" width="20" height="2" rx="2" fill="#868c96"/>
+  <rect x="582" y="648" width="38" height="24" rx="4" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="601" y="665" font-size="13" fill="#0f1115" text-anchor="middle">is</text>
+  <rect x="591" y="642" width="20" height="3" rx="2" fill="#868c96"/>
+  <rect x="622" y="648" width="38" height="24" rx="4" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="641" y="665" font-size="13" fill="#0f1115" text-anchor="middle">like</text>
+  <rect x="631" y="642" width="20" height="3" rx="2" fill="#868c96"/>
+  <rect x="662" y="648" width="38" height="24" rx="4" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="681" y="665" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">Eve</text>
+  <rect x="671" y="640" width="20" height="5" rx="2" fill="#868c96"/>
+  <!-- D2: choosing the position by content -->
+  <text x="16" y="716" font-size="14" font-weight="700" fill="#d9480f">내용으로 고르기</text>
+  <text x="16" y="736" font-size="13" fill="#0f1115"><tspan fill="#868c96" font-weight="400">final_tapattn</tspan></text>
+  <text x="16" y="756" font-size="13" fill="#454b55">토큰을 보고 자리를 고른다</text>
+  <rect x="222" y="716" width="38" height="24" rx="4" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="241" y="733" font-size="13" fill="#868c96" text-anchor="middle">…</text>
+  <rect x="231" y="711" width="20" height="2" rx="2" fill="#d9480f"/>
+  <rect x="262" y="716" width="38" height="24" rx="4" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="281" y="733" font-size="13" fill="#868c96" text-anchor="middle">…</text>
+  <rect x="271" y="711" width="20" height="2" rx="2" fill="#d9480f"/>
+  <rect x="302" y="716" width="38" height="24" rx="4" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="321" y="733" font-size="13" fill="#868c96" text-anchor="middle">…</text>
+  <rect x="311" y="711" width="20" height="2" rx="2" fill="#d9480f"/>
+  <rect x="342" y="716" width="38" height="24" rx="4" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="361" y="733" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">Tom</text>
+  <rect x="351" y="691" width="20" height="22" rx="2" fill="#d9480f"/>
+  <rect x="382" y="716" width="38" height="24" rx="4" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="401" y="733" font-size="13" fill="#0f1115" text-anchor="middle">was</text>
+  <rect x="391" y="711" width="20" height="2" rx="2" fill="#d9480f"/>
+  <rect x="422" y="716" width="38" height="24" rx="4" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="441" y="733" font-size="13" fill="#0f1115" text-anchor="middle">born</text>
+  <rect x="431" y="711" width="20" height="2" rx="2" fill="#d9480f"/>
+  <rect x="462" y="716" width="38" height="24" rx="4" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="481" y="733" font-size="13" fill="#0f1115" text-anchor="middle">in</text>
+  <rect x="471" y="711" width="20" height="2" rx="2" fill="#d9480f"/>
+  <rect x="502" y="716" width="38" height="24" rx="4" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="521" y="733" font-size="13" fill="#0f1115" text-anchor="middle">the</text>
+  <rect x="511" y="711" width="20" height="2" rx="2" fill="#d9480f"/>
+  <rect x="542" y="716" width="38" height="24" rx="4" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="561" y="733" font-size="13" fill="#0f1115" text-anchor="middle">same</text>
+  <rect x="551" y="711" width="20" height="2" rx="2" fill="#d9480f"/>
+  <rect x="582" y="716" width="38" height="24" rx="4" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="601" y="733" font-size="13" fill="#0f1115" text-anchor="middle">year</text>
+  <rect x="591" y="711" width="20" height="2" rx="2" fill="#d9480f"/>
+  <rect x="622" y="716" width="38" height="24" rx="4" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="641" y="733" font-size="13" fill="#0f1115" text-anchor="middle">as</text>
+  <rect x="631" y="711" width="20" height="2" rx="2" fill="#d9480f"/>
+  <rect x="662" y="716" width="38" height="24" rx="4" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="681" y="733" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">Eve</text>
+  <rect x="671" y="711" width="20" height="2" rx="2" fill="#d9480f"/>
+  <rect x="222" y="774" width="38" height="24" rx="4" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="241" y="791" font-size="13" fill="#868c96" text-anchor="middle">…</text>
+  <rect x="231" y="769" width="20" height="2" rx="2" fill="#d9480f"/>
+  <rect x="262" y="774" width="38" height="24" rx="4" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="281" y="791" font-size="13" fill="#868c96" text-anchor="middle">…</text>
+  <rect x="271" y="769" width="20" height="2" rx="2" fill="#d9480f"/>
+  <rect x="302" y="774" width="38" height="24" rx="4" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="321" y="791" font-size="13" fill="#868c96" text-anchor="middle">…</text>
+  <rect x="311" y="769" width="20" height="2" rx="2" fill="#d9480f"/>
+  <rect x="342" y="774" width="38" height="24" rx="4" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="361" y="791" font-size="13" fill="#868c96" text-anchor="middle">…</text>
+  <rect x="351" y="769" width="20" height="2" rx="2" fill="#d9480f"/>
+  <rect x="382" y="774" width="38" height="24" rx="4" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="401" y="791" font-size="13" fill="#868c96" text-anchor="middle">…</text>
+  <rect x="391" y="769" width="20" height="2" rx="2" fill="#d9480f"/>
+  <rect x="422" y="774" width="38" height="24" rx="4" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="441" y="791" font-size="13" fill="#868c96" text-anchor="middle">…</text>
+  <rect x="431" y="769" width="20" height="2" rx="2" fill="#d9480f"/>
+  <rect x="462" y="774" width="38" height="24" rx="4" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="481" y="791" font-size="13" fill="#868c96" text-anchor="middle">…</text>
+  <rect x="471" y="769" width="20" height="2" rx="2" fill="#d9480f"/>
+  <rect x="502" y="774" width="38" height="24" rx="4" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="521" y="791" font-size="13" fill="#868c96" text-anchor="middle">…</text>
+  <rect x="511" y="769" width="20" height="2" rx="2" fill="#d9480f"/>
+  <rect x="542" y="774" width="38" height="24" rx="4" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="561" y="791" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">Tom</text>
+  <rect x="551" y="749" width="20" height="22" rx="2" fill="#d9480f"/>
+  <rect x="582" y="774" width="38" height="24" rx="4" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="601" y="791" font-size="13" fill="#0f1115" text-anchor="middle">is</text>
+  <rect x="591" y="769" width="20" height="2" rx="2" fill="#d9480f"/>
+  <rect x="622" y="774" width="38" height="24" rx="4" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="641" y="791" font-size="13" fill="#0f1115" text-anchor="middle">like</text>
+  <rect x="631" y="769" width="20" height="2" rx="2" fill="#d9480f"/>
+  <rect x="662" y="774" width="38" height="24" rx="4" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="681" y="791" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">Eve</text>
+  <rect x="671" y="769" width="20" height="2" rx="2" fill="#d9480f"/>
+  <text x="222" y="816" font-size="13" fill="#868c96">← 12토큰 앞</text>
+  <text x="700" y="816" font-size="13" fill="#868c96" text-anchor="end">지금 자리 (Eve)</text>
+  <path d="M16 834 H704" fill="none" stroke="#e3e6eb" stroke-width="1.2"/>
+  <text x="16" y="856" font-size="13" fill="#454b55">함께 돌리는 대조 모델: 기존 층(Gated DeltaNet), 여러 번 따라가기를 뺀 최종 층, 트랜스포머 4층</text>
+</svg>

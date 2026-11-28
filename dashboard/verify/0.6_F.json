@@ -1,0 +1,8 @@
+{
+ "version": "0.6_F",
+ "notebook": "code/0.6/0.6_F 1억 파라미터 모델을 실제 글로 학습.ipynb",
+ "notebook_sha256": "c10ecbaee2bd3cdf2e5dff217e5a629cc4cdd11a04fe8c1b347a79e548b83866",
+ "verdict": "PASS",
+ "how": "전체 검증 2차 PASS, 바쁜 GPU 측정 수정은 1차 FAIL(메모리 규칙 우회 2건) 뒤 고쳐 재검증 PASS",
+ "recorded": "2026-11-28 20:15 KST"
+}
