@@ -439,7 +439,11 @@ function costState(n) {
   else if (other.length) sents.push(`${rp(rule.reps)}은 아직 재지 않았다.`, `${rp(other[0])}에서는 새 층 하나를 학습하는 데 기존 층(Gated DeltaNet)의 ${byR[other[0]].toFixed(2)}배가 걸린다(목표는 ${rule.goal}배 이하).`);
   if (wtxt) sents.push(`새 층을 넣은 모델 전체를 학습하는 데는 기존 모델의 ${wtxt.replace(" · 모델 전체 ", "")}가 걸린다.`);
   return { rule, byR, val, sents: { brief: sents.slice(0, 2), full: sents }, series: costSeries(n), whole: mc }; }
-function rowState(n, kind, tr) {                                      // rows of compared settings with per-seed values for the kind's main numbers
+const pplOf = r => { const lr = r.lm_result || {};                 // a finished run's FINAL validation (its RESULT line), not the last periodic eval in the log
+  return typeof lr.val_ppl === "number" ? lr.val_ppl : typeof lr.val_loss === "number" ? Math.exp(lr.val_loss) : r.ppl; };
+const budgetOf = r => { const m = String(r.group || "").match(/tok([\d.]+e\d+)/); return m ? +m[1] : Infinity; };   // token budget of a real-text run group ("tok1.5e8"); no tag = the full run
+function rowState(n, kind, tr) {
+  if (kind === "lm") { const bs = tr.filter(r => r.status === "done").map(budgetOf), top = bs.length ? Math.max(...bs) : null; if (top != null) tr = tr.filter(r => budgetOf(r) === top || r.status === "running"); }   // results only from the largest finished budget                                      // rows of compared settings with per-seed values for the kind's main numbers
   const out = { bands: [], rows: [], ref: null, main: null, chance: null, cond: "" };
   if (kind === "chain" || kind === "lm") {
     const nm = r => r.name.replace(/^.*\//, "").replace(/_s\d+$/, "") || String(r.variant || "?"), g = {}; out.keyOf = nm;
@@ -452,7 +456,7 @@ function rowState(n, kind, tr) {                                      // rows of
       const ch = tr.map(r => r.lm_result && r.lm_result.deep_chance).filter(x => typeof x === "number"); out.chance = ch.length ? mean(ch) : 1 / 3; }
     out.rows = keys.map(k => { const l = g[k], ps = probes(l), f = l.filter(fin);
       return { k, name: rowLabel(k, n), old: isOldRow(k), nAll: l.length, nFin: f.length, nLive: l.filter(r => r.status === "running").length,
-        vals: { d12: statOf(ps.map(x => x.p.d12)), d36: statOf(ps.map(x => x.p.d36)), ppl: statOf(f.map(r => r.ppl)) }, seeds: ps.map(x => x.r.seed), depth: depthStat(ps.map(x => x.by)) }; });
+        vals: { d12: statOf(ps.map(x => x.p.d12)), d36: statOf(ps.map(x => x.p.d36)), ppl: statOf(f.map(pplOf)) }, seeds: ps.map(x => x.r.seed), depth: depthStat(ps.map(x => x.by)) }; });
   } else if (kind === "synth") {
     const Ls = tr.map(nOf).filter(x => x > 0), L = Ls.length ? Math.max(...Ls) : null; if (!L) return out;
     const mine = tr.filter(r => nOf(r) === L), fin = mine.filter(r => r.result && r.result.deep), base0 = ((D.baseline || {})[`${L}_${pcond(n.version.split("_")[0]).c[L] || 64}`] || []);
@@ -897,7 +901,7 @@ function limCalc(x) {                                             // a limit's s
     const g = src && src.rows.find(r => r.k === "gdn" && r.nFin > 0 && r.vals[key]), isBest = best && best.k !== "final";
     if (kind === "lm") {                                            // real text: a comparison only when our layer and the existing layer of the SAME experiment have all their planned seeds finished
       const real = cs.filter(c => c.kind === "lm"), fullR = r => r && r.nFin > 0 && r.nFin >= (r.planned || r.nAll) && r.vals.ppl;
-      const e = [...real].reverse().find(c => c.rows.some(r => r.nFin > 0 && r.vals.ppl)) || null, ours = e && e.main, ref = e && e.ref && e.ref.vals.ppl ? e.ref : null;
+      const e = [...real].reverse().find(c => c.rows.some(r => r.nFin > 0 && r.vals.ppl)) || null, ours = e && e.main, ref = e && e.rows.find(r => r.k === "gdn" && r.nFin > 0 && r.vals.ppl) || null;   // the existing layer is the row gdn only
       const both = e && fullR(ours) && fullR(ref), oursRuns = real.some(c => c.rows.some(r => !r.old && r.nAll > 0));
       const S = ["실제 글로 학습한 모델에서 새 층이 기존 층보다 글을 더 잘 예측하는지(검증 perplexity가 낮은지) 본다."];
       if (both) S.push(`${e.v}에서 기존 층은 ${lmNum(ref.vals.ppl.m)}, 새 층은 ${lmNum(ours.vals.ppl.m)}다(seed ${ours.nFin}개 평균, 낮을수록 좋다).`);
@@ -906,7 +910,7 @@ function limCalc(x) {                                             // a limit's s
       S.push("목표는 실제 글로 학습한 모델이 실제 과제에서 기존 층보다 낫고, 글 예측은 나빠지지 않는 것이다.");
       const k = e ? "ppl@" + e.v : "";
       return { num: both ? `${lmNum(ref.vals.ppl.m)} 대 ${lmNum(ours.vals.ppl.m)}` : "비교 대기", goal: S.join(" "), st: oursRuns ? "확인 중" : "시작 단계",
-        big: { a: ref ? { v: lmNum(ref.vals.ppl.m), lab: "기존 층, 낮을수록 좋음", key: k } : { v: "비교 대기", lab: "기존 층" }, b: both ? { v: lmNum(ours.vals.ppl.m), lab: "새 층", key: k } : { v: "비교 대기", lab: "새 층" } },
+        big: { a: ref ? { v: lmNum(ref.vals.ppl.m), lab: `기존 층 · seed ${ref.nFin}개`, key: k } : { v: "비교 대기", lab: "기존 층" }, b: both ? { v: lmNum(ours.vals.ppl.m), lab: "새 층", key: k } : { v: "비교 대기", lab: "새 층" } },
         tag: "목표 기존 층보다 나음", prog: both && ours.vals.ppl.m <= ref.vals.ppl.m ? 1 : 0, src: e ? e.v : best ? src.v : null }; }
     if (!best) return null; const pend = cs.some(c => !c.decided);      // confirmations still open: not yet counted as reached
     const S = ["작은 언어 모델이 배운 길이의 문제(연결을 한두 번 따라가면 답이 나오는 문제)를 맞힌 비율이다.",
