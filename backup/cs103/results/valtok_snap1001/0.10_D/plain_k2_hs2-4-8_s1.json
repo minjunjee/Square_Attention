@@ -1,0 +1,28 @@
+{
+ "kind": "snapshot_valtok",
+ "version": "0.10_D",
+ "notebook": "code/0.10/0.10_D 기억을 키우면 여러 번 읽기의 몫이 커지는가.ipynb",
+ "code_hash": "7fc18ac1e9",
+ "run": "plain_k2_hs2-4-8_s1",
+ "row": "plain_k2",
+ "seed": 1,
+ "step": 1001,
+ "snapshot": "/data/daehan/Square_Attention/ckpt/0.10/snap1001/0.10_D/plain_k2_hs2-4-8_s1.pt",
+ "snapshot_val_loss": 3.3280643828392518,
+ "first_chunks": 1953,
+ "first_chunks_mean": 3.328065,
+ "diff": 1e-06,
+ "tol": 0.002,
+ "val_loss_all": 3.316267,
+ "shape": [
+  3906,
+  1024
+ ],
+ "eval_bs": 8,
+ "cap_gb": 8.0,
+ "peak_reserved_gb": 3.734,
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "uuid": "GPU-a7b392fa-70f7-934d-38c5-898360e57d31",
+ "check_ok": true,
+ "time": "2026-11-30T03:59:46+09:00"
+}
