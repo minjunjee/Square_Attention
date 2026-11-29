@@ -270,21 +270,22 @@ def preserve_detail_tables(previous, measured):
 
 
 def research_priorities(content):
-    order = ("0.12_K content", "0.11_D square", "0.14_P two")
-    mechanism = "0.14_F aligned_two"
-    reviewed = {*order, mechanism}
+    order = ("0.16_A selected_two", "0.12_K content", "0.11_D square")
+    archive_order = ("0.14_P two", "0.14_F aligned_two")
+    reviewed = {*order, *archive_order}
     pattern = r"^\| ([123]위|이전 후보) · ([^·|]+?) · [^\n]+"
     rows = [m for m in re.finditer(pattern, content, re.M) if m[2] in reviewed]
-    if len(rows) != 4 or {m[2] for m in rows} != reviewed:
+    if len(rows) != len(reviewed) or {m[2] for m in rows} != reviewed:
         return content
     top = [m for m in rows if m[1] != "이전 후보"]
     if len(top) != 3:
         return content
     by_name = {m[2]: m[0] for m in rows}
     names = iter(order)
+    archived = iter(archive_order)
     edits = []
     for match in rows:
-        name = next(names) if match in top else mechanism
+        name = next(names) if match in top else next(archived)
         row = re.sub(r"^\| ([123]위|이전 후보)", "| " + match[1], by_name[name])
         if name == "0.14_P two":
             row = row.replace(" · 실제 문서·정적 주소 |", " · 표준 대비 HotpotQA 개선 불확실 |")
@@ -293,8 +294,8 @@ def research_priorities(content):
         edits.append((match, row))
     for match, row in reversed(edits):
         content = content[:match.start()] + row + content[match.end():]
-    summary = "실제 생성 답에 따른 후속 연구 순서다. K는 2Wiki에서 고정 비율보다 높았고, D의 2Wiki와 P의 HotpotQA는 표준 LoRA 대비 개선 구간에 0이 포함됐다. 세 후보 모두 강한 표준 대비 종합 우위 미확인."
-    content = re.sub(r"^강한 표준 대비 다섯 지표의 종합 우위 미확인 · [^\n]+\n\n", "", content, flags=re.M)
+    summary = "후속 연구는 단일 교체층의 독립 문항 재현, 2Wiki 고정 비율 대조의 전이, 표준 LoRA 재비교 순서다. 세 후보 모두 강한 표준 대비 종합 우위 미확인."
+    content = re.sub(r"^(?:강한 표준 대비 다섯 지표의 종합 우위 미확인 · |실제 생성 답에 따른 후속 연구 순서다[.] )[^\n]+\n\n", "", content, flags=re.M)
     if summary not in content:
         content = content.replace("| 종합 | 비용 |", summary + "\n\n| 종합 | 비용 |", 1)
     return content
