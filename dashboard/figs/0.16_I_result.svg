@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 290" role="img" aria-labelledby="title">
+<title id="title">단일 출현 문항의 저장·검색과 전체 자유 생성 결과</title>
+<rect width="820" height="290" fill="white"/><g font-family="sans-serif" fill="#17334a">
+<text x="20" y="32" font-size="21" font-weight="bold">드문 단서가 저장된 뒤 질문과 실제 출력에서 남은 수</text>
+<text x="20" y="65" font-size="15">근거 문단에 첫 답 토큰이 한 번 나온 56문항 · 두 시드에서 각 수가 같음</text>
+<g font-size="15">
+<text x="20" y="100">질문 전 원문 위치 보존</text><rect x="220" y="84" width="144" height="20" fill="#298180"/><text x="378" y="100">24/56</text>
+<text x="20" y="135">질문 뒤 원문 위치 보존</text><rect x="220" y="119" width="108" height="20" fill="#298180"/><text x="342" y="135">18/56</text>
+<text x="20" y="170">원문 위치 보존 및 검색 1위</text><rect x="220" y="154" width="6" height="20" fill="#298180"/><text x="240" y="170">1/56</text>
+<text x="20" y="208">전체 128문항 생성 F1</text><text x="220" y="208">표준 74.23% · 희소 두 번 73.49% · 최근 두 번 74.14%</text>
+<text x="20" y="245">같은 가중치에서 포인터를 껐을 때 달라진 생성 원문은 두 시드 합계 0/256개였다.</text>
+<text x="20" y="274" fill="#526b86">다른 원문 위치까지 포함하면 19/56개에서 정답 ID가 남았고 2/56개에서 검색 1위였다.</text>
+</g></g></svg>
