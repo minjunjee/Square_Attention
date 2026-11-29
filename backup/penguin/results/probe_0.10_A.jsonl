@@ -1,0 +1,1 @@
+{"kind": "probe_b", "version": "0.10_A", "row": "gdn_w", "key": "gdn_w_s0", "bs": 8, "cap_gb": 6.0, "host": "penguin", "gpu": "NVIDIA GB10", "code_hash": "13b6e8bcbf", "notebook": "code/0.10/0.10_A 정보가 어디서 사라지나.ipynb", "peak_gb": 3.797, "oom": false, "seconds": 62.9, "time": "2026-11-29T22:36:23+09:00"}
