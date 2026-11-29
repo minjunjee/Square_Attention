@@ -25,7 +25,7 @@ def digest(x):
 
 def make_groups():
     source=json.loads((Path("tmp/q35_sft_oracle")/PARENT/"dev.json").read_bytes())
-    assert len(source)==128 and digest(source)=="24edbf95519b77fbb19fff7392e2e321e4ed107e3c7c7784d0690946e5f722763f"
+    assert len(source)==128 and digest(source)=="24edbf95519b77fbb6040832717f3cc8cbaad79ffdfe6269d30916d100abb552"
     parent=AutoTokenizer.from_pretrained(Path("/data/daehan/hf_home/hub/models--Qwen--Qwen3.5-0.8B-Base/snapshots")/PARENT,local_files_only=True)
     tok=AutoTokenizer.from_pretrained(Path("/data/daehan/tmp/l09/public_models/qwen3_06_base")/REV,local_files_only=True)
     check=[];raw=[];groups=[]
