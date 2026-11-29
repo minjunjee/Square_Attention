@@ -204,6 +204,46 @@ def frozen_copy_cells(note,root):
     return {}
 
 
+def completed_answer_cells(note,root):
+    tag,digest=note['version'],note.get('nb_sha256','')
+    if tag not in ('0.15_M','0.15_B') or not re.fullmatch('[a-f0-9]{64}',digest):
+        return {}
+    early = tag == '0.15_B'
+    name = 'answer_path_0.15_B' if early else 'bridge_0.15_M'
+    for mirror in (root,root/'backup/cs103'):
+        folder=mirror/'results'/name
+        path=folder/(f'paired_{digest[:8]}.json' if early else 'paired.json')
+        try:
+            data=json.loads(path.read_bytes())
+            if data['sha']!=digest:
+                continue
+            if early:
+                if data.get('complete') is not True:
+                    continue
+                stats=data['summary']
+                base='Qwen3.5 표준 SFT'
+                metrics={axis:(stats[key]['early_two'],stats[key]['all_lora'],label,base)
+                         for axis,key,label in [('language','f1','Hotpot F1'),('accuracy','em','Hotpot EM')]}
+            else:
+                primary=data['comparisons']['two_ordered--standard_ordered']
+                contrast=data['comparisons']['two_ordered--two_reversed']['f1']
+                base='표준의 같은 재조회'
+                metrics={axis:(primary[key]['candidate'],primary[key]['reference'],label,base)
+                         for axis,key,label in [('language','f1','Hotpot F1'),('accuracy','em','Hotpot EM')]}
+                metrics['structure']=(contrast['candidate'],contrast['reference'],'대조 F1','역순 사실')
+            out={}
+            for axis,(own,ref,label,base_name) in metrics.items():
+                out[axis]=cell(f'{own*100:.2f}%',label,f'{base_name} {ref*100:.2f}% → {own*100:.2f}% · 128문항·2시드 · {path}',100*(own/ref-1),base=base_name)
+            if not early:
+                cost=[data['details'][f'two/s{seed}']['variants']['ordered'] for seed in (0,1)]
+                ratio=sum(x['total_seconds'] for x in cost)/sum(x['direct_seconds'] for x in cost)
+                out['cost']=cell(f'{ratio:.3f}×','전체 응답 시간',f'중간 사실 생성 및 두 번째 답 시간 합계 · 같은 Square 직접 답 1.000× · 공유 GPU · {path}',100*(ratio-1),True,'직접 답')
+            return out
+        except (OSError,KeyError,ValueError,TypeError,ZeroDivisionError):
+            continue
+    return {}
+
+
 def overview_cells(notes,top,standards,costs,root=Path('.')):
     output={n['version']:{} for n in notes if n['type']=='candidate'}
     for row in sorted(standards,key=lambda t:(not bool(t.get('interim')),str(t.get('time','')))):
@@ -230,6 +270,8 @@ def overview_cells(notes,top,standards,costs,root=Path('.')):
             output[n["version"]].update(public_qwen_cells(n,root))
         elif n.get("version")=="0.15_L":
             output[n["version"]].update(frozen_copy_cells(n,root))
+        elif n.get("version") in ("0.15_M","0.15_B"):
+            output[n["version"]].update(completed_answer_cells(n,root))
     if top:
         for row in reversed(top.get('rows',[])+top.get('archive',[])):
             parts=row[0].split(' · ');name=parts[1];tag=name.split()[0]
