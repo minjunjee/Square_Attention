@@ -1,0 +1,8 @@
+{
+ "version": "0.16_J",
+ "notebook": "code/0.16/0.16_J 원거리 근거의 어텐션 확률을 보존하며 두 번 읽기.ipynb",
+ "notebook_sha256": "b36a8e9f59f3e6abde9ee40389ddd584207cc05bda5d22c5c2d650a5632c2419",
+ "verdict": "PASS",
+ "how": "독립 정적검토. 공식 256/128 ID·프롬프트·원 가중치 해시, 훈련 전용 교사, gold와 무관한 생성, 32 밖 조건부 합 보존, 정방향 최근 4개 lag와 캐시 16, independently trained once와 frozen once를 점검했다. 평가는 과거 재사용 문항의 문항짝 구간이다.",
+ "recorded": "2026-11-30 05:54 KST"
+}
