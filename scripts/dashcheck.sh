@@ -152,6 +152,9 @@ except Exception:
 import re
 cands = [n for n in d["notes"] if n.get("type") == "candidate"]
 byv = {n["version"]: n for n in cands}
+diagnostics = {n["version"] for n in d["notes"] if n.get("type") == "diagnostic" and
+               os.path.basename(n.get("notebook") or "").startswith(n["version"] + " ") and
+               os.path.isfile(n.get("file") or "") and os.path.isfile(n.get("notebook") or "")}
 real = set().union(*seen.values()) if seen else set()
 live = real | {r["tag"] for r in d["runs"] if r.get("status") == "running"}
 decided = lambda n: bool(n.get("verdict") and not re.search("진행 중|다시 실행|검증 중|준비 중|실행 중|평가 중|측정 중|분석 중|대기|판정 전|^중간", n["verdict"]))
@@ -197,7 +200,7 @@ for v in sorted(live):                                            # (b) a notebo
         print(f"SYNC RULE {v}: 독립 검증에서 FAIL이 난 판으로 띄운 실행이 돌고 있다(해시 {', '.join(fl)}).")
     if n and decided(n) and not n.get("relaunch") and n.get("stage") != "판정 끝 · 분석 파일 쓰는 중":                                          # (c) a decided candidate still has a live process; a live process without a note
         print(f"SYNC {v}: 판정({n['verdict']})이 났는데 노트북 프로세스나 실행이 아직 돈다.")
-    if not n and re.match(r"^\d+\.\d+_[A-Z]$", v):
+    if not n and v not in diagnostics and re.match(r"^\d+\.\d+_[A-Z]$", v):
         print(f"SYNC {v}: 서버에서 노트북이 도는데 이 후보의 노트가 없다.")
 for v in sorted(real):                                            # a notebook alive on a server whose candidate the 0.6-style tab does not show as running
     n = byv.get(v)
