@@ -18,6 +18,28 @@ PRIMARY_F1 = {
 
 
 def paired_decision(folder,version,digest,completed):
+    transfer = {'0.15_Lword': ('copy_word_', 'two', 'two_minus'), '0.15_Lgate': ('copy_gate_', 'two_linear', 'two_linear_minus')}
+    if version in transfer and completed == 2:
+        prefix, arm, contrast = transfer[version]
+        if folder.name != prefix + version:
+            return None
+        report = folder / f'paired_{digest[:8]}.json'
+        try:
+            data = json.loads(report.read_bytes())
+            if data['sha'] != digest or type(data['accepted']) is not bool:
+                return None
+            values = data['arms']
+            if sorted(x['seed'] for x in values[arm]['counts']) != [0, 1]:
+                return None
+            standard = values['standard']['scores']
+            candidate = values[arm]['scores']
+            delta = data[contrast]['standard']['f1']
+            return dict(confirmed=data['accepted'], label='실제 답의 두 시드 사전 대조',
+                        summary=f"생성 F1은 표준 {standard['f1']:.2f}%와 후보 {candidate['f1']:.2f}%, EM은 {standard['em']:.2f}%와 {candidate['em']:.2f}%였다.",
+                        standard_pass=min(delta['seed_pp']) > 0 and delta['ci95_pp'][0] > 0,
+                        source='results/'+folder.name+'/'+report.name, contrasts=list(data[contrast]))
+        except (OSError, ValueError, KeyError, TypeError):
+            return None
     if version not in PRIMARY_F1 or folder.name != 'sft_'+version:
         return None
     name,primary,standard,expected=PRIMARY_F1[version]
@@ -58,7 +80,7 @@ def raw_progress(result_root):
     results=Path(result_root)
     summary=[]
     for folder in results.glob('*_*'):
-        match=re.search(r'_(\d+\.\d+_[A-Z])$',folder.name)
+        match=re.search(r'_(\d+\.\d+_[A-Z](?:[a-z][a-zA-Z0-9_]*)?)$',folder.name)
         if not match or not folder.is_dir():
             continue
         version=match.group(1)
@@ -74,6 +96,14 @@ def raw_progress(result_root):
                 continue
             if f.stem.endswith('_'+digest[:8]):
                 valid=True
+                if version[-1].islower():
+                    try:
+                        data=json.loads(f.read_bytes())
+                        identity=data.get('identity')
+                        valid=(data.get('notebook_sha')==digest or data.get('sha')==digest or
+                               (isinstance(identity,list) and identity[:1]==[digest]))
+                    except (OSError,ValueError,AttributeError):
+                        continue
             elif f.name.startswith('probe_') or re.fullmatch(r's[0-9]+\.json',f.name):
                 try:
                     data=json.loads(f.read_bytes())

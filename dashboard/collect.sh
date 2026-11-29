@@ -212,20 +212,21 @@ def sft_queue():
                 if any(k.endswith("_TASK") for k in flags):continue   # independent benchmarks of frozen weights have a separate result and phase
                 row,seed,mode=flags.get("NB_ROW",""),flags.get("NB_SEED","0"),flags.get("NB_MODE","")
                 if not re.fullmatch(r"[a-z][a-z0-9_]*",row) or not seed.isdigit() or mode not in ("probe","train"):continue
-                if not (os.path.isdir("results/sft_"+family[1]) or ("qwen" in w[4].lower() and "sft" in w[4].lower())):continue
+                tag=w[3] if os.path.isdir("results/sft_"+w[3]) else family[1]
+                if not (os.path.isdir("results/sft_"+tag) or ("qwen" in w[4].lower() and "sft" in w[4].lower())):continue
                 digest=w[2][:8]
-                if family[2]:
+                if family[2] and tag!=w[3]:
                     # An alternate optimizer implementation keeps the original logical SFT ID and its checkpoint lock.
                     logical=re.search(r"_sft_"+re.escape(row)+r"_(?:probe|train_s[0-9]+)_([0-9a-f]{8})$",w[4])
                     if not logical:continue
                     digest=logical[1]
-                folder="results/sft_"+family[1]
+                folder="results/sft_"+tag
                 arm=flags.get("NB_ARM") or flags.get("NB_LAYOUT")
                 if not arm:
                     matches={value for key,value in flags.items() if key!="NB_ROW" and re.fullmatch(r"[a-z][a-z0-9_]*",value) and os.path.isdir(os.path.join(folder,value))}
                     arm=next(iter(matches)) if len(matches)==1 else None
                 if arm and re.fullmatch(r"[a-z][a-z0-9_]*",arm):row=row+" / "+arm
-                jobs.setdefault(family[1],{})[w[4]]=(row,int(seed),mode,digest,"CMD_"+w[4] not in launched)
+                jobs.setdefault(tag,{})[w[4]]=(row,int(seed),mode,digest,"CMD_"+w[4] not in launched)
     except OSError:pass
     return jobs
 
@@ -322,7 +323,7 @@ def qwen_sft_runs(tag,jobs):
             record(row,seed,mode,sha,"idle","waiting",when,step=step)
     return list(phases.values())
 sft_jobs=sft_queue()
-sft_tags=set(sft_jobs)|{os.path.basename(p)[4:] for p in glob.glob("results/sft_*") if os.path.isdir(p) and re.fullmatch(r"sft_\d+\.\d+_[A-Z]",os.path.basename(p))}
+sft_tags=set(sft_jobs)|{os.path.basename(p)[4:] for p in glob.glob("results/sft_*") if os.path.isdir(p) and re.fullmatch(r"sft_\d+\.\d+_[A-Z](?:[a-z][a-zA-Z0-9_]*)?",os.path.basename(p))}
 for tag in sorted(sft_tags):runs.extend(qwen_sft_runs(tag,sft_jobs.get(tag,{})))
 
 seen = {r["tag"] for r in runs}
@@ -582,8 +583,9 @@ def measurement_evidence(root):
     import sys
     sys.path.insert(0,"dashboard")
     try:
-        from artifact_progress import raw_progress
-        progress=raw_progress(root)
+        module={}
+        exec(__import__("base64").b64decode("DASH_RAW_PROGRESS_MODULE"),module)
+        progress=module["raw_progress"](root)
     except ImportError:
         progress=[]
     return list(out.values())+progress
@@ -620,7 +622,7 @@ def tracked_allocations():
               if len(fields:=ln.split())>=2 and fields[0].startswith("CMD_") and fields[1] in ("started","failed","done")}
         for line in open("/data/daehan/tmp/l09/queue.txt"):
             w=line.split()
-            if len(w)<5 or w[1]!="CMD" or not re.fullmatch(r"[0-9a-f]{64}",w[2]) or not re.fullmatch(r"\d+\.\d+_[A-Z]",w[3]) or not re.fullmatch(r"[A-Za-z0-9_.-]+",w[4]):continue
+            if len(w)<5 or w[1]!="CMD" or not re.fullmatch(r"[0-9a-f]{64}",w[2]) or not re.fullmatch(r"\d+\.\d+_[A-Z](?:[a-z][a-zA-Z0-9_]*)?",w[3]) or not re.fullmatch(r"[A-Za-z0-9_.-]+",w[4]):continue
             items.append(dict(kind="allocation",tag=w[3],digest=w[2],job=w[4],phase="dispatched" if w[4] in sent else "queued"))
     except OSError:pass
     for f in glob.glob("results/window_layer_factorial_*/*")+glob.glob("results/read6_restore7_*/*"):
@@ -665,6 +667,8 @@ runs.extend(tracked_allocations())
 runs.extend(measurement_evidence("results"))
 print(json.dumps(runs))
 PY'
+raw_progress_module=$(base64 < dashboard/artifact_progress.py | tr -d '\n')
+REMOTE=${REMOTE/DASH_RAW_PROGRESS_MODULE/$raw_progress_module}
 G=""                                                              # run lists go through files: they are too large for argv (ARG_MAX)
 for h in cs103 penguin; do [ -s dashboard/.runs_$h.json ] || cp dashboard/.last_$h dashboard/.runs_$h.json 2>/dev/null || echo "[]" > dashboard/.runs_$h.json; done
 TO() { perl -e 'alarm shift; exec @ARGV' "$@"; }                 # every remote call is cut off after this many seconds, so a hung ssh cannot freeze the loop
@@ -1340,7 +1344,7 @@ for n in notes:                                                   # the note's o
             ci=adopted["ci_pct"]
             n["gain_s"]=f'{adopted["adopt"]}의 반복 읽기/GDN 상대 PPL이 다른 단독 복원 대비 {adopted["effect_pct"]:.2f}% 낮다(95% 구간 {ci[0]:.2f}~{ci[1]:.2f}%).'
             verdict=n["verdict"];decided=True
-        n["companion_jobs"]=[r for r in companions if r["tag"]==v]
+        n["companion_jobs"]=[r for r in companions if r["tag"]==v or (r["job"]==v and r["digest"]==sha)]
         n["followup_progress"]=[{"label":r["label"],"host":r["host"],"done":sum(map(len,r["choices"].values())) if r.get("choices") else len(r.get("eval_rows",[])),"planned":r["planned"],"probes":r.get("probes",0)} for r in artifacts if r.get("code_hash")!=sha and r.get("planned") and (r.get("choices") is not None or "eval_rows" in r)]
         sft = [r for r in rs if r.get("sft_mode")]
         if sft and not decided and not lost:
