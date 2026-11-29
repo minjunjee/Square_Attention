@@ -1,0 +1,8 @@
+{
+ "version": "0.14_Pgenerate",
+ "notebook": "code/0.14/0.14_Pgenerate GB10 실제 질문에서 끝 토큰까지 자유 생성 시간.ipynb",
+ "notebook_sha256": "142722f5ec526d8ed01775d98d981db0e6e1d8d2315f5dcd5310eba3545639dd",
+ "verdict": "PASS",
+ "how": "작성자 자가 점검 OK. 코드 컴파일, 격리 pyflakes 미정의 이름 0건(부모 셀의 미사용·중복 import 6개). 고정 길이순 16개 ID와 3쌍 교대, 동일 공식 생성 함수, GB10 최종 두 가중치·12GiB cgroup·5.8GiB 상한·원격 해시 일치 확인. 실행 SHA 142722f5ec526d8ed01775d98d981db0e6e1d8d2315f5dcd5310eba3545639dd.",
+ "recorded": "2026-11-30 04:46 KST"
+}
