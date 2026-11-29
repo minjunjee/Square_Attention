@@ -7,8 +7,8 @@
  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
  "cap_gb": 6.2,
  "peak_gb": 4.506,
- "seconds": 414.5,
- "complete": false,
+ "seconds": 624.3,
+ "complete": true,
  "done": [
   [
    "orth",
@@ -81,6 +81,42 @@
   [
    "gauss",
    30.0
+  ],
+  [
+   "silu",
+   0.1
+  ],
+  [
+   "silu",
+   0.25
+  ],
+  [
+   "silu",
+   0.5
+  ],
+  [
+   "silu",
+   1.0
+  ],
+  [
+   "silu",
+   2.0
+  ],
+  [
+   "silu",
+   4.0
+  ],
+  [
+   "silu",
+   8.0
+  ],
+  [
+   "silu",
+   16.0
+  ],
+  [
+   "silu",
+   30.0
   ]
  ],
  "code_stats": {
@@ -92,6 +128,11 @@
   "gauss": {
    "mean_cos": -0.0004,
    "mean_abs_cos": 0.07,
+   "names": 249
+  },
+  "silu": {
+   "mean_cos": 0.1225,
+   "mean_abs_cos": 0.1264,
    "names": 249
   }
  },
@@ -6564,5 +6605,5 @@
    "beta": 1.0
   }
  ],
- "time": "2026-11-29T20:48:35+09:00"
+ "time": "2026-11-29T20:52:04+09:00"
 }
