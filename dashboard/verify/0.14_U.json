@@ -1,0 +1,8 @@
+{
+ "version": "0.14_U",
+ "notebook": "code/0.14/0.14_U 기존 GDN 옆 두 보조 상태의 채널 감쇠와 거듭제곱 읽기.ipynb",
+ "notebook_sha256": "5a7a1a4c79281115111734e701f7cd5dd1f211d74628f736eb41f3621517d852",
+ "verdict": "PASS",
+ "how": "자가 점검 통과. 원본 C SHA, 공식 24층과 8·20번 native 커널 구조, AST와 장부를 확인했다. cs103 CPU FP64에서 순차 delta·블록 경계·두 감쇠·1/2/4/8 명시적 거듭제곱/순차 출력·기울기 시험 통과. 초기 로짓과 GPU 피크는 각 행 probe에서 검사한다. 첫 probe에서 빠진 원래 LoRA rank=4 상수 복구. 모든 셀의 미정의 전역 이름 0개. 실제 Transformers DynamicCache CPU 시험에서 보조 slot1의 conv marker를 설정해야 재귀 캐시가 반환됨을 확인하고 고쳤다. native slot0 불변.",
+ "recorded": "2026-11-30 04:15 KST"
+}

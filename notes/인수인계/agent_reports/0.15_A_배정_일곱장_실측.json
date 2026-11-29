@@ -1,0 +1,875 @@
+{
+ "cs103": [
+  {
+   "time": "2026-11-30 04:11:28 +0900",
+   "cards": [
+    {
+     "uuid": "GPU-50776127-27b1-9aa1-3419-85b292da4f04",
+     "physical_gib": 48.23,
+     "physical_free": 47.37,
+     "booked_gib": 67.03,
+     "ledger_free": 25.97,
+     "util": 92,
+     "temp": 61,
+     "workers": [
+      {
+       "pid": 2727660,
+       "cap": 15.6,
+       "held": 14.543,
+       "what": "stack_plain_hs2-4-8_s1",
+       "job": "0.10_C_03c30eff4e"
+      },
+      {
+       "pid": 3103658,
+       "cap": 20.0,
+       "held": 15.922,
+       "what": "square_final_noaux_s1",
+       "job": "0.10_B_e66b74a931"
+      },
+      {
+       "pid": 3192872,
+       "cap": 19.8,
+       "held": 15.898,
+       "what": "square_clean2_noaux_s1",
+       "job": "0.10_B_e66b74a931"
+      },
+      {
+       "pid": 1035767,
+       "cap": 3.6,
+       "held": 1.836,
+       "what": "0.15_A train all_lora",
+       "job": "0.15_A_c803e0088f"
+      }
+     ]
+    },
+    {
+     "uuid": "GPU-37da427c-e23c-7d0f-9283-075083ce9ac9",
+     "physical_gib": 65.21,
+     "physical_free": 30.38,
+     "booked_gib": 88.33,
+     "ledger_free": 4.67,
+     "util": 96,
+     "temp": 67,
+     "workers": [
+      {
+       "pid": 2896038,
+       "cap": 23.6,
+       "held": 18.207,
+       "what": "square_final_noaux_s0",
+       "job": "0.10_B_7d898f5b84"
+      },
+      {
+       "pid": 3022867,
+       "cap": 11.8,
+       "held": 11.025,
+       "what": "dtt_s0",
+       "job": "0.10_F_74ea45940f"
+      },
+      {
+       "pid": 3044968,
+       "cap": 11.7,
+       "held": 10.973,
+       "what": "slow2_hop_hs2-4-8_s1",
+       "job": "0.10_G_d81416cd70"
+      },
+      {
+       "pid": 3088112,
+       "cap": 8.0,
+       "held": 6.775,
+       "what": "gdn_k2_s0",
+       "job": "0.10_D_e6eb904cb8"
+      },
+      {
+       "pid": 3097653,
+       "cap": 23.2,
+       "held": 18.203,
+       "what": "square_clean2_noaux_s0",
+       "job": "0.10_B_e66b74a931"
+      }
+     ]
+    },
+    {
+     "uuid": "GPU-a7b392fa-70f7-934d-38c5-898360e57d31",
+     "physical_gib": 65.91,
+     "physical_free": 29.68,
+     "booked_gib": 88.35,
+     "ledger_free": 4.65,
+     "util": 93,
+     "temp": 54,
+     "workers": [
+      {
+       "pid": 2884617,
+       "cap": 13.0,
+       "held": 12.154,
+       "what": "sel_hop_s0",
+       "job": "0.10_E_eef7c00a36"
+      },
+      {
+       "pid": 3023717,
+       "cap": 13.2,
+       "held": 12.287,
+       "what": "stack_nowin_plain_hs2-4-8_s0",
+       "job": "0.10_C_a3f34d989b"
+      },
+      {
+       "pid": 3027882,
+       "cap": 12.0,
+       "held": 11.215,
+       "what": "sg_vres_s0",
+       "job": "0.10_C_a3f34d989b"
+      },
+      {
+       "pid": 3062211,
+       "cap": 12.3,
+       "held": 11.469,
+       "what": "plain_810_hs2-4-8_s0",
+       "job": "0.9_H_95853e1750"
+      },
+      {
+       "pid": 3063922,
+       "cap": 12.2,
+       "held": 11.385,
+       "what": "slow2_hop_clean_hs2-4-8_s1",
+       "job": "0.10_G_d81416cd70"
+      },
+      {
+       "pid": 1033162,
+       "cap": 3.2,
+       "held": 2.395,
+       "what": "0.15_A train all_lora",
+       "job": "0.15_A_c803e0088f"
+      },
+      {
+       "pid": 1034361,
+       "cap": 3.2,
+       "held": 2.639,
+       "what": "0.15_A train all_lora",
+       "job": "0.15_A_c803e0088f"
+      },
+      {
+       "pid": 1035136,
+       "cap": 3.2,
+       "held": 2.318,
+       "what": "0.15_A train all_lora",
+       "job": "0.15_A_c803e0088f"
+      }
+     ]
+    },
+    {
+     "uuid": "GPU-6c3df329-6760-6320-4613-e6a25973be69",
+     "physical_gib": 72.56,
+     "physical_free": 23.04,
+     "booked_gib": 90.03,
+     "ledger_free": 2.97,
+     "util": 97,
+     "temp": 62,
+     "workers": [
+      {
+       "pid": 2596705,
+       "cap": 14.7,
+       "held": 13.691,
+       "what": "stack_s0",
+       "job": "0.10_C_2627b2d593"
+      },
+      {
+       "pid": 2598008,
+       "cap": 15.6,
+       "held": 14.543,
+       "what": "stack_plain_hs2-4-8_s0",
+       "job": "0.10_C_2627b2d593"
+      },
+      {
+       "pid": 2600156,
+       "cap": 12.3,
+       "held": 11.438,
+       "what": "stack_nowin_s0",
+       "job": "0.10_C_2627b2d593"
+      },
+      {
+       "pid": 2601639,
+       "cap": 14.7,
+       "held": 13.691,
+       "what": "stack_s1",
+       "job": "0.10_C_2627b2d593"
+      },
+      {
+       "pid": 3020390,
+       "cap": 12.3,
+       "held": 11.498,
+       "what": "dtt_hop_s0",
+       "job": "0.10_F_74ea45940f"
+      },
+      {
+       "pid": 3032862,
+       "cap": 8.4,
+       "held": 7.662,
+       "what": "plain_k2_hs2-4-8_s0",
+       "job": "0.10_D_aaff4acc00"
+      }
+     ]
+    },
+    {
+     "uuid": "GPU-446f0d79-347a-62cb-f394-be4a9f8b410e",
+     "physical_gib": 68.58,
+     "physical_free": 27.01,
+     "booked_gib": 91.15,
+     "ledger_free": 1.85,
+     "util": 92,
+     "temp": 58,
+     "workers": [
+      {
+       "pid": 3049991,
+       "cap": 11.7,
+       "held": 10.973,
+       "what": "slow2_fix_hop_hs2-4-8_s0",
+       "job": "0.10_G_d81416cd70"
+      },
+      {
+       "pid": 3051011,
+       "cap": 12.0,
+       "held": 11.215,
+       "what": "sg_vres_s1",
+       "job": "0.10_C_a3f34d989b"
+      },
+      {
+       "pid": 3052266,
+       "cap": 11.2,
+       "held": 10.531,
+       "what": "slow2_s1",
+       "job": "0.10_G_d81416cd70"
+      },
+      {
+       "pid": 3054922,
+       "cap": 11.7,
+       "held": 10.973,
+       "what": "slow2_fix_hop_hs2-4-8_s1",
+       "job": "0.10_G_d81416cd70"
+      },
+      {
+       "pid": 3059359,
+       "cap": 8.3,
+       "held": 6.975,
+       "what": "slow2_hop_clean_hs2-4-8_s0",
+       "job": "0.10_G_d81416cd70"
+      },
+      {
+       "pid": 3213860,
+       "cap": 13.6,
+       "held": 12.619,
+       "what": "plain_k2_hs2-4-8_s1",
+       "job": "0.10_D_e6eb904cb8"
+      },
+      {
+       "pid": 1031655,
+       "cap": 3.3,
+       "held": 2.762,
+       "what": "0.15_A train all_lora",
+       "job": "0.15_A_c803e0088f"
+      },
+      {
+       "pid": 1032494,
+       "cap": 3.3,
+       "held": 2.49,
+       "what": "0.15_A train all_lora",
+       "job": "0.15_A_c803e0088f"
+      }
+     ]
+    },
+    {
+     "uuid": "GPU-23d6f53a-13cb-5e0e-0db3-e9eeb686e419",
+     "physical_gib": 42.77,
+     "physical_free": 52.82,
+     "booked_gib": 54.63,
+     "ledger_free": 38.37,
+     "util": 97,
+     "temp": 60,
+     "workers": [
+      {
+       "pid": 2898905,
+       "cap": 13.0,
+       "held": 12.154,
+       "what": "sel_hop_s1",
+       "job": "0.10_E_eef7c00a36"
+      },
+      {
+       "pid": 2908229,
+       "cap": 12.3,
+       "held": 11.521,
+       "what": "rand_sel_s1",
+       "job": "0.10_E_eef7c00a36"
+      },
+      {
+       "pid": 3041278,
+       "cap": 13.2,
+       "held": 12.287,
+       "what": "stack_nowin_plain_hs2-4-8_s1",
+       "job": "0.10_C_a3f34d989b"
+      },
+      {
+       "pid": 3056389,
+       "cap": 8.1,
+       "held": 6.777,
+       "what": "fast2_hop_hs2-4-8_s0",
+       "job": "0.10_G_d81416cd70"
+      }
+     ]
+    },
+    {
+     "uuid": "GPU-cff86157-308b-5bfb-7f38-3a9801628cf9",
+     "physical_gib": 70.54,
+     "physical_free": 25.05,
+     "booked_gib": 89.74,
+     "ledger_free": 3.26,
+     "util": 95,
+     "temp": 61,
+     "workers": [
+      {
+       "pid": 2887400,
+       "cap": 12.3,
+       "held": 11.521,
+       "what": "sel_s0",
+       "job": "0.10_E_eef7c00a36"
+      },
+      {
+       "pid": 2888758,
+       "cap": 12.3,
+       "held": 11.521,
+       "what": "rand_sel_s0",
+       "job": "0.10_E_eef7c00a36"
+      },
+      {
+       "pid": 2893489,
+       "cap": 12.3,
+       "held": 11.521,
+       "what": "sel_s1",
+       "job": "0.10_E_eef7c00a36"
+      },
+      {
+       "pid": 3105434,
+       "cap": 12.3,
+       "held": 11.469,
+       "what": "plain_810_hs2-4-8_s1",
+       "job": "0.9_H_95853e1750"
+      },
+      {
+       "pid": 3161917,
+       "cap": 11.7,
+       "held": 10.973,
+       "what": "fast2_hop_hs2-4-8_s1",
+       "job": "0.10_G_00d1292e8c"
+      },
+      {
+       "pid": 3163938,
+       "cap": 11.6,
+       "held": 10.844,
+       "what": "gdn_k2_s1",
+       "job": "0.10_D_e6eb904cb8"
+      },
+      {
+       "pid": 1031106,
+       "cap": 3.2,
+       "held": 2.652,
+       "what": "0.15_A train all_lora",
+       "job": "0.15_A_c803e0088f"
+      }
+     ]
+    }
+   ],
+   "first": [
+    "ratio015a_spread14_train_s1_ac14f091",
+    "ratio015a_front7_train_s0_ac14f091",
+    "ratio015a_front7_train_s1_ac14f091",
+    "ratio015a_middle7_probe_s0_ac14f091",
+    "ratio015a_late7_probe_s0_ac14f091"
+   ],
+   "admission": {
+    "large": "ratio015a_middle7_probe_s0_ac14f091",
+    "first": [
+     "ratio015a_spread14_train_s1_ac14f091",
+     "ratio015a_front7_train_s0_ac14f091",
+     "ratio015a_front7_train_s1_ac14f091"
+    ]
+   }
+  },
+  {
+   "time": "2026-11-30 04:14:08 +0900",
+   "cards": [
+    {
+     "uuid": "GPU-50776127-27b1-9aa1-3419-85b292da4f04",
+     "physical_gib": 63.14,
+     "physical_free": 32.46,
+     "booked_gib": 92.05,
+     "ledger_free": 0.95,
+     "util": 85,
+     "temp": 53,
+     "workers": [
+      {
+       "pid": 2727660,
+       "cap": 15.6,
+       "held": 14.543,
+       "what": "stack_plain_hs2-4-8_s1",
+       "job": "0.10_C_03c30eff4e"
+      },
+      {
+       "pid": 3103658,
+       "cap": 20.0,
+       "held": 15.922,
+       "what": "square_final_noaux_s1",
+       "job": "0.10_B_e66b74a931"
+      },
+      {
+       "pid": 3192872,
+       "cap": 19.8,
+       "held": 15.898,
+       "what": "square_clean2_noaux_s1",
+       "job": "0.10_B_e66b74a931"
+      },
+      {
+       "pid": 1035767,
+       "cap": 3.6,
+       "held": 3.031,
+       "what": "0.15_A train all_lora",
+       "job": "0.15_A_c803e0088f"
+      },
+      {
+       "pid": 1036450,
+       "cap": 3.6,
+       "held": 3.033,
+       "what": "0.15_A train all_lora",
+       "job": "0.15_A_c803e0088f"
+      },
+      {
+       "pid": 1037301,
+       "cap": 3.0,
+       "held": 2.766,
+       "what": "0.15_A train all_lora",
+       "job": "0.15_A_c803e0088f"
+      },
+      {
+       "pid": 1037974,
+       "cap": 3.0,
+       "held": 2.768,
+       "what": "0.15_A train all_lora",
+       "job": "0.15_A_c803e0088f"
+      },
+      {
+       "pid": 1047525,
+       "cap": 3.0,
+       "held": 2.77,
+       "what": "0.15_A train all_lora",
+       "job": "0.15_A_c803e0088f"
+      },
+      {
+       "pid": 1053976,
+       "cap": 2.4,
+       "held": 2.354,
+       "what": "0.14_A train",
+       "job": "0.14_A_7572803c71"
+      }
+     ]
+    },
+    {
+     "uuid": "GPU-37da427c-e23c-7d0f-9283-075083ce9ac9",
+     "physical_gib": 65.21,
+     "physical_free": 30.38,
+     "booked_gib": 88.33,
+     "ledger_free": 4.67,
+     "util": 96,
+     "temp": 66,
+     "workers": [
+      {
+       "pid": 2896038,
+       "cap": 23.6,
+       "held": 18.207,
+       "what": "square_final_noaux_s0",
+       "job": "0.10_B_7d898f5b84"
+      },
+      {
+       "pid": 3022867,
+       "cap": 11.8,
+       "held": 11.025,
+       "what": "dtt_s0",
+       "job": "0.10_F_74ea45940f"
+      },
+      {
+       "pid": 3044968,
+       "cap": 11.7,
+       "held": 10.973,
+       "what": "slow2_hop_hs2-4-8_s1",
+       "job": "0.10_G_d81416cd70"
+      },
+      {
+       "pid": 3088112,
+       "cap": 8.0,
+       "held": 6.775,
+       "what": "gdn_k2_s0",
+       "job": "0.10_D_e6eb904cb8"
+      },
+      {
+       "pid": 3097653,
+       "cap": 23.2,
+       "held": 18.203,
+       "what": "square_clean2_noaux_s0",
+       "job": "0.10_B_e66b74a931"
+      }
+     ]
+    },
+    {
+     "uuid": "GPU-a7b392fa-70f7-934d-38c5-898360e57d31",
+     "physical_gib": 66.51,
+     "physical_free": 29.08,
+     "booked_gib": 88.35,
+     "ledger_free": 4.65,
+     "util": 94,
+     "temp": 52,
+     "workers": [
+      {
+       "pid": 2884617,
+       "cap": 13.0,
+       "held": 12.154,
+       "what": "sel_hop_s0",
+       "job": "0.10_E_eef7c00a36"
+      },
+      {
+       "pid": 3023717,
+       "cap": 13.2,
+       "held": 12.287,
+       "what": "stack_nowin_plain_hs2-4-8_s0",
+       "job": "0.10_C_a3f34d989b"
+      },
+      {
+       "pid": 3027882,
+       "cap": 12.0,
+       "held": 11.215,
+       "what": "sg_vres_s0",
+       "job": "0.10_C_a3f34d989b"
+      },
+      {
+       "pid": 3062211,
+       "cap": 12.3,
+       "held": 11.469,
+       "what": "plain_810_hs2-4-8_s0",
+       "job": "0.9_H_95853e1750"
+      },
+      {
+       "pid": 3063922,
+       "cap": 12.2,
+       "held": 11.385,
+       "what": "slow2_hop_clean_hs2-4-8_s1",
+       "job": "0.10_G_d81416cd70"
+      },
+      {
+       "pid": 1033162,
+       "cap": 3.2,
+       "held": 2.652,
+       "what": "0.15_A train all_lora",
+       "job": "0.15_A_c803e0088f"
+      },
+      {
+       "pid": 1034361,
+       "cap": 3.2,
+       "held": 2.65,
+       "what": "0.15_A train all_lora",
+       "job": "0.15_A_c803e0088f"
+      },
+      {
+       "pid": 1035136,
+       "cap": 3.2,
+       "held": 2.65,
+       "what": "0.15_A train all_lora",
+       "job": "0.15_A_c803e0088f"
+      }
+     ]
+    },
+    {
+     "uuid": "GPU-6c3df329-6760-6320-4613-e6a25973be69",
+     "physical_gib": 72.56,
+     "physical_free": 23.04,
+     "booked_gib": 90.03,
+     "ledger_free": 2.97,
+     "util": 97,
+     "temp": 61,
+     "workers": [
+      {
+       "pid": 2596705,
+       "cap": 14.7,
+       "held": 13.691,
+       "what": "stack_s0",
+       "job": "0.10_C_2627b2d593"
+      },
+      {
+       "pid": 2598008,
+       "cap": 15.6,
+       "held": 14.543,
+       "what": "stack_plain_hs2-4-8_s0",
+       "job": "0.10_C_2627b2d593"
+      },
+      {
+       "pid": 2600156,
+       "cap": 12.3,
+       "held": 11.438,
+       "what": "stack_nowin_s0",
+       "job": "0.10_C_2627b2d593"
+      },
+      {
+       "pid": 2601639,
+       "cap": 14.7,
+       "held": 13.691,
+       "what": "stack_s1",
+       "job": "0.10_C_2627b2d593"
+      },
+      {
+       "pid": 3020390,
+       "cap": 12.3,
+       "held": 11.498,
+       "what": "dtt_hop_s0",
+       "job": "0.10_F_74ea45940f"
+      },
+      {
+       "pid": 3032862,
+       "cap": 8.4,
+       "held": 7.662,
+       "what": "plain_k2_hs2-4-8_s0",
+       "job": "0.10_D_aaff4acc00"
+      }
+     ]
+    },
+    {
+     "uuid": "GPU-446f0d79-347a-62cb-f394-be4a9f8b410e",
+     "physical_gib": 68.87,
+     "physical_free": 26.73,
+     "booked_gib": 91.15,
+     "ledger_free": 1.85,
+     "util": 95,
+     "temp": 59,
+     "workers": [
+      {
+       "pid": 3049991,
+       "cap": 11.7,
+       "held": 10.973,
+       "what": "slow2_fix_hop_hs2-4-8_s0",
+       "job": "0.10_G_d81416cd70"
+      },
+      {
+       "pid": 3051011,
+       "cap": 12.0,
+       "held": 11.215,
+       "what": "sg_vres_s1",
+       "job": "0.10_C_a3f34d989b"
+      },
+      {
+       "pid": 3052266,
+       "cap": 11.2,
+       "held": 10.531,
+       "what": "slow2_s1",
+       "job": "0.10_G_d81416cd70"
+      },
+      {
+       "pid": 3054922,
+       "cap": 11.7,
+       "held": 10.973,
+       "what": "slow2_fix_hop_hs2-4-8_s1",
+       "job": "0.10_G_d81416cd70"
+      },
+      {
+       "pid": 3059359,
+       "cap": 8.3,
+       "held": 6.975,
+       "what": "slow2_hop_clean_hs2-4-8_s0",
+       "job": "0.10_G_d81416cd70"
+      },
+      {
+       "pid": 3213860,
+       "cap": 13.6,
+       "held": 12.619,
+       "what": "plain_k2_hs2-4-8_s1",
+       "job": "0.10_D_e6eb904cb8"
+      },
+      {
+       "pid": 1031655,
+       "cap": 3.3,
+       "held": 2.766,
+       "what": "0.15_A train all_lora",
+       "job": "0.15_A_c803e0088f"
+      },
+      {
+       "pid": 1032494,
+       "cap": 3.3,
+       "held": 2.768,
+       "what": "0.15_A train all_lora",
+       "job": "0.15_A_c803e0088f"
+      }
+     ]
+    },
+    {
+     "uuid": "GPU-23d6f53a-13cb-5e0e-0db3-e9eeb686e419",
+     "physical_gib": 53.35,
+     "physical_free": 42.24,
+     "booked_gib": 77.58,
+     "ledger_free": 15.42,
+     "util": 88,
+     "temp": 53,
+     "workers": [
+      {
+       "pid": 2898905,
+       "cap": 13.0,
+       "held": 12.154,
+       "what": "sel_hop_s1",
+       "job": "0.10_E_eef7c00a36"
+      },
+      {
+       "pid": 2908229,
+       "cap": 12.3,
+       "held": 11.521,
+       "what": "rand_sel_s1",
+       "job": "0.10_E_eef7c00a36"
+      },
+      {
+       "pid": 3041278,
+       "cap": 13.2,
+       "held": 12.287,
+       "what": "stack_nowin_plain_hs2-4-8_s1",
+       "job": "0.10_C_a3f34d989b"
+      },
+      {
+       "pid": 3056389,
+       "cap": 8.1,
+       "held": 6.777,
+       "what": "fast2_hop_hs2-4-8_s0",
+       "job": "0.10_G_d81416cd70"
+      },
+      {
+       "pid": 1045448,
+       "cap": 3.0,
+       "held": 2.766,
+       "what": "0.15_A train all_lora",
+       "job": "0.15_A_c803e0088f"
+      },
+      {
+       "pid": 1046214,
+       "cap": 3.0,
+       "held": 2.768,
+       "what": "0.15_A train all_lora",
+       "job": "0.15_A_c803e0088f"
+      },
+      {
+       "pid": 1046861,
+       "cap": 3.0,
+       "held": 2.766,
+       "what": "0.15_A train all_lora",
+       "job": "0.15_A_c803e0088f"
+      },
+      {
+       "pid": 1061201,
+       "cap": 5.9,
+       "held": 2.232,
+       "what": "0.15_B probe all_lora",
+       "job": "0.15_B_b3a95e646a"
+      }
+     ]
+    },
+    {
+     "uuid": "GPU-cff86157-308b-5bfb-7f38-3a9801628cf9",
+     "physical_gib": 70.25,
+     "physical_free": 25.35,
+     "booked_gib": 92.44,
+     "ledger_free": 0.56,
+     "util": 95,
+     "temp": 62,
+     "workers": [
+      {
+       "pid": 2887400,
+       "cap": 12.3,
+       "held": 11.521,
+       "what": "sel_s0",
+       "job": "0.10_E_eef7c00a36"
+      },
+      {
+       "pid": 2888758,
+       "cap": 12.3,
+       "held": 11.521,
+       "what": "rand_sel_s0",
+       "job": "0.10_E_eef7c00a36"
+      },
+      {
+       "pid": 2893489,
+       "cap": 12.3,
+       "held": 11.521,
+       "what": "sel_s1",
+       "job": "0.10_E_eef7c00a36"
+      },
+      {
+       "pid": 3105434,
+       "cap": 12.3,
+       "held": 11.469,
+       "what": "plain_810_hs2-4-8_s1",
+       "job": "0.9_H_95853e1750"
+      },
+      {
+       "pid": 3161917,
+       "cap": 11.7,
+       "held": 10.973,
+       "what": "fast2_hop_hs2-4-8_s1",
+       "job": "0.10_G_00d1292e8c"
+      },
+      {
+       "pid": 3163938,
+       "cap": 11.6,
+       "held": 10.844,
+       "what": "gdn_k2_s1",
+       "job": "0.10_D_e6eb904cb8"
+      },
+      {
+       "pid": 1060089,
+       "cap": 5.9,
+       "held": 2.354,
+       "what": "0.15_B probe early_two",
+       "job": "0.15_B_b3a95e646a"
+      }
+     ]
+    }
+   ],
+   "first": [],
+   "admission": {
+    "large": null,
+    "first": []
+   }
+  }
+ ],
+ "cs103_rule": "예산=실사용+sum(max(0,cap+2 GiB−현재 확보 메모리)); 허가 UUID 7개; 93 GiB 장부·88 GiB 실제 점유 감시",
+ "penguin": {
+  "date": "2026-11-30 04:13:37 +0900",
+  "mem_total_kib": 127535336,
+  "available_kib": 54033552,
+  "booked_gib": 115,
+  "hot_c": 81,
+  "gpu_util_pct": 93,
+  "protected_pid": 4605,
+  "protected_pid_state": "SLsl",
+  "active": {
+   "train_B_square_pow_fix_noaux_s0_855b967d": 34,
+   "train_B_square_clean_fix_noaux_s0_855b967d": 35,
+   "train_K_pow810_s0_39d1b778": 34,
+   "hotpot_value_value_two_gb10_s1_b456d442": 12
+  }
+ },
+ "mlml": {
+  "source": "scripts/mlml.sh hinton status",
+  "as_observed": "2026-11-30 04:13 +0900",
+  "limit": 4,
+  "jobs": [
+   "3298|sa_0.10_J_rgdn_noattn-plain_noattn_s1|gres/gpu:1|bengio|RUNNING",
+   "3297|sa_0.10_J_rgdn_noattn-plain_noattn_s0|gres/gpu:1|bengio|RUNNING",
+   "3296|sa_0.10_F_s1_rdtt-dtt_hop|gres/gpu:1|bengio|RUNNING",
+   "3295|sa_0.10_G_s0_rslow2-slow2_hop|gres/gpu:1|bengio|RUNNING"
+  ]
+ },
+ "ratio_train_at_041336": {
+  "spread7": {
+   "seed0_optimizer_steps": 64,
+   "seed1_optimizer_steps": 64,
+   "maximum": 64,
+   "source": "logs/sched/CMD_ratio015a_spread7_train_s{seed}_ac14f091.out"
+  }
+ }
+}

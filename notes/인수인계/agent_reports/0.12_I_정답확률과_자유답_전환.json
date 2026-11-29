@@ -1,0 +1,42 @@
+{
+  "test": "HotpotQA 128, fixed two seeds",
+  "intervention": "early_two vs all_lora",
+  "counts": {
+    "all": {
+      "n": 256,
+      "better_bpb": 129,
+      "worse_bpb": 127,
+      "recover_em": 3,
+      "lose_em": 8,
+      "both_wrong": 102,
+      "f1_gain": 6,
+      "f1_loss": 11,
+      "same_answer": 236,
+      "improved_bpb_lost_em": 0
+    },
+    "bridge": {
+      "n": 208,
+      "better_bpb": 106,
+      "worse_bpb": 102,
+      "recover_em": 3,
+      "lose_em": 7,
+      "both_wrong": 79,
+      "f1_gain": 4,
+      "f1_loss": 10,
+      "same_answer": 191,
+      "improved_bpb_lost_em": 0
+    },
+    "comparison": {
+      "n": 48,
+      "better_bpb": 23,
+      "worse_bpb": 25,
+      "recover_em": 0,
+      "lose_em": 1,
+      "both_wrong": 23,
+      "f1_gain": 2,
+      "f1_loss": 1,
+      "same_answer": 45,
+      "improved_bpb_lost_em": 0
+    }
+  }
+}

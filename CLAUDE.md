@@ -143,3 +143,7 @@ minjunjee와 daehanwon(원대한)이 함께 진행하는 프로젝트다. 같은
 - due date가 되면 얻은 결과, 아직 돌고 있는 실험, 다음에 해볼 것을 정리해 보고하고 마친다.
 
 하드 룰(2026-11-29 04:15 사건 뒤 명시): cs103의 nvidia-smi는 어떤 형태든(--query-gpu, --query-compute-apps, 맨 nvidia-smi 포함) 반드시 --id=<허용된 UUID(1~7번)>를 붙여서만 부른다. --id 없는 호출은 GPU 0을 읽게 되므로 금지다.
+
+## 연구 에이전트 교대
+
+연구 에이전트의 임기는 30분이다. 진행 중인 Codex 연구 목표의 책임자가 매 연구 순환 및 세션 재개 때 `python3 notes/인수인계/scripts/research_shift.py status`를 확인한다. `rotate_now`가 참이면 이전 연구 에이전트에게 새 지시를 보내기 전에 전원을 종료한다. 이어 새 이름과 `fork_turns="none"`으로 독립적인 에이전트를 생성하고, 실제 새 ID를 `research_shift.py record --previous <이전 세대 번호> <새 ID들>`로 기록한다. 이전 대화·개인 메모리를 전달하지 않는다. 원본 실험·판정 규칙·GPU 안전 규칙·파일 경로에서 다시 판단한다. 교대는 원격 학습·대기열의 수명과 별개다. 기존 학습을 중복 실행하지 않는다.

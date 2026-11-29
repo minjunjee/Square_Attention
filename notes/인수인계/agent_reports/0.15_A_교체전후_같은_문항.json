@@ -1,0 +1,362 @@
+{
+  "sources": {
+    "none/0": {
+      "path": "results/sft_0.11_I/all_lora_s0_e00f3ace_39e11ea5.json",
+      "sha256": "49f4bfefb604b4a52c504e3ddc97d3e43b659a9a6a34e1e18bd6b82912e81537",
+      "whole_step_s": 1.0169917903840542,
+      "reserved": 1.869140625,
+      "tokens": 35839,
+      "trainable": 2523136
+    },
+    "none/1": {
+      "path": "results/sft_0.11_I/all_lora_s1_e00f3ace_39e11ea5.json",
+      "sha256": "42d6f9afa74244aecf11d17325f65cdaa98109691fc1e1c4881e05e9aa54369b",
+      "whole_step_s": 1.0167034901678562,
+      "reserved": 1.87109375,
+      "tokens": 35839,
+      "trainable": 2523136
+    },
+    "spread7/0": {
+      "path": "results/sft_0.15_A/spread7/all_lora_s0_e00f3ace_ac14f091.json",
+      "sha256": "a636908f5cdb4df064898121a985d10439918608bad039c5ecaf66808eb2dbc1",
+      "whole_step_s": 1.3267165254801512,
+      "reserved": 2.119140625,
+      "tokens": 35839,
+      "trainable": 2523136
+    },
+    "spread7/1": {
+      "path": "results/sft_0.15_A/spread7/all_lora_s1_e00f3ace_ac14f091.json",
+      "sha256": "d6b5c89994770c6d0b83723d94058442949c75234715c85a737600af8e838d18",
+      "whole_step_s": 1.2645898144692183,
+      "reserved": 2.12109375,
+      "tokens": 35839,
+      "trainable": 2523136
+    },
+    "once7/0": {
+      "path": "results/sft_0.15_A/once7/all_lora_s0_e00f3ace_ac14f091.json",
+      "sha256": "2899745f0abb7c632aa25ea010c631305e48881a25e42940d20be1d4a3c826b5",
+      "whole_step_s": 1.0754088424146175,
+      "reserved": 2.005859375,
+      "tokens": 35839,
+      "trainable": 2523136
+    },
+    "once7/1": {
+      "path": "results/sft_0.15_A/once7/all_lora_s1_e00f3ace_ac14f091.json",
+      "sha256": "35b04529073d1fddd599888d758597c7352a5af411981e28668dd9eadc8d3854",
+      "whole_step_s": 1.2659958936274052,
+      "reserved": 2.005859375,
+      "tokens": 35839,
+      "trainable": 2523136
+    },
+    "spread4/0": {
+      "path": "results/sft_0.15_A/spread4/all_lora_s0_e00f3ace_ac14f091.json",
+      "sha256": "c3bc5f6a8f5307a8375fd4edb024246d5a740b11fec1424d8104abc461f8895c",
+      "whole_step_s": 1.2595893274992704,
+      "reserved": 2.00390625,
+      "tokens": 35839,
+      "trainable": 2523136
+    },
+    "spread4/1": {
+      "path": "results/sft_0.15_A/spread4/all_lora_s1_e00f3ace_ac14f091.json",
+      "sha256": "537d025718c87f0ee092f3fb88c43ed8b8d6dee1869583e958b40f5b0a64dc41",
+      "whole_step_s": 1.261332606896758,
+      "reserved": 2.00390625,
+      "tokens": 35839,
+      "trainable": 2523136
+    },
+    "spread14/0": {
+      "path": "results/sft_0.15_A/spread14/all_lora_s0_e00f3ace_ac14f091.json",
+      "sha256": "c8a698ff80ed01d6d14efe5a121a38c5dacd30f096b9c2ba38f1bafc7e5833af",
+      "whole_step_s": 1.2047011274844408,
+      "reserved": 2.384765625,
+      "tokens": 35839,
+      "trainable": 2523136
+    },
+    "spread14/1": {
+      "path": "results/sft_0.15_A/spread14/all_lora_s1_e00f3ace_ac14f091.json",
+      "sha256": "b22c00d0b2400aebf77568b2054e1356d165932c96020ef421f5746e4637062a",
+      "whole_step_s": 1.3028860297054052,
+      "reserved": 2.38671875,
+      "tokens": 35839,
+      "trainable": 2523136
+    },
+    "front7/0": {
+      "path": "results/sft_0.15_A/front7/all_lora_s0_e00f3ace_ac14f091.json",
+      "sha256": "4bb05d6393653a836929e7ed6a3faaebb84fe6445d5ddbfa4511b7a60109d9ec",
+      "whole_step_s": 1.1064867116510868,
+      "reserved": 2.119140625,
+      "tokens": 35839,
+      "trainable": 2523136
+    },
+    "front7/1": {
+      "path": "results/sft_0.15_A/front7/all_lora_s1_e00f3ace_ac14f091.json",
+      "sha256": "b74df7c65b339a4b7fcf369ed3d973f1727b2f11bc21afcc19b0fe15fcaa2fac",
+      "whole_step_s": 1.0917255952954292,
+      "reserved": 2.12109375,
+      "tokens": 35839,
+      "trainable": 2523136
+    },
+    "middle7/0": {
+      "path": "results/sft_0.15_A/middle7/all_lora_s0_e00f3ace_ac14f091.json",
+      "sha256": "0a820dc99b2bac5078424bc495e1167cfe7c45a8b4f5eae2544d615b22301541",
+      "whole_step_s": 1.1058880798518658,
+      "reserved": 2.119140625,
+      "tokens": 35839,
+      "trainable": 2523136
+    },
+    "middle7/1": {
+      "path": "results/sft_0.15_A/middle7/all_lora_s1_e00f3ace_ac14f091.json",
+      "sha256": "a5e87363a0365bb2f25e60c14cfba1240dad5416def31b57e7fa4d728adba30a",
+      "whole_step_s": 1.187596820294857,
+      "reserved": 2.12109375,
+      "tokens": 35839,
+      "trainable": 2523136
+    },
+    "late7/0": {
+      "path": "results/sft_0.15_A/late7/all_lora_s0_e00f3ace_ac14f091.json",
+      "sha256": "0c86dba47658c64bbf3471f39bfa02eec1ac354f3829e7ad0b22a12b2b3fbbd9",
+      "whole_step_s": 1.1235557794570923,
+      "reserved": 2.119140625,
+      "tokens": 35839,
+      "trainable": 2523136
+    },
+    "late7/1": {
+      "path": "results/sft_0.15_A/late7/all_lora_s1_e00f3ace_ac14f091.json",
+      "sha256": "fcfecd41403c676ff9ed0675758e8cec2c707e56363a6d46f709f9db5aa4b4c8",
+      "whole_step_s": 1.236957598477602,
+      "reserved": 2.123046875,
+      "tokens": 35839,
+      "trainable": 2523136
+    }
+  },
+  "rows": {
+    "none": [
+      {
+        "f1": 0.6813368055555555,
+        "em": 0.5703125,
+        "bpb": 0.18435245832503847,
+        "reserved_gib": 1.869140625,
+        "step_time_s": 1.0169917903840542,
+        "total_train_tokens": 35839
+      },
+      {
+        "f1": 0.6661458333333333,
+        "em": 0.5546875,
+        "bpb": 0.19595319152700139,
+        "reserved_gib": 1.87109375,
+        "step_time_s": 1.0167034901678562,
+        "total_train_tokens": 35839
+      }
+    ],
+    "once7": [
+      {
+        "f1": 0.3228236607142857,
+        "em": 0.2421875,
+        "bpb": 0.6005264731565024,
+        "reserved_gib": 2.005859375,
+        "step_time_s": 1.0754088424146175,
+        "total_train_tokens": 35839,
+        "em_losses": 44,
+        "em_gains": 2,
+        "empty_answers": 8,
+        "first16_original_nll": 33.37120622396469,
+        "first16_immediate_nll": 121.23610234260559,
+        "first16_final_nll": 73.87209171056747
+      },
+      {
+        "f1": 0.2993861607142857,
+        "em": 0.21875,
+        "bpb": 0.6015160776382973,
+        "reserved_gib": 2.005859375,
+        "step_time_s": 1.2659958936274052,
+        "total_train_tokens": 35839,
+        "em_losses": 45,
+        "em_gains": 2,
+        "empty_answers": 5,
+        "first16_original_nll": 33.37120622396469,
+        "first16_immediate_nll": 121.23610234260559,
+        "first16_final_nll": 72.85492599010468
+      }
+    ],
+    "spread4": [
+      {
+        "f1": 0.43208085317460315,
+        "em": 0.328125,
+        "bpb": 0.48243219903711904,
+        "reserved_gib": 2.00390625,
+        "step_time_s": 1.2595893274992704,
+        "total_train_tokens": 35839,
+        "em_losses": 36,
+        "em_gains": 5,
+        "empty_answers": 0,
+        "first16_original_nll": 33.37120622396469,
+        "first16_immediate_nll": 78.96331703662872,
+        "first16_final_nll": 48.849172830581665
+      },
+      {
+        "f1": 0.47570064484126984,
+        "em": 0.375,
+        "bpb": 0.49192553528828903,
+        "reserved_gib": 2.00390625,
+        "step_time_s": 1.261332606896758,
+        "total_train_tokens": 35839,
+        "em_losses": 32,
+        "em_gains": 9,
+        "empty_answers": 0,
+        "first16_original_nll": 33.37120622396469,
+        "first16_immediate_nll": 78.96331703662872,
+        "first16_final_nll": 53.19891732931137
+      }
+    ],
+    "spread7": [
+      {
+        "f1": 0.12984551853431414,
+        "em": 0.0390625,
+        "bpb": 1.1781285216851936,
+        "reserved_gib": 2.119140625,
+        "step_time_s": 1.3267165254801512,
+        "total_train_tokens": 35839,
+        "em_losses": 70,
+        "em_gains": 2,
+        "empty_answers": 4,
+        "first16_original_nll": 33.37120622396469,
+        "first16_immediate_nll": 134.3593258857727,
+        "first16_final_nll": 118.00173854827881
+      },
+      {
+        "f1": 0.14231206268200752,
+        "em": 0.0546875,
+        "bpb": 1.16565694122302,
+        "reserved_gib": 2.12109375,
+        "step_time_s": 1.2645898144692183,
+        "total_train_tokens": 35839,
+        "em_losses": 65,
+        "em_gains": 1,
+        "empty_answers": 2,
+        "first16_original_nll": 33.37120622396469,
+        "first16_immediate_nll": 134.3593258857727,
+        "first16_final_nll": 114.44607782363892
+      }
+    ],
+    "spread14": [
+      {
+        "f1": 0.009821428571428571,
+        "em": 0.0,
+        "bpb": 3.787279824329465,
+        "reserved_gib": 2.384765625,
+        "step_time_s": 1.2047011274844408,
+        "total_train_tokens": 35839,
+        "em_losses": 73,
+        "em_gains": 0,
+        "empty_answers": 2,
+        "first16_original_nll": 33.37120622396469,
+        "first16_immediate_nll": 478.4642915725708,
+        "first16_final_nll": 501.1268711090088
+      },
+      {
+        "f1": 0.006461095328282828,
+        "em": 0.0,
+        "bpb": 3.8025145189133593,
+        "reserved_gib": 2.38671875,
+        "step_time_s": 1.3028860297054052,
+        "total_train_tokens": 35839,
+        "em_losses": 71,
+        "em_gains": 0,
+        "empty_answers": 3,
+        "first16_original_nll": 33.37120622396469,
+        "first16_immediate_nll": 478.4642915725708,
+        "first16_final_nll": 487.12623023986816
+      }
+    ],
+    "front7": [
+      {
+        "f1": 0.0368080461715572,
+        "em": 0.0234375,
+        "bpb": 1.2738668554652044,
+        "reserved_gib": 2.119140625,
+        "step_time_s": 1.1064867116510868,
+        "total_train_tokens": 35839,
+        "em_losses": 71,
+        "em_gains": 1,
+        "empty_answers": 98,
+        "first16_original_nll": 33.37120622396469,
+        "first16_immediate_nll": 153.7304835319519,
+        "first16_final_nll": 139.38247692584991
+      },
+      {
+        "f1": 0.037257989406426904,
+        "em": 0.0234375,
+        "bpb": 1.2722455011177651,
+        "reserved_gib": 2.12109375,
+        "step_time_s": 1.0917255952954292,
+        "total_train_tokens": 35839,
+        "em_losses": 69,
+        "em_gains": 1,
+        "empty_answers": 99,
+        "first16_original_nll": 33.37120622396469,
+        "first16_immediate_nll": 153.7304835319519,
+        "first16_final_nll": 137.33329713344574
+      }
+    ],
+    "middle7": [
+      {
+        "f1": 0.031089515312240443,
+        "em": 0.0078125,
+        "bpb": 1.8259171924976467,
+        "reserved_gib": 2.119140625,
+        "step_time_s": 1.1058880798518658,
+        "total_train_tokens": 35839,
+        "em_losses": 72,
+        "em_gains": 0,
+        "empty_answers": 7,
+        "first16_original_nll": 33.37120622396469,
+        "first16_immediate_nll": 290.4906578063965,
+        "first16_final_nll": 232.82002639770508
+      },
+      {
+        "f1": 0.03466433076727194,
+        "em": 0.0078125,
+        "bpb": 1.8383385778916843,
+        "reserved_gib": 2.12109375,
+        "step_time_s": 1.187596820294857,
+        "total_train_tokens": 35839,
+        "em_losses": 70,
+        "em_gains": 0,
+        "empty_answers": 6,
+        "first16_original_nll": 33.37120622396469,
+        "first16_immediate_nll": 290.4906578063965,
+        "first16_final_nll": 241.3875389099121
+      }
+    ],
+    "late7": [
+      {
+        "f1": 0.017988478535353535,
+        "em": 0.0078125,
+        "bpb": 2.901204246316903,
+        "reserved_gib": 2.119140625,
+        "step_time_s": 1.1235557794570923,
+        "total_train_tokens": 35839,
+        "em_losses": 72,
+        "em_gains": 0,
+        "empty_answers": 1,
+        "first16_original_nll": 33.37120622396469,
+        "first16_immediate_nll": 348.48804807662964,
+        "first16_final_nll": 322.47675681114197
+      },
+      {
+        "f1": 0.016034445028011206,
+        "em": 0.0078125,
+        "bpb": 2.8677902018391626,
+        "reserved_gib": 2.123046875,
+        "step_time_s": 1.236957598477602,
+        "total_train_tokens": 35839,
+        "em_losses": 70,
+        "em_gains": 0,
+        "empty_answers": 1,
+        "first16_original_nll": 33.37120622396469,
+        "first16_immediate_nll": 348.48804807662964,
+        "first16_final_nll": 316.78508019447327
+      }
+    ]
+  }
+}
