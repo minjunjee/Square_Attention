@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 205" role="img"><title>원 GDN 상태를 재조회해 다음 전체 어텐션의 질의만 변경</title>
+<rect width="800" height="205" fill="white"/><g font-family="sans-serif" fill="#18364a"><text x="20" y="31" font-size="21" font-weight="bold">같은 기억을 다시 읽어 다음 Q로 전달</text>
+<g fill="#eef5f6" stroke="#a8c0c7"><rect x="20" y="61" width="180" height="76" rx="6"/><rect x="224" y="61" width="221" height="76" rx="6"/><rect x="468" y="61" width="309" height="76" rx="6"/></g>
+<g font-size="15"><text x="33" y="91">원 GDN 상태와 출력</text><text x="33" y="116">기존 Q로 첫 읽기</text><text x="238" y="91">첫 결과로 같은 상태 재조회</text><text x="238" y="116">GDN 출력 투영 → Q 투영</text><text x="483" y="91">원래 Q + 헤드별 0초기 계수 × 방향</text><text x="483" y="116">K·V·출력 게이트 직접 보정 없음</text><text x="202" y="103">→</text><text x="447" y="103">→</text><text x="20" y="171">강한 표준에서 같은 64걸음 추가 학습 · 동일 6곳 1회 / 2회 / 좌표 교란 · 2곳 2회 · 순정 계속학습</text></g></g></svg>
