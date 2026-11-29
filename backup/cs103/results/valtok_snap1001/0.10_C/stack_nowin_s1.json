@@ -1,0 +1,28 @@
+{
+ "kind": "snapshot_valtok",
+ "version": "0.10_C",
+ "notebook": "code/0.10/0.10_C 확실한 축을 모두 쌓은 층.ipynb",
+ "code_hash": "dcc7f7c337",
+ "run": "stack_nowin_s1",
+ "row": "stack_nowin",
+ "seed": 1,
+ "step": 1001,
+ "snapshot": "/data/daehan/Square_Attention/ckpt/0.10/snap1001/0.10_C/stack_nowin_s1.pt",
+ "snapshot_val_loss": 3.308349756967454,
+ "first_chunks": 1953,
+ "first_chunks_mean": 3.30835,
+ "diff": -0.0,
+ "tol": 0.002,
+ "val_loss_all": 3.296352,
+ "shape": [
+  3906,
+  1024
+ ],
+ "eval_bs": 8,
+ "cap_gb": 8.0,
+ "peak_reserved_gb": 3.725,
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "uuid": "GPU-446f0d79-347a-62cb-f394-be4a9f8b410e",
+ "check_ok": true,
+ "time": "2026-11-30T01:10:06+09:00"
+}

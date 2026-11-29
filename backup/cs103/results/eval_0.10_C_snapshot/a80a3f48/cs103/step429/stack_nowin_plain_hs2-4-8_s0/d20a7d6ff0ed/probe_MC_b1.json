@@ -30,6 +30,7 @@
  "tasks": [
   "arc_challenge",
   "arc_easy",
+  "hellaswag",
   "piqa"
  ]
 }
