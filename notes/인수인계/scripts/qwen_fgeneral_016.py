@@ -30,9 +30,9 @@ while True:
                         record=json.loads(probe.read_bytes())
                         assert record['sha']==SHA and record['identity'][-3:]==[row,seed,task]
                         mode='train';cap=math.ceil(11*record['reserved_gib'])/10
-                    key=f'fg016_{task}_{mode}_{name}'
+                    key=f'fg016h_{task}_{mode}_{name}'
                     if key not in seen:
-                        env=f'NB_ROW={row},NB_SEED={seed},NB_MODE={mode},NB_TASK={task},NB_MEM_CAP_GB={cap:.1f},HF_HUB_OFFLINE=1,HF_DATASETS_OFFLINE=1'
+                        env=f'NB_ROW={row},NB_SEED={seed},NB_MODE={mode},NB_TASK={task},NB_MEM_CAP_GB={cap:.1f},PYTHONPATH=/data/daehan/tmp/square-eval-0.4.12/lib/python3.12/site-packages,HF_HUB_CACHE=/data/daehan/hf_home/hub,HF_HUB_OFFLINE=1,HF_DATASETS_OFFLINE=1'
                         f.write(f'-3 CMD {SHA} {V} {key} {cap+2:.1f} 93 {env}\n');f.flush();print(key,cap,flush=True)
     if len(list(out.glob('*/rows_*_'+SHA[:8]+'.json')))==12:break
     time.sleep(10)
