@@ -1,0 +1,106 @@
+{
+ "task": "hotpot",
+ "left": [
+  "0.13_B",
+  "true",
+  "square"
+ ],
+ "right": [
+  "0.13_B",
+  "shuffled",
+  "square"
+ ],
+ "sources": [
+  [
+   {
+    "train_sha": "099d6c78285b32db463c8b2f86074f0b1136eb0b1515fde4bf811e74c4cbd9a5",
+    "eval_sha": "099d6c78285b32db463c8b2f86074f0b1136eb0b1515fde4bf811e74c4cbd9a5",
+    "arm": [
+     "0.13_B",
+     "true",
+     "square"
+    ],
+    "seed": 0
+   },
+   {
+    "train_sha": "43d8456ac67bf11e93fb6a1d44ab35a3dc7ba0a4d76e203a70279a91183e36b0",
+    "eval_sha": "43d8456ac67bf11e93fb6a1d44ab35a3dc7ba0a4d76e203a70279a91183e36b0",
+    "arm": [
+     "0.13_B",
+     "shuffled",
+     "square"
+    ],
+    "seed": 0
+   }
+  ],
+  [
+   {
+    "train_sha": "6b13f83577ec1d048d52220ba123dee935ecc3eea6ecc1fd5a19fdac8fbf6d33",
+    "eval_sha": "6b13f83577ec1d048d52220ba123dee935ecc3eea6ecc1fd5a19fdac8fbf6d33",
+    "arm": [
+     "0.13_B",
+     "true",
+     "square"
+    ],
+    "seed": 1
+   },
+   {
+    "train_sha": "1d2162c9609d0d5683e4a3c1f9b7fd17e57717374abe11d352cccef75e54e666",
+    "eval_sha": "1d2162c9609d0d5683e4a3c1f9b7fd17e57717374abe11d352cccef75e54e666",
+    "arm": [
+     "0.13_B",
+     "shuffled",
+     "square"
+    ],
+    "seed": 1
+   }
+  ]
+ ],
+ "manifest": "24edbf95519b77fbb6040832717f3cc8cbaad79ffdfe6269d30916d100abb552",
+ "metrics": {
+  "f1": {
+   "left": 0.7178385416666666,
+   "right": 0.7108072916666667,
+   "delta": 0.007031249999999933,
+   "relative_pct": 0.9891921597362074,
+   "ci95": [
+    -0.0015625000000000222,
+    0.01953125
+   ],
+   "each_seed": [
+    0.0078125,
+    0.006249999999999978
+   ]
+  },
+  "em": {
+   "left": 0.59375,
+   "right": 0.58984375,
+   "delta": 0.00390625,
+   "relative_pct": 0.6622516556291425,
+   "ci95": [
+    -0.0078125,
+    0.01953125
+   ],
+   "each_seed": [
+    0.0078125,
+    0.0
+   ]
+  },
+  "bpb": {
+   "left": 0.21754430089299526,
+   "right": 0.21773724761945523,
+   "delta": -0.0001929467264599749,
+   "relative_pct": -0.08861447849161097,
+   "ci95": [
+    -0.0019042471723133933,
+    0.0015966757837259837
+   ],
+   "each_seed": [
+    -0.00013820072963421914,
+    -0.00024769272328573066
+   ]
+  }
+ },
+ "gate": false,
+ "unit": "fixed-seed paired 95% interval"
+}
