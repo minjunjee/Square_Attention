@@ -73,7 +73,7 @@
        if (big !== pct(c.headVal)) fail("HERO number does not belong to its candidate", p, cand, big, pct(c.headVal));
        if (!strip((hero.match(/<div class="who">([\s\S]*?)<\/div>/) || [])[1] || "").includes(heroName(c))) fail("HERO name is not the candidate's row", p, cand); }
      const nDecT = +((hero.match(/data-dec="(\d+)"/) || [])[1]), nLiveT = +((hero.match(/data-run="(\d+)"/) || [])[1]);
-     const nDecB = P.filter(c => ["끝남", "중간에 멈춤", "판정 끝 · 분석 파일 쓰는 중"].includes(chip(board[c.v]))).length, nLiveB = P.filter(c => chip(board[c.v]) === "실행 중").length;
+     const nDecB = P.filter(c => /<td data-l="판정" data-decision="final">/.test(board[c.v])).length, nLiveB = P.filter(c => chip(board[c.v]) === "실행 중").length;
      if (nDecT !== nDecB || nLiveT !== nLiveB) fail("HERO counts differ from the verdict table", p, nDecT, nDecB, nLiveT, nLiveB);
      { const liveC = P.filter(c => c.stage[0] !== "판정 끝 · 분석 파일 쓰는 중" && D.runs.some(r => r.tag === c.v && r.status === "running")).length, perfRun = P.filter(c => chip(perf[c.v]) === "실행 중").length;   // every panel shows exactly the candidates with a live process as running
        if (nLiveT !== liveC || nLiveB !== liveC || perfRun !== liveC) fail("RUNNING count differs from live processes", p, "| summary", nLiveT, "| table", nLiveB, "| metrics", perfRun, "| live", liveC); }
@@ -228,6 +228,7 @@
    if(vcmp(n.version.split("_")[0],"0.9")<0)continue;
    const stages={"측정 완료":"measured","보류":"hold","실행 대기":"queued","다음 단계 대기":"queued","준비 중":"building","다음 기간으로 넘김":"carried"};
    if(D.stage_schema===2 && !isDecided(n) && stages[n.stage] && n.status!==stages[n.stage])fail("BOARD data and screen disagree",n.version,n.stage,n.status);
+   if(n.analysis_complete && n.stage==="측정 완료")fail("BOARD measured stage hides a final verdict",n.version);
    for(const fact of n.completed_measurements||[])if(fact.adopt && (!isDecided(n)||!n.verdict?.includes("채택")||!measurementPanel(n).includes(fact.effect_pct.toFixed(2))))fail("BOARD predeclared adoption not attached",n.version,fact.adopt);
    if(n.completed_measurements?.length){const panel=measurementPanel(n);for(const e of n.completed_measurements)if(!panel.includes(esc(e.source))||!panel.includes(esc(e.label)))fail("BOARD completed measurement missing",n.version,e.source);}
  }

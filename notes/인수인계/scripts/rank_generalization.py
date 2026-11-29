@@ -362,8 +362,8 @@ def update_general_cells(cells, metrics):
         if metric == "time_ratio":
             placeholder = "— · 전체 시간" if label.startswith("전체 ") else "— · 층 시간"
             parts = [part for part in parts if part != placeholder]
-            index = next((i for i, part in enumerate(parts) if " · " + label + " · " in part), len(parts))
-            parts[index:index + 1] = [f"{value/baseline:.3f}× · {label} · {ref_name} 1.000×"]
+            index = next((i for i, part in enumerate(parts) if re.search(r" · "+re.escape(label)+r"(?: \([+−-][\d.]+%\))? · ", part)), len(parts))
+            parts[index:index + 1] = [f"{value/baseline:.3f}× · {label}{delta} · {ref_name} 1.000×"]
         else:
             parts[index:index + 1] = [f"{display(value)} · {label}({span}{n}시드){delta} · {ref_name} {display(baseline)}"]
         cells[col] = " / ".join(parts)

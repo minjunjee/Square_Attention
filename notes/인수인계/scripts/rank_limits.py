@@ -189,7 +189,7 @@ def updated_limits(original, ranking, mirror):
     ridge_scores = join(measured(ridge, "두 단계 중간·끝 동시 정답", "역할 제공"),
                         measured(ridge, "두 단계 공백 변경", "열쇠 앞 공백 제거"))
     bridge_score = measured(bridge, "두 단계 전체 어휘 정답률", "표준 Qwen 재조회")
-    trained_ridge = measured(ridge, "두 단계 Qwen 128선택 동시 정답", "실제 Qwen 128선택")
+    trained_ridge = measured(ridge, "두 단계 합성 Qwen 128선택 동시 정답", "실제 Qwen 128선택")
     cleanup = measured(clean, "두 단계 중간·끝 동시 정답", "29,200단어 사전")
     gate_qa = join(measured(gate, "HotpotQA F1"), measured(gate, "HotpotQA EM"))
     residual_qa = join(measured(residual, "HotpotQA F1"), measured(residual, "2Wiki F1"),

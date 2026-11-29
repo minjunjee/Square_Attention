@@ -1507,6 +1507,8 @@ for n in notes:                                                   # the note's o
         n["completed_outputs"]=outputs
         n["completed_probes"]=probes
         n["analysis_complete"]=bool(decided)
+        if decided and not live and st=="측정 완료":
+            st,why="끝남",str(n["verdict"] or note_st)+" · "+why
         if not decided and (outputs or probes) and st in ("실행 대기","독립 검증 중","독립 검증 통과 · 실행 대기","준비 중","부모 결과 대기","측정 완료"):
             if outputs:
                 st,why="중간 측정",f"현재 판의 실행 결과 {outputs}건을 수집했다. 전체 판정은 아직 진행 중이다."
