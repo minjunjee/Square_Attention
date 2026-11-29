@@ -1,0 +1,372 @@
+{
+ "recipe": {
+  "code_hash": "1bbfd48183",
+  "host": "penguin",
+  "bs": 8,
+  "chunks": 64,
+  "layers": [
+   2,
+   6,
+   8,
+   10
+  ],
+  "family": "0.8_J",
+  "train_window": 0,
+  "eval_windows": [
+   0,
+   128
+  ]
+ },
+ "seeds": {
+  "0": {
+   "mean_loss": {
+    "0": {
+     "gdn": 3.153349066266232,
+     "plain": 3.1508395668208626
+    },
+    "128": {
+     "gdn": 3.170778735585574,
+     "plain": 3.174086593078821
+    }
+   },
+   "plain_minus_gdn": {
+    "0": -0.002509499445368997,
+    "128": 0.0033078574932468643
+   },
+   "interaction": 0.005817356938615861,
+   "interval": [
+    0.0032621285621282823,
+    0.008383426394221497
+   ],
+   "ppl_ratio_change_pct": 0.5834310618751005,
+   "memory": {
+    "2": {
+     "horizon": {
+      "window_effect": {
+       "gdn": 0.0,
+       "plain": 0.0
+      },
+      "interaction": 0.0
+     },
+     "short64": {
+      "window_effect": {
+       "gdn": 0.0,
+       "plain": 0.0
+      },
+      "interaction": 0.0
+     },
+     "n_eff": {
+      "window_effect": {
+       "gdn": 0.0,
+       "plain": 0.0
+      },
+      "interaction": 0.0
+     }
+    },
+    "6": {
+     "horizon": {
+      "window_effect": {
+       "gdn": 0.0,
+       "plain": 0.0
+      },
+      "interaction": 0.0
+     },
+     "short64": {
+      "window_effect": {
+       "gdn": 0.0,
+       "plain": 0.0
+      },
+      "interaction": 0.0
+     },
+     "n_eff": {
+      "window_effect": {
+       "gdn": 0.007441744471393008,
+       "plain": -0.049766280799328655
+      },
+      "interaction": -0.05720802527072166
+     }
+    },
+    "8": {
+     "horizon": {
+      "window_effect": {
+       "gdn": 0.5,
+       "plain": -7.5
+      },
+      "interaction": -8.0
+     },
+     "short64": {
+      "window_effect": {
+       "gdn": 0.0,
+       "plain": 0.0
+      },
+      "interaction": 0.0
+     },
+     "n_eff": {
+      "window_effect": {
+       "gdn": -0.08816222708774646,
+       "plain": 0.22437811277202258
+      },
+      "interaction": 0.31254033985976903
+     }
+    },
+    "10": {
+     "horizon": {
+      "window_effect": {
+       "gdn": 0.0,
+       "plain": 0.0
+      },
+      "interaction": 0.0
+     },
+     "short64": {
+      "window_effect": {
+       "gdn": 0.0,
+       "plain": 0.0
+      },
+      "interaction": 0.0
+     },
+     "n_eff": {
+      "window_effect": {
+       "gdn": 0.07443688563639128,
+       "plain": 0.013646790352265015
+      },
+      "interaction": -0.060790095284126267
+     }
+    }
+   }
+  },
+  "1": {
+   "mean_loss": {
+    "0": {
+     "gdn": 3.145721974793905,
+     "plain": 3.1487378634451435
+    },
+    "128": {
+     "gdn": 3.1545039476567807,
+     "plain": 3.1719648208917848
+    }
+   },
+   "plain_minus_gdn": {
+    "0": 0.0030158886512385366,
+    "128": 0.017460873235004115
+   },
+   "interaction": 0.014444984583765579,
+   "interval": [
+    0.01158102041852062,
+    0.01753010994020688
+   ],
+   "ppl_ratio_change_pct": 1.4549817535501273,
+   "memory": {
+    "2": {
+     "horizon": {
+      "window_effect": {
+       "gdn": 0.0,
+       "plain": 0.0
+      },
+      "interaction": 0.0
+     },
+     "short64": {
+      "window_effect": {
+       "gdn": 0.0,
+       "plain": 0.0
+      },
+      "interaction": 0.0
+     },
+     "n_eff": {
+      "window_effect": {
+       "gdn": 0.0,
+       "plain": 0.0
+      },
+      "interaction": 0.0
+     }
+    },
+    "6": {
+     "horizon": {
+      "window_effect": {
+       "gdn": -0.5,
+       "plain": 0.0
+      },
+      "interaction": 0.5
+     },
+     "short64": {
+      "window_effect": {
+       "gdn": 0.0,
+       "plain": 0.0
+      },
+      "interaction": 0.0
+     },
+     "n_eff": {
+      "window_effect": {
+       "gdn": -0.1557370166216927,
+       "plain": 0.0014388485789949002
+      },
+      "interaction": 0.1571758652006876
+     }
+    },
+    "8": {
+     "horizon": {
+      "window_effect": {
+       "gdn": 0.0,
+       "plain": 0.0
+      },
+      "interaction": 0.0
+     },
+     "short64": {
+      "window_effect": {
+       "gdn": 0.0,
+       "plain": 0.0
+      },
+      "interaction": 0.0
+     },
+     "n_eff": {
+      "window_effect": {
+       "gdn": -0.1266533666452041,
+       "plain": 0.08401797763947627
+      },
+      "interaction": 0.21067134428468037
+     }
+    },
+    "10": {
+     "horizon": {
+      "window_effect": {
+       "gdn": 2.5,
+       "plain": -3.5
+      },
+      "interaction": -6.0
+     },
+     "short64": {
+      "window_effect": {
+       "gdn": 0.0,
+       "plain": 0.0
+      },
+      "interaction": 0.0
+     },
+     "n_eff": {
+      "window_effect": {
+       "gdn": 0.5199013827646013,
+       "plain": 0.07366835684297257
+      },
+      "interaction": -0.4462330259216287
+     }
+    }
+   }
+  },
+  "2": {
+   "mean_loss": {
+    "0": {
+     "gdn": 3.155774711201464,
+     "plain": 3.1510476949139683
+    },
+    "128": {
+     "gdn": 3.1607653819345,
+     "plain": 3.1654537277035053
+    }
+   },
+   "plain_minus_gdn": {
+    "0": -0.004727016287495521,
+    "128": 0.004688345769005536
+   },
+   "interaction": 0.009415362056501057,
+   "interval": [
+    0.007397801897212904,
+    0.011560338489226876
+   ],
+   "ppl_ratio_change_pct": 0.9459826016362085,
+   "memory": {
+    "2": {
+     "horizon": {
+      "window_effect": {
+       "gdn": 0.0,
+       "plain": 0.0
+      },
+      "interaction": 0.0
+     },
+     "short64": {
+      "window_effect": {
+       "gdn": 0.0,
+       "plain": 0.0
+      },
+      "interaction": 0.0
+     },
+     "n_eff": {
+      "window_effect": {
+       "gdn": 0.0,
+       "plain": 0.0
+      },
+      "interaction": 0.0
+     }
+    },
+    "6": {
+     "horizon": {
+      "window_effect": {
+       "gdn": 0.0,
+       "plain": 0.0
+      },
+      "interaction": 0.0
+     },
+     "short64": {
+      "window_effect": {
+       "gdn": 0.0,
+       "plain": 0.0
+      },
+      "interaction": 0.0
+     },
+     "n_eff": {
+      "window_effect": {
+       "gdn": -0.06881355247990051,
+       "plain": -0.00259027767037745
+      },
+      "interaction": 0.06622327480952306
+     }
+    },
+    "8": {
+     "horizon": {
+      "window_effect": {
+       "gdn": 0.0,
+       "plain": 0.0
+      },
+      "interaction": 0.0
+     },
+     "short64": {
+      "window_effect": {
+       "gdn": 0.0,
+       "plain": 0.0
+      },
+      "interaction": 0.0
+     },
+     "n_eff": {
+      "window_effect": {
+       "gdn": -0.01105620392841189,
+       "plain": -0.1495452962627244
+      },
+      "interaction": -0.1384890923343125
+     }
+    },
+    "10": {
+     "horizon": {
+      "window_effect": {
+       "gdn": -1.5,
+       "plain": -0.5
+      },
+      "interaction": 1.0
+     },
+     "short64": {
+      "window_effect": {
+       "gdn": 0.0,
+       "plain": 0.0
+      },
+      "interaction": 0.0
+     },
+     "n_eff": {
+      "window_effect": {
+       "gdn": 1.3809337709884062,
+       "plain": 0.046875146215235475
+      },
+      "interaction": -1.3340586247731707
+     }
+    }
+   }
+  }
+ },
+ "interpretation": "세 seed 모두 창을 좁히면 plain에 불리",
+ "report_only": true
+}
