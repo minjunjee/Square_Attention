@@ -257,7 +257,7 @@ details.more2 { margin-top:8px; } details.more2 summary { cursor:pointer; font-s
 .rank-comparison .rank-secondary b{font-size:12px}.rank-secondary small{font-size:10px}.rank-comparison .up{color:var(--good)}.rank-comparison .down{color:var(--bad)}.rank-reference{font-weight:500}
 .rank-focus{margin:4px 0 12px;border-bottom:1px solid var(--line);padding-bottom:10px}.rank-focus-label{font-size:12px;color:var(--muted);margin-bottom:6px}.rank-focus-label strong{color:var(--ink)}.rank-focus-values{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 12px}.rank-focus-value{font-size:12px;font-variant-numeric:tabular-nums;line-height:1.35}.rank-focus-value small{display:block;font-size:11px;color:var(--muted)}.rank-focus-raw{white-space:nowrap}.rank-focus-raw b{font-size:16px}.rank-focus .up{color:var(--good)}.rank-focus .down{color:var(--bad)}@media(max-width:650px){.rank-focus-values{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 8px}.rank-focus{margin-bottom:8px}.rank-focus-value{font-size:11px}.rank-focus-raw b{font-size:15px}}
 .paired-rank-figure{margin:10px 0}.paired-rank-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:12px}.paired-rank-item{min-width:0;font-size:12px}.paired-rank-item>strong{font-weight:700}.paired-rank-bar{display:grid;grid-template-columns:6.6em minmax(0,1fr) 4.3em;gap:5px;align-items:center;font-size:11px;margin-top:3px}.paired-rank-bar span{color:var(--muted);overflow-wrap:anywhere}.paired-rank-bar i{display:block;height:5px;border-radius:3px;background:var(--good)}.paired-rank-bar .reference,.paired-rank-bar .candidate{background:var(--muted)}.paired-rank-bar .candidate.up{background:var(--good)}.paired-rank-bar .candidate.down{background:var(--bad)}.paired-rank-bar b{text-align:right;font-variant-numeric:tabular-nums}.paired-rank-figure .up{color:var(--good)}.paired-rank-figure .down{color:var(--bad)}
-.board-metric b{white-space:normal;overflow-wrap:anywhere}
+.rank-metric small b{font-size:inherit}.board-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9ch),1fr));gap:3px;align-items:start}.board-metric{display:flex;flex-direction:column;min-width:0;padding:3px 4px;background:var(--soft);border-radius:5px;font-size:10px;line-height:1.18;color:var(--muted)}.board-metric b{font-size:12px;font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:anywhere;color:var(--ink)}.board-metric b.up{color:var(--good)}.board-metric b.down{color:var(--bad)}.board-metric small{font-size:9px;line-height:1.13;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.board-metric.empty{background:transparent}.board-metric.empty b{color:var(--faint)}@media(max-width:720px){.board-evidence{width:100%}.board-metrics{grid-template-columns:repeat(auto-fit,minmax(min(100%,9ch),1fr));margin:5px 0}}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" onload="texify(document.getElementById('mbody'))"></script>
@@ -1125,8 +1125,8 @@ function render() {
   const components=(D.notes||[]).filter(n=>["0.7_S","0.8_K"].includes(n.version) && /^채택/.test(n.verdict||""));
   $("adoptedComponents").innerHTML=components.length?`<h3>합성 64쌍 기억 · 채택한 구성</h3>${components.map(n=>`<div class="md"><button class="rank-candidate" data-v="${esc(n.version)}">${esc(n.version)}</button> ${esc(n.gain_s||n.headline)}</div>`).join("")}`:"";
   $("board").innerHTML = `<h2>${esc(cur)} 기간 전체 후보</h2>
-    <div class="md"><table class="vt"><thead><tr><th style="width:22%">후보</th><th style="width:17%">진행</th><th style="width:28%">달라진 것</th><th style="width:8%">판정</th><th>다음 버전에 가져갈 것</th></tr></thead><tbody>
-    ${[...newer, cur].map(p => (newer.length ? `<tr class="vg"><td colspan="5" style="background:var(--soft);font-weight:800;font-size:12px">${p} 기간${p === cur ? "" : " · 지금 진행"}</td></tr>` : "") + mineOf(p).map(({ n }) => { const c = candState(n); return `<tr data-v="${esc(n.version)}" style="cursor:pointer"><td class="vn"><b style="color:var(--accent)">${esc(n.version)}</b> ${esc(short(n))}</td><td data-l="진행"><span class="st ${c.stage[1]}" title="${esc(n.stage_why||"")}" style="white-space:nowrap">${esc(c.stage[0])}</span>${n.completed_measurements?.length ? `<div class="psub">측정 ${n.completed_measurements.length}건 완료</div>` : ""}${c.progShort ? `<div class="psub">${esc(c.progShort)}</div>` : ""}</td><td data-l="달라진 것">${c.linePos ? `<span class="up">${esc(c.line)}</span>` : esc(c.line)}</td><td data-l="판정" data-decision="${c.decided && !c.running ? "final" : "pending"}">${c.verdictShow ? `<span class="st ${c.verdictCls}" style="white-space:nowrap">${esc(c.verdict)}</span>` : ""}</td><td data-l="다음 버전에 가져갈 것">${esc(c.adoptShort)}</td></tr>`; }).join("")).join("")}
+    <div class="md"><table class="vt"><thead><tr><th style="width:16%">후보</th><th style="width:13%">진행</th><th style="width:20%">달라진 것</th><th style="width:43%">실측</th><th style="width:8%">판정</th></tr></thead><tbody>
+    ${[...newer, cur].map(p => (newer.length ? `<tr class="vg"><td colspan="5" style="background:var(--soft);font-weight:800;font-size:12px">${p} 기간${p === cur ? "" : " · 지금 진행"}</td></tr>` : "") + mineOf(p).map(({ n }) => { const c = candState(n); return `<tr data-v="${esc(n.version)}" style="cursor:pointer"><td class="vn"><b style="color:var(--accent)">${esc(n.version)}</b> ${esc(short(n))}</td><td data-l="진행"><span class="st ${c.stage[1]}" title="${esc(n.stage_why||"")}" style="white-space:nowrap">${esc(c.stage[0])}</span>${n.completed_measurements?.length ? `<div class="psub">측정 ${n.completed_measurements.length}건 완료</div>` : ""}${c.progShort ? `<div class="psub">${esc(c.progShort)}</div>` : ""}</td><td data-l="달라진 것">${c.linePos ? `<span class="up">${esc(c.line)}</span>` : esc(c.line)}</td><td class="board-evidence">${overviewMetrics(c)}</td><td data-l="판정" data-decision="${c.decided && !c.running ? "final" : "pending"}">${c.verdictShow ? `<span class="st ${c.verdictCls}" style="white-space:nowrap">${esc(c.verdict)}</span>` : ""}</td></tr>`; }).join("")).join("")}
     </tbody></table></div>`;
   // candidate cards
   const line = (label, k, text) => `<div class="st-row"><span class="lab l${k}">${label}</span><span class="txt${text ? "" : " empty"}">${text ? esc(text) : (k <= 1 ? "작성 중" : "결과가 나오면 적는다")}</span></div>`;
@@ -1154,6 +1154,25 @@ function render() {
   if (OPEN) openModal(OPEN);
 }
 
+function overviewMetrics(c) {
+  const metrics={...D.board_metrics?.[c.v]};
+  const fallback=(axis,column,label,format,lower=false)=>{
+    if(metrics[axis] || c.aside || c.unpaired)return;
+    const spec=PERF_COLS.find(col=>col.k===column),score=perfCell(c,spec);
+    if(!score || !Number.isFinite(score.val))return;
+    const delta=Number.isFinite(score.ref)&&score.ref>0?100*(score.val/score.ref-1):null;
+    metrics[axis]={value:format(score.val),label,detail:[c.v,c.main?.name,label,format(score.val),Number.isFinite(score.ref)?(c.ref?.name||"기준")+" "+format(score.ref):""].filter(Boolean).join(" · "),change:delta,lower};
+  };
+  if(c.kind==="lm")fallback("language","ppl","검증 PPL",x=>x.toFixed(2),true);
+  if(c.kind==="synth" || c.kind==="chain")fallback("accuracy","trained","합성 정답",x=>(100*x).toFixed(1)+"%");
+  if(c.kind==="cost")fallback("cost","layer","층 시간",x=>x.toFixed(3)+"×",true);
+  return '<div class="board-metrics" aria-label="후보 실측">'+[["language","언어"],["accuracy","정답"],["structure","구조"],["capacity","용량"],["cost","비용"]].map(([k,name])=>{
+    const m=metrics[k];if(!m)return `<span class="board-metric empty" data-axis="${k}" title="${name} · 등록된 측정값 없음"><span>${name}</span><b>—</b></span>`;
+    const change=m.change,hasDelta=Number.isFinite(change),good=hasDelta && change!==0 ? ((m.lower ? change<0 : change>0)?"up":"down") : "";
+    const number=hasDelta && k!=="cost" ? (change>0?"+":"")+change.toFixed(Math.abs(change)>0 && Math.abs(change)<.01?3:2).replace("-","−")+"%" : m.value;
+    return `<span class="board-metric" data-axis="${k}" data-source="${esc(m.detail)}" title="${esc(name+" · "+m.detail)}"><span>${esc(name)}</span><b class="${good}">${esc(number)}</b><small>${esc(m.label)}</small>${m.base?`<small>${esc(m.base)}</small>`:""}</span>`;
+  }).join("")+'</div>';
+}
 function heroHtml(cur, P) {                              // the period at a glance: one best result only when every candidate with numbers is of the same accuracy kind, else counts; no sentences
   const withData = P.filter(c => c.hasData && c.kind !== "none"), kinds = [...new Set(withData.map(c => c.kind))];
   const single = kinds.length === 1 && (kinds[0] === "synth" || kinds[0] === "chain");
@@ -1622,7 +1641,8 @@ function topComparisonTable(top, interim=false,compact=false) {
     const groups=ix===1?parts:[...parts.filter(p=>!/^\s*[—–-]\s*(?:·|$)/.test(p)),...parts.filter(p=>/^\s*[—–-]\s*(?:·|$)/.test(p))];
     const front=compact && ix===1 && groups.some(p=>p.includes("전체 문서 입력 시간")) ? [...groups.filter(p=>/전체 (문서 입력|캐시 생성) 시간/.test(p)),...groups.filter(p=>p.includes("전체 문서 입력 FLOPs")),...groups.filter(p=>!/전체 (문서 입력|캐시 생성) (시간|FLOPs)/.test(p))] : groups;
     const direct=compact && ix===4 ? [...front.filter(p=>/별도 학습 1회|독립 한 번/.test(p)),...front.filter(p=>!/별도 학습 1회|독립 한 번/.test(p))] : front;
-    const visible=compact ? direct.slice(0,ix===1?3:1) : groups;
+    const languageQA=compact && ix===3 && ["0.12_K content","0.11_D square"].includes(candidate) ? [...direct.filter(p=>p.includes("2Wiki F1")),...direct.filter(p=>!p.includes("2Wiki F1"))] : direct;
+    const visible=compact ? languageQA.slice(0,ix===1?3:1) : groups;
     return visible.map((part,index)=>{
       const [rawValue, label="", ...ref]=part.trim().split(/\s+·\s+/), value=rawValue.trim(), baseline=ref.join(" · ");
       const empty=/^[—–-]$/.test(value), ratio=value.match(/^([+−-]?\d+(?:[.,]\d+)?)×$/);
@@ -1641,8 +1661,9 @@ function topComparisonTable(top, interim=false,compact=false) {
       const relative=label.match(/^(.*?)\s*\(([+−–-]\d+(?:\.\d+)?%)\)$/);
       const delta=relative?Number(relative[2].replace(/[−–]/,"-").replace("%","")):0;
       if(relative && !empty)cls=delta===0?"":((lower ? -delta : delta)>0?"up":"down");
-      const lab=relative ? esc(relative[1])+' <span class="'+(delta===0?"":((lower ? -delta : delta)>0?"up":"down"))+'">'+esc(relative[2])+'</span>' : esc(label);
-      return '<div class="lvn rank-metric'+(small?' rank-secondary':'')+'"><b class="'+cls+'">'+esc(value)+'</b>'+(label?'<small>'+lab+'</small>':'')+(baseline?'<small class="rank-reference">기준 '+esc(baseline)+' → '+esc(candidate)+'</small>':'')+'</div>';
+      const primary=relative && ix!==1 ? relative[2] : value;
+      const lab=relative ? esc(relative[1])+' <b class="'+cls+'">'+esc(ix===1?relative[2]:value)+'</b>' : esc(label);
+      return '<div class="lvn rank-metric'+(small?' rank-secondary':'')+'"><b class="'+cls+'">'+esc(primary)+'</b>'+(label?'<small>'+lab+'</small>':'')+(baseline?'<small class="rank-reference">기준 '+esc(baseline)+' → '+esc(candidate)+'</small>':'')+'</div>';
     }).join("");
   };
   const candidateCell=(raw,rowIndex)=>{
