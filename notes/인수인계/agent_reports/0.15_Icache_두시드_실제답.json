@@ -1,0 +1,162 @@
+{
+ "once/s0": {
+  "path": "results/cache_0.15_I/once/s0/all_lora_s0_e00f3ace_ec7612f4.json",
+  "sha256": "57cbae6ddf3ae5e180cfe859ed795d9725a494f70ab5c82b7922784c310540cc",
+  "source_checkpoint_sha": "3c20ef21510ba9dbccf5138d3825adba65ecc8a868f555b10969f8db6e925dd6",
+  "items": 16,
+  "changed_answers": 1,
+  "changed_token_sequences": 1,
+  "changed_rows": [
+   {
+    "id": "5a7a0e1e5542990783324e1a",
+    "answer": "Scotch Collie",
+    "cached": {
+     "tokens": [
+      279,
+      19361,
+      10127,
+      1107,
+      151643
+     ],
+     "raw": " the Manchester Terder",
+     "prediction": "the Manchester Terder",
+     "em": 0.0,
+     "f1": 0.0
+    },
+    "full": {
+     "tokens": [
+      279,
+      19361,
+      10127,
+      151643
+     ],
+     "raw": " the Manchester Ter",
+     "prediction": "the Manchester Ter",
+     "em": 0.0,
+     "f1": 0.0
+    }
+   }
+  ]
+ },
+ "once/s1": {
+  "path": "results/cache_0.15_I/once/s1/all_lora_s1_e00f3ace_ec7612f4.json",
+  "sha256": "01cf265e6e44f0ed75d4c92c26075c61ac93614f8b8d36ba67f948a812553f0a",
+  "source_checkpoint_sha": "7323f831edb6b09433bea108d2b8bd6fbeadb11139a0ae3be7a87e53a9131221",
+  "items": 16,
+  "changed_answers": 1,
+  "changed_token_sequences": 1,
+  "changed_rows": [
+   {
+    "id": "5a8e068b5542995085b37384",
+    "answer": "yes",
+    "cached": {
+     "tokens": [
+      7414,
+      151643
+     ],
+     "raw": " Yes",
+     "prediction": "Yes",
+     "em": 1.0,
+     "f1": 1.0
+    },
+    "full": {
+     "tokens": [
+      7414,
+      11,
+      28462,
+      509,
+      60959,
+      323,
+      8051,
+      1952,
+      525,
+      2176,
+      4494,
+      315,
+      6008,
+      13,
+      151643
+     ],
+     "raw": " Yes, Ferocactus and Silene are both types of plant.",
+     "prediction": "Yes, Ferocactus and Silene are both types of plant.",
+     "em": 0.0,
+     "f1": 0.0
+    }
+   }
+  ]
+ },
+ "scrambled/s0": {
+  "path": "results/cache_0.15_I/scrambled/s0/all_lora_s0_e00f3ace_ec7612f4.json",
+  "sha256": "41e315b0d4e89957f1419a9d8040ae4472a9260b1def97182af56ea8a54b21ec",
+  "source_checkpoint_sha": "c831ba1ae1ea7851933361b2899fad824a5a762a0d33356d3d5f881a9ea19c37",
+  "items": 16,
+  "changed_answers": 0,
+  "changed_token_sequences": 0,
+  "changed_rows": []
+ },
+ "scrambled/s1": {
+  "path": "results/cache_0.15_I/scrambled/s1/all_lora_s1_e00f3ace_ec7612f4.json",
+  "sha256": "c2bcfb00451ec3ef46710b209a7e0cc157f37ab502e99c05f89f8fb59c979bf0",
+  "source_checkpoint_sha": "3a187877c8b122706d09f6a2c0ffcc9655ccf492f9dcf5bc0e4429886cb2ccd9",
+  "items": 16,
+  "changed_answers": 0,
+  "changed_token_sequences": 0,
+  "changed_rows": []
+ },
+ "twice/s0": {
+  "path": "results/cache_0.15_I/twice/s0/all_lora_s0_e00f3ace_ec7612f4.json",
+  "sha256": "c03930c701d36ee7202d0bf53d9ff21d19da06a1e62dd8e4a1a7105f14a6728e",
+  "source_checkpoint_sha": "fe5024fc7813c71baebe38c60240deb5084ff8b0f1e0fa102ffec2ed91076cfc",
+  "items": 16,
+  "changed_answers": 1,
+  "changed_token_sequences": 1,
+  "changed_rows": [
+   {
+    "id": "5a8e068b5542995085b37384",
+    "answer": "yes",
+    "cached": {
+     "tokens": [
+      7414,
+      11,
+      28462,
+      509,
+      60959,
+      323,
+      8051,
+      1952,
+      525,
+      2176,
+      4494,
+      315,
+      6008,
+      13,
+      151643
+     ],
+     "raw": " Yes, Ferocactus and Silene are both types of plant.",
+     "prediction": "Yes, Ferocactus and Silene are both types of plant.",
+     "em": 0.0,
+     "f1": 0.0
+    },
+    "full": {
+     "tokens": [
+      7414,
+      151643
+     ],
+     "raw": " Yes",
+     "prediction": "Yes",
+     "em": 1.0,
+     "f1": 1.0
+    }
+   }
+  ]
+ },
+ "twice/s1": {
+  "path": "results/cache_0.15_I/twice/s1/all_lora_s1_e00f3ace_ec7612f4.json",
+  "sha256": "499c6ff41b8c24dbc0ffb80fc12a00931f3a4c4dde9aaaa5bb164b34363214b0",
+  "source_checkpoint_sha": "ca0ab06a206bf445314142b2838ce928d79d15cc548593d91808898d98e5671f",
+  "items": 16,
+  "changed_answers": 0,
+  "changed_token_sequences": 0,
+  "changed_rows": []
+ }
+}
