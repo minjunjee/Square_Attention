@@ -1,0 +1,270 @@
+{
+ "info": {
+  "n_chunks": 3906,
+  "positions": 3999744,
+  "threshold": 75,
+  "train_tokens": 612000000,
+  "build": "fwedu10BT_val4000000_train612000000",
+  "share": {
+   "all": 1.0,
+   "other": 0.80789,
+   "ind": 0.19211,
+   "common": 0.17835,
+   "rare": 0.01376,
+   "rare_near": 0.00663,
+   "common_near": 0.07928,
+   "rare_mid": 0.00508,
+   "common_mid": 0.06623,
+   "rare_far": 0.00205,
+   "common_far": 0.03284
+  },
+  "median_count_ind": 15527.0,
+  "distinct_bigrams": 964562
+ },
+ "pairs": {
+  "P1": {
+   "all": null,
+   "other": null,
+   "ind": null,
+   "common": null,
+   "rare": null,
+   "rare_near": null,
+   "rare_mid": null,
+   "rare_far": null,
+   "common_near": null,
+   "common_mid": null,
+   "common_far": null
+  },
+  "P+": {
+   "all": null,
+   "other": null,
+   "ind": null,
+   "common": null,
+   "rare": null,
+   "rare_near": null,
+   "rare_mid": null,
+   "rare_far": null,
+   "common_near": null,
+   "common_mid": null,
+   "common_far": null
+  },
+  "S1": {
+   "all": null,
+   "other": null,
+   "ind": null,
+   "common": null,
+   "rare": null,
+   "rare_near": null,
+   "rare_mid": null,
+   "rare_far": null,
+   "common_near": null,
+   "common_mid": null,
+   "common_far": null
+  },
+  "S2": {
+   "all": null,
+   "other": null,
+   "ind": null,
+   "common": null,
+   "rare": null,
+   "rare_near": null,
+   "rare_mid": null,
+   "rare_far": null,
+   "common_near": null,
+   "common_mid": null,
+   "common_far": null
+  },
+  "S3": {
+   "all": null,
+   "other": null,
+   "ind": null,
+   "common": null,
+   "rare": null,
+   "rare_near": null,
+   "rare_mid": null,
+   "rare_far": null,
+   "common_near": null,
+   "common_mid": null,
+   "common_far": null
+  },
+  "S4": {
+   "all": null,
+   "other": null,
+   "ind": null,
+   "common": null,
+   "rare": null,
+   "rare_near": null,
+   "rare_mid": null,
+   "rare_far": null,
+   "common_near": null,
+   "common_mid": null,
+   "common_far": null
+  },
+  "P2": {
+   "all": null,
+   "other": null,
+   "ind": null,
+   "common": null,
+   "rare": null,
+   "rare_near": null,
+   "rare_mid": null,
+   "rare_far": null,
+   "common_near": null,
+   "common_mid": null,
+   "common_far": null
+  }
+ },
+ "frames": {
+  "P1": {
+   "0": [],
+   "1": [],
+   "2": []
+  },
+  "P+": {
+   "0": [
+    "attn_window"
+   ],
+   "1": [
+    "attn_window"
+   ],
+   "2": [
+    "attn_window"
+   ]
+  },
+  "S1": {},
+  "S2": {},
+  "S3": {},
+  "S4": {
+   "2": []
+  },
+  "P2": {}
+ },
+ "snr": {
+  "all": {
+   "P1": null,
+   "S1": null,
+   "S2": null,
+   "S3": null
+  },
+  "other": {
+   "P1": null,
+   "S1": null,
+   "S2": null,
+   "S3": null
+  },
+  "ind": {
+   "P1": null,
+   "S1": null,
+   "S2": null,
+   "S3": null
+  },
+  "common": {
+   "P1": null,
+   "S1": null,
+   "S2": null,
+   "S3": null
+  },
+  "rare": {
+   "P1": null,
+   "S1": null,
+   "S2": null,
+   "S3": null
+  },
+  "rare_near": {
+   "P1": null,
+   "S1": null,
+   "S2": null,
+   "S3": null
+  },
+  "rare_mid": {
+   "P1": null,
+   "S1": null,
+   "S2": null,
+   "S3": null
+  },
+  "rare_far": {
+   "P1": null,
+   "S1": null,
+   "S2": null,
+   "S3": null
+  },
+  "common_near": {
+   "P1": null,
+   "S1": null,
+   "S2": null,
+   "S3": null
+  },
+  "common_mid": {
+   "P1": null,
+   "S1": null,
+   "S2": null,
+   "S3": null
+  },
+  "common_far": {
+   "P1": null,
+   "S1": null,
+   "S2": null,
+   "S3": null
+  }
+ },
+ "valid": null,
+ "sensitive": null,
+ "passes": [],
+ "measured": [],
+ "verdict": null,
+ "share_rare": null,
+ "auto": {},
+ "missing": [
+  [
+   "0.7_B",
+   "gdn_s0",
+   "token별 검증 손실 파일이 없다 (NB_PART=R NB_MODE=valtok가 만든다)"
+  ],
+  [
+   "0.7_B",
+   "gdn_s1",
+   "token별 검증 손실 파일이 없다 (NB_PART=R NB_MODE=valtok가 만든다)"
+  ],
+  [
+   "0.7_B",
+   "gdn_s2",
+   "token별 검증 손실 파일이 없다 (NB_PART=R NB_MODE=valtok가 만든다)"
+  ],
+  [
+   "0.7_B",
+   "gdn_shift_hs2-4-8_s2",
+   "token별 검증 손실 파일이 없다 (NB_PART=R NB_MODE=valtok가 만든다)"
+  ],
+  [
+   "0.8_J",
+   "gdn_s0",
+   "token별 검증 손실 파일이 없다 (NB_PART=R NB_MODE=valtok가 만든다)"
+  ],
+  [
+   "0.8_J",
+   "gdn_s1",
+   "token별 검증 손실 파일이 없다 (NB_PART=R NB_MODE=valtok가 만든다)"
+  ],
+  [
+   "0.8_J",
+   "gdn_s2",
+   "token별 검증 손실 파일이 없다 (NB_PART=R NB_MODE=valtok가 만든다)"
+  ],
+  [
+   "0.8_J",
+   "plain_hs2-4-8_s0",
+   "token별 검증 손실 파일이 없다 (NB_PART=R NB_MODE=valtok가 만든다)"
+  ],
+  [
+   "0.8_J",
+   "plain_hs2-4-8_s1",
+   "token별 검증 손실 파일이 없다 (NB_PART=R NB_MODE=valtok가 만든다)"
+  ],
+  [
+   "0.8_J",
+   "plain_hs2-4-8_s2",
+   "token별 검증 손실 파일이 없다 (NB_PART=R NB_MODE=valtok가 만든다)"
+  ]
+ ],
+ "time": "2026-11-29T22:23:12+09:00"
+}
