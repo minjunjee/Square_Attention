@@ -305,3 +305,58 @@ def update_general_cells(cells, metrics):
         ref_name = size[2] if len(size) > 2 else "표준 LoRA"
         parts[index:index + 1] = [f"{display(value)} · {label}({span}{n}시드){delta} · {ref_name} {display(baseline)}"]
         cells[col] = " / ".join(parts)
+
+
+def public_recall(mirror, source_versions):
+    folder = mirror / "results/public_recall_0.12_J"
+    path = folder / "paired.json"
+    notebooks = list(Path("code/0.12").glob("0.12_J*.ipynb"))
+    if not path.is_file() or len(notebooks) != 1:
+        return {}, []
+    sha = hashlib.sha256(notebooks[0].read_bytes()).hexdigest()
+    report = json.loads(path.read_bytes())
+    sources = report.get("sources", {})
+    if report.get("evaluator_sha") != sha or report.get("seeds") != [0, 1] or len(sources) != 6:
+        return {}, []
+    for seed in (0, 1):
+        order = set()
+        for row in ("all_lora", "plain", "square"):
+            key = f"{row}_s{seed}"
+            src = sources.get(key, {})
+            raw = folder / f"{key}_e00f3ace_{sha[:8]}.json"
+            if not raw.is_file() or hashlib.sha256(data := raw.read_bytes()).hexdigest() != src.get("sha"):
+                return {}, []
+            r = json.loads(data)
+            if (r.get("phase"), r.get("row"), r.get("seed"), r.get("host"), r.get("gpu"), r.get("evaluator_sha"),
+                r.get("manifest"), r.get("adapter_sha"), r.get("count"), source_versions.get(r.get("source_sha"))) != (
+                "eval", row, seed, "aiclass", "NVIDIA RTX PRO 6000 Blackwell Server Edition", sha,
+                report.get("manifest"), src.get("adapter_sha"), 512, "0.11_C" if row == "all_lora" else "0.11_D"):
+                return {}, []
+            if not re.fullmatch("[0-9a-f]{64}", src.get("adapter_sha", "")) or not re.fullmatch("[0-9a-f]{64}", src.get("order", "")):
+                return {}, []
+            order.add(src["order"])
+        if len(order) != 1:
+            return {}, []
+    metrics = report["scores"]["size64_hop2"]
+    cells, details = {}, []
+    names = {"closed_correct": "64선택 정답률", "both_correct": "원문·교환문 모두 정답률", "open_correct": "전체 어휘 정답률",
+             "rank": "정답 평균 순위", "nll": "정답 NLL"}
+    for row, ref in (("all_lora", "표준 LoRA"), ("plain", "별도 학습 1회")):
+        details.extend(["", f"| 0.11_D 공개 Qwen 문맥 회상 · {ref} 대비 | 기준 | Square | 상대 차이 | 절대 차이 95% 구간 |",
+                        "|---|---:|---:|---:|---:|"])
+        for metric, name in names.items():
+            r = metrics[row][metric]
+            a, b = r["left"], r["right"]
+            if (not math.isclose(a-b, r["delta"], abs_tol=1e-10) or len(r["each_seed"]) != 2 or
+                not math.isclose(mean(r["each_seed"]), r["delta"], abs_tol=1e-10)):
+                return {}, []
+            rate = metric in ("closed_correct", "both_correct", "open_correct")
+            fmt = (lambda v: f"{100*v:.2f}%") if rate else (lambda v: f"{v:.4f}")
+            lo, hi = r["ci95"]
+            interval = (f"{100*lo:+.2f}~{100*hi:+.2f}%p" if rate else f"{lo:+.4f}~{hi:+.4f}").replace("-", "−")
+            delta = f"{(a/b-1)*100:+.2f}%".replace("-", "−") if b else "—"
+            details.append(f"| {name} | {fmt(b)} | {fmt(a)} | {delta} | {interval} |")
+            if row == "all_lora" and metric in ("closed_correct", "both_correct") or row == "plain" and metric == "closed_correct":
+                label = "두 단계 문맥 회상 " + name + (" · 1회 대비" if row == "plain" else "")
+                cells[(2, label.replace(" · ", " "))] = (2, "acc", a, b, 64, "그래프", ref)
+    return cells, details

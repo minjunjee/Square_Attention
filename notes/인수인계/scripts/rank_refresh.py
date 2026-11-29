@@ -12,8 +12,9 @@ import tempfile
 import time
 from pathlib import Path
 from statistics import mean
+from rank_values import value_metrics
 from rank_sites import frozen_site_details, frozen_site_metrics
-from rank_generalization import choice_details, direct_transfer_details, general_metrics, pinned_results, update_general_cells
+from rank_generalization import choice_details, direct_transfer_details, general_metrics, pinned_results, public_recall, update_general_cells
 
 
 NOTE = Path("notes/후보 상위 비교.md")
@@ -231,7 +232,7 @@ def preserve_detail_tables(previous, measured):
         for table in re.findall(r"(?:^\|[^\n]*\|\n?)+", text, re.M):
             lines = table.rstrip("\n").splitlines()
             if len(lines) >= 3 and lines[0].startswith("| 0.11_D "):
-                kind = (lines[0] if "같은 가중치 ·" in lines[0] else "공식" if "공식 객관식" in lines[0] else "예비" if "객관식 예비" in lines[0] else "직접 대조")
+                kind = (lines[0].split(" |")[0] if "같은 가중치 ·" in lines[0] or "공개 Qwen 문맥 회상" in lines[0] else "공식" if "공식 객관식" in lines[0] else "예비" if "객관식 예비" in lines[0] else "직접 대조")
                 tables[kind] = lines
         return tables
 
@@ -247,8 +248,12 @@ def preserve_detail_tables(previous, measured):
         retained = {parts(row)[0]: row for row in tables.get(key, [])[2:]}
         for row in rows[2:]:
             label = parts(row)[0]
-            if label not in retained or seeds(retained[label]) <= seeds(row):
+            if label not in retained or seeds(retained[label]) < seeds(row):
                 retained[label] = row
+            elif seeds(retained[label]) == seeds(row):
+                old, new = parts(retained[label]), parts(row)
+                if len(new) != len(old) or not (new[-1] == "—" and old[-1] != "—"):
+                    retained[label] = row
         tables[key] = rows[:2] + list(retained.values())
     return [line for rows in tables.values() for line in ["", *rows]]
 
@@ -289,7 +294,7 @@ def updated_note(original, curves, choices, qwen, snapshot=None, general=None, m
 
     lines = original.splitlines(keepends=True)
     for i, line in enumerate(lines):
-        if not re.match(r"^\| (?:\d+위|대조군) · ", line):
+        if not re.match(r"^\| (?:\d+위|대조군|이전 후보) · ", line):
             continue
         cells = [s.strip() for s in line.strip().strip("|").split("|")]
         if len(cells) != 6:
@@ -297,6 +302,8 @@ def updated_note(original, curves, choices, qwen, snapshot=None, general=None, m
         candidate = cells[0].split(" · ")[1]
         if candidate in ("0.11_C square", "0.11_D square"):
             update_qwen_row(cells, qwen, "D_square" if candidate.startswith("0.11_D") else "square")
+            update_general_cells(cells, (general or {}).get(candidate, {}))
+        if candidate == "0.12_I early_two":
             update_general_cells(cells, (general or {}).get(candidate, {}))
         if candidate in ("0.10_C stack_nowin_plain", "0.10_C stack_nowin"):
             c, direct, ref = (square, square_parent, "한 번 읽기") if candidate.endswith("_plain") else (stack, stack_parent, "값 잔차 GDN")
@@ -347,12 +354,15 @@ def refresh(curves, choices, mirror, note=NOTE):
         versions = {C_NOTEBOOK: "0.11_C", D_NOTEBOOK: "0.11_D"}
         records = pinned_results(mirror, versions)
         cross_task = general_metrics(mirror, versions, records)
+        cross_task["0.12_I early_two"] = value_metrics(mirror, C_NOTEBOOK, D_NOTEBOOK)
         frozen = frozen_site_metrics(mirror, D_NOTEBOOK)
         controls = cross_task.setdefault("0.11_D square", {})
         for label in ("HotpotQA F1", "2Wiki F1", "WikiText-2 PPL"):
             if label in frozen.get("neither", {}):
                 controls[4, "같은 가중치 " + label] = (*frozen["neither"][label], "같은 D 두 층 끔")
-        details = direct_transfer_details(records) + frozen_site_details(frozen) + choice_details(mirror, versions)
+        recall_scores, recall_details = public_recall(mirror, versions)
+        controls.update(recall_scores)
+        details = direct_transfer_details(records) + frozen_site_details(frozen, mirror) + choice_details(mirror, versions) + recall_details
         new = updated_note(original, curves, choices, qwen_scores(mirror), paired_snapshot(mirror), cross_task, details)
         if new == original:
             return

@@ -80,15 +80,38 @@ def frozen_site_metrics(mirror, source_sha):
     return by_mask
 
 
-def frozen_site_details(by_mask):
+def frozen_site_details(by_mask, mirror=None):
     lines = []
     masks = {"neither": "두 층 끔", "only8": "8번만 켬", "only20": "20번만 켬"}
     for mask, scores in by_mask.items():
         reference = masks[mask]
-        lines.extend(["", f"| 0.11_D 같은 가중치 · {reference} → 모두 켬 | 문항·시드 | {reference} | 모두 켬 | 상대 차이 |",
-                      "|---|---:|---:|---:|---:|"])
+        lines.extend(["", f"| 0.11_D 같은 가중치 · {reference} → 모두 켬 | 표본·시드 | {reference} | 모두 켬 | 상대 차이 | 절대 차이 95% 구간 |",
+                      "|---|---:|---:|---:|---:|---:|"])
+        intervals = {}
+        if mirror:
+            for task, title in (("hotpot", "HotpotQA"), ("twowiki", "2Wiki"), ("wikitext", "WikiText-2")):
+                folder = mirror / "results/frozen_sites_0.12_H"
+                paired = folder / f"paired_{task}_both_vs_{mask}.json"
+                if not paired.is_file():
+                    continue
+                rpt = json.loads(paired.read_bytes())
+                if (rpt.get("left"), rpt.get("right"), rpt.get("task"), rpt.get("seeds")) != ("both", mask, task, [0, 1]):
+                    continue
+                verified = []
+                for src in rpt.get("sources", []):
+                    raw = folder / f"{task}_{mask}_s{src['seed']}_e00f3ace_{rpt['evaluator_sha'][:8]}.json"
+                    if raw.is_file() and hashlib.sha256(raw.read_bytes()).hexdigest() == src.get("mask_sha"):
+                        verified.append(src["seed"])
+                if sorted(verified) == [0, 1]:
+                    intervals[title] = rpt["scores"]
         for label, (n, metric, a, b, count, unit) in scores.items():
             fmt = (lambda x: f"{100*x:.3f}%") if metric in ("f1", "em", "token_accuracy") else (lambda x: f"{x:.5f}")
             delta = f"{100*(a/b-1):+.2f}%".replace("-", "−") if b else "—"
-            lines.append(f"| {label} | {count:,}{unit}·{n}시드 | {fmt(b)} | {fmt(a)} | {delta} |")
+            paired = intervals.get(label.split()[0], {}).get(metric)
+            ci = "—"
+            if paired and n == 2 and math.isclose(paired["left"], a, abs_tol=1e-9) and math.isclose(paired["right"], b, abs_tol=1e-9):
+                scale, suffix = (100, "%p") if metric in ("f1", "em", "token_accuracy") else (1, "")
+                lo, hi = paired["ci95"]
+                ci = f"{scale*lo:+.4f}~{scale*hi:+.4f}{suffix}".replace("-", "−")
+            lines.append(f"| {label} | {count:,}{unit}·{n}시드 | {fmt(b)} | {fmt(a)} | {delta} | {ci} |")
     return lines
