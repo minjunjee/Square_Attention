@@ -288,9 +288,14 @@ def research_priorities(content):
         name = next(names) if match in top else next(archived)
         row = re.sub(r"^\| ([123]위|이전 후보)", "| " + match[1], by_name[name])
         if name == "0.11_D square":
-            row = row.replace("표준 대비 2Wiki 개선 불확실", "표준 대비 Hotpot F1 +0.005% · 우위 기각")
+            row = re.sub(r"표준 대비 2Wiki 개선 불확실|표준 대비 Hotpot F1 \+0[.]005% · 우위 기각", "실제 언어 대조가 가장 넓음 · 표준과 생성 F1 동률권", row)
         if name == "0.12_K content":
-            row = row.replace("2Wiki 고정 비율 대조 통과", "별도 학습 상수 대비 개선 · 같은 가중치 대조 기각")
+            row = re.sub("2Wiki 고정 비율 대조 통과|별도 학습 상수 대비 개선 · 같은 가중치 대조 기각", "학습량을 맞춘 공개 모델 대조 · 새 512문항 우위 기각", row)
+            if "새 2Wiki F1(512문항·2시드)" not in row:
+                cells = row.split("|")
+                cells[4] = " 60.90% · 새 2Wiki F1(512문항·2시드) (+0.245%) · 학습 상수 60.75% / " + cells[4].lstrip()
+                cells[5] = " 60.90% · 새 2Wiki 표준 대비 F1(512문항·2시드) (+0.534%) · 표준 LoRA 60.57% / " + cells[5].lstrip()
+                row = "|".join(cells)
             if "훈련 평균 63.99%" not in row:
                 cells = row.split("|")
                 cells[5] = " 63.21% · 같은 가중치 2Wiki F1(128문항·2시드) (−1.22%) · 훈련 평균 63.99% / " + cells[5].lstrip()
@@ -302,7 +307,8 @@ def research_priorities(content):
         edits.append((match, row))
     for match, row in reversed(edits):
         content = content[:match.start()] + row + content[match.end():]
-    summary = "D는 실제 언어 대조가 가장 넓지만 표준 대비 Hotpot F1 0.005% 상승에 그쳐 구조 우위는 기각됐다. K는 같은 가중치의 고정 강도보다 2Wiki F1이 1.22% 낮았다. F의 우위는 합성 회상에서 확인됐다."
+    summary = "D는 실제 언어 대조가 가장 넓고 표준 대비 Hotpot F1 차이는 +0.005%였다. K는 새 512문항에서 같은 학습량의 상수 대비 F1이 0.245% 높았지만 시드 방향이 갈려 재현 기준을 기각했다. F의 우위는 합성 회상에서 확인됐다."
+    content = content.replace("D는 실제 언어 대조가 가장 넓지만 표준 대비 Hotpot F1 0.005% 상승에 그쳐 구조 우위는 기각됐다. K는 같은 가중치의 고정 강도보다 2Wiki F1이 1.22% 낮았다. F의 우위는 합성 회상에서 확인됐다.", summary)
     content = content.replace("첫째는 독립 2Wiki에서 고정 비율을 이긴 K, 둘째는 실제 언어 평가가 가장 넓은 D, 셋째는 두 사실을 기억하는 능력이 확인된 F다. 강한 표준보다 언어 성능이 확실히 높은 후보는 아직 없다.", summary)
     content = re.sub(r"^(?:강한 표준 대비 다섯 지표의 종합 우위 미확인 · |실제 생성 답에 따른 후속 연구 순서다[.] )[^\n]+\n\n", "", content, flags=re.M)
     if summary not in content:
