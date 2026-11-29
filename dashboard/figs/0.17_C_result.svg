@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="128문항에서 올바른 도착 문단까지 연결된 경우" viewBox="0 0 760 210"><rect width="760" height="210" rx="10" fill="#f6f8fa"/><g font-family="sans-serif" fill="#143246"><text x="22" y="32" font-size="21" font-weight="bold">128문항에서 올바른 도착 문단까지 연결된 경우</text><text x="22" y="55" font-size="14">정답을 보고 최선의 경로를 고를 수 있을 때의 상한</text>
+<rect x="22" y="74" width="716" height="34" rx="6" fill="#d5eae8"/><text x="35" y="96" font-size="15" font-weight="bold">희소 슬롯</text><text x="238" y="96" font-size="15">30/128 · 표준이 틀린 10문항 포함</text>
+<rect x="22" y="116" width="716" height="34" rx="6" fill="#e4edf4"/><text x="35" y="138" font-size="15" font-weight="bold">같은 개수 위치 해시</text><text x="238" y="138" font-size="15">9/128 · 희소 슬롯과 차이 +16.41%p</text>
+<rect x="22" y="158" width="716" height="34" rx="6" fill="#e4edf4"/><text x="35" y="180" font-size="15" font-weight="bold">같은 링크의 반대 문단</text><text x="238" y="180" font-size="15">19/128 · 차이 구간 −0.78~+17.97%p</text>
+</g></svg>

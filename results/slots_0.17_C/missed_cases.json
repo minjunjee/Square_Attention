@@ -1,0 +1,450 @@
+{
+  "source_sha": "4b43601d97be0cf19a3030d011a96f86a91c90a4a2a64510ec4a23b88736a03b",
+  "posthoc": true,
+  "source_questions": 128,
+  "items": [
+    {
+      "id": "5a8e3ea95542995a26add48d",
+      "question": "The director of the romantic comedy \"Big Stone Gap\" is based in what New York city?",
+      "gold": "Greenwich Village, New York City",
+      "predictions": [
+        "Greenwich Village",
+        "Greenwich Village"
+      ],
+      "original_f1": [
+        0.5714285714285714,
+        0.5714285714285714
+      ],
+      "original_starts_with_gold": [
+        true,
+        true
+      ],
+      "linked_spans": [
+        {
+          "doc": 0,
+          "first": 40,
+          "complete": false,
+          "width": 6
+        }
+      ],
+      "gold_occurrences": 1,
+      "gold_in_train_documents": 0,
+      "baseline_in_destination": [
+        true,
+        true
+      ],
+      "link_train_df": {
+        "adriana": 0,
+        "trigiani": 0
+      },
+      "gold_word_train_df": {
+        "greenwich": 1
+      },
+      "actual_link_direction": [
+        [
+          1,
+          0
+        ]
+      ],
+      "wrong_reached": false
+    },
+    {
+      "id": "5a722b8655429971e9dc9329",
+      "question": "Who was the writer of These Boots Are Made for Walkin' and who died in 2007?",
+      "gold": "Barton Lee Hazlewood",
+      "predictions": [
+        "Lee Hazlewood",
+        "Lee Hazlewood"
+      ],
+      "original_f1": [
+        0.8,
+        0.8
+      ],
+      "original_starts_with_gold": [
+        false,
+        false
+      ],
+      "linked_spans": [
+        {
+          "doc": 1,
+          "first": 46,
+          "complete": false,
+          "width": 5
+        }
+      ],
+      "gold_occurrences": 1,
+      "gold_in_train_documents": 0,
+      "baseline_in_destination": [
+        true,
+        true
+      ],
+      "link_train_df": {
+        "hazlewood": 0
+      },
+      "gold_word_train_df": {
+        "barton": 0
+      },
+      "actual_link_direction": [
+        [
+          0,
+          1
+        ]
+      ],
+      "wrong_reached": false
+    },
+    {
+      "id": "5a8b20335542996c9b8d5fb3",
+      "question": "What distinction is held by the former NBA player who was a member of the Charlotte Hornets during their 1992-93 season and was head coach for the WNBA team Charlotte Sting?",
+      "gold": "shortest player ever to play in the National Basketball Association",
+      "predictions": [
+        "head coach of the now-defunct WNBA team Charlotte Sting",
+        "head coach of the now-defunct WNBA team Charlotte Sting"
+      ],
+      "original_f1": [
+        0.0,
+        0.0
+      ],
+      "original_starts_with_gold": [
+        false,
+        false
+      ],
+      "linked_spans": [
+        {
+          "doc": 1,
+          "first": 98,
+          "complete": false,
+          "width": 10
+        }
+      ],
+      "gold_occurrences": 1,
+      "gold_in_train_documents": 0,
+      "baseline_in_destination": [
+        true,
+        true
+      ],
+      "link_train_df": {
+        "bogues": 0,
+        "muggsy": 0
+      },
+      "gold_word_train_df": {
+        "shortest": 0
+      },
+      "actual_link_direction": [
+        [
+          0,
+          1
+        ]
+      ],
+      "wrong_reached": false
+    },
+    {
+      "id": "5ae5aba0554299546bf82f17",
+      "question": "Which of Tara Strong major voice role in animated series is an American animated television series based on the DC Comics fictional superhero team, the \"Teen Titans\"?",
+      "gold": "Teen Titans Go!",
+      "predictions": [
+        "Rugrats",
+        "Rugrats"
+      ],
+      "original_f1": [
+        0.0,
+        0.0
+      ],
+      "original_starts_with_gold": [
+        false,
+        false
+      ],
+      "linked_spans": [
+        {
+          "doc": 1,
+          "first": 69,
+          "complete": false,
+          "width": 4
+        }
+      ],
+      "gold_occurrences": 3,
+      "gold_in_train_documents": 0,
+      "baseline_in_destination": [
+        false,
+        false
+      ],
+      "link_train_df": {
+        "titans": 0
+      },
+      "gold_word_train_df": {
+        "teen": 0
+      },
+      "actual_link_direction": [
+        [
+          0,
+          1
+        ]
+      ],
+      "wrong_reached": false
+    },
+    {
+      "id": "5ae1f4cb554299234fd0436d",
+      "question": "What is the inhabitant of the city where  122nd SS-Standarte was formed in2014",
+      "gold": "276,170 inhabitants",
+      "predictions": [
+        "276,170",
+        "276,170"
+      ],
+      "original_f1": [
+        0.6666666666666666,
+        0.6666666666666666
+      ],
+      "original_starts_with_gold": [
+        true,
+        true
+      ],
+      "linked_spans": [
+        {
+          "doc": 1,
+          "first": 67,
+          "complete": false,
+          "width": 8
+        }
+      ],
+      "gold_occurrences": 1,
+      "gold_in_train_documents": 0,
+      "baseline_in_destination": [
+        true,
+        true
+      ],
+      "link_train_df": {
+        "strasbourg": 0
+      },
+      "gold_word_train_df": {
+        "276": 0
+      },
+      "actual_link_direction": [
+        [
+          0,
+          1
+        ]
+      ],
+      "wrong_reached": false
+    },
+    {
+      "id": "5a8979f4554299669944a52e",
+      "question": "What is the middle name of the actress who plays Bobbi Bacha in Suburban Madness?",
+      "gold": "Ann",
+      "predictions": [
+        "Ward",
+        "Ward"
+      ],
+      "original_f1": [
+        0.0,
+        0.0
+      ],
+      "original_starts_with_gold": [
+        false,
+        false
+      ],
+      "linked_spans": [
+        {
+          "doc": 0,
+          "first": 13,
+          "complete": true,
+          "width": 1
+        }
+      ],
+      "gold_occurrences": 1,
+      "gold_in_train_documents": 2,
+      "baseline_in_destination": [
+        true,
+        true
+      ],
+      "link_train_df": {
+        "sela": 0
+      },
+      "gold_word_train_df": {
+        "ann": 2
+      },
+      "actual_link_direction": [
+        [
+          1,
+          0
+        ]
+      ],
+      "wrong_reached": false
+    },
+    {
+      "id": "5a835478554299123d8c20ed",
+      "question": "How many copies of Roald Dahl's variation on a popular anecdote sold?",
+      "gold": "250 million",
+      "predictions": [
+        "more than 250 million",
+        "more than 250 million"
+      ],
+      "original_f1": [
+        0.6666666666666666,
+        0.6666666666666666
+      ],
+      "original_starts_with_gold": [
+        false,
+        false
+      ],
+      "linked_spans": [
+        {
+          "doc": 0,
+          "first": 18,
+          "complete": false,
+          "width": 4
+        }
+      ],
+      "gold_occurrences": 1,
+      "gold_in_train_documents": 0,
+      "baseline_in_destination": [
+        true,
+        true
+      ],
+      "link_train_df": {
+        "dahl": 0
+      },
+      "gold_word_train_df": {
+        "250": 0
+      },
+      "actual_link_direction": [
+        [
+          1,
+          0
+        ]
+      ],
+      "wrong_reached": false
+    },
+    {
+      "id": "5a83880e554299123d8c214e",
+      "question": "Suicide's 1977 released album features a song based on what brand's comic character?",
+      "gold": "Marvel",
+      "predictions": [
+        "Marvel Comics",
+        "Marvel Comics"
+      ],
+      "original_f1": [
+        0.6666666666666666,
+        0.6666666666666666
+      ],
+      "original_starts_with_gold": [
+        true,
+        true
+      ],
+      "linked_spans": [
+        {
+          "doc": 0,
+          "first": 39,
+          "complete": true,
+          "width": 1
+        }
+      ],
+      "gold_occurrences": 1,
+      "gold_in_train_documents": 1,
+      "baseline_in_destination": [
+        true,
+        true
+      ],
+      "link_train_df": {
+        "suicide": 1
+      },
+      "gold_word_train_df": {
+        "marvel": 1
+      },
+      "actual_link_direction": [
+        [
+          1,
+          0
+        ]
+      ],
+      "wrong_reached": true
+    },
+    {
+      "id": "5ac120c55542992a796dedfc",
+      "question": "Maxeda has been owned since 2004 by which American multinational equity firm?",
+      "gold": "KKR & Co",
+      "predictions": [
+        "Kohlberg Kravis Roberts & Co.",
+        "Kohlberg Kravis Roberts & Co."
+      ],
+      "original_f1": [
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "original_starts_with_gold": [
+        false,
+        false
+      ],
+      "linked_spans": [
+        {
+          "doc": 1,
+          "first": 45,
+          "complete": false,
+          "width": 4
+        }
+      ],
+      "gold_occurrences": 1,
+      "gold_in_train_documents": 0,
+      "baseline_in_destination": [
+        true,
+        true
+      ],
+      "link_train_df": {
+        "kohlberg": 0,
+        "roberts": 0
+      },
+      "gold_word_train_df": {
+        "kkr": 0
+      },
+      "actual_link_direction": [
+        [
+          0,
+          1
+        ]
+      ],
+      "wrong_reached": false
+    },
+    {
+      "id": "5abd01205542992ac4f3819b",
+      "question": "Mummulgum is a stop on the Bruxner Highway before reaching the town on the banks of which river?",
+      "gold": "Richmond",
+      "predictions": [
+        "Richmond River",
+        "Richmond River"
+      ],
+      "original_f1": [
+        0.6666666666666666,
+        0.6666666666666666
+      ],
+      "original_starts_with_gold": [
+        true,
+        true
+      ],
+      "linked_spans": [
+        {
+          "doc": 0,
+          "first": 21,
+          "complete": true,
+          "width": 1
+        }
+      ],
+      "gold_occurrences": 1,
+      "gold_in_train_documents": 0,
+      "baseline_in_destination": [
+        true,
+        true
+      ],
+      "link_train_df": {
+        "casino": 0
+      },
+      "gold_word_train_df": {
+        "richmond": 0
+      },
+      "actual_link_direction": [
+        [
+          1,
+          0
+        ]
+      ],
+      "wrong_reached": false
+    }
+  ]
+}
