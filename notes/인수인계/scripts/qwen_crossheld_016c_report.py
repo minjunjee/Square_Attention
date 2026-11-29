@@ -8,7 +8,7 @@ import numpy as np
 ONE, TWO = 'selected_one', 'selected_two'
 OUT = Path('results/cross_0.16_Cheld')
 A = Path('results/held_0.16_Aheld')
-SHA = 'f37aa9f4201755c47b5c3cb38a3adbd4e1aaed07701471ba5749a3beb6bec15d'
+SHA = 'e9282660e9e464cbdfdd013f8b72a678efa5668e43faee674cb96fcdf511fb6f'
 PINS = {
     ONE: ['045af16b3ae43b2fd990445d9d0e6f1e060c9f401d35a92119accfb6bce2d874',
           'bd78a4afa5da7fbe1a9f8d6cb09a3069809ab52197a45baaa28c0caa006e01ba'],
