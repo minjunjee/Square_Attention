@@ -1,0 +1,226 @@
+{
+ "pairs": {
+  "P1": {
+   "win950": null,
+   "squad950": null,
+   "left3": null,
+   "left_long": null,
+   "slope": null,
+   "win238": null,
+   "win475": null,
+   "mean_loss": {
+    "point": -0.0015095988573688636,
+    "seeds": 3,
+    "per_seed": {
+     "0": -0.002084638467521101,
+     "1": 0.0018327806432980852,
+     "2": -0.0042769387478835755
+    },
+    "snr": 0.4877249077929696
+   }
+  },
+  "P+": {
+   "win950": null,
+   "squad950": null,
+   "left3": null,
+   "left_long": null,
+   "slope": null,
+   "win238": null,
+   "win475": null,
+   "mean_loss": {
+    "point": -0.001078316636979936,
+    "seeds": 3,
+    "per_seed": {
+     "0": 0.007127746794691345,
+     "1": -0.00042877287908633184,
+     "2": -0.009933923826544821
+    },
+    "snr": 0.12612832451947034
+   }
+  },
+  "S1": {
+   "win950": null,
+   "squad950": null,
+   "left3": null,
+   "left_long": null,
+   "slope": null,
+   "win238": null,
+   "win475": null,
+   "mean_loss": null
+  },
+  "S2": {
+   "win950": null,
+   "squad950": null,
+   "left3": null,
+   "left_long": null,
+   "slope": null,
+   "win238": null,
+   "win475": null,
+   "mean_loss": null
+  },
+  "S3": {
+   "win950": null,
+   "squad950": null,
+   "left3": null,
+   "left_long": null,
+   "slope": null,
+   "win238": null,
+   "win475": null,
+   "mean_loss": {
+    "point": 0.013774064503181587,
+    "seeds": 3,
+    "per_seed": {
+     "0": 0.006766097031674871,
+     "1": 0.01843888867652178,
+     "2": 0.016117207801348114
+    },
+    "snr": 2.229138248564897
+   }
+  },
+  "S4": {
+   "win950": null,
+   "squad950": null,
+   "left3": null,
+   "left_long": null,
+   "slope": null,
+   "win238": null,
+   "win475": null,
+   "mean_loss": {
+    "point": 0.01340184181058828,
+    "seeds": 2,
+    "per_seed": {
+     "0": 0.009140703428481337,
+     "1": 0.017662980192695223
+    },
+    "snr": 2.2239440203231906
+   }
+  },
+  "P2": {
+   "win950": null,
+   "squad950": null,
+   "left3": null,
+   "left_long": null,
+   "slope": null,
+   "win238": null,
+   "win475": null,
+   "mean_loss": null
+  }
+ },
+ "frames": {
+  "P1": {
+   "0": [],
+   "1": [],
+   "2": []
+  },
+  "P+": {
+   "0": [
+    "attn_window"
+   ],
+   "1": [
+    "attn_window"
+   ],
+   "2": [
+    "attn_window"
+   ]
+  },
+  "S1": {
+   "0": [],
+   "1": [],
+   "2": []
+  },
+  "S2": {
+   "0": [],
+   "1": [],
+   "2": []
+  },
+  "S3": {
+   "0": [],
+   "1": [],
+   "2": []
+  },
+  "S4": {
+   "0": [],
+   "1": []
+  },
+  "P2": {}
+ },
+ "valid": null,
+ "sensitive": null,
+ "passes": [],
+ "measured": [],
+ "snr": {
+  "win950": {
+   "P1": null,
+   "S1": null,
+   "S2": null,
+   "S3": null
+  },
+  "left3": {
+   "P1": null,
+   "S1": null,
+   "S2": null,
+   "S3": null
+  },
+  "mean": {
+   "P1": 0.4877249077929696,
+   "S1": null,
+   "S2": null,
+   "S3": 2.229138248564897
+  }
+ },
+ "negative": null,
+ "vs_09b": [
+  [
+   "0.8_J/gdn_s0",
+   "swde",
+   1111,
+   0.0,
+   0.0,
+   true
+  ],
+  [
+   "0.8_J/gdn_s0",
+   "fda",
+   1102,
+   0.0,
+   0.0,
+   true
+  ],
+  [
+   "0.8_J/gdn_s0",
+   "squad",
+   2984,
+   0.0,
+   0.0,
+   true
+  ]
+ ],
+ "items": {
+  "swde": {
+   "kept": 1067,
+   "no_centre": 44,
+   "not_found": 0,
+   "ans_in_window": 1.0
+  },
+  "fda": {
+   "kept": 1101,
+   "no_centre": 1,
+   "not_found": 0,
+   "ans_in_window": 1.0
+  },
+  "nq": {
+   "kept": 2407,
+   "no_centre": 0,
+   "not_found": 750,
+   "ans_in_window": 1.0
+  },
+  "squad": {
+   "kept": 2977,
+   "no_centre": 7,
+   "not_found": 0,
+   "ans_in_window": 1.0
+  }
+ },
+ "verdict": null,
+ "time": "2026-11-29T22:28:43+09:00"
+}
