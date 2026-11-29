@@ -1,0 +1,8 @@
+{
+  "version": "0.16_Hfit",
+  "notebook": "code/0.16/0.16_Hfit 실제 질문에서 배운 주소로 첫 답을 다시 읽기.ipynb",
+  "notebook_sha256": "8dc221a00472f23b18f4ec84b7e235104f3847ceeafcce40bfad2c5106eb9bf9",
+  "verdict": "PASS",
+  "how": "자가점검 및 mechanism_0517 독립 검토. 정답 주소·빈도근접 오답 감독 모두 train에서만 fit. dev 읽기는 prompt와 fit만 받고 gold는 채점 용도. 마지막 위치 override 1회, 실제 전체 문항 F1/EM 및 제한문항 닫힌 검색 별도.",
+  "recorded": "2026-11-30 05:44:35 KST"
+}
