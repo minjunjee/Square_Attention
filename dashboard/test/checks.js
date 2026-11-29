@@ -353,7 +353,8 @@
    if (!mm) fail("FIXTURE launcher: the collector's remote script was not found in dashboard/collect.sh");
    else { const ps = [` 1001     1 S    bash -c for t in $(seq 1 45); do CUDA_VISIBLE_DEVICES=GPU-x NB_MODE=eval scripts/nbrun.sh "code/9.9/9.9_B eval only.ipynb" > logs/nb_9.9_B_x.out 2>&1; sleep 60; done`,
        ` 1002  1001 S    sleep 60`, ` 1003     1 T    bash -c NB_MODE=train scripts/nbrun.sh "code/9.9/9.9_C paused launcher.ipynb"`, ` 1004     1 Sl   python /data/x/tmp/nbrun/nb_9.9_D_0123456789.py`].join("\n");
-     const out = JSON.parse(require("child_process").execFileSync("python3", ["-I", "-c", mm[1]], { cwd: "dashboard/test", env: Object.assign({}, process.env, { DASH_PS_FIXTURE: ps }), encoding: "utf8", timeout: 30000 }));
+     const remote = mm[1].replace("DASH_RAW_PROGRESS_MODULE", fs.readFileSync("dashboard/artifact_progress.py").toString("base64"));
+     const out = JSON.parse(require("child_process").execFileSync("python3", ["-I", "-c", remote], { cwd: "dashboard/test", env: Object.assign({}, process.env, { DASH_PS_FIXTURE: ps }), encoding: "utf8", timeout: 30000 }));
      const st = t => (out.find(r => r.tag === t && r.status === "running") || {}).status || "none";
      if (st("9.9_B") !== "running") fail("FIXTURE launcher: a live nbrun.sh launcher between attempts does not make its notebook running", st("9.9_B"));
      if (st("9.9_C") === "running") fail("FIXTURE launcher: a stopped (state T) launcher makes its notebook running");
