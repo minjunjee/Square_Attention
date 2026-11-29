@@ -1,0 +1,8 @@
+{
+ "version": "0.15_L",
+ "notebook": "code/0.15/0.15_L 원문 토큰 직전과 직후를 연결한 두 번 복사 읽기.ipynb",
+ "notebook_sha256": "f182e378341c97af7537ace8404aa97fd7948f14a65eac05b72f7037ad642da6",
+ "verdict": "PASS",
+ "how": "root 독립 검토: 원문 위치와 질문 끝 표현 및 표준 첫 logits만 선택에 사용. 같은 가중치 원답 재현 및 어휘 제한 대조 확인. all_reads_s는 모든 읽기 경로의 합산 시간.",
+ "recorded": "2026-11-30 04:54 KST"
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 308" role="img" aria-labelledby="title desc">
+<title id="title">원문에서 첫 답 토큰을 복사하는 두 번 읽기</title>
+<desc id="desc">원문 토큰 직전의 상태를 키, 직후 상태를 값으로 쓴다. 질문 끝의 상태로 값을 읽고 같은 키에 다시 질의한다. 위치 확률을 어휘 ID로 합산한 뒤 표준 생성 확률과 같은 비율로 합친다.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#375363"/></marker></defs>
+<rect width="780" height="308" fill="#fff"/>
+<g font-family="sans-serif" fill="#172e39" font-size="16">
+<text x="22" y="32" font-weight="bold" font-size="21">동결 표준 LoRA의 첫 답 토큰</text>
+<g stroke="#8eacb5" fill="#eef5f6">
+<rect x="22" y="60" width="185" height="70" rx="8"/><rect x="263" y="60" width="190" height="70" rx="8"/><rect x="510" y="60" width="246" height="70" rx="8"/>
+<rect x="510" y="180" width="246" height="70" rx="8"/><rect x="22" y="180" width="185" height="70" rx="8"/>
+</g>
+<g text-anchor="middle">
+<text x="114" y="89">질문 끝의 표현</text><text x="114" y="113">첫 질의 q</text>
+<text x="358" y="89">원문 직전 상태 K</text><text x="358" y="113">첫 위치 확률 p₁</text>
+<text x="633" y="89">직후 상태 V의 가중 평균</text><text x="633" y="113">같은 K를 다시 읽어 p₂</text>
+<text x="633" y="209">원문 어휘 ID별 p₂ 합계</text><text x="633" y="233">첫 토큰 복사 확률</text>
+<text x="114" y="209">표준 모델의</text><text x="114" y="233">첫 토큰 확률</text>
+<text x="358" y="211" font-weight="bold">1:1 혼합</text><text x="358" y="237">최고 확률 토큰 선택</text></g>
+<g stroke="#375363" stroke-width="2" fill="none" marker-end="url(#arr)"><path d="M208 95H253"/><path d="M454 95H500"/><path d="M633 131V170"/><path d="M508 216H448"/><path d="M208 216H267"/></g>
+<text x="22" y="287" fill="#456675">선택 이후 최대 23토큰은 원 표준 모델로 생성한다.</text></g></svg>
