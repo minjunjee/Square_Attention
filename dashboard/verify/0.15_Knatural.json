@@ -1,0 +1,8 @@
+{
+ "version": "0.15_Knatural",
+ "notebook": "code/0.15/0.15_Knatural 자연 문단 첫 키의 확률 질량.ipynb",
+ "notebook_sha256": "5af334688b072d5c4c7bec3beaf85832916c4f1e810381170ac7c18e8d735ad1",
+ "verdict": "PASS",
+ "how": "자가 점검 pyflakes 통과. 동료의 별도 검토에서 32 train 보정, 정답·질문 없는 natural 및 첫 토큰만 바꾼 입력, 별도 112문서의 사전 판정 확인. 최대 크기 실기기 probe 통과.",
+ "recorded": "2026-11-30 05:00 KST"
+}

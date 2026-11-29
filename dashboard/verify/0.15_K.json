@@ -1,0 +1,8 @@
+{
+ "version": "0.15_K",
+ "notebook": "code/0.15/0.15_K 창 밖 확률 질량과 값의 분리.ipynb",
+ "notebook_sha256": "7a5c35b2e5bae3b9ad93b062433bf1bc4c0ba5c8e8a6484cca3f92f89bab7e15",
+ "verdict": "PASS",
+ "how": "자가 점검에서 정적 pyflakes와 장부 상한을 확인. 최대 길이 probe와 두 시드의 W32 캐시 경계·학습 검증 완료.",
+ "recorded": "2026-11-30 05:00 KST"
+}

@@ -1,0 +1,8 @@
+{
+ "version": "0.15_Kgate",
+ "notebook": "code/0.15/0.15_Kgate 첫 토큰과 창 밖 분모 복원.ipynb",
+ "notebook_sha256": "261e4b5e01a0c2f83c2a71e782ef88f56014208275cc95179066264b82246dcb",
+ "verdict": "PASS",
+ "how": "독립 검토자가 원본 구조식의 시점 31·32·청크 경계, 영구 보존 첫 K/V와 미래 마스크를 확인. 격리 pyflakes와 실기기 probe도 통과.",
+ "recorded": "2026-11-30 05:00 KST"
+}
