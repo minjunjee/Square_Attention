@@ -28,6 +28,14 @@ for seed,p in enumerate(paths):
     entries=[x['included'] for x in rows['items']]
     if train_ids is None:train_ids=rows['fit_ids'];included=entries
     assert rows['fit_ids']==train_ids and entries==included
+    prior_path=Path(f'results/state_0.16_Eread/rows_two_{seed}_7333684c.json')
+    prior=json.loads(prior_path.read_bytes())
+    assert prior['checkpoint']==rows['checkpoint'] and [x['id'] for x in prior['items']]==ids
+    for now,probe in zip(rows['items'],prior['items']):
+        assert now['included']==bool(probe['gold_occurrences'])
+        if now['included']:
+            assert now['closed']['actual_ridge']['hit']==probe['scores']['actual_ridge']['hit']
+            assert now['closed']['actual_ridge']['rank']==probe['scores']['actual_ridge']['rank']
     data.append(rows['items']);base.append(standard['items'])
 arms=('correct_add','correct_ridge','wrong_add','wrong_ridge','actual_ridge')
 n=sum(included);rng=np.random.default_rng(160608)
