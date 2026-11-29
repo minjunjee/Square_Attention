@@ -1,6 +1,6 @@
 import hashlib,json,fcntl,math,time,os
 from pathlib import Path
-V='0.17_B';SHA='53a6836ed5b4e3ca45b971bad50964d0b990f38fc721ffc245375b5fb2878edb'
+V='0.17_B';SHA='cf71d42a743cb6ad20d657b446b4565037c443ae0a7a71e5a11d56523b1b9e4b'
 assert os.uname().nodename=='aiclass' and os.environ['CUDA_VISIBLE_DEVICES']==''
 assert hashlib.sha256(next(Path('code/0.17').glob(V+' *.ipynb')).read_bytes()).hexdigest()==SHA
 out=Path('results/queries_0.17_B')

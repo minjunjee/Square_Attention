@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 import numpy as np
 
-SHA='53a6836ed5b4e3ca45b971bad50964d0b990f38fc721ffc245375b5fb2878edb'
+SHA='cf71d42a743cb6ad20d657b446b4565037c443ae0a7a71e5a11d56523b1b9e4b'
 TAG='0.17_B'
 assert os.environ['CUDA_VISIBLE_DEVICES']=='' and os.uname().nodename=='aiclass'
 assert hashlib.sha256(next(Path('code/0.17').glob(TAG+' *.ipynb')).read_bytes()).hexdigest()==SHA
