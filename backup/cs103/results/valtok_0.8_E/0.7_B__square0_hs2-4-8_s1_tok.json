@@ -1,0 +1,27 @@
+{
+ "key": "0.7_B/square0_hs2-4-8_s1",
+ "fam": "0.7_B",
+ "row": "square0",
+ "seed": 1,
+ "name": "square0_hs2-4-8_s1",
+ "model": "/data/daehan/Square_Attention/ckpt/0.7/0.7_B_tok6e8/square0_hs2-4-8_s1.pt",
+ "val_loss": 3.06858,
+ "record_val_loss": 3.0686,
+ "chunk_mean_abs_diff": 0.0,
+ "record_found": true,
+ "shape": [
+  3906,
+  1024
+ ],
+ "eval_bs": 32,
+ "peak_reserved_gb": 12.68,
+ "cap_gb": 17.0,
+ "seconds": 31.4,
+ "host": "cs103",
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "code_hash": "1386aae9a6",
+ "notebook": "code/0.8/0.8_E 0.7_B 모델의 자리별 손실과 실제 과제.ipynb",
+ "record_code_hash": "0857b99536",
+ "code_flag": null,
+ "time": "2026-11-29T13:21:57+09:00"
+}
