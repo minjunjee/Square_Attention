@@ -58,7 +58,7 @@ def refresh():
                     if m:
                         assert m['evaluator_sha']==SHA and m['seed']==seed and m['row']==row and m['phase']=='probe' and m['reserved_gib']>0
                         enqueue(row,seed,task,'train',math.ceil(10*(1.25*m['reserved_gib']+.25))/10)
-                    else:enqueue(row,seed,task,'probe',4.5 if task=='wikitext' else 3.5)
+                    else:enqueue(row,seed,task,'probe',3.5)
     return trained,finished
 if __name__=='__main__':
     os.chdir(ROOT);assert HOST=='aiclass' and hashlib.sha256(NOTEBOOK.read_bytes()).hexdigest()==SHA

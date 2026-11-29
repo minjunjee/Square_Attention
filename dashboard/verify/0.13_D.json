@@ -1,0 +1,8 @@
+{
+ "version": "0.13_D",
+ "notebook": "code/0.13/0.13_D 새 키와 토큰 게이트의 두 단계 회상.ipynb",
+ "notebook_sha256": "bcb6d1b6ffb6be8945161da47f89886c441775cd939ec9616d8d25b2b554484d",
+ "verdict": "PASS",
+ "how": "자가 점검. J와 같은 512개 그래프 해시·점수 코드, 각 후보 학습 해시·첫 QA 재현과 시드 대조, 측정 상한 확인.",
+ "recorded": "2026-11-30 02:31 KST"
+}

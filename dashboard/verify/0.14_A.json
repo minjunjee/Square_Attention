@@ -1,0 +1,8 @@
+{
+ "version": "0.14_A",
+ "notebook": "code/0.14/0.14_A 첫 답을 다시 물으면 두 번째 사실을 찾는가.ipynb",
+ "notebook_sha256": "a7db83e72ba153ff0e6d73603d9afdee42493faa3379425a966ebc8fd91623b2",
+ "verdict": "PASS",
+ "how": "원 학습 SHA 고정, 같은 Qwen의 캐시 복제, 자유 생성 B 무필터, 참·교란 B 대조, 64개 교환쌍·두 시드·메모리 사전 점검.",
+ "recorded": "2026-11-30 02:57 KST"
+}

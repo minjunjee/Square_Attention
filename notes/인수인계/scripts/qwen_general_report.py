@@ -40,14 +40,16 @@ def member(mirror, evaluator, task, row, seed):
     return r, (identity, frame), (s["order_sha"], s["total_train_tokens"]), str(path), values
 
 
-def summarize(mirror, evaluator, task, reference):
+def summarize(mirror, evaluator, task, reference, *, reader=member, seeds=(0, 1), reference_trained=True):
     pairs = []
-    for seed in (0, 1):
-        square = member(mirror, evaluator, task, "square", seed)
-        baseline = member(mirror, evaluator, task, reference, seed)
+    for seed in seeds:
+        square = reader(mirror, evaluator, task, "square", seed)
+        baseline = reader(mirror, evaluator, task, reference, seed)
         if square is None or baseline is None:
             continue
-        assert square[1:3] == baseline[1:3]
+        assert square[1] == baseline[1]
+        if reference_trained:
+            assert square[2] == baseline[2]
         if pairs:
             assert square[1] == pairs[0][0][1]
         pairs.append((square, baseline))
