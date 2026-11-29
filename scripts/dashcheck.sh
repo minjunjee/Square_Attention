@@ -219,6 +219,9 @@ if [ -f dashboard/.rank_refresh_status ] && grep -qx error dashboard/.rank_refre
   echo "SYNC 상위 후보의 새 수치 대조가 실패해 마지막 확인 자료를 유지했다. dashboard/.rank_refresh.log를 확인한다." >> dashboard/sync_problems.txt.tmp
 fi
 scripts/dashtest.sh >/dev/null 2>&1                               # the page's consistency test, at most every 3 minutes; its lines stay in dashboard/.test_problems
+if ! python3 notes/인수인계/scripts/refresh_candidate_index.py >> dashboard/.rank_refresh.log 2>&1; then
+  echo "SYNC 전체 후보의 원 노트와 판정 표를 대조하지 못했다." >> dashboard/sync_problems.txt.tmp
+fi
 [ -f dashboard/.test_problems ] && cat dashboard/.test_problems >> dashboard/sync_problems.txt.tmp
 D=dashboard/.disk_last                                            # disk report of every server (scripts/disk.sh), at most every 30 minutes, in the background
 if [ ! -f "$D" ] || [ $((now - $(cat "$D"))) -ge 1800 ]; then

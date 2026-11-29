@@ -5,5 +5,11 @@
   "verdict": "PASS",
   "how": "H의 훈련 전용 위치 선택 원본 및 SHA, 1개 층만 교체, 독립 1회/2회와 동일 원 모델, 최장 입력 실측 후 장부 상한 확인.",
   "selection_sha": "ef25fb6854c693ac8b6a7cd683de0352110ed2a4962da948a2adb4a0966d9fe8",
-  "recorded": "2026-11-30 05:08:20 KST"
+  "recorded": "2026-11-30 05:08:20 KST",
+  "independent_review": {
+    "reviewer": "attention_fresh_0447",
+    "recorded": "2026-11-30 05:10:38 KST",
+    "checked": "H training manifests, disjoint sets, selected layer IDs, preregistered intervals, estimator gradient scope",
+    "note": "The second read runs forward for both arms but is outside the loss graph in the one-read arm."
+  }
 }
