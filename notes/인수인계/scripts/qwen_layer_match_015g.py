@@ -18,7 +18,8 @@ def submit():
         fcntl.flock(f,fcntl.LOCK_EX);f.seek(0)
         known={w[4] for line in f if len(w:=line.split())==8 and w[1]=='CMD'}
         device=hashlib.sha256(f'aiclass/{GPU}/{SHA}'.encode()).hexdigest()[:12]
-        for ix,(layout,nlayers) in enumerate(LAYOUTS.items()):
+        for ix,layout in enumerate(('rms','perm','answer')):
+            nlayers=7
             folder=OUT/layout;probe=folder/f'probe_all_lora_{device}.json'
             mode='probe';cap=8.
             if probe.exists():
@@ -33,12 +34,37 @@ def submit():
                 f.write(f'{-2 if ix<2 else -1} CMD {SHA} {VERSION} {job} {cap+2:.1f} 93 {env}\n');f.flush();known.add(job);print(job,cap,flush=True)
 
 
+DIAG_SHA='7b3b9b78eb5fb8d9c5ef1885ee852177aeed958a9c87c4abc035bbc6908d22f4'
+
+def submit_geometry():
+    digest=DIAG_SHA
+    model=hashlib.sha256(f'aiclass/{GPU}/{digest}'.encode()).hexdigest()[:12]
+    with (SPOOL/'queue.txt').open('a+') as queue:
+        fcntl.flock(queue,fcntl.LOCK_EX);queue.seek(0)
+        known={w[4] for line in queue if len(w:=line.split())==8 and w[1]=='CMD'}
+        for arm in ('aligned','shifted'):
+            folder=Path('results/geometry_0.15_G')/arm
+            marker=folder/f'probe_all_lora_{model}.json'
+            requests=[('probe',0,8.)]
+            if marker.is_file():
+                r=json.loads(marker.read_bytes())
+                assert r['notebook_sha']==digest and r['arm']==arm and r['steps']==2 and r['geometry_only']
+                requests=[('train',seed,math.ceil(11*r['reserved_gib'])/10) for seed in (0,1)]
+            for mode,seed,cap in requests:
+                job=f'geom015g_{arm}_{mode}_s{seed}_{digest[:8]}'
+                if job in known:continue
+                env=f'NB_ARM={arm},NB_MODE={mode},NB_SEED={seed},NB_MEM_CAP_GB={cap:.1f},NB_QA_ROOT=/data/daehan/qa_data,HF_HUB_OFFLINE=1'
+                queue.write(f'-1 CMD {digest} 0.15_Gdiag {job} {cap+2:.1f} 93 {env}\n')
+                queue.flush();known.add(job);print(job,cap,flush=True)
+
+
 def report():
     gathered={};sources={};signatures={};question_ids=None;token_inputs={}
     for layout in ['none','spread7',*LAYOUTS]:
         expected=BASE if layout=='none' else SHA
+        if layout in ('aligned','shifted'):expected='c7261365248f6d869fae541ff1afb1c8c8692868a8e58dacf9b74333318f639e'
         if layout=='spread7':expected='ac14f091a51c812ccf6e4f1683cedfd151a00bb7975dbbf74a8700606f5ec7c1'
-        root=Path('results/sft_0.15_A/spread7') if layout=='spread7' else Path('results/sft_0.11_I') if layout=='none' else OUT/layout
+        root=Path('results/sft_0.15_D')/layout if layout in ('aligned','shifted') else Path('results/sft_0.15_A/spread7') if layout=='spread7' else Path('results/sft_0.11_I') if layout=='none' else OUT/layout
         for seed in (0,1):
             p=root/f'all_lora_s{seed}_e00f3ace_{expected[:8]}.json'
             if not p.exists():continue
@@ -78,8 +104,9 @@ if __name__=='__main__':
         fcntl.flock(guard,fcntl.LOCK_EX|fcntl.LOCK_NB)
         last=-1
         while True:
-            submit();count=len(list(OUT.glob('*/all_lora_s*_*.json')))
+            submit();submit_geometry();count=len(list(OUT.glob('*/all_lora_s*_*.json')))
             if count!=last:
                 r=report();atomic(OUT/'paired.json',r);last=count
-                if count==2*len(LAYOUTS):break
+                if count==6 and len(list(Path("results/geometry_0.15_G").glob("*/*_s?_*.json")))==4:break
+            if count==6 and len(list(Path("results/geometry_0.15_G").glob("*/*_s?_*.json")))==4:break
             time.sleep(12)
