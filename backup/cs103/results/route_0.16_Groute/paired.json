@@ -1,0 +1,148 @@
+{
+  "sha": "b3a9aa989db82fda550fae6b3e9e8ea9d6a1c86afbbe200d84a599ef389e1220",
+  "sources": {
+    "original/0": {
+      "path": "results/route_0.16_Groute/original/rows_s0_b3a9aa98.json",
+      "sha": "d542612706b3ae51c57e79be86b8e248fa33387653f2d5a38616c95a5ba4e484",
+      "checkpoint": "b38b7ab3b9436c811444692fe9885b7e89f4cbc3cc8cf8187c7b56de783a2576"
+    },
+    "original/1": {
+      "path": "results/route_0.16_Groute/original/rows_s1_b3a9aa98.json",
+      "sha": "402da062ee6ae92a9be2e215e673c4f9c69251c08ea992f44889517b64c4c1de",
+      "checkpoint": "965b2ae7c8152589b3721ce75abd6993365b66ecb0bccef5bca5c58dcd300a76"
+    },
+    "support/0": {
+      "path": "results/route_0.16_Groute/support/rows_s0_b3a9aa98.json",
+      "sha": "de5888445e5ce66eadcb80762d32a3db67921f631fc4f01fed31a2ed4d3deb66",
+      "checkpoint": "b38b7ab3b9436c811444692fe9885b7e89f4cbc3cc8cf8187c7b56de783a2576"
+    },
+    "support/1": {
+      "path": "results/route_0.16_Groute/support/rows_s1_b3a9aa98.json",
+      "sha": "1d2230d97f40beda138acbfe293ed3fd83bc465643c9ec80f52dd11889d53b6f",
+      "checkpoint": "965b2ae7c8152589b3721ce75abd6993365b66ecb0bccef5bca5c58dcd300a76"
+    },
+    "distractor/0": {
+      "path": "results/route_0.16_Groute/distractor/rows_s0_b3a9aa98.json",
+      "sha": "343e106238af45f72173d3b4680a21a947137c9e50cc4e9ed4cc0fece17a267a",
+      "checkpoint": "b38b7ab3b9436c811444692fe9885b7e89f4cbc3cc8cf8187c7b56de783a2576"
+    },
+    "distractor/1": {
+      "path": "results/route_0.16_Groute/distractor/rows_s1_b3a9aa98.json",
+      "sha": "ceffd6907b7e16100ac61187d9e1de8ae80fd1943fe611f1afb01cb4b5bc7cd5",
+      "checkpoint": "965b2ae7c8152589b3721ce75abd6993365b66ecb0bccef5bca5c58dcd300a76"
+    }
+  },
+  "comparisons": {
+    "original": {
+      "f1": {
+        "candidate": 0.6790707377793774,
+        "reference": 0.6845022853984251,
+        "relative_percent": -0.7935032117367005,
+        "per_seed": [
+          -0.008909970238095238,
+          -0.001953125
+        ],
+        "ci975": [
+          -0.014220610119047619,
+          0.001013764880952381
+        ],
+        "passed": false
+      },
+      "em": {
+        "candidate": 0.552734375,
+        "reference": 0.5546875,
+        "relative_percent": -0.352112676056338,
+        "per_seed": [
+          -0.00390625,
+          0.0
+        ],
+        "ci975": [
+          -0.009765625,
+          0.005859375
+        ],
+        "passed": false
+      },
+      "bpb": {
+        "candidate": 0.24053029793380482,
+        "reference": 0.24041243518593686,
+        "relative_percent": -0.0490252294049589,
+        "per_seed": [
+          -0.0006130405307181335,
+          0.0003773150349822262
+        ],
+        "ci975": [
+          -0.0021952747187415234,
+          0.0016829121203820118
+        ],
+        "passed": false
+      },
+      "em_transitions": [
+        {
+          "fixed": 0,
+          "lost": 1
+        },
+        {
+          "fixed": 1,
+          "lost": 1
+        }
+      ]
+    },
+    "distractor": {
+      "f1": {
+        "candidate": 0.6790707377793774,
+        "reference": 0.6796566752793776,
+        "relative_percent": -0.08621080632499437,
+        "per_seed": [
+          0.0,
+          -0.0011718750000000002
+        ],
+        "ci975": [
+          -0.0064453125,
+          0.0037109375
+        ],
+        "passed": false
+      },
+      "em": {
+        "candidate": 0.552734375,
+        "reference": 0.55078125,
+        "relative_percent": 0.3546099290780142,
+        "per_seed": [
+          0.0,
+          0.00390625
+        ],
+        "ci975": [
+          -0.005859375,
+          0.009765625
+        ],
+        "passed": false
+      },
+      "bpb": {
+        "candidate": 0.24053029793380482,
+        "reference": 0.24078805167734602,
+        "relative_percent": 0.10704590271223968,
+        "per_seed": [
+          -0.00011099880497810117,
+          0.0006265062920605596
+        ],
+        "ci975": [
+          -0.002102562789864513,
+          0.002441685027037335
+        ],
+        "passed": false
+      },
+      "em_transitions": [
+        {
+          "fixed": 0,
+          "lost": 0
+        },
+        {
+          "fixed": 2,
+          "lost": 1
+        }
+      ]
+    }
+  },
+  "accepted": false,
+  "intervention_tokens": 48853,
+  "available_support_tokens": 51876
+}
