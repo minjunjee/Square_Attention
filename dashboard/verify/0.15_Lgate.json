@@ -1,0 +1,8 @@
+{
+ "version": "0.15_Lgate",
+ "notebook": "code/0.15/0.15_Lgate 훈련 문항 생성 손익으로 복사 전환 고르기.ipynb",
+ "notebook_sha256": "0cfcce32b5c1b9222d1f34d71ca1e394ecb1710a440d62ef97509ada525eeb5c",
+ "verdict": "PASS",
+ "how": "root 독립 코드 추적: train ID SHA의 4폴드, 표준·복사 확률 4개만 선택에 사용. 실제 손익은 훈련으로만 적합, 정책 파일을 먼저 고정하고 기존 L dev 재현 검증. probe의 3문항 및 동일 dev 재사용 범위 확인.",
+ "recorded": "2026-11-30 04:59 KST"
+}
