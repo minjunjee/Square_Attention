@@ -52,6 +52,8 @@ def updated_limits(original, ranking, mirror):
     if any(name not in records for name in expected):
         return original
     d, i, small = (records[name] for name in expected)
+    gate = records.get("0.12_K content", {})
+    residual = records.get("0.13_A matched", {})
 
     def measured(source, key, short=None):
         if key not in source:
@@ -71,6 +73,11 @@ def updated_limits(original, ranking, mirror):
     regular = measured(d, "WikiText-2 PPL")
     transfer = measured(i, "WikiText-2 PPL", "0.12_I WikiText-2 PPL")
     general_i = measured(i, "2Wiki F1", "0.12_I 2Wiki F1")
+    gate_qa = join(measured(gate, "HotpotQA F1"), measured(gate, "HotpotQA EM"))
+    residual_qa = join(measured(residual, "HotpotQA F1"), measured(residual, "2Wiki F1"),
+                       measured(residual, "같은 비용 좌표 회전 대비 HotpotQA F1", "같은 비용 회전 대조"))
+    gate_lm = measured(gate, "WikiText-2 PPL", "0.12_K WikiText-2 PPL")
+    residual_lm = measured(residual, "WikiText-2 PPL", "0.13_A WikiText-2 PPL")
     full = [measured(d, t) for t in ("PIQA acc", "ARC-Easy acc", "HellaSwag acc_norm", "ARC-Challenge acc_norm")]
     if not all((capacity, regular, flops, measured(i, "HotpotQA F1"), measured(small, "FineWeb PPL"))):
         return original
@@ -92,9 +99,10 @@ def updated_limits(original, ranking, mirror):
             join(measured(d, "HotpotQA F1"), measured(d, "2Wiki F1")),
             "0.11_D · " + join(measured(d, "방해문단 HotpotQA F1"), measured(d, "HotpotQA EM"), measured(d, "2Wiki EM"), measured(d, "2Wiki 정답 bpb")) +
             ". 0.12_H의 같은 가중치에서 · " + join(measured(d, "같은 가중치 HotpotQA F1", "HotpotQA F1"), measured(d, "같은 가중치 2Wiki F1", "2Wiki F1")) +
-            ". 두 F1의 문항 짝 구간이 0을 포함했다. 0.12_I · " + join(measured(i, "HotpotQA F1"), measured(i, "HotpotQA 정답 bpb"), general_i) + ".",
+            ". 두 F1의 문항 짝 구간이 0을 포함했다. 0.12_I · " + join(measured(i, "HotpotQA F1"), measured(i, "HotpotQA 정답 bpb"), general_i) + "." +
+            (" 0.12_K · " + gate_qa + "." if gate_qa else "") + (" 0.13_A · " + residual_qa + "." if residual_qa else ""),
             "0.12_I가 정답 bpb의 시드별 2% 감소 조건을 충족했다. 생성 F1과 겹치지 않는 질문에서의 전이는 별도로 판정한다.",
-            ("0.12_C", "0.12_E", "0.12_H", "0.12_I", "0.12_L", "0.12_M")),
+            ("0.12_C", "0.12_E", "0.12_H", "0.12_I", "0.12_K", "0.12_L", "0.12_M", "0.13_A")),
         "다른 구조와 비교": (
             measured(d, "외부 전체 어텐션 F1", "HotpotQA F1 · 외부 Qwen3 대비"),
             "Qwen3.5 자체의 표준 LoRA도 외부 Qwen3-0.6B보다 F1이 6.04% 높았다. 같은 Qwen3.5의 공식 전체 객관식 · " + join(*full) +
@@ -106,7 +114,8 @@ def updated_limits(original, ranking, mirror):
             "GDN과 같은 소형 조건 · " + measured(small, "SWDE·FDA·NQ 회상 bpb") + ". 0.12_E의 공개 Qwen · " +
             join(regular, measured(d, "WikiText-2 다음 토큰 정답률", "다음 토큰 정답률")) + ". 0.12_H의 같은 가중치 · " +
             measured(d, "같은 가중치 WikiText-2 PPL", "WikiText-2 PPL") + ". 두 시드의 PPL이 모두 올랐고 짝 구간도 악화 쪽이다." +
-            (" " + transfer + "." if transfer else ""),
+            (" " + transfer + "." if transfer else "") + (" " + gate_lm + "." if gate_lm else "") +
+            (" " + residual_lm + "." if residual_lm else ""),
             "0.11_H는 6번의 추가 읽기가 7번 복원 이득의 원인이라는 가설을 기각했다. 공개 후보의 WikiText-2와 QA는 같은 체크포인트에서 따로 비교한다.",
             ("0.12_E", "0.12_H", "0.12_I", "0.12_K", "0.13_A")),
     }
