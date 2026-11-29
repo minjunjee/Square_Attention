@@ -12,6 +12,7 @@ import tempfile
 import time
 from pathlib import Path
 from statistics import mean
+from rank_generalization import general_metrics, update_general_cells
 
 
 NOTE = Path("notes/후보 상위 비교.md")
@@ -185,7 +186,7 @@ def update_qwen_row(cells, groups, candidate):
         (4, "query_control", "회전 두 번", 1, "회전 읽기 대비 F1", "회전 읽기 대비 F1", 2),
         (4, "full_sft", "전체 SFT", 1, "전체 SFT F1", "전체 SFT F1", 1),
         (4, "all_lora", "표준 LoRA", 1, "표준 LoRA F1", "표준 LoRA F1", 1),
-        (5, "plain", "한 번 읽기", 2, "정답 bpb", "정답 bpb", 2),
+        (5, "plain", "한 번 읽기", 2, "HotpotQA 정답 bpb", "HotpotQA 정답 bpb", 2),
         (5, "plain", "한 번 읽기", 1, "한 번 읽기 대비 F1", "한 번 읽기 대비 F1", 2),
     )
     if candidate == "D_square":
@@ -194,8 +195,8 @@ def update_qwen_row(cells, groups, candidate):
             (3, "all_lora", "표준 LoRA", 0, "HotpotQA EM", "HotpotQA EM", 2),
             (4, "D_plain", "한 번 읽기", 1, "한 번 읽기 대비 F1", "한 번 읽기 대비 F1", 2),
             (4, "full_sft", "전체 SFT", 1, "전체 SFT F1", "전체 SFT F1", 1),
-            (5, "all_lora", "표준 LoRA", 2, "정답 bpb", "정답 bpb", 2),
-            (5, "D_plain", "한 번 읽기", 2, "한 번 읽기 대비 bpb", "한 번 읽기 대비 bpb", 2),
+            (5, "all_lora", "표준 LoRA", 2, "HotpotQA 정답 bpb", "HotpotQA 정답 bpb", 2),
+            (5, "D_plain", "한 번 읽기", 2, "HotpotQA 한 번 읽기 대비 bpb", "HotpotQA 한 번 읽기 대비 bpb", 2),
         )
     for col, row, ref_name, metric, marker, label, minimum in comparisons:
         parts = cells[col].split(" / ")
@@ -222,7 +223,7 @@ def update_qwen_row(cells, groups, candidate):
         cells[col] = " / ".join(parts)
 
 
-def updated_note(original, curves, choices, qwen, snapshot=None):
+def updated_note(original, curves, choices, qwen, snapshot=None, general=None):
     block = re.search(re.escape(START) + r"(\{[^\n]*\}) -->.*?" + re.escape(END), original, re.S)
     if not block:  # The editor removed or rearranged the live block.
         return original
@@ -266,11 +267,13 @@ def updated_note(original, curves, choices, qwen, snapshot=None):
         candidate = cells[0].split(" · ")[1]
         if candidate in ("0.11_C square", "0.11_D square"):
             update_qwen_row(cells, qwen, "D_square" if candidate.startswith("0.11_D") else "square")
+            update_general_cells(cells, (general or {}).get(candidate, {}))
         if candidate in ("0.10_C stack_nowin_plain", "0.10_C stack_nowin"):
             c, direct, ref = (square, square_parent, "한 번 읽기") if candidate.endswith("_plain") else (stack, stack_parent, "값 잔차 GDN")
             cells[3] = replace_part(cells[3], "합성 사슬", score(c, "accuracy", "합성 사슬", "GDN"))
             cells[4] = replace_part(cells[4], "PPL", score(direct, "ppl", "PPL", ref))
-            cells[5] = replace_part(cells[5], "PPL", score(c, "ppl", "PPL", "GDN"))
+            label = "FineWeb PPL" if " · FineWeb PPL (" in cells[5] else "PPL"
+            cells[5] = replace_part(cells[5], label, score(c, "ppl", label, "GDN"))
             if candidate.endswith("_plain"):
                 for task in ("hotpotqa", "piqa"):
                     if task not in active_snapshot:
@@ -310,7 +313,8 @@ def refresh(curves, choices, mirror, note=NOTE):
         except BlockingIOError:
             return
         original = current.read()
-        new = updated_note(original, curves, choices, qwen_scores(mirror), paired_snapshot(mirror))
+        cross_task = general_metrics(mirror, {C_NOTEBOOK: "0.11_C", D_NOTEBOOK: "0.11_D"})
+        new = updated_note(original, curves, choices, qwen_scores(mirror), paired_snapshot(mirror), cross_task)
         if new == original:
             return
         with tempfile.NamedTemporaryFile("w", dir=note.parent, prefix=".rank-", delete=False) as tmp:
