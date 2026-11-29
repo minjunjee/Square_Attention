@@ -1,0 +1,21 @@
+{
+ "recipe": {
+  "host": "cs103",
+  "code": "e71888dddb",
+  "harness": "0.4.12",
+  "batch": 4,
+  "context": 1024,
+  "limit": 0,
+  "shots": 0,
+  "choice_prefix": "eos",
+  "source": "0.8_J"
+ },
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "peak_gb": 1.98046875,
+ "check": {
+  "source": "results/valchunks_0.8_J/gdn_s0.npy",
+  "chunks": 64,
+  "mean_abs_chunk_diff": 0.00047,
+  "mean_diff": 3e-05
+ }
+}
