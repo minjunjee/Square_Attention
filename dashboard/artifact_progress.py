@@ -8,6 +8,7 @@ from pathlib import Path
 # Each group names the primary contrasts fixed in the candidate note before its results.
 # This describes a within-experiment decision only. The research ranking is editorial.
 PRIMARY_F1 = {
+    '0.16_A': ('선택한 한 층의 두 번 읽기', ('selected_two-vs-none','selected_two-vs-selected_one'), 'selected_two-vs-none', 6),
     '0.15_A': ('직접 1:3 교체', ('spread7-vs-none','spread7-vs-once7'), 'spread7-vs-none', 14),
     '0.15_D': ('동결 출력의 채널 정렬', ('aligned-vs-shifted','aligned-vs-spread7'), 'aligned-vs-none', 4),
     '0.15_E': ('창 밖 장기 기억의 두 번째 읽기', ('twice-vs-local','twice-vs-once','twice-vs-none'), 'twice-vs-none', 6),

@@ -79,6 +79,7 @@ def paired_hotpot(note,mirror,reports):
 
 # These are the registered arms. Sorting candidate scores never selects a row here.
 QWEN_COMPARISONS = {
+    '0.16_A': ('selected_two', 'none', 'selected_one', '같은 층 1회'),
     '0.15_A': ('spread7', 'none', 'once7', '같은 7층 1회'),
     '0.15_C': ('two', 'standard', 'independent_one', '독립 1회'),
     '0.15_D': ('aligned', 'none', 'shifted', '교란 교사'),
@@ -180,10 +181,11 @@ def public_qwen_cells(note, root):
 def frozen_copy_cells(note,root):
     tag=note['version']
     digest=note.get('nb_sha256','')
-    if tag!='0.15_L' or not re.fullmatch('[a-f0-9]{64}',digest):
+    folders={'0.15_L':'copy_read_0.15_L','0.15_Lword':'copy_word_0.15_Lword'}
+    if tag not in folders or not re.fullmatch('[a-f0-9]{64}',digest):
         return {}
     for mirror in (root,root/'backup/cs103'):
-        folder=mirror/'results/copy_read_0.15_L'
+        folder=mirror/'results'/folders[tag]
         try:
             report=json.loads((folder/f'paired_{digest[:8]}.json').read_bytes())
             if (report['sha'],report['questions'],report['seeds'])!=(digest,128,2):
@@ -268,7 +270,7 @@ def overview_cells(notes,top,standards,costs,root=Path('.')):
     for n in notes:
         if n.get("version") in QWEN_COMPARISONS:
             output[n["version"]].update(public_qwen_cells(n,root))
-        elif n.get("version")=="0.15_L":
+        elif n.get("version") in ("0.15_L","0.15_Lword"):
             output[n["version"]].update(frozen_copy_cells(n,root))
         elif n.get("version") in ("0.15_M","0.15_B"):
             output[n["version"]].update(completed_answer_cells(n,root))
