@@ -1,0 +1,217 @@
+{
+  "gate": {
+    "hotpot": {
+      "f1": {
+        "candidate": 0.7173177083333333,
+        "reference": 0.7144531249999999,
+        "relative_percent": 0.4009476945507684,
+        "ci_difference": [
+          -0.007291666666666665,
+          0.014583333333333334
+        ],
+        "seed_difference": [
+          -0.005208333333333333,
+          0.0109375
+        ]
+      },
+      "em": {
+        "candidate": 0.59375,
+        "reference": 0.58984375,
+        "relative_percent": 0.6622516556291425,
+        "ci_difference": [
+          -0.01953125,
+          0.0234375
+        ],
+        "seed_difference": [
+          0.0,
+          0.0078125
+        ]
+      },
+      "bpb": {
+        "candidate": 0.21681471406427222,
+        "reference": 0.21772472892952202,
+        "relative_percent": -0.4179657817116267,
+        "ci_difference": [
+          -0.003221860299471143,
+          0.001215281316586856
+        ],
+        "seed_difference": [
+          -0.0009304774449722037,
+          -0.0008895522855274023
+        ]
+      }
+    },
+    "twowiki": {
+      "f1": {
+        "candidate": 0.6321338383838384,
+        "reference": 0.6193734217171718,
+        "relative_percent": 2.0602137933670495,
+        "ci_difference": [
+          -0.0006510416666666674,
+          0.03203125
+        ],
+        "seed_difference": [
+          0.009765624999999998,
+          0.015755208333333333
+        ]
+      },
+      "em": {
+        "candidate": 0.55078125,
+        "reference": 0.54296875,
+        "relative_percent": 1.4388489208633004,
+        "ci_difference": [
+          -0.0078125,
+          0.02734375
+        ],
+        "seed_difference": [
+          0.0,
+          0.015625
+        ]
+      },
+      "bpb": {
+        "candidate": 0.24867704592133286,
+        "reference": 0.24810494376109185,
+        "relative_percent": 0.23058877891279916,
+        "ci_difference": [
+          -0.0017248452676857675,
+          0.0033107684581374437
+        ],
+        "seed_difference": [
+          -6.118909187266086e-05,
+          0.0012053934123546581
+        ]
+      }
+    }
+  },
+  "wikitext": [
+    {
+      "candidate_ppl": 14.728706139143906,
+      "reference_ppl": 14.728191411602518,
+      "candidate_accuracy": 0.46741313420731495,
+      "reference_accuracy": 0.4675202460512071
+    },
+    {
+      "candidate_ppl": 14.72867955447138,
+      "reference_ppl": 14.725339874740316,
+      "candidate_accuracy": 0.4671912596735384,
+      "reference_accuracy": 0.4675393731661879
+    }
+  ],
+  "selector": {
+    "0.14_P": {
+      "best_of_three_vs_matched_standard": {
+        "candidate": 0.7196614583333333,
+        "reference": 0.7144531249999999,
+        "relative_percent": 0.7289958082741022,
+        "ci_difference": [
+          -0.0007812499999999998,
+          0.015104166666666667
+        ],
+        "seed_difference": [
+          0.009375,
+          0.0010416666666666673
+        ]
+      },
+      "two_vs_matched_standard": {
+        "candidate": 0.7172123015873015,
+        "reference": 0.7144531249999999,
+        "relative_percent": 0.3861942079547376,
+        "ci_difference": [
+          -0.005592757936507937,
+          0.013282490079365062
+        ],
+        "seed_difference": [
+          0.004476686507936508,
+          0.0010416666666666673
+        ]
+      },
+      "best_of_three_vs_off": {
+        "candidate": 0.7196614583333333,
+        "reference": 0.7118489583333333,
+        "relative_percent": 1.0974940552405332,
+        "ci_difference": [
+          0.0,
+          0.01953125
+        ],
+        "seed_difference": [
+          0.0078125,
+          0.0078125
+        ]
+      },
+      "number_with_any_f1_difference": [
+        3,
+        2
+      ],
+      "same_ids_by_seed": []
+    },
+    "0.15_C": {
+      "best_of_three_vs_matched_standard": {
+        "candidate": 0.7451450892857142,
+        "reference": 0.7422619047619048,
+        "relative_percent": 0.3884322373696847,
+        "ci_difference": [
+          -0.008835565476190476,
+          0.01683407738095238
+        ],
+        "seed_difference": [
+          0.003162202380952381,
+          0.002604166666666667
+        ]
+      },
+      "two_vs_matched_standard": {
+        "candidate": 0.7370535714285714,
+        "reference": 0.7422619047619048,
+        "relative_percent": -0.7016840417000902,
+        "ci_difference": [
+          -0.018229166666666664,
+          0.007161458333333334
+        ],
+        "seed_difference": [
+          -0.005208333333333333,
+          -0.005208333333333333
+        ]
+      },
+      "best_of_three_vs_off": {
+        "candidate": 0.7451450892857142,
+        "reference": 0.744921875,
+        "relative_percent": 0.02996479137014063,
+        "ci_difference": [
+          0.0,
+          0.0006696428571428561
+        ],
+        "seed_difference": [
+          0.0,
+          0.0004464285714285707
+        ]
+      },
+      "number_with_any_f1_difference": [
+        3,
+        2
+      ],
+      "same_ids_by_seed": [
+        "5a8e1027554299653c1aa15f"
+      ]
+    }
+  },
+  "sources": {
+    "backup/cs103/results/sft_0.12_K/hotpot_content_s0_e00f3ace_c5e789dc.json": "ee0e90a018b970cc12a1f844665dc4bcc2c21826db3f4487ee2c4225b3fd22c4",
+    "backup/cs103/results/sft_0.11_C/all_lora_s0_e00f3ace_feb734fa.json": "15a7a0c64724e4b6a2504ae6f3c1fdad67adc372ad62f851670a2686daafe112",
+    "backup/cs103/results/sft_0.12_K/hotpot_content_s1_e00f3ace_c5e789dc.json": "d0feba88e5b2d4969cd8600ea6b2b34a58b856f74d5ff63db15ef1bd19422632",
+    "backup/cs103/results/sft_0.11_C/all_lora_s1_e00f3ace_feb734fa.json": "ec35090aba8cb70704544c372f1b920b2726776c3458efd224485770f348985a",
+    "backup/cs103/results/sft_0.12_K/twowiki_content_s0_e00f3ace_c5e789dc.json": "e4931fe73e4b4e48f4cbc387801da2f52b8b75b78d92e3532be36555148c8751",
+    "backup/cs103/results/general_0.12_E/twowiki_all_lora_s0_e00f3ace_4345b1d5.json": "0fc4ac60c36afcbc1742faa751acf7fd7365575df8c03ee501002c44ca815665",
+    "backup/cs103/results/sft_0.12_K/twowiki_content_s1_e00f3ace_c5e789dc.json": "f6f73a79136da7fb79e43e1d56be83ac741136334463b4e154418117068f0860",
+    "backup/cs103/results/general_0.12_E/twowiki_all_lora_s1_e00f3ace_4345b1d5.json": "a0b0d9ae84259c6d5a9fe85d154667a036d8f6fe2a5dd0ea462f2a6c983e7fa0",
+    "backup/cs103/results/sft_0.12_K/wikitext_content_s0_e00f3ace_c5e789dc.json": "3bf3d725955e690ba04058b6cf163579feb25bc82339eaea27204675fbccd56c",
+    "backup/cs103/results/general_0.12_E/wikitext_all_lora_s0_e00f3ace_4345b1d5.json": "e7eb0e82825833419b101b85219ddaef34d48fa8e117e2847ee3c49edeb79f0b",
+    "backup/cs103/results/sft_0.12_K/wikitext_content_s1_e00f3ace_c5e789dc.json": "d56679d8f857ca875a37753e534b3e6bc68eac2a6a06b666cede35cc072c5684",
+    "backup/cs103/results/general_0.12_E/wikitext_all_lora_s1_e00f3ace_4345b1d5.json": "6db04fa65bfc5025ab90d7d36a9105057b95b8e3aae7e52184d8326566ee9dc4",
+    "backup/cs103/results/sft_0.14_P/two_s0_e00f3ace_051aa433.json": "bfcd9aac62162ba089464839826d90c9de045d70e363ae6fc4eafb71471510fd",
+    "backup/cs103/results/sft_0.14_P/two_s1_e00f3ace_051aa433.json": "d6d7d69f9726f06d3e982b0ae16765e36686b07a6c1f0e4f7d10d8d9fa3a14ab",
+    "backup/cs103/results/sft_0.15_C/two/two_s0_e00f3ace_6facf072.json": "c1a964116aa2348069bb6c859b9cfdedddba37e83d4096cd1d63a465a88b81f7",
+    "backup/cs103/results/sft_0.15_C/standard/all_lora_s0_e00f3ace_6facf072.json": "2d533a10b33afe982a6882555bb53e95ec6bd35030ff5c3eee3cf66a0ebe0a89",
+    "backup/cs103/results/sft_0.15_C/two/two_s1_e00f3ace_6facf072.json": "6279093cbd1ad991d74d0c108e9e138d51f382d7315e2005247265572c4be924",
+    "backup/cs103/results/sft_0.15_C/standard/all_lora_s1_e00f3ace_6facf072.json": "149e02f6079e5c21b17b2b579f53f1cfaf1dac6ac8cd138845d567d2d4382d2c"
+  },
+  "interpretation": "Post hoc. K uses an extra mixed-data gate fit. The best-of-three selector sees the test gold and is only an upper bound for these fixed predictions."
+}

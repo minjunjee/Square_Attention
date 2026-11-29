@@ -1301,6 +1301,17 @@ for n in notes:                                                   # the note's o
         n["dependencies"]=[r for r in jobs if r["kind"]=="dependency"]
         artifacts=sorted([item for (tag,part,h),item in metadata.items() if tag==v],key=lambda r:(r["part"],r["host"]))
         if artifacts:n["completed_measurements"]=artifacts
+        published=next((r["registered_decision"] for r in artifacts if r.get("registered_decision") and r.get("code_hash")==sha and r.get("host")=="cs103"),None)
+        if published and same:
+            n["registered_decision"]=published
+            if not decided:
+                label=published["label"]
+                n["verdict"]=("확인" if published["confirmed"] else "기각")+f"({label})"
+                n["gain_s"]=published["summary"]
+                n["result"]=published["summary"]
+                n["analysis_s"]=("사전 문항짝 기준 통과." if published["confirmed"] else "사전 문항짝 기준 미달.")
+                n["status"]="partial" if published["confirmed"] else "rejected"
+                verdict=n["verdict"];note_st=n["status"];decided=True
         adopted=next((r for r in artifacts if r.get("adopt")),None)
         if adopted and not verdict:
             n["verdict"]="채택("+adopted["adopt"]+")"
@@ -1771,9 +1782,8 @@ try:
     mlml = mlml_state()
 except Exception:
     mlml = None
-from pathlib import Path
-from role_metrics import role_metrics
-board_metrics=role_metrics(Path("."), notes)
+from candidate_overview import overview_cells
+board_metrics=overview_cells(notes,top_comparison,sres,mcost)
 json.dump(dict(stage_schema=2,board_metrics=board_metrics,updated=now, gpus=g, gpus_penguin=gp, penguin_hw=penguin_hw, hosts=HOSTS, runs=runs, notes=notes, baseline=base, limits_md=limits_md, cost_notes=cost_notes, top_comparison=top_comparison, situation_md=situation_md, model_cost=mcost, bench=bench, std_results=sres, page_stamp=page_stamp, mlml=mlml), open("dashboard/status.json.tmp", "w"), ensure_ascii=False)
 import os; os.replace("dashboard/status.json.tmp", "dashboard/status.json")
 PY

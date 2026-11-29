@@ -13,26 +13,50 @@ F=dashboard/.dashcheck_last; now=$(date +%s)
 if [ "${1:-}" != force ] && [ -f "$F" ] && [ $((now - $(cat "$F"))) -lt 120 ]; then exit 0; fi
 echo "$now" > "$F"
 TO() { perl -e 'alarm shift; exec @ARGV' "$@"; }
-out=""; sh_out=""; df_out=""
+out=""; sh_out=""; df_out=""; starts_out=""
 pin_reader=$(sed -n '/^# DASH_PINNED_WORKER_START$/,/^# DASH_PINNED_WORKER_END$/p' dashboard/collect.sh)
 pin_query="python3 - <<'DASH_PIN'
 import getpass, re, subprocess
 $pin_reader
+import time
 pins = []
-for line in subprocess.check_output(['ps', '-u', getpass.getuser(), '-o', 'stat=,args='], text=True).splitlines():
-    fields = line.strip().split(None, 1)
-    if len(fields) == 2 and not fields[0].startswith('T'):
-        pin = pinned_worker(fields[1])
-        if pin:
-            pins.append(pin[0] + '=' + pin[1])
-print('PINS', ' '.join(sorted(set(pins))))
+logical_tags=set()
+aliases={}
+try:
+    for row in open('/data/daehan/tmp/l09/queue.txt'):
+        w=row.split()
+        if len(w)!=8 or w[1]!='CMD':continue
+        parent=re.fullmatch(r'(\d+\.\d+_[A-Z])[a-z][A-Za-z0-9_]*',w[3])
+        if parent and re.search(r'_sft_[a-z_]+_(?:probe|train_s[01])_[a-f0-9]{8}$',w[4]) and 'NB_ROW=' in w[7]:
+            aliases[w[3]]=parent[1]
+except OSError:pass
+earliest = {}
+now = time.time()
+for line in subprocess.check_output(['ps', '-u', getpass.getuser(), '-o', 'etimes=,stat=,args='],text=True).splitlines():
+    fields = line.strip().split(None,2)
+    if len(fields)!=3 or fields[1].startswith('T') or not fields[0].isdigit():continue
+    command=fields[2]
+    pin=pinned_worker(command)
+    if pin:pins.append(pin[0]+'='+pin[1])
+    regular=re.search(r'nbrun/nb_([0-9]+[.][0-9]+_[A-Z])_[a-zA-Z0-9_]+[.]py',command)
+    launcher=re.search(r'nbrun[.]sh\s+[\x22\x27]?code/[0-9]+[.][0-9]+/([0-9]+[.][0-9]+_[A-Z])(?=[\s.])',command)
+    tag=pin[0] if pin else regular[1] if regular else launcher[1] if launcher else None
+    if not tag and aliases:
+        alt=re.search(r'nbrun/nb_(\d+\.\d+_[A-Z][a-z][A-Za-z0-9]*)_[a-f0-9]+[.]py',command)
+        if alt and alt[1] in aliases:tag=aliases[alt[1]];logical_tags.add(tag)
+    if tag:earliest[tag]=min(earliest.get(tag,now),now-int(fields[0]))
+print('PINS',' '.join(sorted(set(pins))))
+print('LOGICAL',' '.join(sorted(logical_tags)))
+print('STARTS',' '.join(f'{tag}={started:.3f}' for tag,started in sorted(earliest.items())))
 DASH_PIN"
 for h in cs103 penguin; do
   # the pattern is a regular expression that does not match its own text, so the remote shell is not counted
   # a live launcher shell that runs a notebook through scripts/nbrun.sh counts as that notebook running (a retry loop between attempts), as in the collector
   R=$(TO 40 "scripts/$h.sh" run 'echo "TAGS $(ps -u "$(id -un)" -o stat=,args= | grep -v "^ *T" | grep -oE "nbrun/nb_[0-9]+[.][0-9]+_[A-Z]_[[:alnum:]_]+[.]py|nbrun[.]sh [\"]?code/[0-9]+[.][0-9]+/[0-9]+[.][0-9]+_[A-Z]([^[:alnum:]_]|$)" | grep -oE "[0-9]+[.][0-9]+_[A-Z]" | sort -u | tr "\n" " ")"; echo "SHAS $(ps -u "$(id -un)" -o stat=,args= | grep -v "^ *T" | grep -E "nbrun[.]sh" | grep -oE "code/[0-9]+[.][0-9]+/[0-9]+[.][0-9]+_[A-Z][[:lower:][:digit:]_]*|= [0-9a-f]{64}" | tr "\n" " ")"; echo "DF $(df -P -B1 . 2>/dev/null | tail -1)"'"
 $pin_query" 2>/dev/null)   # DF: free space of the project filesystem, fresh on every cycle (main 21:2x: the 30-minute disk report kept an old 169.8G alarm after a cleanup);  SHAS: each launcher shell's notebook and the sha256 it checked before it started (its own launch version)
+  starts_out="$starts_out$h:$(printf '%s\n' "$R" | sed -n 's/^STARTS //p');"
   tags=$(printf '%s\n' "$R" | grep '^TAGS' | tail -1); shas=$(printf '%s\n' "$R" | grep '^SHAS' | tail -1)
+  tags="$tags $(printf '%s\n' "$R" | sed -n 's/^LOGICAL //p')"
   for pin in $(printf '%s\n' "$R" | sed -n 's/^PINS //p'); do
     tag=${pin%%=*}; period=${tag%_*}; digest=${pin#*=}
     tags="$tags $tag"
@@ -42,7 +66,7 @@ $pin_query" 2>/dev/null)   # DF: free space of the project filesystem, fresh on 
   [ -n "$shas" ] && sh_out="$sh_out ${shas#SHAS }"
   dfl=$(printf '%s\n' "$R" | grep '^DF ' | tail -1); [ -n "$dfl" ] && df_out="$df_out$h ${dfl#DF };"
 done
-python3 - "$out" "$sh_out" > dashboard/sync_problems.txt.tmp <<'PY'
+python3 - "$out" "$sh_out" "$starts_out" > dashboard/sync_problems.txt.tmp <<'PY'
 import json, os, sys, time, re, glob, csv
 seen = {}
 LAUNCH, _cur = {}, None                                            # launcher shells: notebook -> the sha256s they checked before starting
@@ -94,6 +118,12 @@ try:
     d = json.load(open("dashboard/status.json"))
 except Exception as e:
     print(f"SYNC status.json을 읽지 못함: {e}"); sys.exit(0)
+starts={}
+for entry in sys.argv[3].split(";"):
+    if ":" in entry:
+        host,fields=entry.split(":",1)
+        for pair in fields.split():
+            tag,stamp=pair.split("="); starts[host,tag]=float(stamp)
 age = time.time() - os.path.getmtime("dashboard/status.json")
 if age > 180:
     print(f"SYNC status.json이 {int(age)}초 동안 갱신되지 않음 (수집기 확인)")
@@ -131,7 +161,19 @@ for n in cands:                                                   # (a) the stag
 for job,digests in sorted(LAUNCH.items()):
     if not re.fullmatch(r"\d+\.\d+_[A-Z][a-z][a-zA-Z0-9_]*",job):continue
     for digest in sorted(digests):
-        if digest[:8] not in REPORTED.get(job,set()) or digest[:8] in FAILED:
+        import hashlib
+        known_companion=REPORTED.get(job,set())
+        try:
+            proof=json.load(open(f"dashboard/verify/{job}.json"))
+            full=proof["notebook_sha256"]
+            target=proof["notebook"]
+            trusted=(proof.get("version")==job and proof.get("verdict")=="PASS" and
+                     os.path.basename(target).startswith(job+" ") and
+                     os.path.realpath(target).startswith(os.path.realpath("code")+os.sep) and
+                     hashlib.sha256(open(target,"rb").read()).hexdigest()==full and full==digest)
+        except (OSError,ValueError,TypeError,KeyError):
+            trusted=False
+        if (digest[:8] not in known_companion and not trusted) or digest[:8] in FAILED:
             print(f"SYNC RULE {job}: 후속 평가 노트북의 검증 기록과 실행 SHA가 일치하지 않는다({digest[:8]}).")
 for v in sorted(live):                                            # (b) a notebook runs whose file changed after its verification passed: a run of an unverified edit
     n, rec = byv.get(v), None
@@ -159,7 +201,18 @@ for v in sorted(live):                                            # (b) a notebo
         print(f"SYNC {v}: 서버에서 노트북이 도는데 이 후보의 노트가 없다.")
 for v in sorted(real):                                            # a notebook alive on a server whose candidate the 0.6-style tab does not show as running
     n = byv.get(v)
-    if n and n.get("stage") and n.get("stage") not in ("실행 중", "판정 끝 · 분석 파일 쓰는 중") and not (n.get("stage") == "실행 대기" and any(r.get("tag") == v and r.get("wait") for r in d["runs"])):
+    # A worker created after the collector listed processes cannot be missing from that snapshot.
+    # Keep immediate alarms for older workers and the previous repeated-mismatch check if timing is unavailable.
+    observed=False
+    for host,tags in seen.items():
+        if v not in tags:continue
+        snapshot=(d.get("hosts",{}).get(host,{}) or {}).get("process_sample_at")
+        first=starts.get((host,v))
+        if snapshot and first is not None:
+            observed|=first < snapshot-1.0  # ps etimes rounds to whole seconds
+        else:
+            observed|=f"{host}|{v}|real" in prev or any(r.get("tag")==v and r.get("host")==host and r.get("status")=="running" for r in d["runs"])
+    if observed and n and n.get("stage") and n.get("stage") not in ("실행 중","평가 중","후속 평가 중","판정 끝 · 분석 파일 쓰는 중") and not (n.get("stage")=="실행 대기" and any(r.get("tag")==v and r.get("wait") for r in d["runs"])):
         print(f"SYNC {v}: 서버에서 노트북이 도는데 화면의 단계는 '{n.get('stage')}'다.")
 PY
 if [ -f dashboard/.rank_refresh_status ] && grep -qx error dashboard/.rank_refresh_status; then
