@@ -1,0 +1,91 @@
+{
+ "kind": "part_b",
+ "version": "0.10_A",
+ "key": "0.8_J/gdn_s1",
+ "row": "gdn",
+ "seed": 1,
+ "name": "gdn_s1",
+ "check": {
+  "source": "results/valchunks_0.8_J/gdn_s1.npy",
+  "mean_abs_chunk_diff": 0.00049,
+  "mean_diff": 8e-05
+ },
+ "kernel_checks": {
+  "n": 504,
+  "fp32_rel_max": 0.002876708982512355,
+  "bf16_cos_median_min": 0.9999196529388428,
+  "bf16_cos_p01_min": 0.8482978940010071,
+  "bf16_rel_max": 0.004288849886506796,
+  "naive_rel_max": 2.647923906806682e-07,
+  "y8_cos_median_min": null
+ },
+ "settings": {
+  "pos": [
+   128,
+   256,
+   512,
+   1024
+  ],
+  "n_real": 64,
+  "syn_n": [
+   8,
+   16,
+   32,
+   64,
+   128,
+   256
+  ],
+  "syn_seqs": 64,
+  "tau_w": 0.05,
+  "age_edges": [
+   0,
+   1,
+   4,
+   16,
+   64,
+   256
+  ],
+  "dist_bins": [
+   [
+    1,
+    16
+   ],
+   [
+    17,
+    64
+   ],
+   [
+    65,
+    256
+   ],
+   [
+    257,
+    1024
+   ]
+  ],
+  "hop_layers": [
+   2,
+   6
+  ],
+  "hop_n": [
+   0,
+   1,
+   2,
+   4,
+   8
+  ],
+  "bs": 8,
+  "m2_chunks": 4513
+ },
+ "record_val_loss": 3.057,
+ "record_code_hash": "615278d1d0",
+ "code_hash": "ff04e04841",
+ "notebook": "code/0.10/0.10_A 정보가 어디서 사라지나.ipynb",
+ "host": "cs103",
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "cap_gb": 5.3,
+ "peak_gb": 3.777,
+ "seconds": 265.2,
+ "complete": true,
+ "time": "2026-11-29T21:52:59+09:00"
+}
