@@ -1,6 +1,8 @@
 """Pair real generated answers and training costs for a fixed-state GDN branch."""
 import hashlib
 import json
+import os
+import time
 from pathlib import Path
 import numpy as np
 
@@ -9,6 +11,9 @@ sha=hashlib.sha256(nb.read_bytes()).hexdigest()
 root=Path('results/sft_0.16_B')
 base=Path('results/sft_0.15_C/standard')
 arms=('plain','one','two','scrambled')
+if os.uname().nodename=='aiclass':
+    expected=[root/arm/f'{arm}_s{seed}_e00f3ace_{sha[:8]}.json' for arm in arms for seed in (0,1)]
+    while not all(path.is_file() for path in expected):time.sleep(10)
 all_rows={}
 costs=[]
 for seed in (0,1):
