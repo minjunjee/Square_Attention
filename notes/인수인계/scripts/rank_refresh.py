@@ -14,7 +14,9 @@ from pathlib import Path
 from statistics import mean
 from rank_capacity import capacity_scores
 from rank_gates import gate_scores
+from rank_limits import cache_detail, trained_cache_evidence
 from rank_residual import residual_scores
+from rank_ridge import ridge_scores
 from rank_values import value_metrics
 from rank_sites import frozen_site_details, frozen_site_metrics, qwen_timing
 from rank_generalization import choice_details, direct_transfer_details, general_metrics, matched_metrics, pinned_results, public_recall, update_general_cells
@@ -311,7 +313,11 @@ def updated_note(original, curves, choices, qwen, snapshot=None, general=None, m
         if candidate in ("0.11_C square", "0.11_D square"):
             update_qwen_row(cells, qwen, "D_square" if candidate.startswith("0.11_D") else "square")
             update_general_cells(cells, (general or {}).get(candidate, {}))
-        if candidate in ("0.12_I early_two", "0.12_K content", "0.13_A matched", "0.13_E answer_square"):
+            if candidate == "0.11_D square" and "선택 두 층 CUDA" in cells[1]:
+                parts = cells[1].split(" / ")
+                priority = ("선택 두 층 CUDA", "전체 CUDA 업데이트", "전체 FLOPs")
+                cells[1] = " / ".join(sorted(parts, key=lambda item: next((i for i, name in enumerate(priority) if " · " + name in item), len(priority))))
+        if candidate in ("0.12_I early_two", "0.12_K content", "0.13_A matched", "0.13_E answer_square", "0.14_F aligned_two"):
             update_general_cells(cells, (general or {}).get(candidate, {}))
         if candidate in ("0.10_C stack_nowin_plain", "0.10_C stack_nowin"):
             c, direct, ref = (square, square_parent, "한 번 읽기") if candidate.endswith("_plain") else (stack, stack_parent, "값 잔차 GDN")
@@ -381,6 +387,7 @@ def refresh(curves, choices, mirror, note=NOTE):
         cross_task["0.12_I early_two"] = value_metrics(mirror, C_NOTEBOOK, D_NOTEBOOK)
         cross_task["0.12_K content"], gate_details = gate_scores(mirror, D_NOTEBOOK)
         cross_task["0.13_E answer_square"] = capacity_scores(mirror)
+        cross_task["0.14_F aligned_two"] = ridge_scores(mirror)
         cross_task["0.13_A matched"] = residual_scores(mirror, C_NOTEBOOK, D_NOTEBOOK)
         gb10 = pinned_results(mirror.parent / "penguin", versions, "0.11_C", "0.11_Cgeneral", "penguin", "NVIDIA GB10")
         gb10_scores = matched_metrics(gb10, ("0.11_C", "square"), ("0.11_C", "all_lora"))
@@ -398,6 +405,7 @@ def refresh(curves, choices, mirror, note=NOTE):
         timing_scores, timing_details = qwen_timing(mirror, versions)
         controls.update(timing_scores)
         details = direct_transfer_details(records) + frozen_site_details(frozen, mirror) + choice_details(mirror, versions) + recall_details + timing_details + gate_details
-        return updated_note(original, curves, choices, qwen_scores(mirror), paired_snapshot(mirror), cross_task, details)
+        ranking = updated_note(original, curves, choices, qwen_scores(mirror), paired_snapshot(mirror), cross_task, details)
+        return cache_detail(ranking, trained_cache_evidence(mirror))
 
     edit_note(note, build)

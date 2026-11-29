@@ -60,6 +60,98 @@ def cache_exchange(mirror):
             f"한 단계 KV는 {100*one['full_kv']['fraction_of_full']:.2f}%였다.")
 
 
+def trained_cache_evidence(mirror):
+    """Read paired two-seed cache effects with their original evaluation and SFT identities."""
+    books = list(Path("code/0.14").glob("0.14_B *.ipynb"))
+    if len(books) != 1:
+        return {}
+    digest = hashlib.sha256(books[0].read_bytes()).hexdigest()
+    arms = (("E", "answer", "all_lora", "E 표준 LoRA"), ("E", "answer", "square", "E Square"),
+            ("H", "pair", "square", "H Square"), ("G", "answer", "two", "G 두 번"))
+    messages = {}
+    for letter, objective, row, label in arms:
+        tag = "0.13_" + letter
+        folder = mirror / "results/cache_transfer_0.14_B" / tag / objective / row
+        result = folder / "paired.json"
+        if not result.is_file():
+            continue
+        data = json.loads(result.read_bytes())
+        if (data.get("notebook_sha"), data.get("graphs"), data.get("seeds")) != (digest, 64, [0, 1]):
+            continue
+        source_books = list(Path("code/0.13").glob(tag + " *.ipynb"))
+        if len(source_books) != 1:
+            continue
+        source_digest = hashlib.sha256(source_books[0].read_bytes()).hexdigest()
+        fingerprints = []
+        correct_pairs = []
+        for seed in (0, 1):
+            raw = folder / f"s{seed}.json"
+            if not raw.is_file():
+                break
+            blob = raw.read_bytes()
+            packet = json.loads(blob)
+            info = packet.get("info", {})
+            if (info.get("tag"), info.get("objective"), info.get("row"), info.get("seed"), info.get("source_notebook"),
+                info.get("notebook_sha"), info.get("device"), info.get("host"), len(packet.get("graphs", []))) != (
+                    tag, objective, row, seed, source_digest, digest, "cpu", "aiclass", 64):
+                break
+            fingerprints.append(hashlib.sha256(blob).hexdigest())
+            for graph in packet["graphs"]:
+                rows = [r for r in graph if r["hops"] == 2]
+                if len(rows) == 2 and all(r["conditions"]["recipient"]["open_guess"] == r["own"] for r in rows):
+                    correct_pairs.append(rows)
+        if len(fingerprints) != 2 or fingerprints != data.get("source_hashes"):
+            continue
+        two = data["scores"]["2"]
+        names = [("full_kv", "KV"), ("target_matrices", "8·20 행렬")]
+        if letter == "G":
+            names.append(("side_history", "별도 상태 전체"))
+        parts = []
+        for key, short in names:
+            effect = two["effects"][key]
+            fraction = effect.get("fraction_of_full")
+            parts.append(f"{short} {100*fraction:.2f}%" if fraction is not None else f"{short} {effect['mean']:+.3f} 로짓")
+        if correct_pairs:
+            moved = {key: sum(all(r["conditions"][key]["open_guess"] == r["donor"] for r in pair) for pair in correct_pairs)
+                     for key, _ in names}
+            parts.append("양쪽 정답이 모두 바뀐 시드·그래프 " + ", ".join(
+                f"{short} {moved[key]}/{len(correct_pairs)}" for key, short in names))
+        cohort = "" if two["comparable_to_native"] else " (CPU 내부 비교)"
+        messages[label] = ", ".join(parts) + cohort
+    return messages
+
+
+def cache_detail(ranking, evidence):
+    """Keep the last verified result if the mirror drops an older seed temporarily."""
+    eligible = {"E 표준 LoRA": "0.13_E answer_square", "E Square": "0.13_E answer_square",
+                "H Square": "0.13_H pair_square", "G 두 번": "0.13_G two"}
+    for label, value in evidence.items():
+        heading = "## " + eligible[label] + "\n"
+        if heading not in ranking:
+            continue
+        start = ranking.index(heading) + len(heading)
+        end = ranking.find("\n## ", start)
+        end = len(ranking) if end == -1 else end
+        marker = "0.14_B · " + label + " · "
+        paragraph = marker + "두 단계 64그래프·2시드. 전체 캐시 교환의 답 로짓 변화 대비 " + value + "."
+        body = ranking[start:end]
+        if marker in body:
+            body = re.sub(r"(?m)^" + re.escape(marker) + r"[^\n]*", lambda _: paragraph, body)
+        else:
+            body = body.rstrip() + "\n\n" + paragraph + "\n"
+        ranking = ranking[:start] + body + ranking[end:]
+    return ranking
+
+
+def trained_cache_exchange(ranking, mirror):
+    evidence = trained_cache_evidence(mirror)
+    for match in re.finditer(r"(?m)^0\.14_B · ([^·]+?) · 두 단계 64그래프·2시드\. 전체 캐시 교환의 답 로짓 변화 대비 (.+)\.$", ranking):
+        evidence.setdefault(match[1], match[2])
+    if not evidence:
+        return ""
+    return " 0.14_B 그래프 학습 뒤 두 단계·64그래프·2시드에서 전체 캐시 교환의 답 로짓 차이 대비 " + " / ".join(f"{key} {value}" for key, value in evidence.items()) + "."
+
+
 def updated_limits(original, ranking, mirror):
     records = candidate_scores(ranking)
     expected = ("0.11_D square", "0.12_I early_two", "0.8_J plain")
@@ -69,6 +161,8 @@ def updated_limits(original, ranking, mirror):
     trained = records.get("0.13_E answer_square", {})
     gate = records.get("0.12_K content", {})
     residual = records.get("0.13_A matched", {})
+    ridge = records.get("0.14_F aligned_two", {})
+    bridge = records.get("0.14_A standard_free", {})
 
     def measured(source, key, short=None):
         if key not in source:
@@ -81,6 +175,9 @@ def updated_limits(original, ranking, mirror):
 
     cost = [measured(d, k, k.split("(")[0] + ("(단독)" if "단독" in k else "(공유)"))
             for k in d if re.match(r"(?:8번 층|20번 층|전체 업데이트) 시간", k)]
+    combined = [measured(d, k) for k in d if k.startswith(("선택 두 층 CUDA 시간(", "전체 CUDA 업데이트 시간("))]
+    if len(combined) == 2:
+        cost = combined
     if not cost:
         cost = [measured(d, k) for k in d if k.startswith("전체 시간(")]
     flops = measured(d, "전체 FLOPs", "학습 주요 FLOPs")
@@ -88,6 +185,9 @@ def updated_limits(original, ranking, mirror):
     regular = measured(d, "WikiText-2 PPL")
     transfer = measured(i, "WikiText-2 PPL", "0.12_I WikiText-2 PPL")
     general_i = measured(i, "2Wiki F1", "0.12_I 2Wiki F1")
+    ridge_scores = join(measured(ridge, "두 단계 중간·끝 동시 정답", "역할 제공"),
+                        measured(ridge, "두 단계 공백 변경", "열쇠 앞 공백 제거"))
+    bridge_score = measured(bridge, "두 단계 전체 어휘 정답률", "표준 Qwen 재조회")
     gate_qa = join(measured(gate, "HotpotQA F1"), measured(gate, "HotpotQA EM"))
     residual_qa = join(measured(residual, "HotpotQA F1"), measured(residual, "2Wiki F1"),
                        measured(residual, "같은 비용 좌표 회전 대비 HotpotQA F1", "같은 비용 회전 대조"))
@@ -107,10 +207,12 @@ def updated_limits(original, ranking, mirror):
             "훈련 MQAR · GDN 84.8% → 0.7_S 98.1% (+15.7%)",
             "학습한 64쌍 MQAR의 세 시드 차이 95% 하한은 +9.0%p다. 가중치를 고정한 0.12_J의 두 단계 문맥 회상 · " +
             join(capacity, measured(d, "두 단계 문맥 회상 64선택 정답률 1회 대비", "1회 직접 대조"),
-                 measured(d, "두 단계 문맥 회상 원문·교환문 모두 정답률", "원문·교환문 모두 정답")) + "." + cache_exchange(mirror) +
-            (" 0.13_E 그래프 SFT · " + join(measured(trained, "두 단계 64선택 정답률"), measured(trained, "같은 가중치 한 번 대비 64선택 정답률")) + "." if trained else ""),
+                 measured(d, "두 단계 문맥 회상 원문·교환문 모두 정답률", "원문·교환문 모두 정답")) + "." + cache_exchange(mirror) + trained_cache_exchange(ranking, mirror) +
+            (" 0.13_E 그래프 SFT · " + join(measured(trained, "두 단계 64선택 정답률"), measured(trained, "같은 가중치 한 번 대비 64선택 정답률")) + "." if trained else "") +
+            (" 0.14_F 쓰기 진단 · " + ridge_scores + "." if ridge_scores else "") +
+            (" 0.14_A · " + bridge_score + "." if bridge_score else ""),
             "0.12_D의 앞 근거 선택은 무작위 좌표 30/128 → 맞춤 27/128(10% 낮음). " + route_result(mirror),
-            ("0.12_D", "0.12_F", "0.12_J", "0.13_E", "0.13_F", "0.13_G", "0.13_H", "0.14_B")),
+            ("0.12_D", "0.12_F", "0.12_J", "0.13_E", "0.13_F", "0.13_G", "0.13_H", "0.14_A", "0.14_B", "0.14_F")),
         "배운 깊이 정답률": (
             join(measured(d, "HotpotQA F1"), measured(d, "2Wiki F1")),
             "0.11_D · " + join(measured(d, "방해문단 HotpotQA F1"), measured(d, "HotpotQA EM"), measured(d, "2Wiki EM"), measured(d, "2Wiki 정답 bpb")) +

@@ -158,8 +158,12 @@ def qwen_timing(mirror, source_versions):
         if len(arm) != 6 or {s["cycle"] for s in arm} != set(range(6)):
             return {}, []
         groups[row] = {f"{layer}번 층": median(s["layer"][str(layer)]["cuda_ms"] for s in arm) for layer in (8, 20)}
+        groups[row]["선택 두 층 CUDA"] = median(sum(s["layer"][str(i)]["cuda_ms"] for i in (8,20)) for s in arm)
+        groups[row]["전체 CUDA 업데이트"] = median(s["full"]["cuda_ms"] for s in arm)
         groups[row]["전체 업데이트"] = median(s["full"]["wall_ms"] for s in arm)
         if (not all(math.isfinite(v) and v > 0 for v in groups[row].values()) or
+            not math.isclose(groups[row]["선택 두 층 CUDA"], rec["summary"][row]["layers_cuda_ms"]) or
+            not math.isclose(groups[row]["전체 CUDA 업데이트"], rec["summary"][row]["full_cuda_ms"]) or
             not math.isclose(groups[row]["전체 업데이트"], rec["summary"][row]["full_wall_ms"])):
             return {}, []
     if len(rec.get("quiet_samples", [])) != 36 or rec["idle_at_all_samples"] != all(rec["quiet_samples"]):
