@@ -1,0 +1,8 @@
+{
+ "version": "0.7_C",
+ "notebook": "code/0.7/0.7_C 여러 문장 틀로 학습하면 처음 보는 틀도 푸는가.ipynb",
+ "notebook_sha256": "ccf25e74ab371f1f36039cb6abbf3d7e9ad8513760736906e389da6961388bb3",
+ "verdict": "PASS",
+ "how": "독립 검증 PASS (2026-11-29, 정적 검사만, 3회차): 2회차 FAIL(9452a45b) 대비 칸 0, 1, 8, 11만 바뀜(파싱한 칸 비교: 나머지 칸의 source, outputs, metadata, id 동일, 형식 차이는 파일 끝 줄바꿈 하나). 칸 8 SPLIT_AT = 11, 칸 0 '거리 11토큰 이하/11토큰보다 멀면', 칸 1 'SPLIT_AT 11'과 '모델 다섯, 측정하는 행 다섯'(VARIANTS 5개, PROBE_ROWS 5개), 칸 11 시험용 이름 주석 고침. 창: tap_mix/attn_mix가 lag j = 0..tap_w-1 = 0..11(--tap_w 12), 거리 = 뒤 자리 첫 토큰 - 앞 자리 마지막 토큰이므로 d <= 11이면 창 안; 칸 9 m <= SPLIT_AT, meta = 물은 사슬의 사실마다 VARIED_DIST 상한의 최댓값, 칸 9 출력과 split_at 기록, 칸 15 표 글이 SPLIT_AT를 읽음. 남은 '12토큰 이하' 없음. JSON, ast(코드 13칸), pyflakes 경고 7개로 2회차와 같음, 출력 없음. 노트: 11토큰, 다섯(아래 표) 맞음. 막지 않는 남은 일: 요청된 쉼표 교란 한 줄(--frames many 행의 학습 글에는 쉼표가 없는데 hand/dist 세트의 too, records, seems 틀에는 쉼표가 있음)이 노트 4절에 아직 없다(노트만 고치면 되고 노트북 해시와 무관)",
+ "recorded": "2026-11-29 02:12 KST"
+}

@@ -1,0 +1,8 @@
+{
+ "version": "0.9_C",
+ "notebook": "code/0.9/0.9_C 실제 다단계 QA로 미세조정.ipynb",
+ "notebook_sha256": "59038ff802b100e8f785f1c912202a3c525e6e5c98c95f0d0b7a3fe5f7c02310",
+ "verdict": "PASS",
+ "how": "fresh verifier 1 round, static only, sha 59038ff8: cells 3-10 = 0.9_A (7adab13e) byte-equal, cell 2 only name+datetime; 0.9_B copied functions body-identical; pinned shas match Hub LFS oids and server files (2Wiki, MuSiQue), sizes, 2Wiki JSON-string fields, MuSiQue types checked on server; tune/pool disjoint, dev only from dev files; order depends on seed+pool size only (hash checked); loss mask positions; official EM/F1 normalisation + yes/no rule + max over golds; two-level paired bootstrap = 0.9_B boot_diff; rule thresholds = note; no 0.9_C results on server, 0.8_J unfinished; cap via admit_gpu before first GPU tensor in probe/worker, launcher/prep CPU only, ledger, NB_GPU_LIMIT_GB<=90; last.pt probe uses vars(args)+strict load; record fields superset of 0.9_A; figure guarded; ast ok, pyflakes 0 undefined. Non-blocking: stale 0.9_B sha in a comment, stray first token in cut dev prompts, >32-token dev answers left-cut, 2Wiki duplicate titles, appended interim lines.",
+ "recorded": "2026-11-29 15:44 KST"
+}

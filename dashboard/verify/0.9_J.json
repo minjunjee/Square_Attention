@@ -1,0 +1,8 @@
+{
+ "version": "0.9_J",
+ "notebook": "code/0.9/0.9_J 문헌의 고침을 쌓은 새 층 선별.ipynb",
+ "notebook_sha256": "33b3924cd7f10bffac6d9767782503a84da7f5692e590611e9aecc2e738a5d7f",
+ "verdict": "PASS",
+ "how": "fresh verifier, 1 round, static only: sha 33b3924c ok; diff vs 0.9_A v3 (cells 3-5,8,9,11 unchanged); math of bridge2 (o0+w|o0|(y-u0) = RMSNorm-equivalent to o0+σ|o0|y; B=0 -> z=0 -> kernel 0 -> y=u0 bit-exact), sg (sigmoid gate in FusedRMSNormGated, unit(q)-d·unit(k) with kernel norm off), kda (per-channel -exp(A_log)softplus(f_up f_down x+dt), dt_bias [H*K], matches fla KimiDeltaAttention) checked; RNG isolation (new params constant/zero/own generator, a_proj+dt_bias built then dropped after _init); fla 0.6.0 on cs103 read-only: chunk_kda signature/kwargs A_log,dt_bias, fla.modules.l2norm alias = l2norm_fwd used in-kernel, GatedDeltaNet/FusedRMSNormGated accept sigmoid, KDA backward returns dA,dbias; read-share controls differ only by the read; ref_ok matches 0.8_J recipe (eval_bs only differs); cap before self-tests, ledger, GPU limit <=90, eval_bs 8; stage-1 rule/record/figure per note; ast ok, pyflakes 0 undefined (9 warnings = 0.9_A). Non-blocking: Comba form differs from fla Comba (no renorm/inner decay/SPLR), test_hops labels n=8 as trained for bridge2 (report-only), 0.8_J gdn s0/s1 still running",
+ "recorded": "2026-11-29 16:15 KST"
+}

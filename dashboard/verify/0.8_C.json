@@ -1,0 +1,8 @@
+{
+ "version": "0.8_C",
+ "notebook": "code/0.8/0.8_C 같은 상태 크기 비교.ipynb",
+ "notebook_sha256": "d17fd9288ef245375831183bfd24b1682b5b275467d8b0cb2e947181a4966922",
+ "verdict": "PASS",
+ "how": "독립 검증 2회(정적). 1회 FAIL(결과 기록에 report_only·solves_limit 없음, 측정 행 평가가 실제 크기 아님) 뒤 수정 확인: 18번 칸 write_result에 report_only=True·solves_limit=False(두 줄 # 0.8_C 표시), 16번 칸 mqar2·mqar2_n11 측정 행에서 --val_items 200 --test_items 200 제거(TASK_FLAGS의 2000·2400으로 실제 batch 모양), 0·1번 칸과 노트 문구 수정. 나머지 15개 칸은 1회 검증본과 바이트 동일. 1회 확인 항목 유지: 0.7_S·0.7_H 칸 바이트 동일, 복사 블록, 상태 원소 수(4d², 버퍼 88d, swa_tot 창 148), 띠 attention 인과성, flip-flop 생성·채점, 판정 규칙, GPU 안전. ast·pyflakes 통과",
+ "recorded": "2026-11-29 13:12 KST"
+}

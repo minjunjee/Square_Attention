@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#868c96"/></marker></defs>
+<rect width="600" height="300" fill="#ffffff"/>
+<text x="16" y="24" font-size="14" font-weight="700" fill="#1b1f24">0.7_G 최종 모델 12개에서 이름 토큰의 표현을 읽는다 (학습하지 않음)</text>
+<g font-size="12.5" fill="#1b1f24">
+<rect x="16" y="48" width="150" height="40" rx="6" fill="#f2f3f6" stroke="#c9ced6" stroke-width="0.9"/>
+<text x="91" y="66" text-anchor="middle">학습용 이름 토큰</text><text x="91" y="81" text-anchor="middle" font-size="11" fill="#555b66">사슬의 사람으로 학습</text>
+<rect x="16" y="98" width="150" height="40" rx="6" fill="#fff4e6" stroke="#d9480f" stroke-width="0.9"/>
+<text x="91" y="116" text-anchor="middle">시험용 이름 토큰</text><text x="91" y="131" text-anchor="middle" font-size="11" fill="#555b66">무관한 문장에만 나옴</text>
+<rect x="16" y="148" width="150" height="40" rx="6" fill="#ffffff" stroke="#868c96" stroke-width="0.75" stroke-dasharray="3 2"/>
+<text x="91" y="166" text-anchor="middle">빈 행 (양성 대조)</text><text x="91" y="181" text-anchor="middle" font-size="11" fill="#555b66">어디에도 안 나옴</text>
+</g>
+<path d="M168 118 H206" stroke="#868c96" stroke-width="1.2" fill="none" marker-end="url(#ah)"/>
+<path d="M168 68 C190 68, 190 110, 206 112" stroke="#868c96" stroke-width="1.2" fill="none" marker-end="url(#ah)"/>
+<path d="M168 168 C190 168, 190 126, 206 124" stroke="#868c96" stroke-width="1.2" fill="none" marker-end="url(#ah)"/>
+<rect x="210" y="96" width="120" height="44" rx="6" fill="#f2f3f6" stroke="#c9ced6" stroke-width="0.9"/>
+<text x="270" y="115" font-size="12.5" text-anchor="middle" fill="#1b1f24">(a) 입력 embedding e</text><text x="270" y="131" font-size="11" text-anchor="middle" fill="#555b66">(b) 크기 |e|</text>
+<path d="M332 118 H370" stroke="#868c96" stroke-width="1.2" fill="none" marker-end="url(#ah)"/>
+<rect x="374" y="96" width="210" height="44" rx="6" fill="#fff4e6" stroke="#d9480f" stroke-width="0.9"/>
+<text x="479" y="115" font-size="12.5" text-anchor="middle" fill="#1b1f24">(c) 0번 Square 층의 코드</text><text x="479" y="131" font-size="11" text-anchor="middle" fill="#555b66">c = c_proj(RMSNorm(e)), 키·값·질문의 재료</text>
+<line x1="16" x2="584" y1="208" y2="208" stroke="#eceef1" stroke-width="0.75"/>
+<text x="16" y="230" font-size="12.5" fill="#1b1f24">평균 쌍 코사인: 무리 안의 서로 다른 두 행 모든 쌍의 cos 평균, 두 무리 사이는 모든 짝의 평균</text>
+<text x="16" y="252" font-size="12.5" fill="#1b1f24">붕괴: cos(시험용끼리) &gt; 0.5 이고 ≥ 3 × cos(학습용끼리). 12개 모두 → 붕괴 확인, 0개 → 붕괴 아님, 그 사이 → 부분</text>
+<text x="16" y="274" font-size="12" fill="#555b66">(d) seed마다 0.7_G 정답률(학습한 틀, 처음 보는 만든 틀, 같은 틀에 시험용 이름; 깊이 1~2)과 나란히 놓는다</text>
+</svg>

@@ -1,0 +1,8 @@
+{
+ "version": "0.9_B",
+ "notebook": "code/0.9/0.9_B 실제 회상·다단계 QA 벤치마크의 정답 bits per byte.ipynb",
+ "notebook_sha256": "9b261cb1e72f3ceb9db570f58dc085947932e845e66c75556c429babd8d63f4c",
+ "verdict": "PASS",
+ "how": "v2 sha 9b261cb1 확인. v1(546112b7) 대비 셀 단위 diff: 셀 0의 중간 조건 문장(읽기 1번 정답 bpb 추가)과 셀 16 verdict_pair의 중간 조건(or new1 is None)·메시지만 바뀜, 메타데이터·출력·다른 셀 동일. 경로 확인: new1은 짝의 모든 seed에 세 과제 bpb_h1이 있을 때만 값 -> 없으면 짝 판정 None(중간); write_result는 짝 하나라도 None이면 interim=True, solves_limit은 채택이고 interim 아닐 때만, 채택은 c4(측정된 lost>=0.5) 필수; 그림은 판정을 쓰지 않음. bpb_h1은 H1_ROWS(plain, plain_w)=두 짝의 새 층에 대해 만들어지므로 영구 중간 아님. 13개 코드 셀 ast 통과, pyflakes 정의 안 된 이름 없음(기존 중복 import 경고만). 정적 검사만.",
+ "recorded": "2026-11-29 15:25 KST"
+}

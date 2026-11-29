@@ -1,0 +1,8 @@
+{
+ "version": "0.8_E",
+ "notebook": "code/0.8/0.8_E 0.7_B 모델의 자리별 손실과 실제 과제.ipynb",
+ "notebook_sha256": "4d171c2ee479ed3e38d1f0360e73c9fb44ec14d264b0ecea7226310167490c54",
+ "verdict": "PASS",
+ "how": "독립 검증 1회(정적): sha256 4d171c2e 확인. 칸 3~9는 0.7_B(5f176efd)와 글자 그대로(끝 줄바꿈만 다름), 칸 2는 VERSION/NOTEBOOK 두 줄, 칸 10은 gpu_smi의 nvidia-smi 한 줄에 --id={uuid}만 더함(nvidia-smi 호출은 그 하나뿐). 칸 12~14·17~18의 함수를 0.7_U(85f745a1)·0.7_W(1f0bb614)와 AST로 대조: 과제·채점·자리 표시·paired_kind·reading은 글자 그대로, paired_mean/paired_seeds/floor_tasks/verdict_w/text_loss_diff는 짝을 인자로 받는 것만 다름. ROW_FLAGS는 0.7_B 칸 12의 ROWS·SQ_FINAL·DESIGN_FLAGS와 같고 EVAL_KEYS는 모두 0.7_B parser에 있음. 0.7_B 모델 코드에 set_impl/impl 없음(구현 하나) 확인. cs103 읽기: 실행 기록 code_hash, square_final_s0=aefe08d821이고 square_heads 키 없음(기본 0으로 비교), val_chunks 파일 경로 있음; 엄격 읽기+0.002 대조+code_flags 표시 처리 타당. 판정 규칙이 칸 0과 노트에 결과 전에 있고 solves_limit는 result_0.7_B.jsonl 마지막 줄의 채택·interim 거짓일 때만. 측정 모드·상한 1.25x+0.5·85% 정지·재개/건너뛰기·자리 표시 원자적 쓰기·결과 기록·그림 확인. NB_GPU_LIMIT_GB<=90 assert. pyflakes 정의 안 된 이름 없음. U_REF_AR -0.1898은 result_0.7_U_cs103.jsonl과 같음.",
+ "recorded": "2026-11-29 13:11 KST"
+}

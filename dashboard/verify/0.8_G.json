@@ -1,0 +1,8 @@
+{
+ "version": "0.8_G",
+ "notebook": "code/0.8/0.8_G 합친 사슬 학습을 더 길게.ipynb",
+ "notebook_sha256": "cd53d6b1b54becc16ce52dc4e2790b562898ad2d9606d26752d8bf1f36504f98",
+ "verdict": "PASS",
+ "how": "독립 검증 1회(정적 검사만, sha256 cd53d6b1…): 3~12번·14번 칸이 0.8_A(0ad361e4…)와 바이트 단위로 같음(기계 대조), 2번 칸은 VERSION·NOTEBOOK만; 13·15번 칸 전체 diff 확인: FLAGS에서 --train_tokens 4.096e7만 빠지고 행마다 _T12K(1.2288e8)·_T8K(8.192e7), 모든 행에 --train_tokens assert; steps=int(train_tokens//(20x512))로 12,000·8,000·측정 100 step(argparse 뒤의 값이 이김, --eval_every 50·--deep_items 20도 같음); warmup 2%(240/160), cosine은 그 실행의 steps까지, 다리 BRIDGE_AT 0.5/0.75로 6,000/9,000(8k: 4,000/6,000), 다리 꼴 점검은 bridge_drop==BRIDGE_DROP[0]일 때만, succ 점검 250 step마다, ckpt 250·milestone 1000, 코드에 4,000 고정값 없음; 15번 칸 PRIMARY merged_12k·REF_ROW wide_base_12k·ABLATIONS merged_8k·LEVERS {}, 계산 함수 그대로, 판정 기준 10:43 KST 0.8_A 수치(80/95/20점/60), finished()가 행마다 steps==steps_planned로 거르고 판정·비교 행이 같은 12,000 step이라 길이 섞임 없음, merged_12k−merged_8k는 보고만; 표준 결과 기록 설정 글(12,000 step, 6,000/9,000) 맞음, 그림 아래 칸 smax=12,000·merged_8k 색, 이어 돌리기 상태 그대로; nvidia-smi는 _smi 한 곳만 --id=, NB_GPU_LIMIT_GB<=90; 지운 행 이름 참조 없음, 정의 안 된 이름 없음(ast). 사소한 점: 노트의 그림 경로 figs/0.8_G.svg는 dashboard/figs에 있음(0.8_A와 같은 관례).",
+ "recorded": "2026-11-29 13:12 KST"
+}

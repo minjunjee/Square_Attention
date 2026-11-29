@@ -1,0 +1,8 @@
+{
+ "version": "0.7_K",
+ "notebook": "code/0.7/0.7_K 마지막 한 번만 역전파하는 반복 읽기.ipynb",
+ "notebook_sha256": "72c1682e057194154c954bfacc88664426a63517952188e75d9416a4f459d974",
+ "verdict": "PASS",
+ "how": "2 rounds, static only. R1 FAIL (part B built from 0.7_E v1 46ab8484; trunc_ref unit shadowed; unused import; note cross-ref). R2: O cells 3,5-12 and E cells 3,4,6,7,9-14 byte-identical to 0.6_O 458e6432 / 0.7_E v2 91c3b85d; E16/18/20 differ only in 0.7_K lines (grad_last, detach before last app with unit_read kept, K3 nb=1, set_onestep, base_onestep row/check cases, settings); E22 verbatim to verdict; v2 dead-row kernel, check_dead_read, non-finite/short-sample stop intact; trunc_ref = 0.6_K's with k7_unit_ref (K28 body); part A self-test, PART guard, namespace, fla env, mem cap order, 03:50 rule paired by seed on report set; ast ok, pyflakes nothing new; note matches in place.",
+ "recorded": "2026-11-29 04:05 KST"
+}

@@ -1,8 +1,8 @@
 {
  "version": "0.6_Q",
  "notebook": "code/0.6/0.6_Q 반복을 칩 안에서 돌리기.ipynb",
- "notebook_sha256": "a7bdc12c9286a9c54aa351a9b1d55c61c43d93b65b796985be79e941815c0da4",
+ "notebook_sha256": "706a12899527fe2eb7e0962a94bb896eed6e9f6e63891bfb2a34dbe6338a235f",
  "verdict": "PASS",
- "how": "two scopes. Kernel scope (separate verifier): PASS on cell 13 incl. dead-row rule (file 787a2a0a); cell 13 byte-identical since. Non-kernel scope, 3 rounds (v1 593a2e2f FAIL: SVG <13px, multi-number table cells, ieee-failed levels dropped silently/no needs_fix line, no sync step; v2 787a2a0a check_dead + min_hop_norm reviewed; v3 a7bdc12c PASS): K-copied cells 3,5-9,11,15 byte-identical to 0.6_K; compile check d64/128 bf16/fp32 all configs, no-spill prune, Q1 bwd K3 configs; accuracy = K float64 rule + direct K3 comparison, forced ACC at d64, Q2b bf16-only outside verdict, check_dead in stop rule (K3 evidence only), check_summary nb_sha + ieee match; timing/verdict per dated rule with ieee_fail/needs_fix; one number per cell; cap before first GPU tensor; SVG >=13px fits; json/ast ok, pyflakes same as K",
- "recorded": "2026-11-28 23:27 KST"
+ "how": "v4 (706a1289), two scopes. Kernel scope (separate verifier): PASS on v4a's cell 13 (no @triton.jit line changed vs v3; Q_ACC_FALLBACK + q_acc dispatch), cell 13 byte-identical in v4. Non-kernel scope: v4a (fbfe565b) FAIL (fallback could map Q2r's d=128 ACC 1 to ACC 0 and bf16 paths; v4 paragraph undated; note silent) -> v4 PASS: vs v4a only cells 0,17 changed; fallback limited to fp32 d=64 default ACC 2 -> 0 where ACC 0 compiled, printed and recorded (acc_fallback); a row still fails if the fallback kernel fails accuracy, no-compile rows still error; Q2r d=128 and all bf16 paths unchanged, ACC 2 covered by d=64 bf16 rows; verdict cells 21,23,25 unchanged since v3; cell 0 paragraph dated 2026-11-29 00:13 before accuracy results; note (fb52c075) one consistent sentence; json/ast ok, pyflakes same as K",
+ "recorded": "2026-11-29 00:14 KST"
 }

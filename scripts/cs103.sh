@@ -75,7 +75,7 @@ case "${1:-}" in
       Q=$(printf '%s' "$CMD" | sed "s/'/'\\\\''/g")
       CMD="mkdir -p logs; setsid nohup bash -c '$Q' > logs/$NAME.out 2>&1 < /dev/null & echo started $NAME, pid \$!"
     fi
-    ssh_ "mkdir -p $REMOTE_REPO $WORK/tmp && cd $REMOTE_REPO && export CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=$DEVS TMPDIR=$WORK/tmp PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HOME=$WORK/hf_home TRITON_CACHE_DIR=$WORK/tmp/triton_cache PATH=$REMOTE_REPO/.venv/bin:\$HOME/.local/bin:\$PATH; $CMD"
+    ssh_ "mkdir -p $REMOTE_REPO $WORK/tmp && cd $REMOTE_REPO && export CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=$DEVS TMPDIR=$WORK/tmp PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HOME=$WORK/hf_home TRITON_CACHE_DIR=$WORK/tmp/triton_cache OMP_NUM_THREADS=${OMP_NUM_THREADS:-2} MKL_NUM_THREADS=${MKL_NUM_THREADS:-2} PATH=$REMOTE_REPO/.venv/bin:\$HOME/.local/bin:\$PATH; $CMD"
     ;;
   sync)
     sshpass -f "$PW_FILE" rsync -az --update -e "ssh $SSH_OPTS" --exclude .git --exclude ckpt --exclude .venv --exclude '__pycache__' \
@@ -107,7 +107,7 @@ case "${1:-}" in
     sshpass -f "$PW_FILE" rsync -az -e "ssh $SSH_OPTS" "$USER@$HOST:$(esc "$2")" "$3"
     ;;
   gpus)
-    ssh_ "nvidia-smi --query-gpu=uuid,memory.used,memory.total,utilization.gpu --format=csv,noheader | grep -E '$GPU6|$GPU7' | sed 's/$GPU6/GPU6/;s/$GPU7/GPU7/'; echo 'compute apps on 6/7:'; nvidia-smi --query-compute-apps=pid,gpu_uuid,used_memory --format=csv,noheader | grep -E '$GPU6|$GPU7' || echo none; df -h $WORK | tail -1"
+    ssh_ "nvidia-smi --id=$GPU6,$GPU7 --query-gpu=uuid,memory.used,memory.total,utilization.gpu --format=csv,noheader | grep -E '$GPU6|$GPU7' | sed 's/$GPU6/GPU6/;s/$GPU7/GPU7/'; echo 'compute apps on 6/7:'; nvidia-smi --id=$GPU6,$GPU7 --query-compute-apps=pid,gpu_uuid,used_memory --format=csv,noheader | grep -E '$GPU6|$GPU7' || echo none; df -h $WORK | tail -1"
     ;;
   *) echo "usage: $0 {run|bg|nb|nbexec|nbget|sync|pull|gpus}" >&2; exit 64 ;;
 esac

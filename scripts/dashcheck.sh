@@ -15,7 +15,8 @@ TO() { perl -e 'alarm shift; exec @ARGV' "$@"; }
 out=""
 for h in cs103 penguin; do
   # the pattern is a regular expression that does not match its own text, so the remote shell is not counted
-  tags=$(TO 40 "scripts/$h.sh" run 'echo "TAGS $(ps -u "$(id -un)" -o stat=,args= | grep -v "^ *T" | grep -oE "nbrun/nb_[0-9]+[.][0-9]+_[A-Z]" | sort -u | sed "s#nbrun/nb_##" | tr "\n" " ")"' 2>/dev/null | grep '^TAGS' | tail -1)
+  # a live launcher shell that runs a notebook through scripts/nbrun.sh counts as that notebook running (a retry loop between attempts), as in the collector
+  tags=$(TO 40 "scripts/$h.sh" run 'echo "TAGS $(ps -u "$(id -un)" -o stat=,args= | grep -v "^ *T" | grep -oE "nbrun/nb_[0-9]+[.][0-9]+_[A-Z]|nbrun[.]sh [\"]?code/[0-9]+[.][0-9]+/[0-9]+[.][0-9]+_[A-Z]" | grep -oE "[0-9]+[.][0-9]+_[A-Z]$" | sort -u | tr "\n" " ")"' 2>/dev/null | grep '^TAGS' | tail -1)
   [ -n "$tags" ] && out="$out$h:${tags#TAGS };"          # a server that did not answer is skipped, not reported as empty
 done
 python3 - "$out" > dashboard/sync_problems.txt.tmp <<'PY'
@@ -34,18 +35,31 @@ if age > 180:
 for h, hs in sorted((d.get("hosts") or {}).items()):              # a server the collector cannot reach: its runs are shown as lost
     if hs.get("unreachable"):
         print(f"SYNC HOST {h}: 응답 없음 (마지막 확인 {hs.get('ok_at', '')})")
+try:                                                              # a mismatch is reported only when the previous check (two minutes earlier) saw it too:
+    prev = set(json.load(open("dashboard/.sync_mismatch_prev")))  # a notebook between two phases (a probe has ended, its launcher is starting) is not a problem
+except Exception:
+    prev = set()
+now_mm = set()
 for h, real in sorted(seen.items()):
-    shown = {r["tag"] for r in d["runs"] if r.get("host") == h and r.get("status") == "running"}
+    shown = {r["tag"] for r in d["runs"] if r.get("host") == h and (r.get("status") == "running" or r.get("wait"))}   # a notebook alive but waiting for a quiet card is shown as waiting (실행 대기), which agrees with its process
     for t in sorted(real - shown):
-        print(f"SYNC {h}: {t} 노트북이 서버에서 돌고 있는데 화면에는 실행 중으로 뜨지 않음")
+        now_mm.add(f"{h}|{t}|real")
+        if f"{h}|{t}|real" in prev:
+            print(f"SYNC {h}: {t} 노트북이 서버에서 돌고 있는데 화면에는 실행 중으로 뜨지 않음")
     for t in sorted(shown - real):
-        print(f"SYNC {h}: {t} 노트북이 화면에는 실행 중인데 서버에 프로세스가 없음")
+        now_mm.add(f"{h}|{t}|shown")
+        if f"{h}|{t}|shown" in prev:
+            print(f"SYNC {h}: {t} 노트북이 화면에는 실행 중인데 서버에 프로세스가 없음")
+try:
+    json.dump(sorted(now_mm), open("dashboard/.sync_mismatch_prev", "w"))
+except Exception:
+    pass
 import re
 cands = [n for n in d["notes"] if n.get("type") == "candidate"]
 byv = {n["version"]: n for n in cands}
 real = set().union(*seen.values()) if seen else set()
 live = real | {r["tag"] for r in d["runs"] if r.get("status") == "running"}
-decided = lambda n: bool(n.get("verdict") and not re.search("진행 중|다시 실행", n["verdict"]))
+decided = lambda n: bool(n.get("verdict") and not re.search("진행 중|다시 실행|검증 중|준비 중|실행 중|대기|판정 전|^중간", n["verdict"]))
 for n in cands:                                                   # (a) the stage could not be derived from the records: the page falls back to the note's status field
     if not n.get("stage"):
         print(f"DOC {n['version']}: 단계를 기록에서 계산하지 못해 노트의 status 값({n.get('status')})을 쓰고 있다. dashboard/problems.txt를 본다.")
@@ -63,7 +77,7 @@ for v in sorted(live):                                            # (b) a notebo
         print(f"SYNC {v}: 서버에서 노트북이 도는데 이 후보의 노트가 없다.")
 for v in sorted(real):                                            # a notebook alive on a server whose candidate the 0.6-style tab does not show as running
     n = byv.get(v)
-    if n and n.get("stage") and n.get("stage") != "실행 중":
+    if n and n.get("stage") and n.get("stage") != "실행 중" and not (n.get("stage") == "실행 대기" and any(r.get("tag") == v and r.get("wait") for r in d["runs"])):
         print(f"SYNC {v}: 서버에서 노트북이 도는데 화면의 단계는 '{n.get('stage')}'다.")
 PY
 scripts/dashtest.sh >/dev/null 2>&1                               # the page's consistency test, at most every 3 minutes; its lines stay in dashboard/.test_problems

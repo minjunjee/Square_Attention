@@ -1,0 +1,8 @@
+{
+ "version": "0.9_H",
+ "notebook": "code/0.9/0.9_H 여러 번 읽기를 넣는 층 옮기기.ipynb",
+ "notebook_sha256": "4cdff85ac6bff7c82c969afa470a76bdd159c495adfb7874fb3be3097914c46e",
+ "verdict": "PASS",
+ "how": "독립 검증 1회(정적, sha 4cdff85a): 0.9_A v3 대비 칸 0·2·12·14만 바뀜, 이후 run_all의 penguin 측정 marker 수정(칸 12) 확인(penguin 상한은 machine_room 그대로, marker 파일은 penguin에서 쓰지 않고 기다리지 않아 멈춤 없음, cs103·학습 경로 불변). 층 5,9/8,10/0,1,2,4,5,6,8,9,10은 attn_layers(3,7,11) 밖의 GDN 층이고 square_layers가 받음, 행 플래그가 DESIGN_FLAGS의 2,6보다 뒤라 이김(probe는 parse_args namespace 위에 덮음). ref_ok: 0.8_J FLAGS·DESIGN_FLAGS·gdn/plain 행 플래그가 --eval_bs만 다름, 모델 칸 차이는 꺼진 스위치뿐. 가장 좋은 행 규칙은 15:33 결과 전 노트·칸 0에 적힘. 판정은 9개 실행+0.8_J gdn s0-2 전엔 보류, 기록 필드 0.9_A와 같고 report_only 추가, 그림 부분 자료 안전. 상한 admit_gpu 첫 텐서 전, 장부, eval_bs 8, NB_GPU_LIMIT_GB<=90. ast·pyflakes 정의 안 된 이름 0(남은 9개는 0.9_A와 같음). 막지 않는 것: 세 자리 중 고른 채택은 확인 실행 권장, ref_ok가 plain의 tap_attn 등은 안 봄(보고용 행).",
+ "recorded": "2026-11-29 15:40 KST"
+}

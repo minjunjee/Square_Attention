@@ -15,4 +15,4 @@ for d in logs/*/; do
   echo "pool $name: started $started, finished $done_, pool processes $alive"
 done
 echo "logs with Traceback/Killed/OOM: $(grep -l 'Traceback\|Killed\|out of memory' logs/*/[0-9]*.log 2>/dev/null | tr '\n' ' ')"
-nvidia-smi --query-gpu=uuid,memory.used,memory.total,utilization.gpu --format=csv,noheader | grep -E "${CUDA_VISIBLE_DEVICES//,/|}"
+nvidia-smi --id="$CUDA_VISIBLE_DEVICES" --query-gpu=uuid,memory.used,memory.total,utilization.gpu --format=csv,noheader | grep -E "${CUDA_VISIBLE_DEVICES//,/|}"

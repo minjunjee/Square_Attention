@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="1000" height="520" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <defs>
+    <marker id="ao" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d9480f"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6b7280"/></marker>
+  </defs>
+  <rect width="1000" height="520" fill="#ffffff"/>
+  <rect x="16" y="14" width="14" height="14" rx="3" fill="#f2f3f6" stroke="#c9ced6"/>
+  <text x="38" y="26" font-size="13" fill="#454b55">0.6_C(기준 행 final_hand)</text>
+  <rect x="236" y="14" width="14" height="14" rx="3" fill="#fff1e6" stroke="#d9480f" stroke-width="1.6"/>
+  <text x="258" y="26" font-size="13" fill="#454b55">이 후보(final_many, gdn_many, tf_many)</text>
+  <text x="16" y="62" font-size="15" fill="#0f1115" font-weight="700">학습 글의 문장 틀을 여섯 가지에서 생성기로 만든 200개로 늘리고, 따로 만든 50개로 시험한다</text>
+
+  <rect x="16" y="80" width="460" height="176" rx="10" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="32" y="106" font-size="14" fill="#0f1115" font-weight="700">사람이 쓴 틀 여섯 가지로 학습</text>
+  <text x="32" y="132" font-size="13" fill="#454b55">Tom was born in the same year as Eve.</text>
+  <text x="32" y="154" font-size="13" fill="#454b55">Tom shares a birth year with Eve.</text>
+  <text x="32" y="176" font-size="13" fill="#454b55">Tom is like Eve in age.   … 모두 여섯 가지</text>
+  <text x="32" y="204" font-size="13" fill="#454b55">두 이름 사이 거리 3~15토큰</text>
+  <text x="32" y="230" font-size="13" fill="#454b55">학습한 틀 95.7%, 처음 보는 틀 32.9% (찍기 33.3%)</text>
+
+  <rect x="524" y="80" width="460" height="176" rx="10" fill="#fff1e6" stroke="#d9480f" stroke-width="1.6"/>
+  <text x="540" y="106" font-size="14" fill="#0f1115" font-weight="700">생성기로 만든 틀 200개로 학습 (seed 7001)</text>
+  <text x="540" y="132" font-size="13" fill="#454b55">[여는 낱말] 앞 자리 + 연결 낱말 1~19개 + 뒤 자리 + 낱말 0~2개.</text>
+  <text x="540" y="154" font-size="13" fill="#454b55">예: Then Eve so their it the old was Tom alike.</text>
+  <text x="540" y="176" font-size="13" fill="#454b55">자리 순서(키 이름이 먼저 또는 나중)도 틀마다 뽑는다</text>
+  <text x="540" y="204" font-size="13" fill="#454b55">두 자리 사이 거리 2~21토큰(끼우는 낱말 0~2개 더)</text>
+  <text x="540" y="230" font-size="13" fill="#454b55">낱말 188개, 사람이 쓴 틀의 낱말을 모두 포함</text>
+
+  <line x1="480" y1="168" x2="518" y2="168" stroke="#d9480f" stroke-width="2" marker-end="url(#ao)"/>
+
+  <rect x="16" y="286" width="968" height="132" rx="10" fill="#ffffff" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="32" y="312" font-size="14" fill="#0f1115" font-weight="700">시험 (조건마다 1,000문제, 깊이 1~6, 후보 연도 셋)</text>
+  <rect x="32" y="326" width="300" height="78" rx="8" fill="#fff1e6" stroke="#d9480f" stroke-width="1.4"/>
+  <text x="44" y="350" font-size="13" fill="#0f1115" font-weight="700">처음 보는 만든 틀 50개 (seed 7002)</text>
+  <text x="44" y="372" font-size="13" fill="#454b55">학습 틀과 꼴이 겹치지 않는다</text>
+  <text x="44" y="394" font-size="13" fill="#454b55">판정: 깊이 1~2에서 80% 이상이면 채택</text>
+  <rect x="350" y="326" width="300" height="78" rx="8" fill="#f2f3f6" stroke="#c9ced6"/>
+  <text x="362" y="350" font-size="13" fill="#0f1115" font-weight="700">학습한 틀</text>
+  <text x="362" y="372" font-size="13" fill="#454b55">95% 이상이어야 채택</text>
+  <text x="362" y="394" font-size="13" fill="#454b55">경로를 끊은 값, 사실을 지운 글도 잰다</text>
+  <rect x="668" y="326" width="300" height="78" rx="8" fill="#f2f3f6" stroke="#c9ced6"/>
+  <text x="680" y="350" font-size="13" fill="#0f1115" font-weight="700">사람이 쓴 틀 여덟 가지</text>
+  <text x="680" y="372" font-size="13" fill="#454b55">world, terse(0.6_C의 처음 보는 틀)</text>
+  <text x="680" y="394" font-size="13" fill="#454b55">학습에 없던 이름으로도 따로 잰다</text>
+
+  <text x="16" y="452" font-size="14" fill="#0f1115" font-weight="700">읽는 법</text>
+  <text x="16" y="476" font-size="13" fill="#454b55">final_many가 풀면 데이터의 문제 · 기존 층과 트랜스포머도 풀면 어느 구조의 한계도 아님</text>
+  <text x="16" y="500" font-size="13" fill="#454b55">다른 구조는 푸는데 final_many만 못 풀면 새 층의 구조(고정된 거리에서 키를 만드는 방식) 때문</text>
+</svg>

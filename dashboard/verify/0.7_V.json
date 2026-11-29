@@ -1,0 +1,8 @@
+{
+ "version": "0.7_V",
+ "notebook": "code/0.7/0.7_V 0.7_G 모델의 이름 표현 진단.ipynb",
+ "notebook_sha256": "ac922b48aa518e08b553327a5eb9f9e6cc02d80a7ea857a28c186ad6394b9b48",
+ "verdict": "PASS",
+ "how": "독립 정적 검증 2회차. 1회차(sha 22b0859a): 칸 3~11은 0.7_G(622fd525)와 바이트 동일, 칸 2는 VERSION/NOTEBOOK 두 줄, 칸 13의 옮긴 조각(0.7_G 칸 13 FLAGS·HOST_OF·_FINAL·VARIANTS·SEEDS·HOST·gpu_limit_gb·GPU_CAP_GB, 칸 15 show·mdt, 0.7_U 칸 19(85f745a1) GPU_GB_PER_RUN·GPU_LEDGER_DIR·GPU_LOCK_DIR·gpu_smi·proc_start·pid_alive·ledger_live·ledger_add·gpu_lock·gpu_room)이 ast 단위로 원본과 같음, 메모리 상한 두 줄은 0.7_G main과 같음. g_args=run_all 명령(--out/--save만 제외), use_frames→make_tokenizer→build_model 순서, 최종 모델 판별(done.json 또는 step 6000의 last.pt=최종 파일; main은 save_last 뒤 torch.save 뒤 평가), 플래그·어휘(482, 기록·로그) 대조, 엄격 로드. 이름 토큰은 TRAIN/TEST_NAMES 그대로, 빈칸 뒤 꼴, 공유·이름 밖 토큰 제외, 두 무리 비지 않고 서로소, 빈 행 30개. 코사인 식과 손 예시 5개 직접 확인, 0번 층 입력=embedding이라 c=c_proj(norm1(e)), 게이트 식=entity_lag. 판정 규칙(0.5, 3배, 12개 모두=붕괴 확인) 결과 전 기록, report_only 참, solves_limit 거짓, NAME_GAP 교란 설명 정확. ACC_G가 0.7_G 판정 표·실행 기록 6개와 일치. nvidia-smi 호출 하나(--id), 상한 6 GiB(<=16), NB_GPU_LIMIT_GB<=90, GPU 정확히 1개. pyflakes 새 지적은 쓰지 않는 RT뿐. 수정 1건: 파라미터 수 '약 400만'->'약 330만, 3,289,264개'(cell 0, 노트). 2회차(sha ac922b48): 칸 0의 그 문구만 바뀜, 칸 1~13 원본 그대로, 노트도 19행 그 문구만 바뀜",
+ "recorded": "2026-11-29 07:41 KST"
+}

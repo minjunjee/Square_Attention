@@ -1,0 +1,8 @@
+{
+ "version": "0.7_O",
+ "notebook": "code/0.7/0.7_O 질문을 다시 넣는 해 읽기.ipynb",
+ "notebook_sha256": "118b51d12a9b7c62f8087b9c0b8c6a51edef05be9e0aab528221452130b4fa3b",
+ "verdict": "PASS",
+ "how": "1 round, static only (118b51d1). Cells 3-16 = 0.7_H byte-identical, 18/20 = 0.7_H 17/19, cell 2 only VERSION/NOTEBOOK, cell 19 diff only header/ARMS(3)/REF-OURS/GRID 18/probe comments, BUDGET_GB onward identical; solve_read: y0=unit(q), y_{i+1}=u+gamma S y_i, unit_read at end; step 0 reuses o0*sqrt(D); later S y=|y| op(y,1) exact because gdn_op passes use_qk_l2norm_in_kernel=True (kernel normalisation of non-unit q proven by fla_selftest (2) vs naive_gdn with randn q); read at t uses S_t (tokens <= t) as the current read, causality also by _context_check in both modes; half: first floor(n/2) under no_grad, y detached, last ceil(n/2) differentiated; hop_gamma logit ln(g/(1-g)) no RNG, _no_weight_decay, 1-D, +8 params, 1% assert; self-tests non-vacuous (bound 2(1+r)r^{n+1}/(1-r) correct, n=3 closed form, gradcheck, truncated equal forward / different grad / independent unrolling, toy table 5,8,8,8 / 4,8,0,0 recomputed by hand, gamma->0 vs hand layer); rows/flags/18 runs, train n {2,4,8}, val_acc at 2^hops_r = judged n (16/8) from VAL_SEED, tests TEST_SEED; verdict rule, better-of-two, H rival gap, record under 다른 구조와 비교; probe all 3 rows at 8 apps, real eval incl. n=24, no --out so no landing write; cap before first tensor, limit <=90; ast ok, pyflakes set identical to 0.7_H; note matches cell 0.",
+ "recorded": "2026-11-29 04:37 KST"
+}

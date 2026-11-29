@@ -1,8 +1,8 @@
 {
  "version": "0.6_E",
  "notebook": "code/0.6/0.6_E 제대로 학습된 다른 구조와 다시 비교.ipynb",
- "notebook_sha256": "b5d4a9dac9c6132a5099f7474105f01709cff1bf5d24bd2f3830be6aa98e64a4",
+ "notebook_sha256": "ce23ea99f539512d966fbf87369bb1c1aca59ea6bc2c2cc57b8faa26aa8a6110",
  "verdict": "PASS",
- "how": "3차 PASS (2026-11-28, 고친 트랜스포머 판): v1(e7054649) 대비 셀 0/8/9/12/15 diff 검토. 기본값에서 ours/gdn2/gdp2와 옛 TF 경로·플래그·초기화 순서 동일; CausalDW 인과, RoPE 쌍·위치·is_causal, pre-LN 구조, FLOP(RoPEBlock 4T^2dm, bmm/sdpa 제거, conv는 counter) 확인; --stop_at 재개 포함; pilot_choice가 노트 규칙과 일치(검증 문제만); TF_FIXED 보류·건너뜀·판정 보류; 15개 probe 키; GRID 40개 이름 충돌 없음; ast/pyflakes 경고 33개 동일, 정의 안 된 이름 없음",
- "recorded": "2026-11-28 23:13 KST"
+ "how": "칸 12: GPU_LIMIT_GB = gpu_limit_gb(HARD_CAP_GB - MARGIN_GB), 기본 78.0. BUDGET은 min(예산, GPU_LIMIT_GB). fits와 재기 시작 확인은 min(GPU_LIMIT_GB, total - MARGIN_GB)이고, 기본값에서는 min(80, t) - 2와 모든 t에서 같은 값임(t < 80이면 둘 다 t - 2, t >= 80이면 둘 다 78.0; 빼기의 반올림은 단조이고 80.0 - 2.0은 정확히 78.0). 90을 줘도 카드 크기보다 MARGIN_GB 아래라는 조건은 남음. 기본 한도는 GiB로 78(80e9바이트 = 74.5 GiB보다 큼)이라는 예전 이름 문제는 그대로이고, 주석 1566과 fits의 docstring은 아직 HARD_CAP_GB를 말함. 이전 검증본(sha256이 기록과 같음)과 칸별 비교: 바뀐 것은 칸 0의 환경 변수 설명 한 줄과 한도 상수 한 곳(도우미 gpu_limit_gb 추가)뿐이고 다른 칸, 출력, 메타데이터는 같음. NB_GPU_LIMIT_GB가 없으면 예전 값 그대로이고, 숫자가 아니거나 0 이하, 90 초과, nan, inf이면 이유를 적고 멈춤. 실행마다 걸리는 상한은 여전히 측정값에서 나오고, 첫 GPU 텐서 전에 걸리는 순서도 그대로임. JSON, ast.parse 정상이고 pyflakes 경고는 예전과 같음. 노트 줄도 맞음. 측정 기록이 변환된 스크립트의 code_hash에 묶여 있어 다시 띄우기 전에 새로 재야 함. (Opus 한도 변수화 독립 검증, 2026-11-29)",
+ "recorded": "2026-11-29 01:45 KST"
 }

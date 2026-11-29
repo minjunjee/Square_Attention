@@ -1,0 +1,8 @@
+{
+ "version": "0.7_F",
+ "notebook": "code/0.7/0.7_F 직전 개체를 키로 쓰는 층.ipynb",
+ "notebook_sha256": "40cba6951115457005e64d49f8f9d48ca980d210b008813111099c230fde6fc9",
+ "verdict": "PASS",
+ "how": "Re-verification round 2 (fresh agent, static only), 2026-11-29: 67daa632 rebuilt byte-exact from 0.7_C ccf25e74 + builder edits_v1 + the previous verifier's cell-1 dump; diff vs 40cba695 is only cells 0, 1, 7, 15. Cell 15: PRIMARY=final_selkvq_many alone decides; final_sel_many report-only word; base_sel_many has no gain and no word and is never compared with final_many; write_result(val[PRIMARY][0], ref, ...) with done[PRIMARY] and row PRIMARY on the interim, no-value and final paths; result_figure top 72. Cell 7: torch.manual_seed(4) before m3 (global RNG after the self-test unchanged, since manual_seed(5) precedes m4). Cells 0/1 and note f9771a85 match the rule, give the base_sel_many confound, the key+value+query difference of final_selkvq_many and the 02:46 KST pre-registration. ast parse of all cells and the joined program, no outputs, pyflakes the same as 67daa632 (no undefined names); no 0.7_F results exist yet.",
+ "recorded": "2026-11-29 02:51 KST"
+}

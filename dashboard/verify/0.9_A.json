@@ -1,0 +1,8 @@
+{
+ "version": "0.9_A",
+ "notebook": "code/0.9/0.9_A token마다 여닫는 gate와 읽기 사이의 다리.ipynb",
+ "notebook_sha256": "7adab13ecee8a7685d7f6d8362ff5d658b8283f932a76a0039ece6f778db6bb2",
+ "verdict": "PASS",
+ "how": "v3 독립 검증(정적만, 실행 없음): sha 7adab13e 직접 계산. v2(52f99ff2)와 셀 단위 비교: 0번 칸 끝 v3 문단 추가와 12번 칸 FLAGS의 --eval_bs 8(주석 포함)만 다름, 메타데이터·출력 없음 동일. --eval_bs(기본 32)는 FLAGS로 학습·valtok·probe 명령 모두에 들어가고 행 플래그가 덮어쓰지 않음; 학습 중/끝 val_loss, val_loss_cut, probe_eval, mqar_eval, deep_probe_eval(곡선·최종·test_hops), hop_cosine, valtok val_loss, run_probe 평가 forward가 모두 args.eval_bs 사용. DESIGN_KEYS/MODEL_KEYS/DESIGN/same_design/same_model/REF_ARGS/ref_ok/resume 어디에도 eval_bs 없음 -> 0.8_J gdn/plain 기록(eval_bs 32) 그대로 통과. 평가 함수: val_loss 조각 수 n과 rank 분할이 bs와 무관, 마지막 부분 batch 포함, 합/개수 평균; seq_logprobs·hop_cosine은 오른쪽 padding이고 모델 전체가 causal(tap_mix 앞 padding, causal conv, chunk GDN 고정 커널, SDPA is_causal)이라 실제 위치 값 불변; mqar는 N마다 같은 길이, 100개 모두 채점; 항목 수 모두 bs 무관 -> bf16 잡음 외 동일. ast 통과, pyflakes 정의 안 된 이름 없음(경고 9개 v2와 동일). 막지 않는 메모: gates_seen(마지막 forward batch의 gate 평균, 진단용, 14번 칸·대시보드 미사용)은 seed 1,2에서 hop_cosine 마지막 batch 크기가 12->4로 바뀌어 값이 달라짐; 0.9_A 기록이 아직 없어 섞임 없음.",
+ "recorded": "2026-11-29 14:52 KST"
+}

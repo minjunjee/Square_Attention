@@ -1,0 +1,8 @@
+{
+ "version": "0.7_N",
+ "notebook": "code/0.7/0.7_N 합친 기준 층으로 실제 글 학습.ipynb",
+ "notebook_sha256": "12f0af3e2d1b6738231362131a580345052ec789222467af4db5062e6bb235de",
+ "verdict": "PASS",
+ "how": "Round 3 (static). vs 5fc1b000 only cells 0 (sec 2 item 2), 1 (one table cell), 16 (top comment + passes docstring + 3 rule lines) changed; note sec 2 item 2 updated. passes: slack now always applies (f err <= max(0.1, 1.5 s), cos >= min(0.99, s-0.01), |ratio-1| <= max(0.1, s+0.05)); grads_present, fast_took_fused, slow_took_slow, finite and the dead-row check (own strict TOL16) unchanged. Change justified by gate record backup/cs103/results/gate_0.7_N.jsonl: seed 0 n=8 cos_sq fast 0.98992 vs slow bf16 0.99131 (aux case slow itself 0.9838), all other numbers fast ~= slow; seed 1 passed. New rule passes seed 0. Note sha b071592b.",
+ "recorded": "2026-11-29 04:58 KST"
+}

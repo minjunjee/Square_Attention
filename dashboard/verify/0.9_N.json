@@ -1,0 +1,8 @@
+{
+ "version": "0.9_N",
+ "notebook": "code/0.9/0.9_N MesaNet식 읽기.ipynb",
+ "notebook_sha256": "ec32172036dcd4cad2b34fbaaff2354ae167213e62bf8ba70128a14d134d5952",
+ "verdict": "PASS",
+ "how": "v2 독립 정적 검증(sha ec321720, 직접 계산). cs103 fla 0.6.0 chunk_mesa_net 역전파를 읽기 전용으로 확인: dq·dk·dv·dg·dbeta·dlamb 모두 do에 선형(dh_kv, intra, CG 수반 풀이, dh_kk, l2norm_bwd, 역 cumsum)이고 비선형은 CG의 +1e-5뿐이라 S로 max≈1에 맞추면 오히려 참값에 가까워진다. _MesaScaledGrad: detach 잎으로 kernel 그래프, dm×S(2의 거듭제곱, bf16에서 정확), 모든 잎 기울기를 같은 S로 fp32에서 나눔, 이중 배율 없음, 반환 dtype bf16/fp32라 다시 밑넘침 없음, alpha=0이면 dm=0→S=1→Mesa 쪽 기울기 정확히 0(전방 값은 v1과 같아 gdn과 비트 단위로 같음). 넘침 대비: 최대 3번, 비유한이면 그대로 반환→clip nan→다음 step 비유한 손실로 멈춤(조용히 틀린 값 없음). 전형적 크기에서 fp16 dh 넘침 없음(어림 최대 수천). (3b)는 고치지 않은 kernel이면 q·k·a·b·lambda에서 실패, 고친 경로면 (3)과 같은 조건이라 통과할 것. CG 규칙 10→20→None, None이면 학습 거부. 상한은 첫 GPU tensor 전, 장부, NB_GPU_LIMIT_GB<=90, ast 통과, pyflakes 정의 안 된 이름 0(경고 9개 v1과 같음). 막지 않는 것: 3번째 시도 실패 때 S를 한 번 더 줄여 retries 3으로 기록(이미 비유한이라 무해, 그 step 체크포인트에 nan 가능), MESA_BWD에 자체 점검 호출 약 3개 포함, grad_ckpt 1과 조합은 검증 안 됨(측정이 0만 재서 학습이 거부), docstring의 '반올림 말고 같다'는 +1e-5 때문에 근사, v2 메모리는 측정 모드로 다시 재야 함.",
+ "recorded": "2026-11-29 16:39 KST"
+}

@@ -28,3 +28,11 @@ dashboard/.public_pids
 dashboard/public_*.log
 # second copy of the servers run logs (see scripts/backup.sh); results under backup/ ARE committed
 backup/*/run_logs/
+# collector state files (rewritten every poll) and page backups
+dashboard/.fetch_*.pid
+dashboard/.mlml_*
+dashboard/.gpus_*
+dashboard/.ok_*
+dashboard/.disk_last
+dashboard/.sync_mismatch_prev
+dashboard/index.html.bak_*

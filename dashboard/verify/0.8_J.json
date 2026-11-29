@@ -1,0 +1,8 @@
+{
+ "version": "0.8_J",
+ "notebook": "code/0.8/0.8_J 기존 층에 여러 번 읽기만 더한 언어 모델.ipynb",
+ "notebook_sha256": "e1f69e94b73ae9b08a7efb4bb5c0900b0566ac4562ef067c245583d9f14afcba",
+ "verdict": "PASS",
+ "how": "독립 재검증(정적만, v2): sha e1f69e94 직접 계산. build.py에서 v2 줄을 빼고 v1을 다시 만들어 sha 19185c9c와 바이트 단위로 일치시킨 뒤 v1과 v2를 칸별 비교: 0/10/12/14번 칸만 다르고 메타데이터 같음. (a) 10번 칸 PENGUIN_RESIDENT_PIDS = {13553, 4605}: 쓰이는 곳은 gpu_quiet의 ignore 집합(penguin에서만) 하나뿐, 신호를 보내는 곳(p.terminate, p.send_signal)은 노트북이 띄운 Popen 자식만 대상이라 상주 프로세스는 신호를 받지 않음. (b) 0번 칸 NB_PARALLEL=1, 바뀐 칸 목록에 학습 칸 두 줄(--id, PID 4605) 명시. (c) 12번 칸 주석 경로 probe_0.8_J, ckpt/0.8/0.8_J_budget.json, ckpt/0.8/<RUN_DIR>(코드의 BUDGET_LOCK·로그 경로와 일치). (d) 14번 칸 docstring 'judged rows', verdict()에 if d is None and not missing 보호 추가: paired_diff는 조각 파일이 없거나 길이가 다를 때만 None이므로 조각 파일이 있으면 d가 있고 판정은 v1과 같음; v1에서는 이 경우 잘못된 기각이 나왔던 것을 판정 보류로 바꿈. write_result(last, None)는 interim=True, solves_limit=False. 모든 코드 칸 ast 통과, pyflakes(이어 붙인 코드) 정의되지 않은 이름 0개.",
+ "recorded": "2026-11-29 13:49 KST"
+}
