@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 812 263" role="img" aria-labelledby="title">
+<title id="title">두 질문에 같은 근거·값·확률 총량을 주고 질의만 기증하는 경로</title>
+<defs><marker id="end" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8" fill="#5c7283"/></marker></defs>
+<rect width="812" height="263" fill="white"/><g font-family="sans-serif" fill="#19364a">
+<text x="18" y="31" font-size="21" font-weight="bold">기증 질의가 같은 근거 안의 선택을 바꾸는가</text>
+<g fill="#f0f6f7" stroke="#a8bdc6"><rect x="18" y="61" width="194" height="65" rx="6"/><rect x="18" y="142" width="194" height="65" rx="6"/><rect x="262" y="89" width="252" height="91" rx="6"/><rect x="561" y="89" width="231" height="91" rx="6"/></g>
+<g font-size="15"><text x="31" y="87">두 근거 + 수신 질문</text><text x="31" y="110">원래 키·값·게이트</text><text x="31" y="168">같은 두 근거 + 상대 질문</text><text x="31" y="191">마지막 위치의 질의 Q</text>
+<text x="278" y="119" font-weight="bold">원래 위치에서 Q를 다시 회전</text><text x="278" y="146">근거에 준 확률의 합은 보존</text><text x="278" y="167">근거 안의 비중만 변경</text>
+<text x="575" y="119" font-weight="bold">어느 질문의 답이 나오는가</text><text x="575" y="146">첫 토큰의 두 정답 로짓 차이</text><text x="575" y="167">24토큰 자유생성 F1·EM</text></g>
+<g fill="none" stroke="#5c7283" stroke-width="2" marker-end="url(#end)"><path d="M212 93L257 119"/><path d="M212 174L257 149"/><path d="M514 134H557"/></g>
+<text x="18" y="239" font-size="14">같은 질문 · 상대 질문(2개/6개 층) · 무관 질문(6개 층)을 동결한 두 시드에서 비교</text></g></svg>
