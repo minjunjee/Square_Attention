@@ -41,6 +41,18 @@ for arm in arms:
                            recovered=sum(a["em"] > b["em"] for a, b in pairs),
                            lost=sum(a["em"] < b["em"] for a, b in pairs)))
     summaries[arm] = dict(scores={m: 100 * float(scores[arm][m].mean()) for m in ("f1", "em")}, counts=counts)
+# Exploratory reach of the frozen memory, evaluated after registering primary tests.
+reach = []
+for i, r in enumerate(data):
+    rows = r["items"]
+    pairs = [(x["arms"]["one"], x["arms"]["two"]) for x in rows]
+    mechanisms = ("one", "two", "scrambled")
+    reach.append(dict(seed=i, one_vs_two_first=sum(a["first"] != b["first"] for a, b in pairs),
+                      one_vs_two_pred=sum(a["pred"] != b["pred"] for a, b in pairs),
+                      one_vs_two_f1=sum(a["f1"] != b["f1"] for a, b in pairs),
+                      any_memory_change=sum(any(x["arms"][a]["pred"] != x["arms"]["standard"]["pred"] for a in mechanisms) for x in rows),
+                      standard_errors=sum(x["arms"]["standard"]["em"] == 0 for x in rows),
+                      oracle_recovered=sum(x["arms"]["standard"]["em"] == 0 and any(x["arms"][a]["em"] for a in mechanisms) for x in rows)))
 cost = []
 for r in data:
     median = lambda key: float(np.median([x[key] for x in r["items"]]))
@@ -49,7 +61,7 @@ for r in data:
                      median_standard_decode_ms=1000*float(np.median([x["arms"]["standard"]["decode_s"] for x in r["items"]])),
                      training_copy_coverage=[r["train_copy_first"], r["train_n"]]))
 report = dict(sha=sha, accepted=passed, questions=128, seeds=2, bootstrap_draws=10000,
-              arms=summaries, two_minus=paired, costs=cost)
+              arms=summaries, two_minus=paired, costs=cost, exploratory_reach=reach)
 target = folder / f"paired_{sha[:8]}.json"
 temp = target.with_suffix(".tmp")
 temp.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
