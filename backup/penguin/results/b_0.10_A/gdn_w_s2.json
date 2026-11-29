@@ -1,0 +1,91 @@
+{
+ "kind": "part_b",
+ "version": "0.10_A",
+ "key": "0.8_L/gdn_w_s2",
+ "row": "gdn_w",
+ "seed": 2,
+ "name": "gdn_w_s2",
+ "check": {
+  "source": "results/valchunks_0.8_L/gdn_w_s2.npy",
+  "mean_abs_chunk_diff": 0.00035,
+  "mean_diff": 6e-05
+ },
+ "kernel_checks": {
+  "n": 504,
+  "fp32_rel_max": 0.002440345473587513,
+  "bf16_cos_median_min": 0.9999308586120605,
+  "bf16_cos_p01_min": 0.664986252784729,
+  "bf16_rel_max": 0.0041179112158715725,
+  "naive_rel_max": 3.4670330251174164e-07,
+  "y8_cos_median_min": null
+ },
+ "settings": {
+  "pos": [
+   128,
+   256,
+   512,
+   1024
+  ],
+  "n_real": 64,
+  "syn_n": [
+   8,
+   16,
+   32,
+   64,
+   128,
+   256
+  ],
+  "syn_seqs": 64,
+  "tau_w": 0.05,
+  "age_edges": [
+   0,
+   1,
+   4,
+   16,
+   64,
+   256
+  ],
+  "dist_bins": [
+   [
+    1,
+    16
+   ],
+   [
+    17,
+    64
+   ],
+   [
+    65,
+    256
+   ],
+   [
+    257,
+    1024
+   ]
+  ],
+  "hop_layers": [
+   2,
+   6
+  ],
+  "hop_n": [
+   0,
+   1,
+   2,
+   4,
+   8
+  ],
+  "bs": 8,
+  "m2_chunks": 4513
+ },
+ "record_val_loss": 3.0557,
+ "record_code_hash": "de8adc9c05",
+ "code_hash": "13b6e8bcbf",
+ "notebook": "code/0.10/0.10_A 정보가 어디서 사라지나.ipynb",
+ "host": "penguin",
+ "gpu": "NVIDIA GB10",
+ "cap_gb": 6.0,
+ "peak_gb": 3.797,
+ "seconds": 195.4,
+ "complete": true,
+ "time": "2026-11-29T22:55:07+09:00"
+}
