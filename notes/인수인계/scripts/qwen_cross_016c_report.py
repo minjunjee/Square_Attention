@@ -54,7 +54,9 @@ comparisons = dict(
     runtime_at_once_weights=compare((one,two),(one,one)),
     weights_at_twice_runtime=compare((two,two),(one,two)),
     runtime_at_standard_weights=compare(('standard',two),('standard','standard')),
-    weights_at_standard_runtime=compare((two,'standard'),('standard','standard')))
+    weights_at_standard_runtime=compare((two,'standard'),('standard','standard')),
+    twice_vs_standard_runtime_at_twice_weights=compare((two,two),(two,'standard')),
+    twice_vs_standard_weights_at_twice_runtime=compare((two,two),('standard',two)))
 replay = all(summary[f'{arm}/{arm}/s{seed}']['raw_matches'] == 128
              for arm in ARMS for seed in (0,1))
 output = dict(sha=SHA, complete_replay=replay, metrics=summary, comparisons=comparisons)
