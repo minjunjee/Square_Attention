@@ -303,7 +303,12 @@ def update_general_cells(cells, metrics):
         delta = f" ({100*(value/baseline-1):+.2f}%)".replace("-", "−") if baseline else ""
         span = f"{size[0]:,}{size[1]}·" if size else ""
         ref_name = size[2] if len(size) > 2 else "표준 LoRA"
-        parts[index:index + 1] = [f"{display(value)} · {label}({span}{n}시드){delta} · {ref_name} {display(baseline)}"]
+        if metric == "time_ratio":
+            parts = [part for part in parts if part != "— · 층 시간"]
+            index = next((i for i, part in enumerate(parts) if " · " + label + " · " in part), len(parts))
+            parts[index:index + 1] = [f"{value/baseline:.3f}× · {label} · {ref_name} 1.000×"]
+        else:
+            parts[index:index + 1] = [f"{display(value)} · {label}({span}{n}시드){delta} · {ref_name} {display(baseline)}"]
         cells[col] = " / ".join(parts)
 
 

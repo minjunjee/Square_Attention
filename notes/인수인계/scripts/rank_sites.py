@@ -115,3 +115,60 @@ def frozen_site_details(by_mask, mirror=None):
                 ci = f"{scale*lo:+.4f}~{scale*hi:+.4f}{suffix}".replace("-", "−")
             lines.append(f"| {label} | {count:,}{unit}·{n}시드 | {fmt(b)} | {fmt(a)} | {delta} | {ci} |")
     return lines
+
+
+def qwen_timing(mirror, source_versions):
+    """Use the comparable four real training prompts and six orders, keeping sharing explicit."""
+    from statistics import median
+    candidates = list(Path("code/0.11").glob("0.11_Dcost*.ipynb"))
+    if len(candidates) != 1:
+        return {}, []
+    sha = hashlib.sha256(candidates[0].read_bytes()).hexdigest()
+    path = mirror / "results/qwen_cost_0.11_D" / f"time_e00f3ace_{sha[:8]}.json"
+    if not path.is_file():
+        return {}, []
+    rec = json.loads(path.read_bytes())
+    if (rec.get("evaluator_sha"), rec.get("mode"), rec.get("host"), rec.get("gpu"), rec.get("seed"),
+        rec.get("steps"), rec.get("gradient_accumulation"), rec.get("shared_input_and_upstream_grad"), rec.get("cycles")) != (
+        sha, "time", "aiclass", "NVIDIA RTX PRO 6000 Blackwell Server Edition", 0, 64, 4, True, 6):
+        return {}, []
+    if len(set(rec.get("ids", []))) != 4 or len(rec.get("lengths", [])) != 4 or not re.fullmatch("[0-9a-f]{64}", rec.get("input_sha", "")):
+        return {}, []
+    groups = {}
+    for row in ("all_lora", "plain", "square"):
+        source = rec["sources"].get(row)
+        if source_versions.get(source) != ("0.11_C" if row == "all_lora" else "0.11_D"):
+            return {}, []
+        pin = mirror / "results/qwen_mc_0.11_D/aiclass/poc32" / f"{row}_s0__piqa.json"
+        training = mirror / "results" / ("sft_" + source_versions[source]) / f"{row}_s0_e00f3ace_{source[:8]}.json"
+        if not training.is_file():
+            return {}, []
+        run = json.loads(training.read_bytes())
+        if (run.get("host"), run.get("gpu"), run.get("seed"), run.get("steps"), run.get("row"), run.get("notebook_sha")) != (
+                rec["host"], rec["gpu"], 0, 64, row, source):
+            return {}, []
+        checkpoint = rec["checkpoint_sha256"].get(row, "")
+        if not re.fullmatch("[0-9a-f]{64}", checkpoint):
+            return {}, []
+        if pin.is_file():
+            raw = json.loads(pin.read_bytes())
+            if raw.get("checkpoint_sha256") != checkpoint or raw.get("source_notebook_sha") != source:
+                return {}, []
+        arm = [s for s in rec["samples"] if s["row"] == row]
+        if len(arm) != 6 or {s["cycle"] for s in arm} != set(range(6)):
+            return {}, []
+        groups[row] = {f"{layer}번 층": median(s["layer"][str(layer)]["cuda_ms"] for s in arm) for layer in (8, 20)}
+        groups[row]["전체 업데이트"] = median(s["full"]["wall_ms"] for s in arm)
+        if (not all(math.isfinite(v) and v > 0 for v in groups[row].values()) or
+            not math.isclose(groups[row]["전체 업데이트"], rec["summary"][row]["full_wall_ms"])):
+            return {}, []
+    if len(rec.get("quiet_samples", [])) != 36 or rec["idle_at_all_samples"] != all(rec["quiet_samples"]):
+        return {}, []
+    sharing = "단독" if rec["idle_at_all_samples"] else "공유"
+    cells, details = {}, ["", f"| 0.11_D 선택 층·전체 학습 시간 · {sharing} | 표준 LoRA | 별도 학습 1회 | Square | 표준 대비 |",
+                         "|---|---:|---:|---:|---:|"]
+    for name, value in groups["square"].items():
+        ref = groups["all_lora"][name]
+        cells[1, name + f" 시간({sharing}·4문항)"] = (1, "time_ratio", value, ref, 4, "문항", "표준 LoRA")
+        details.append(f"| {name} | {ref:.3f} ms | {groups['plain'][name]:.3f} ms | {value:.3f} ms | {value/ref:.3f}× |")
+    return cells, details

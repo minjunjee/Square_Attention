@@ -13,7 +13,7 @@ import time
 from pathlib import Path
 from statistics import mean
 from rank_values import value_metrics
-from rank_sites import frozen_site_details, frozen_site_metrics
+from rank_sites import frozen_site_details, frozen_site_metrics, qwen_timing
 from rank_generalization import choice_details, direct_transfer_details, general_metrics, pinned_results, public_recall, update_general_cells
 
 
@@ -232,7 +232,7 @@ def preserve_detail_tables(previous, measured):
         for table in re.findall(r"(?:^\|[^\n]*\|\n?)+", text, re.M):
             lines = table.rstrip("\n").splitlines()
             if len(lines) >= 3 and lines[0].startswith("| 0.11_D "):
-                kind = (lines[0].split(" |")[0] if "같은 가중치 ·" in lines[0] or "공개 Qwen 문맥 회상" in lines[0] else "공식" if "공식 객관식" in lines[0] else "예비" if "객관식 예비" in lines[0] else "직접 대조")
+                kind = (lines[0].split(" |")[0] if "같은 가중치 ·" in lines[0] or "공개 Qwen 문맥 회상" in lines[0] or "선택 층·전체 학습 시간" in lines[0] else "공식" if "공식 객관식" in lines[0] else "예비" if "객관식 예비" in lines[0] else "직접 대조")
                 tables[kind] = lines
         return tables
 
@@ -362,7 +362,9 @@ def refresh(curves, choices, mirror, note=NOTE):
                 controls[4, "같은 가중치 " + label] = (*frozen["neither"][label], "같은 D 두 층 끔")
         recall_scores, recall_details = public_recall(mirror, versions)
         controls.update(recall_scores)
-        details = direct_transfer_details(records) + frozen_site_details(frozen, mirror) + choice_details(mirror, versions) + recall_details
+        timing_scores, timing_details = qwen_timing(mirror, versions)
+        controls.update(timing_scores)
+        details = direct_transfer_details(records) + frozen_site_details(frozen, mirror) + choice_details(mirror, versions) + recall_details + timing_details
         new = updated_note(original, curves, choices, qwen_scores(mirror), paired_snapshot(mirror), cross_task, details)
         if new == original:
             return
