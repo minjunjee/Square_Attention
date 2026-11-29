@@ -2,6 +2,7 @@
 import argparse
 import json
 from pathlib import Path
+import subprocess
 import sys
 
 SFT_CARD="GPU-23d6f53a-13cb-5e0e-0db3-e9eeb686e419"
@@ -37,12 +38,32 @@ def choose(rooms,booking,job,plan):
     large=plan.get("large",plan.get("sft"))
     if large and job!=large:blocked.add(SFT_CARD)
     if plan["first"] and job not in plan["first"] and job!=large:blocked.add(PROBE_CARD)
-    usable=sorted((amount,uuid) for uuid,amount in rooms.items() if uuid in ALLOWED and uuid not in blocked and amount>=booking+.5)
-    return usable[0][1] if usable else ""
+    eligible = [uid for uid,room in rooms.items()
+                if uid in ALLOWED and uid not in blocked and room >= booking + .5]
+    usage = plan.get("physical_mib", {})
+    return min(eligible, key=lambda uid: (usage.get(uid, float("inf")), -rooms[uid], uid), default="")
+
+
+def physical_usage():
+    # A single scoped sample for this admission pass. The ledger remains the hard fit constraint.
+    result = subprocess.run(
+        ["/usr/bin/nvidia-smi", "--id=" + ",".join(sorted(ALLOWED)),
+         "--query-gpu=uuid,memory.used", "--format=csv,noheader,nounits"],
+        check=True, capture_output=True, text=True, timeout=10)
+    readings = {}
+    for line in result.stdout.splitlines():
+        uid, mib = (field.strip() for field in line.split(","))
+        readings[uid] = int(mib)
+    if set(readings) != ALLOWED or min(readings.values()) < 0:
+        raise ValueError("Incomplete memory readings for the seven assigned GPUs")
+    return readings
+
+
 if __name__=="__main__":
     c=argparse.ArgumentParser();c.add_argument("mode",choices=("snapshot","choose"));c.add_argument("args",nargs="*");c.add_argument("--dir",type=Path,default=DEFAULT_DIR);a=c.parse_args()
     if a.mode=="snapshot":
         lines,plan=snapshot(a.dir)
+        plan["physical_mib"] = physical_usage()
         p=a.dir/"science_admission.json";tmp=p.with_suffix(".tmp");tmp.write_text(json.dumps(plan));tmp.replace(p)
         print("\n".join(lines))
     else:
