@@ -88,7 +88,7 @@ QWEN_COMPARISONS = {
     '0.15_H': ('protected', 'none', 'direct', '균등 배치'),
     '0.15_I': ('twice', 'none', 'once', '주소 1회'),
     '0.15_J': ('protectedW', 'native', 'balancedW', '균등 배치+창'),
-    '0.15_K': ('normalized', 'none', 'fixed', '고정 혼합'),
+    '0.15_K': ('normalized', 'standard', 'fixed', '고정 혼합'),
 }
 
 
@@ -107,6 +107,23 @@ def public_qwen_cells(note, root):
             report = json.loads(path.read_bytes())
             if report.get('sha',digest) != digest:
                 continue
+            if tag == '0.15_K':
+                # This study stores paired arm means under its notebook revision.
+                metrics = report['metrics']
+                for arm in (candidate,standard,alternate):
+                    for seed in (0,1):
+                        if not isinstance(metrics[f'{arm}/{seed}']['f1'],(int,float)):
+                            raise ValueError('incomplete seed')
+                def kmean(arm,key):
+                    return mean(metrics[f'{arm}/{seed}'][key] for seed in (0,1))
+                out={}
+                for axis,key,arm,name in (('language','f1',standard,base_label),('accuracy','em',standard,base_label),('structure','f1',alternate,alt_label)):
+                    own,base=kmean(candidate,key),kmean(arm,key)
+                    label='Hotpot '+key.upper()
+                    out[axis]=cell(f'{own*100:.2f}%',label,f'{name} {base*100:.2f}% → {own*100:.2f}% · 답 bpb {kmean(arm,"bpb"):.5f} → {kmean(candidate,"bpb"):.5f} · {path}',100*(own/base-1),base=name)
+                own,base=kmean(candidate,'step_time_s'),kmean(standard,'step_time_s')
+                out['cost']=cell(f'{own/base:.3f}×','SFT 걸음',f'공유 GPU 표준 {base:.3f}초 → {own:.3f}초 · {path}',100*(own/base-1),True,base_label)
+                return out
             sources = report['sources']
             rows = {}
             for arm in (candidate,standard,alternate):
@@ -160,6 +177,33 @@ def public_qwen_cells(note, root):
     return {}
 
 
+def frozen_copy_cells(note,root):
+    tag=note['version']
+    digest=note.get('nb_sha256','')
+    if tag!='0.15_L' or not re.fullmatch('[a-f0-9]{64}',digest):
+        return {}
+    for mirror in (root,root/'backup/cs103'):
+        folder=mirror/'results/copy_read_0.15_L'
+        try:
+            report=json.loads((folder/f'paired_{digest[:8]}.json').read_bytes())
+            if (report['sha'],report['questions'],report['seeds'])!=(digest,128,2):
+                continue
+            rows=[]
+            for seed in (0,1):
+                raw=json.loads((folder/f'all_lora_s{seed}_e00f3ace_{digest[:8]}.json').read_bytes())
+                if raw['identity'][0]!=digest or raw['seed']!=seed or len(raw['items'])!=128:
+                    raise ValueError('unmatched replay')
+                rows.extend(raw['items'])
+            out={}
+            for axis,key,arm,base_name in (('language','f1','standard','Qwen3.5 2단계 SFT'),('accuracy','em','standard','Qwen3.5 2단계 SFT'),('structure','f1','one','같은 가중치 1회')):
+                own,base=[mean(row['arms'][condition][key] for row in rows) for condition in ('two',arm)]
+                out[axis]=cell(f'{100*own:.2f}%','Hotpot '+key.upper(),f'{base_name} {100*base:.2f}% → {100*own:.2f}% · 128문항·두 시드 · {folder}',100*(own/base-1),base=base_name)
+            return out
+        except (KeyError,ValueError,OSError,TypeError):
+            continue
+    return {}
+
+
 def overview_cells(notes,top,standards,costs,root=Path('.')):
     output={n['version']:{} for n in notes if n['type']=='candidate'}
     for row in sorted(standards,key=lambda t:(not bool(t.get('interim')),str(t.get('time','')))):
@@ -184,6 +228,8 @@ def overview_cells(notes,top,standards,costs,root=Path('.')):
     for n in notes:
         if n.get("version") in QWEN_COMPARISONS:
             output[n["version"]].update(public_qwen_cells(n,root))
+        elif n.get("version")=="0.15_L":
+            output[n["version"]].update(frozen_copy_cells(n,root))
     if top:
         for row in reversed(top.get('rows',[])+top.get('archive',[])):
             parts=row[0].split(' · ');name=parts[1];tag=name.split()[0]
