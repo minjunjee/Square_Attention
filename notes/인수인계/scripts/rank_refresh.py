@@ -232,7 +232,7 @@ def preserve_detail_tables(previous, measured):
         for table in re.findall(r"(?:^\|[^\n]*\|\n?)+", text, re.M):
             lines = table.rstrip("\n").splitlines()
             if len(lines) >= 3 and lines[0].startswith("| 0.11_D "):
-                kind = (lines[0].split(" |")[0] if "같은 가중치 ·" in lines[0] or "공개 Qwen 문맥 회상" in lines[0] or "선택 층·전체 학습 시간" in lines[0] else "공식" if "공식 객관식" in lines[0] else "예비" if "객관식 예비" in lines[0] else "직접 대조")
+                kind = (lines[0].split(" |")[0] if "같은 가중치 ·" in lines[0] or "공개 Qwen 문맥 회상" in lines[0] or "선택 층·전체 학습 시간" in lines[0] else "공식 1회" if "공식 객관식 1회" in lines[0] else "공식" if "공식 객관식" in lines[0] else "예비" if "객관식 예비" in lines[0] else "직접 대조")
                 tables[kind] = lines
         return tables
 

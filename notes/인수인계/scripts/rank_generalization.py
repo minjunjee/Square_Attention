@@ -189,7 +189,7 @@ def distractor_metrics(mirror, source_versions):
     return metrics
 
 
-def finished_task_metrics(mirror, source_versions, both=False):
+def finished_task_metrics(mirror, source_versions, both=False, reference_row="all_lora"):
     """Read each completed full task from the server's per-document-verified compact receipt."""
     folder = mirror / "results/qwen_mc_0.11_D/aiclass"
     path = folder / "progress.json"
@@ -208,11 +208,11 @@ def finished_task_metrics(mirror, source_versions, both=False):
         corpus = None
         for seed in (0, 1):
             arms = []
-            for row in ("square", "all_lora"):
+            for row in ("square", reference_row):
                 entry = selected.get((row, seed))
                 if not entry or entry["n"] != size or entry.get("gpu") != "NVIDIA RTX PRO 6000 Blackwell Server Edition":
                     break
-                if source_versions.get(entry["source_notebook_sha"]) != ("0.11_D" if row == "square" else "0.11_C"):
+                if source_versions.get(entry["source_notebook_sha"]) != ("0.11_C" if row == "all_lora" else "0.11_D"):
                     break
                 if entry["source"] != f"results/qwen_mc_0.11_D/aiclass/full/{row}_s{seed}__{task}.json":
                     break
@@ -238,7 +238,7 @@ def finished_task_metrics(mirror, source_versions, both=False):
     return result
 
 
-def official_qwen_metrics(mirror, source_versions, both=False):
+def official_qwen_metrics(mirror, source_versions, both=False, reference_row="all_lora"):
     path = mirror / "results/qwen_mc_0.11_D/aiclass/full/paired.json"
     notebooks = list(Path("code/0.11").glob("0.11_Dmc*.ipynb"))
     if not path.is_file() or len(notebooks) != 1:
@@ -267,8 +267,8 @@ def official_qwen_metrics(mirror, source_versions, both=False):
         # The official paired artifact checks item ids, harness sources and both adapter seeds before publishing.
         representative = "acc" if name in ("piqa", "arc_easy") else "acc_norm"
         for metric in (("acc", "acc_norm") if both else (representative,)):
-            d = task["comparisons"]["all_lora_" + metric]
-            if (len(d["per_seed"]) != 2 or not 0 <= d["square"] <= 1 or not 0 <= d["reference"] <= 1 or
+            d = task.get("comparisons", {}).get(reference_row + "_" + metric)
+            if (not d or len(d["per_seed"]) != 2 or not 0 <= d["square"] <= 1 or not 0 <= d["reference"] <= 1 or
                 not math.isclose(d["square"] - d["reference"], d["delta"], abs_tol=1e-10)):
                 return {}
             result[(3, label + " " + metric)] = (2, metric, d["square"], d["reference"], count, "문항")
@@ -328,12 +328,16 @@ def pilot_qwen_metrics(mirror, source_versions, both=False):
 
 def choice_details(mirror, source_versions):
     lines = []
-    completed = {**finished_task_metrics(mirror, source_versions, both=True), **official_qwen_metrics(mirror, source_versions, both=True)}
-    for title, scores in (("공식 객관식", completed),
-                          ("객관식 예비 32문항", pilot_qwen_metrics(mirror, source_versions, both=True))):
+    def full(reference):
+        return {**finished_task_metrics(mirror, source_versions, both=True, reference_row=reference),
+                **official_qwen_metrics(mirror, source_versions, both=True, reference_row=reference)}
+
+    for title, reference, scores in (("공식 객관식", "표준 LoRA", full("all_lora")),
+                                     ("공식 객관식 1회 대비", "별도 학습 1회", full("plain")),
+                                     ("객관식 예비 32문항", "표준 LoRA", pilot_qwen_metrics(mirror, source_versions, both=True))):
         if not scores:
             continue
-        lines.extend(["", f"| 0.11_D {title} | 표준 LoRA | Square | 상대 차이 |", "|---|---:|---:|---:|"])
+        lines.extend(["", f"| 0.11_D {title} | {reference} | Square | 상대 차이 |", "|---|---:|---:|---:|"])
         for (_, name), (n, _, a, b, count, _) in scores.items():
             delta = f"{100*(a/b-1):+.2f}%".replace("-", "−") if b else "—"
             lines.append(f"| {name} · {count:,}문항·{n}시드 | {100*b:.2f}% | {100*a:.2f}% | {delta} |")
