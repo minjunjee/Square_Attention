@@ -1,0 +1,28 @@
+{
+ "kind": "snapshot_valtok",
+ "version": "0.10_F",
+ "notebook": "code/0.10/0.10_F 두 층 기억 위에서 여러 번 읽기.ipynb",
+ "code_hash": "d9d0d76c0e",
+ "run": "dtt_s0",
+ "row": "dtt",
+ "seed": 0,
+ "step": 1001,
+ "snapshot": "/data/daehan/Square_Attention/ckpt/0.10/snap1001/0.10_F/dtt_s0.pt",
+ "snapshot_val_loss": 3.3552117982523537,
+ "first_chunks": 1953,
+ "first_chunks_mean": 3.355211,
+ "diff": -0.0,
+ "tol": 0.002,
+ "val_loss_all": 3.343069,
+ "shape": [
+  3906,
+  1024
+ ],
+ "eval_bs": 8,
+ "cap_gb": 8.0,
+ "peak_reserved_gb": 3.734,
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "uuid": "GPU-23d6f53a-13cb-5e0e-0db3-e9eeb686e419",
+ "check_ok": true,
+ "time": "2026-11-30T02:53:20+09:00"
+}
