@@ -1,0 +1,8 @@
+{
+ "version": "0.15_Lword",
+ "notebook": "code/0.15/0.15_Lword 표준의 유력한 단어 시작만 다시 고르기.ipynb",
+ "notebook_sha256": "7c7dcd8748e319fba83a1959bb1dff5f86d7d82759e3159a9eadf97865a5bffc",
+ "verdict": "PASS",
+ "how": "root 독립 추적: 원문 토크나이저 문자 오프셋으로 어절 시작 검출, 원 표준 top8·yes/no 및 범위 밖 보호·최대 2배. 후보를 고정한 전체 출현 대조. 실제 변경률 별도 보고.",
+ "recorded": "2026-11-30 05:03 KST"
+}
