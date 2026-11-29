@@ -270,7 +270,7 @@ def preserve_detail_tables(previous, measured):
 
 
 def research_priorities(content):
-    order = ("0.12_K content", "0.11_D square", "0.14_F aligned_two")
+    order = ("0.11_D square", "0.12_K content", "0.14_F aligned_two")
     archive_order = ("0.16_A selected_two", "0.14_P two")
     reviewed = {*order, *archive_order}
     pattern = r"^\| ([123]위|이전 후보) · ([^·|]+?) · [^\n]+"
@@ -287,6 +287,14 @@ def research_priorities(content):
     for match in rows:
         name = next(names) if match in top else next(archived)
         row = re.sub(r"^\| ([123]위|이전 후보)", "| " + match[1], by_name[name])
+        if name == "0.11_D square":
+            row = row.replace("표준 대비 2Wiki 개선 불확실", "표준 대비 Hotpot F1 +0.005% · 우위 기각")
+        if name == "0.12_K content":
+            row = row.replace("2Wiki 고정 비율 대조 통과", "별도 학습 상수 대비 개선 · 같은 가중치 대조 기각")
+            if "훈련 평균 63.99%" not in row:
+                cells = row.split("|")
+                cells[5] = " 63.21% · 같은 가중치 2Wiki F1(128문항·2시드) (−1.22%) · 훈련 평균 63.99% / " + cells[5].lstrip()
+                row = "|".join(cells)
         if name == "0.14_P two":
             row = row.replace(" · 실제 문서·정적 주소 |", " · 표준 대비 HotpotQA 개선 불확실 |")
             if "GB10 실제 답" not in row:
@@ -294,7 +302,8 @@ def research_priorities(content):
         edits.append((match, row))
     for match, row in reversed(edits):
         content = content[:match.start()] + row + content[match.end():]
-    summary = "첫째는 독립 2Wiki에서 고정 비율을 이긴 K, 둘째는 실제 언어 평가가 가장 넓은 D, 셋째는 두 사실을 기억하는 능력이 확인된 F다. 강한 표준보다 언어 성능이 확실히 높은 후보는 아직 없다."
+    summary = "D는 실제 언어 대조가 가장 넓지만 표준 대비 Hotpot F1 0.005% 상승에 그쳐 구조 우위는 기각됐다. K는 같은 가중치의 고정 강도보다 2Wiki F1이 1.22% 낮았다. F의 우위는 합성 회상에서 확인됐다."
+    content = content.replace("첫째는 독립 2Wiki에서 고정 비율을 이긴 K, 둘째는 실제 언어 평가가 가장 넓은 D, 셋째는 두 사실을 기억하는 능력이 확인된 F다. 강한 표준보다 언어 성능이 확실히 높은 후보는 아직 없다.", summary)
     content = re.sub(r"^(?:강한 표준 대비 다섯 지표의 종합 우위 미확인 · |실제 생성 답에 따른 후속 연구 순서다[.] )[^\n]+\n\n", "", content, flags=re.M)
     if summary not in content:
         content = content.replace("| 종합 | 비용 |", summary + "\n\n| 종합 | 비용 |", 1)

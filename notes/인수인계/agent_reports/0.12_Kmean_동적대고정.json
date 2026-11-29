@@ -1,0 +1,69 @@
+{
+  "sha": "0b1080b4972dde2310b653cfa0e23c39c11e2100a6013f6d7dbe218982c43d83",
+  "metrics": {
+    "f1": {
+      "means": {
+        "content": 0.6321338383838384,
+        "mean": 0.6399463383838384
+      },
+      "seed_diff": [
+        0.0,
+        -0.015625
+      ],
+      "ci95": [
+        -0.01953125,
+        0.0
+      ]
+    },
+    "em": {
+      "means": {
+        "content": 0.55078125,
+        "mean": 0.55859375
+      },
+      "seed_diff": [
+        0.0,
+        -0.015625
+      ],
+      "ci95": [
+        -0.01953125,
+        0.0
+      ]
+    },
+    "bpb": {
+      "means": {
+        "content": 0.24867704592133286,
+        "mean": 0.24848700098953874
+      },
+      "seed_diff": [
+        0.0010228585407413085,
+        -0.0006427686771530148
+      ],
+      "ci95": [
+        -0.0010346634325037031,
+        0.001477253746370617
+      ]
+    }
+  },
+  "passed": false,
+  "raw_sources": {
+    "train_s0_0b1080b4.json": "b14d2702ae8834a72e76081ce2213018aa1760cb56da948c50c1abcf2f59849b",
+    "train_s1_0b1080b4.json": "52ab09825f706a679e8609f57e2899b3313b7c257f3f014ad41c04ffb9e5b3d4"
+  },
+  "paired_source_sha256": "e2d62d71e9785c79b89ec24128a5fbb7f75b6dcdeb5b4c3d6c1fedec0fd50fd0",
+  "answer_changes": [
+    {
+      "seed": 1,
+      "id": "2207e9060bda11eba7f7acde48001122",
+      "answer": "United States",
+      "content": "American",
+      "mean": "United States"
+    },
+    {
+      "seed": 1,
+      "id": "e618b2c608c911ebbd92ac1f6bf848b6",
+      "answer": "Giuseppe Cesari",
+      "content": "Nicos Poulantzas",
+      "mean": "Giuseppe Cesari"
+    }
+  ]
+}
