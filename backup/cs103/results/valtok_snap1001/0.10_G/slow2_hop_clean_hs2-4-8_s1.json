@@ -1,0 +1,28 @@
+{
+ "kind": "snapshot_valtok",
+ "version": "0.10_G",
+ "notebook": "code/0.10/0.10_G 천천히 잊는 head 위에서 여러 번 읽기.ipynb",
+ "code_hash": "b0de35905a",
+ "run": "slow2_hop_clean_hs2-4-8_s1",
+ "row": "slow2_hop_clean",
+ "seed": 1,
+ "step": 1001,
+ "snapshot": "/data/daehan/Square_Attention/ckpt/0.10/snap1001/0.10_G/slow2_hop_clean_hs2-4-8_s1.pt",
+ "snapshot_val_loss": 3.34584221202657,
+ "first_chunks": 1953,
+ "first_chunks_mean": 3.345842,
+ "diff": 0.0,
+ "tol": 0.002,
+ "val_loss_all": 3.333899,
+ "shape": [
+  3906,
+  1024
+ ],
+ "eval_bs": 8,
+ "cap_gb": 8.0,
+ "peak_reserved_gb": 3.744,
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "uuid": "GPU-50776127-27b1-9aa1-3419-85b292da4f04",
+ "check_ok": true,
+ "time": "2026-11-30T04:23:05+09:00"
+}
