@@ -101,13 +101,106 @@ def general_metrics(mirror, source_versions):
                 if key in target:
                     raise ValueError(f"Multiple manifests for {tag}, {task}, {metric}")
                 target[key] = (len(pairs), metric, *vals)
+    distractor = distractor_metrics(mirror, source_versions)
+    if distractor:
+        complete.setdefault("0.11_D square", {}).update(distractor)
+    choices = official_qwen_metrics(mirror, source_versions)
+    if choices:
+        complete.setdefault("0.11_D square", {}).update(choices)
     return complete
+
+
+def distractor_metrics(mirror, source_versions):
+    evaluators = list(Path("code/0.12").glob("0.12_C*.ipynb"))
+    if len(evaluators) != 1:
+        return {}
+    evaluator = hashlib.sha256(evaluators[0].read_bytes()).hexdigest()
+    folder = mirror / "results/distractor_0.12_C"
+    source = folder / f"paired_e00f3ace_{evaluator[:8]}.json"
+    if not source.is_file():
+        return {}
+    report = json.loads(source.read_text())
+    if (report.get("host"), report.get("gpu"), report.get("evaluator_sha")) != ("aiclass", "NVIDIA RTX PRO 6000 Blackwell Server Edition", evaluator):
+        return {}
+    ref = report["results"].get("all_lora", {})
+    matched = {}
+    for seed in (0, 1):
+        arm = []
+        for row, tag in (("square", "0.11_D"), ("all_lora", "0.11_C")):
+            sha = next(h for h, t in source_versions.items() if t == tag)
+            stem = f"{row}_s{seed}_e00f3ace_{sha[:8]}"
+            path = folder / f"{stem}_a0_{evaluator[:8]}.json"
+            original = mirror / "results" / f"sft_{tag}" / (stem + ".json")
+            if not path.is_file() or not original.is_file():
+                break
+            data, clean = json.loads(path.read_text()), json.loads(original.read_text())
+            if (data.get("mode") != "train" or data.get("drop_alpha") is not False or
+                data.get("original_identity") != clean["identity"] or data["identity"][:8] != clean["identity"] or
+                data["identity"][8] != evaluator or clean["identity"][:1] != [sha] or clean["identity"][-2:] != [row, seed]):
+                break
+            ids = [(i["id"], i["answer"], i["answer_bytes"]) for i in data["items"]]
+            if len(ids) != 128 or ids != [(i["id"], i["answer"], i["answer_bytes"]) for i in clean["items"]]:
+                break
+            arm.append((ids, data["identity"][-2], {k: mean(i[k] for i in data["items"]) for k in ("f1", "em", "bpb")}))
+        if len(arm) == 2 and arm[0][:2] == arm[1][:2]:
+            matched[seed] = (arm[0][2], arm[1][2])
+    if set(matched) != {0, 1}:
+        return {}
+    metrics = {}
+    for col, label, key in ((3, "방해문단 HotpotQA F1", "f1"), (3, "방해문단 HotpotQA EM", "em"), (5, "방해문단 HotpotQA 정답 bpb", "bpb")):
+        raw = ref.get(key, {}).get("raw", [])
+        if {item["seed"] for item in raw} != set(matched):
+            return {}
+        for item in raw:
+            a, b = matched[item["seed"]]
+            if not math.isclose(item["square"], a[key]) or not math.isclose(item["reference"], b[key]):
+                return {}
+        metrics[(col, label)] = (2, key, mean(i["square"] for i in raw), mean(i["reference"] for i in raw))
+    return metrics
+
+
+def official_qwen_metrics(mirror, source_versions):
+    path = mirror / "results/qwen_mc_0.11_D/aiclass/full/paired.json"
+    notebooks = list(Path("code/0.11").glob("0.11_Dmc*.ipynb"))
+    if not path.is_file() or len(notebooks) != 1:
+        return {}
+    report = json.loads(path.read_text())
+    evaluator = hashlib.sha256(notebooks[0].read_bytes()).hexdigest()
+    if (report.get("stage"), report.get("host"), report.get("gpu"), report.get("evaluator_sha")) != (
+            "full", "aiclass", "NVIDIA RTX PRO 6000 Blackwell Server Edition", evaluator):
+        return {}
+    source = report.get("source_notebooks", {})
+    if {r: source_versions.get(source.get(r)) for r in ("square", "plain", "all_lora")} != {
+            "square": "0.11_D", "plain": "0.11_D", "all_lora": "0.11_C"}:
+        return {}
+    tasks = {"piqa": ("PIQA", 1838), "arc_easy": ("ARC-Easy", 2376),
+             "arc_challenge": ("ARC-Challenge", 1172), "hellaswag": ("HellaSwag", 10042)}
+    result, checkpoints = {}, None
+    for name, (label, count) in tasks.items():
+        task = report.get("task_results", {}).get(name, {})
+        ck = task.get("checkpoints", {})
+        if (task.get("n") != count or not re.fullmatch("[0-9a-f]{64}", task.get("items_sha256", "")) or
+            not task.get("installed_task_files") or set(ck) != {f"{r}_s{s}" for r in source for s in (0, 1)} or
+            any(not re.fullmatch("[0-9a-f]{64}", h) for h in ck.values()) or
+            (checkpoints is not None and checkpoints != ck)):
+            return {}
+        checkpoints = ck
+        # The official paired artifact checks item ids, harness sources and both adapter seeds before publishing.
+        d = task["comparisons"]["all_lora_acc_norm"]
+        if (len(d["per_seed"]) != 2 or not 0 <= d["square"] <= 1 or not 0 <= d["reference"] <= 1 or
+            not math.isclose(d["square"] - d["reference"], d["delta"], abs_tol=1e-10)):
+            return {}
+        result[(3, label + " acc_norm")] = (2, "acc_norm", d["square"], d["reference"])
+    return result
 
 
 def update_general_cells(cells, metrics):
     for (col, label), (n, metric, value, baseline) in metrics.items():
         parts = cells[col].split(" / ")
         index = next((i for i, x in enumerate(parts) if " · " + label in x), len(parts))
+        if index == len(parts) and label.endswith(" acc_norm"):
+            pending = "— · " + label.removesuffix(" acc_norm")
+            index = next((i for i, x in enumerate(parts) if x == pending), len(parts))
         old = re.search(r"\((\d+)시드\)", parts[index]) if index < len(parts) else None
         if old and int(old[1]) > n:
             continue
