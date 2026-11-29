@@ -4,7 +4,7 @@ import hashlib
 import json
 import numpy as np
 
-SHA='0f7b634d6ac3fd91b43cc5b6dacf8ba0e8bfca480f725a7f15fb9a6fbac60a45'
+SHA='41da92abc7b22a8bd957b1e3ee9013364abc07856b7cdb58bec57fa4282b16d1'
 OUT=Path('results/general_0.16_F')
 ARMS=('standard','split_one','split_two')
 
