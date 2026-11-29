@@ -1,0 +1,8 @@
+{
+  "version": "0.16_Acapacity",
+  "notebook": "code/0.16/0.16_Acapacity 한 층 두 번 읽기의 사실 수와 조합 정답률.ipynb",
+  "notebook_sha256": "a6d22f8b969dff61dcda8a7ba5e2357d75e3b475c9cdee04d7379483c0d64d2e",
+  "verdict": "PASS",
+  "how": "자가 점검과 mechanism_0517 독립 검토. 원 그래프·끝점 편집을 묶어 비교, Qwen3 새 토큰화 및 8개·64개·정확한 길이 대조. 원 어댑터 6개 SHA 고정, 길이 상한 실제 생성 probe.",
+  "recorded": "2026-11-30 05:22:58 KST"
+}
