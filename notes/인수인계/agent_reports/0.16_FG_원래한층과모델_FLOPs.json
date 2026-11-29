@@ -1,0 +1,54 @@
+{
+  "scope": "Theoretical leading forward FLOPs, 2 per MAC. All-linear LoRA. Prefill counts one last-position vocab head; decode counts one generated token. F and G run a second full scan against the original carry. Native Q/K/V projections and the output projection run once. The nominal full-tile prefill convention includes boundary-state GEMMs even when the last state is discarded. Excludes small elementwise gate, activation, norm, masks, memory traffic, and training backward. These are not hardware counters.",
+  "g_eval_manifest": "b686862394b1f1f3d7ad5a4fd79db2c628f6e9a740beff2e9374d74edc707946",
+  "cases": {
+    "F_calibration_five": {
+      "prompts": 5,
+      "total_prompt_tokens": 744,
+      "prefill": {
+        "extra_scan": 2524971008,
+        "native_mixer": 18305460224,
+        "native_block": 34770692096,
+        "native_model": 796475772928,
+        "mixer_ratio": 1.1379354016289385,
+        "block_ratio": 1.072617795499402,
+        "model_ratio": 1.0031701792996386,
+        "candidate_model": 799000743936
+      },
+      "decode": {
+        "extra_scan": 9175040,
+        "native_mixer": 115467520,
+        "native_block": 226120960,
+        "native_model": 7756814848,
+        "mixer_ratio": 1.0794599208504694,
+        "block_ratio": 1.040575805091222,
+        "model_ratio": 1.0011828360196537,
+        "candidate_model": 7765989888
+      }
+    },
+    "G_all_heldout": {
+      "prompts": 256,
+      "total_prompt_tokens": 320264,
+      "prefill": {
+        "extra_scan": 926123294720,
+        "native_mixer": 7718750390272,
+        "native_block": 14806413051904,
+        "native_model": 347618049019904,
+        "mixer_ratio": 1.1199835786744963,
+        "block_ratio": 1.0625487950034533,
+        "model_ratio": 1.0026641979532742,
+        "candidate_model": 348544172314624
+      },
+      "decode": {
+        "extra_scan": 469762048,
+        "native_mixer": 5911937024,
+        "native_block": 11577393152,
+        "native_model": 411018199040,
+        "mixer_ratio": 1.0794599208504694,
+        "block_ratio": 1.040575805091222,
+        "model_ratio": 1.00114292274429,
+        "candidate_model": 411487961088
+      }
+    }
+  }
+}
