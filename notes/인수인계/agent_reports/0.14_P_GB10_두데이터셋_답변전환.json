@@ -1,0 +1,488 @@
+{
+  "sources": {
+    "hotpot": {
+      "standard": [
+        "results/sft_0.11_C/all_lora_s1_1ded13fd_feb734fa.json",
+        "bf90df2112aab07505509f599feac61675b826de8e980cf4af5860a5b4516bf5"
+      ],
+      "one": [
+        "results/sft_0.14_P/one_s1_1ded13fd_051aa433.json",
+        "bd7cea2eb0d0e7be2bc9fa4c103070795c0cea4e957cd2ee630c1d4848af2ff3"
+      ],
+      "two": [
+        "results/sft_0.14_P/two_s1_1ded13fd_051aa433.json",
+        "417549ce385937c514f17ec698faac3235fa927a10a077391d81de3d33eee99b"
+      ]
+    },
+    "twowiki_rows": "notes/인수인계/agent_reports/0.14_P_GB10_독립2Wiki_실제답.json",
+    "twowiki_rows_sha": "812f4466de290293bfd962f4932a04a5abf36512f588fc9c62ce4a3e756aa79e",
+    "twowiki_groups": "backup/penguin/results/general_0.11_C/twowiki_all_lora_s1_1ded13fd_dfb296a5.json",
+    "twowiki_groups_sha": "981380ad7a46d5c5085a038e9a75faff0c9f0b7f9275c56c74a582344a0ec878"
+  },
+  "datasets": {
+    "hotpot": {
+      "standard": {
+        "groups": {
+          "all": {
+            "n": 128,
+            "raw_changes": 3,
+            "normalized_changes": 2,
+            "first_word_changes": 1,
+            "em_fixed": 0,
+            "em_lost": 1,
+            "shared_incorrect": 52,
+            "reference_em": 0.59375,
+            "candidate_em": 0.5859375,
+            "reference_f1": 0.7139136904761906,
+            "candidate_f1": 0.7109561011904761
+          },
+          "comparison": {
+            "n": 24,
+            "raw_changes": 0,
+            "normalized_changes": 0,
+            "first_word_changes": 0,
+            "em_fixed": 0,
+            "em_lost": 0,
+            "shared_incorrect": 12,
+            "reference_em": 0.5,
+            "candidate_em": 0.5,
+            "reference_f1": 0.6176587301587303,
+            "candidate_f1": 0.6176587301587303
+          },
+          "bridge": {
+            "n": 104,
+            "raw_changes": 3,
+            "normalized_changes": 2,
+            "first_word_changes": 1,
+            "em_fixed": 0,
+            "em_lost": 1,
+            "shared_incorrect": 40,
+            "reference_em": 0.6153846153846154,
+            "candidate_em": 0.6057692307692307,
+            "reference_f1": 0.7361263736263737,
+            "candidate_f1": 0.7324862637362638
+          }
+        },
+        "changed_raw_answers": [
+          {
+            "id": "5a8e3ea95542995a26add48d",
+            "group": "bridge",
+            "gold": "Greenwich Village, New York City",
+            "candidate": " Greenwich Village",
+            "reference": " New York City",
+            "candidate_f1": 0.5714285714285714,
+            "reference_f1": 0.75,
+            "candidate_em": 0.0,
+            "reference_em": 0.0,
+            "first_word_changed": true
+          },
+          {
+            "id": "5ae73acb5542991e8301cc07",
+            "group": "bridge",
+            "gold": "Drifting",
+            "candidate": " Drifting",
+            "reference": " drifting",
+            "candidate_f1": 1.0,
+            "reference_f1": 1.0,
+            "candidate_em": 1.0,
+            "reference_em": 1.0,
+            "first_word_changed": false
+          },
+          {
+            "id": "5a774e9c55429972597f14f3",
+            "group": "bridge",
+            "gold": "Larnelle Harris",
+            "candidate": " Larnelle Steward Harris",
+            "reference": " Larnelle Harris",
+            "candidate_f1": 0.8,
+            "reference_f1": 1.0,
+            "candidate_em": 0.0,
+            "reference_em": 1.0,
+            "first_word_changed": false
+          }
+        ]
+      },
+      "one": {
+        "groups": {
+          "all": {
+            "n": 128,
+            "raw_changes": 3,
+            "normalized_changes": 2,
+            "first_word_changes": 1,
+            "em_fixed": 1,
+            "em_lost": 1,
+            "shared_incorrect": 52,
+            "reference_em": 0.5859375,
+            "candidate_em": 0.5859375,
+            "reference_f1": 0.7057477678571428,
+            "candidate_f1": 0.7109561011904761
+          },
+          "comparison": {
+            "n": 24,
+            "raw_changes": 0,
+            "normalized_changes": 0,
+            "first_word_changes": 0,
+            "em_fixed": 0,
+            "em_lost": 0,
+            "shared_incorrect": 12,
+            "reference_em": 0.5,
+            "candidate_em": 0.5,
+            "reference_f1": 0.6176587301587303,
+            "candidate_f1": 0.6176587301587303
+          },
+          "bridge": {
+            "n": 104,
+            "raw_changes": 3,
+            "normalized_changes": 2,
+            "first_word_changes": 1,
+            "em_fixed": 1,
+            "em_lost": 1,
+            "shared_incorrect": 40,
+            "reference_em": 0.6057692307692307,
+            "candidate_em": 0.6057692307692307,
+            "reference_f1": 0.7260760073260073,
+            "candidate_f1": 0.7324862637362638
+          }
+        },
+        "changed_raw_answers": [
+          {
+            "id": "5ae73acb5542991e8301cc07",
+            "group": "bridge",
+            "gold": "Drifting",
+            "candidate": " Drifting",
+            "reference": " drifting",
+            "candidate_f1": 1.0,
+            "reference_f1": 1.0,
+            "candidate_em": 1.0,
+            "reference_em": 1.0,
+            "first_word_changed": false
+          },
+          {
+            "id": "5a8361b65542992ef85e22a0",
+            "group": "bridge",
+            "gold": "International Boxing Hall of Fame",
+            "candidate": " International Boxing Hall of Fame",
+            "reference": " IBHOF",
+            "candidate_f1": 1.0,
+            "reference_f1": 0.0,
+            "candidate_em": 1.0,
+            "reference_em": 0.0,
+            "first_word_changed": true
+          },
+          {
+            "id": "5ab978855542996be2020512",
+            "group": "bridge",
+            "gold": "three centuries",
+            "candidate": " three",
+            "reference": " three centuries",
+            "candidate_f1": 0.6666666666666666,
+            "reference_f1": 1.0,
+            "candidate_em": 0.0,
+            "reference_em": 1.0,
+            "first_word_changed": false
+          }
+        ]
+      }
+    },
+    "twowiki": {
+      "standard": {
+        "groups": {
+          "all": {
+            "n": 128,
+            "raw_changes": 8,
+            "normalized_changes": 8,
+            "first_word_changes": 6,
+            "em_fixed": 1,
+            "em_lost": 3,
+            "shared_incorrect": 54,
+            "reference_em": 0.5703125,
+            "candidate_em": 0.5546875,
+            "reference_f1": 0.6475622901404151,
+            "candidate_f1": 0.631516617063492
+          },
+          "compositional": {
+            "n": 53,
+            "raw_changes": 5,
+            "normalized_changes": 5,
+            "first_word_changes": 3,
+            "em_fixed": 1,
+            "em_lost": 0,
+            "shared_incorrect": 27,
+            "reference_em": 0.4716981132075472,
+            "candidate_em": 0.49056603773584906,
+            "reference_f1": 0.6079042550740663,
+            "candidate_f1": 0.6257562144354597
+          },
+          "comparison": {
+            "n": 35,
+            "raw_changes": 2,
+            "normalized_changes": 2,
+            "first_word_changes": 2,
+            "em_fixed": 0,
+            "em_lost": 2,
+            "shared_incorrect": 8,
+            "reference_em": 0.7714285714285715,
+            "candidate_em": 0.7142857142857143,
+            "reference_f1": 0.7714285714285715,
+            "candidate_f1": 0.7142857142857143
+          },
+          "inference": {
+            "n": 16,
+            "raw_changes": 1,
+            "normalized_changes": 1,
+            "first_word_changes": 1,
+            "em_fixed": 0,
+            "em_lost": 1,
+            "shared_incorrect": 13,
+            "reference_em": 0.1875,
+            "candidate_em": 0.125,
+            "reference_f1": 0.3543154761904762,
+            "candidate_f1": 0.2918154761904762
+          },
+          "bridge_comparison": {
+            "n": 24,
+            "raw_changes": 0,
+            "normalized_changes": 0,
+            "first_word_changes": 0,
+            "em_fixed": 0,
+            "em_lost": 0,
+            "shared_incorrect": 6,
+            "reference_em": 0.75,
+            "candidate_em": 0.75,
+            "reference_f1": 0.75,
+            "candidate_f1": 0.75
+          }
+        },
+        "changed_raw_answers": [
+          {
+            "id": "c05e16a40bdd11eba7f7acde48001122",
+            "group": "compositional",
+            "gold": "stroke",
+            "candidate": " suffered a stroke",
+            "reference": " She died after suffering a stroke while visiting her daughter Maria in Amorbach.",
+            "candidate_f1": 0.6666666666666666,
+            "reference_f1": 0.15384615384615385,
+            "candidate_em": 0.0,
+            "reference_em": 0.0,
+            "first_word_changed": true
+          },
+          {
+            "id": "e618b2c608c911ebbd92ac1f6bf848b6",
+            "group": "comparison",
+            "gold": "Giuseppe Cesari",
+            "candidate": " Nicos Poulantzas",
+            "reference": " Giuseppe Cesari",
+            "candidate_f1": 0.0,
+            "reference_f1": 1.0,
+            "candidate_em": 0.0,
+            "reference_em": 1.0,
+            "first_word_changed": true
+          },
+          {
+            "id": "3cbd107e0bde11eba7f7acde48001122",
+            "group": "compositional",
+            "gold": "Fukuoka",
+            "candidate": " Fukuoka, Fukuoka Prefecture",
+            "reference": " Fukuoka Prefecture",
+            "candidate_f1": 0.5,
+            "reference_f1": 0.6666666666666666,
+            "candidate_em": 0.0,
+            "reference_em": 0.0,
+            "first_word_changed": false
+          },
+          {
+            "id": "b81fbe620bdc11eba7f7acde48001122",
+            "group": "compositional",
+            "gold": "Gura Humorului",
+            "candidate": " Gura Humorului",
+            "reference": " Gura Humorului – , Palos Verdes Estates, California, USA",
+            "candidate_f1": 1.0,
+            "reference_f1": 0.4,
+            "candidate_em": 1.0,
+            "reference_em": 0.0,
+            "first_word_changed": false
+          },
+          {
+            "id": "5c0c69f80bdd11eba7f7acde48001122",
+            "group": "compositional",
+            "gold": "Kurdish",
+            "candidate": " Kurdish-Norwegian",
+            "reference": " 1975",
+            "candidate_f1": 0.0,
+            "reference_f1": 0.0,
+            "candidate_em": 0.0,
+            "reference_em": 0.0,
+            "first_word_changed": true
+          },
+          {
+            "id": "bc633e2c0baf11ebab90acde48001122",
+            "group": "inference",
+            "gold": "Louis, Grand Dauphin",
+            "candidate": " Philip V of Spain",
+            "reference": " Louis, Grand Dauphin",
+            "candidate_f1": 0.0,
+            "reference_f1": 1.0,
+            "candidate_em": 0.0,
+            "reference_em": 1.0,
+            "first_word_changed": true
+          },
+          {
+            "id": "b4e780a5088f11ebbd72ac1f6bf848b6",
+            "group": "comparison",
+            "gold": "yes",
+            "candidate": " no",
+            "reference": " yes",
+            "candidate_f1": 0.0,
+            "reference_f1": 1.0,
+            "candidate_em": 0.0,
+            "reference_em": 1.0,
+            "first_word_changed": true
+          },
+          {
+            "id": "04a544a40bde11eba7f7acde48001122",
+            "group": "compositional",
+            "gold": "3 August 979",
+            "candidate": " 1 September 1015 at Krosno Odrzańskie",
+            "reference": " c. 975",
+            "candidate_f1": 0.0,
+            "reference_f1": 0.0,
+            "candidate_em": 0.0,
+            "reference_em": 0.0,
+            "first_word_changed": true
+          }
+        ]
+      },
+      "one": {
+        "groups": {
+          "all": {
+            "n": 128,
+            "raw_changes": 5,
+            "normalized_changes": 5,
+            "first_word_changes": 3,
+            "em_fixed": 2,
+            "em_lost": 1,
+            "shared_incorrect": 56,
+            "reference_em": 0.546875,
+            "candidate_em": 0.5546875,
+            "reference_f1": 0.6243433216089466,
+            "candidate_f1": 0.631516617063492
+          },
+          "compositional": {
+            "n": 53,
+            "raw_changes": 4,
+            "normalized_changes": 4,
+            "first_word_changes": 2,
+            "em_fixed": 2,
+            "em_lost": 0,
+            "shared_incorrect": 27,
+            "reference_em": 0.4528301886792453,
+            "candidate_em": 0.49056603773584906,
+            "reference_f1": 0.5895641046584443,
+            "candidate_f1": 0.6257562144354597
+          },
+          "comparison": {
+            "n": 35,
+            "raw_changes": 1,
+            "normalized_changes": 1,
+            "first_word_changes": 1,
+            "em_fixed": 0,
+            "em_lost": 1,
+            "shared_incorrect": 9,
+            "reference_em": 0.7428571428571429,
+            "candidate_em": 0.7142857142857143,
+            "reference_f1": 0.7428571428571429,
+            "candidate_f1": 0.7142857142857143
+          },
+          "inference": {
+            "n": 16,
+            "raw_changes": 0,
+            "normalized_changes": 0,
+            "first_word_changes": 0,
+            "em_fixed": 0,
+            "em_lost": 0,
+            "shared_incorrect": 14,
+            "reference_em": 0.125,
+            "candidate_em": 0.125,
+            "reference_f1": 0.2918154761904762,
+            "candidate_f1": 0.2918154761904762
+          },
+          "bridge_comparison": {
+            "n": 24,
+            "raw_changes": 0,
+            "normalized_changes": 0,
+            "first_word_changes": 0,
+            "em_fixed": 0,
+            "em_lost": 0,
+            "shared_incorrect": 6,
+            "reference_em": 0.75,
+            "candidate_em": 0.75,
+            "reference_f1": 0.75,
+            "candidate_f1": 0.75
+          }
+        },
+        "changed_raw_answers": [
+          {
+            "id": "c05e16a40bdd11eba7f7acde48001122",
+            "group": "compositional",
+            "gold": "stroke",
+            "candidate": " suffered a stroke",
+            "reference": " She suffered a stroke while visiting her daughter Maria in Amorbach.",
+            "candidate_f1": 0.6666666666666666,
+            "reference_f1": 0.18181818181818182,
+            "candidate_em": 0.0,
+            "reference_em": 0.0,
+            "first_word_changed": true
+          },
+          {
+            "id": "2207e9060bda11eba7f7acde48001122",
+            "group": "compositional",
+            "gold": "United States",
+            "candidate": " United States",
+            "reference": " American",
+            "candidate_f1": 1.0,
+            "reference_f1": 0.0,
+            "candidate_em": 1.0,
+            "reference_em": 0.0,
+            "first_word_changed": true
+          },
+          {
+            "id": "9aee006a09c211ebbdb0ac1f6bf848b6",
+            "group": "comparison",
+            "gold": "no",
+            "candidate": " yes",
+            "reference": " no",
+            "candidate_f1": 0.0,
+            "reference_f1": 1.0,
+            "candidate_em": 0.0,
+            "reference_em": 1.0,
+            "first_word_changed": true
+          },
+          {
+            "id": "3cbd107e0bde11eba7f7acde48001122",
+            "group": "compositional",
+            "gold": "Fukuoka",
+            "candidate": " Fukuoka, Fukuoka Prefecture",
+            "reference": " Fukuoka Prefecture",
+            "candidate_f1": 0.5,
+            "reference_f1": 0.6666666666666666,
+            "candidate_em": 0.0,
+            "reference_em": 0.0,
+            "first_word_changed": false
+          },
+          {
+            "id": "b81fbe620bdc11eba7f7acde48001122",
+            "group": "compositional",
+            "gold": "Gura Humorului",
+            "candidate": " Gura Humorului",
+            "reference": " Gura Humorului – , Palos Verdes Estates, California, USA",
+            "candidate_f1": 1.0,
+            "reference_f1": 0.4,
+            "candidate_em": 1.0,
+            "reference_em": 0.0,
+            "first_word_changed": false
+          }
+        ]
+      }
+    }
+  }
+}

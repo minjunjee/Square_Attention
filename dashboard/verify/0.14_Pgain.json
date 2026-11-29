@@ -1,0 +1,8 @@
+{
+ "version": "0.14_Pgain",
+ "notebook": "code/0.14/0.14_Pgain 같은 기억에서 두 번째 읽기의 방향과 세기.ipynb",
+ "notebook_sha256": "10cfbdc1f2ec67960f9a8b1662d32db668e9ff6294237d3ea1a0ed9720d682da",
+ "verdict": "PASS",
+ "how": "작성자 컴파일 및 보호 cgroup/최장 입력 probe, 고정 가중치 SHA, 원 답 128개 재현, ±3 배율 대조. 동료 기전 담당자가 대칭 대조를 확인하고 RMS 관측을 제안했다.",
+ "recorded": "2026-11-30 05:22:59 KST"
+}
