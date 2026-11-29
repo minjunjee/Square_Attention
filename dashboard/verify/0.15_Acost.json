@@ -1,0 +1,8 @@
+{
+ "version": "0.15_Acost",
+ "notebook": "code/0.15/0.15_Acost 전체 어텐션과 일곱 KDA층의 캐시와 응답 시간.ipynb",
+ "notebook_sha256": "70df10b3209c45d4647d95461d1391d3db7c731d30cbefa3090f4ffc26aeee20",
+ "verdict": "PASS",
+ "how": "작성자 자가 점검 OK. 정적 컴파일, pyflakes 미정의 이름 0건(미사용 import 3건), 최종 seed 0의 동일 dev SHA·체크포인트, CS103 장부 예약 6GiB와 CUDA 4GiB 상한, 3길이 교대 비교를 확인. 실행 SHA 70df10b3209c45d4647d95461d1391d3db7c731d30cbefa3090f4ffc26aeee20.",
+ "recorded": "2026-11-30 04:40 KST"
+}
