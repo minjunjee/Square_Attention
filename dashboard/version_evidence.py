@@ -19,11 +19,19 @@ def self_checked_versions(row):
         cited = set(re.findall(r"\b[0-9a-f]{8,64}\b",row.get("ref","")))
         verified = set()
         if cited:
-            files = [*Path("drafts").glob(period+" *.ipynb"),*Path("code",period.split("_")[0]).glob(period+" *.ipynb")]
-            for path in files:
-                digest=hashlib.sha256(path.read_bytes()).hexdigest()
-                if any(digest.startswith(prefix) for prefix in cited):
-                    verified.add((period,digest[:8]))
+            ref=row.get("ref","")
+            names={period}
+            # A builder can log a companion against the main candidate. Accept the precise
+            # companion path only when its own on-disk notebook matches the recorded digest.
+            for referenced in re.findall(r"(?:^|[ /])((?:\d+\.)+\d+_[A-Z][a-z][A-Za-z0-9_]*) (?=[^\n]*?[.]ipynb)",ref):
+                if referenced.startswith(period) and re.fullmatch(r"\d+\.\d+_[A-Z]",period):
+                    names.add(referenced)
+            for name in names:
+                files=[*Path("drafts").glob(name+" *.ipynb"),*Path("code",name.split("_")[0]).glob(name+" *.ipynb")]
+                for path in files:
+                    digest=hashlib.sha256(path.read_bytes()).hexdigest()
+                    if any(digest.startswith(prefix) for prefix in cited):
+                        verified.add((name,digest[:8]))
         if re.fullmatch(r"\d+\.\d+_[A-Z]",period):
             for digest in re.findall(r"(?:sha(?:256)?(?:[:= ]+)|노트북 v[0-9.]+ \()([0-9a-f]{8,64})\b",title+" "+detail,re.I):
                 verified.add((period,digest[:8]))

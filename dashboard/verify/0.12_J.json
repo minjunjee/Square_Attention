@@ -1,0 +1,8 @@
+{
+ "version": "0.12_J",
+ "notebook": "code/0.12/0.12_J 공개 Qwen에서 한 번과 두 번 건너는 회상.ipynb",
+ "notebook_sha256": "68f13cad2d6574e8391bad6ccd0e3444a99a36d69342109044f2b92c3f17e64f",
+ "verdict": "PASS",
+ "how": "cs103 CPU에서 고정 그래프 128개로 만든 512개 입력, 두 번 연결의 정답·간선 교환, 단어 선택지와 실제 토크나이저 답 경계를 확인했다.",
+ "recorded": "2026-11-30 01:43 KST"
+}

@@ -1,0 +1,849 @@
+{
+  "cs103": {
+    "host": "cs103",
+    "observed": "2026-11-29T16:48:01+00:00",
+    "limit_gib": 93,
+    "watch_gib": 88,
+    "cards": [
+      {
+        "card": 1,
+        "uuid": "GPU-50776127-27b1-9aa1-3419-85b292da4f04",
+        "used_gib": 69.27,
+        "util_pct": 96,
+        "unused_booking_gib": 20.763,
+        "committed_gib": 90.033,
+        "room_gib": 2.967,
+        "rows": [
+          {
+            "pid": 2721569,
+            "row": "stack_nowin_s2",
+            "tag": null,
+            "cap_gib": 12.3,
+            "overhead_gib": 2,
+            "held_gib": 11.438,
+            "unused_booking_gib": 2.863
+          },
+          {
+            "pid": 2727660,
+            "row": "stack_plain_hs2-4-8_s1",
+            "tag": null,
+            "cap_gib": 15.6,
+            "overhead_gib": 2,
+            "held_gib": 14.543,
+            "unused_booking_gib": 3.057
+          },
+          {
+            "pid": 2728298,
+            "row": "stack_nowin_s1",
+            "tag": null,
+            "cap_gib": 12.3,
+            "overhead_gib": 2,
+            "held_gib": 11.438,
+            "unused_booking_gib": 2.863
+          },
+          {
+            "pid": 3103658,
+            "row": "square_final_noaux_s1",
+            "tag": null,
+            "cap_gib": 20.0,
+            "overhead_gib": 2,
+            "held_gib": 15.922,
+            "unused_booking_gib": 6.078
+          },
+          {
+            "pid": 3192872,
+            "row": "square_clean2_noaux_s1",
+            "tag": null,
+            "cap_gib": 19.8,
+            "overhead_gib": 2,
+            "held_gib": 15.898,
+            "unused_booking_gib": 5.902
+          }
+        ]
+      },
+      {
+        "card": 2,
+        "uuid": "GPU-37da427c-e23c-7d0f-9283-075083ce9ac9",
+        "used_gib": 65.215,
+        "util_pct": 97,
+        "unused_booking_gib": 23.117,
+        "committed_gib": 88.332,
+        "room_gib": 4.668,
+        "rows": [
+          {
+            "pid": 2896038,
+            "row": "square_final_noaux_s0",
+            "tag": null,
+            "cap_gib": 23.6,
+            "overhead_gib": 2,
+            "held_gib": 18.207,
+            "unused_booking_gib": 7.393
+          },
+          {
+            "pid": 3022867,
+            "row": "dtt_s0",
+            "tag": null,
+            "cap_gib": 11.8,
+            "overhead_gib": 2,
+            "held_gib": 11.025,
+            "unused_booking_gib": 2.775
+          },
+          {
+            "pid": 3044968,
+            "row": "slow2_hop_hs2-4-8_s1",
+            "tag": null,
+            "cap_gib": 11.7,
+            "overhead_gib": 2,
+            "held_gib": 10.973,
+            "unused_booking_gib": 2.727
+          },
+          {
+            "pid": 3088112,
+            "row": "gdn_k2_s0",
+            "tag": null,
+            "cap_gib": 8.0,
+            "overhead_gib": 2,
+            "held_gib": 6.775,
+            "unused_booking_gib": 3.225
+          },
+          {
+            "pid": 3097653,
+            "row": "square_clean2_noaux_s0",
+            "tag": null,
+            "cap_gib": 23.2,
+            "overhead_gib": 2,
+            "held_gib": 18.203,
+            "unused_booking_gib": 6.997
+          }
+        ]
+      },
+      {
+        "card": 3,
+        "uuid": "GPU-a7b392fa-70f7-934d-38c5-898360e57d31",
+        "used_gib": 72.72,
+        "util_pct": 95,
+        "unused_booking_gib": 19.326,
+        "committed_gib": 92.046,
+        "room_gib": 0.954,
+        "rows": [
+          {
+            "pid": 2400398,
+            "row": "sg_s1",
+            "tag": null,
+            "cap_gib": 11.6,
+            "overhead_gib": 2,
+            "held_gib": 10.861,
+            "unused_booking_gib": 2.739
+          },
+          {
+            "pid": 2884617,
+            "row": "sel_hop_s0",
+            "tag": null,
+            "cap_gib": 13.0,
+            "overhead_gib": 2,
+            "held_gib": 12.154,
+            "unused_booking_gib": 2.846
+          },
+          {
+            "pid": 3023717,
+            "row": "stack_nowin_plain_hs2-4-8_s0",
+            "tag": null,
+            "cap_gib": 13.2,
+            "overhead_gib": 2,
+            "held_gib": 12.287,
+            "unused_booking_gib": 2.913
+          },
+          {
+            "pid": 3027882,
+            "row": "sg_vres_s0",
+            "tag": null,
+            "cap_gib": 12.0,
+            "overhead_gib": 2,
+            "held_gib": 11.215,
+            "unused_booking_gib": 2.785
+          },
+          {
+            "pid": 3062211,
+            "row": "plain_810_hs2-4-8_s0",
+            "tag": null,
+            "cap_gib": 12.3,
+            "overhead_gib": 2,
+            "held_gib": 11.469,
+            "unused_booking_gib": 2.831
+          },
+          {
+            "pid": 3063922,
+            "row": "slow2_hop_clean_hs2-4-8_s1",
+            "tag": null,
+            "cap_gib": 12.2,
+            "overhead_gib": 2,
+            "held_gib": 11.385,
+            "unused_booking_gib": 2.815
+          },
+          {
+            "pid": 4084975,
+            "row": "0.12_I train self_two",
+            "tag": null,
+            "cap_gib": 3.7,
+            "overhead_gib": 2,
+            "held_gib": 3.303,
+            "unused_booking_gib": 2.397
+          }
+        ]
+      },
+      {
+        "card": 4,
+        "uuid": "GPU-6c3df329-6760-6320-4613-e6a25973be69",
+        "used_gib": 72.558,
+        "util_pct": 96,
+        "unused_booking_gib": 17.478,
+        "committed_gib": 90.036,
+        "room_gib": 2.964,
+        "rows": [
+          {
+            "pid": 2596705,
+            "row": "stack_s0",
+            "tag": null,
+            "cap_gib": 14.7,
+            "overhead_gib": 2,
+            "held_gib": 13.691,
+            "unused_booking_gib": 3.009
+          },
+          {
+            "pid": 2598008,
+            "row": "stack_plain_hs2-4-8_s0",
+            "tag": null,
+            "cap_gib": 15.6,
+            "overhead_gib": 2,
+            "held_gib": 14.543,
+            "unused_booking_gib": 3.057
+          },
+          {
+            "pid": 2600156,
+            "row": "stack_nowin_s0",
+            "tag": null,
+            "cap_gib": 12.3,
+            "overhead_gib": 2,
+            "held_gib": 11.438,
+            "unused_booking_gib": 2.863
+          },
+          {
+            "pid": 2601639,
+            "row": "stack_s1",
+            "tag": null,
+            "cap_gib": 14.7,
+            "overhead_gib": 2,
+            "held_gib": 13.691,
+            "unused_booking_gib": 3.009
+          },
+          {
+            "pid": 3020390,
+            "row": "dtt_hop_s0",
+            "tag": null,
+            "cap_gib": 12.3,
+            "overhead_gib": 2,
+            "held_gib": 11.498,
+            "unused_booking_gib": 2.802
+          },
+          {
+            "pid": 3032862,
+            "row": "plain_k2_hs2-4-8_s0",
+            "tag": null,
+            "cap_gib": 8.4,
+            "overhead_gib": 2,
+            "held_gib": 7.662,
+            "unused_booking_gib": 2.738
+          }
+        ]
+      },
+      {
+        "card": 5,
+        "uuid": "GPU-446f0d79-347a-62cb-f394-be4a9f8b410e",
+        "used_gib": 68.688,
+        "util_pct": 95,
+        "unused_booking_gib": 22.358,
+        "committed_gib": 91.046,
+        "room_gib": 1.954,
+        "rows": [
+          {
+            "pid": 3049991,
+            "row": "slow2_fix_hop_hs2-4-8_s0",
+            "tag": null,
+            "cap_gib": 11.7,
+            "overhead_gib": 2,
+            "held_gib": 10.973,
+            "unused_booking_gib": 2.727
+          },
+          {
+            "pid": 3051011,
+            "row": "sg_vres_s1",
+            "tag": null,
+            "cap_gib": 12.0,
+            "overhead_gib": 2,
+            "held_gib": 11.215,
+            "unused_booking_gib": 2.785
+          },
+          {
+            "pid": 3052266,
+            "row": "slow2_s1",
+            "tag": null,
+            "cap_gib": 11.2,
+            "overhead_gib": 2,
+            "held_gib": 10.531,
+            "unused_booking_gib": 2.669
+          },
+          {
+            "pid": 3054922,
+            "row": "slow2_fix_hop_hs2-4-8_s1",
+            "tag": null,
+            "cap_gib": 11.7,
+            "overhead_gib": 2,
+            "held_gib": 10.973,
+            "unused_booking_gib": 2.727
+          },
+          {
+            "pid": 3059359,
+            "row": "slow2_hop_clean_hs2-4-8_s0",
+            "tag": null,
+            "cap_gib": 8.3,
+            "overhead_gib": 2,
+            "held_gib": 6.975,
+            "unused_booking_gib": 3.325
+          },
+          {
+            "pid": 3213860,
+            "row": "plain_k2_hs2-4-8_s1",
+            "tag": null,
+            "cap_gib": 13.6,
+            "overhead_gib": 2,
+            "held_gib": 12.619,
+            "unused_booking_gib": 2.981
+          },
+          {
+            "pid": 4086358,
+            "row": "0.12_I train self_two",
+            "tag": null,
+            "cap_gib": 3.7,
+            "overhead_gib": 2,
+            "held_gib": 3.047,
+            "unused_booking_gib": 2.653
+          },
+          {
+            "pid": 4089076,
+            "row": "QwenMC plain poc32 arc_challenge",
+            "tag": null,
+            "cap_gib": 2.8,
+            "overhead_gib": 2,
+            "held_gib": 2.309,
+            "unused_booking_gib": 2.491
+          }
+        ]
+      },
+      {
+        "card": 6,
+        "uuid": "GPU-23d6f53a-13cb-5e0e-0db3-e9eeb686e419",
+        "used_gib": 62.164,
+        "util_pct": 97,
+        "unused_booking_gib": 14.972,
+        "committed_gib": 77.136,
+        "room_gib": 15.864,
+        "rows": [
+          {
+            "pid": 2407623,
+            "row": "sg_s2",
+            "tag": null,
+            "cap_gib": 20.5,
+            "overhead_gib": 2,
+            "held_gib": 19.389,
+            "unused_booking_gib": 3.111
+          },
+          {
+            "pid": 2898905,
+            "row": "sel_hop_s1",
+            "tag": null,
+            "cap_gib": 13.0,
+            "overhead_gib": 2,
+            "held_gib": 12.154,
+            "unused_booking_gib": 2.846
+          },
+          {
+            "pid": 2908229,
+            "row": "rand_sel_s1",
+            "tag": null,
+            "cap_gib": 12.3,
+            "overhead_gib": 2,
+            "held_gib": 11.521,
+            "unused_booking_gib": 2.779
+          },
+          {
+            "pid": 3041278,
+            "row": "stack_nowin_plain_hs2-4-8_s1",
+            "tag": null,
+            "cap_gib": 13.2,
+            "overhead_gib": 2,
+            "held_gib": 12.287,
+            "unused_booking_gib": 2.913
+          },
+          {
+            "pid": 3056389,
+            "row": "fast2_hop_hs2-4-8_s0",
+            "tag": null,
+            "cap_gib": 8.1,
+            "overhead_gib": 2,
+            "held_gib": 6.777,
+            "unused_booking_gib": 3.323
+          }
+        ]
+      },
+      {
+        "card": 7,
+        "uuid": "GPU-cff86157-308b-5bfb-7f38-3a9801628cf9",
+        "used_gib": 70.026,
+        "util_pct": 97,
+        "unused_booking_gib": 19.219,
+        "committed_gib": 89.245,
+        "room_gib": 3.755,
+        "rows": [
+          {
+            "pid": 2887400,
+            "row": "sel_s0",
+            "tag": null,
+            "cap_gib": 12.3,
+            "overhead_gib": 2,
+            "held_gib": 11.521,
+            "unused_booking_gib": 2.779
+          },
+          {
+            "pid": 2888758,
+            "row": "rand_sel_s0",
+            "tag": null,
+            "cap_gib": 12.3,
+            "overhead_gib": 2,
+            "held_gib": 11.521,
+            "unused_booking_gib": 2.779
+          },
+          {
+            "pid": 2893489,
+            "row": "sel_s1",
+            "tag": null,
+            "cap_gib": 12.3,
+            "overhead_gib": 2,
+            "held_gib": 11.521,
+            "unused_booking_gib": 2.779
+          },
+          {
+            "pid": 3105434,
+            "row": "plain_810_hs2-4-8_s1",
+            "tag": null,
+            "cap_gib": 12.3,
+            "overhead_gib": 2,
+            "held_gib": 11.469,
+            "unused_booking_gib": 2.831
+          },
+          {
+            "pid": 3161917,
+            "row": "fast2_hop_hs2-4-8_s1",
+            "tag": null,
+            "cap_gib": 11.7,
+            "overhead_gib": 2,
+            "held_gib": 10.973,
+            "unused_booking_gib": 2.727
+          },
+          {
+            "pid": 3163938,
+            "row": "gdn_k2_s1",
+            "tag": null,
+            "cap_gib": 11.6,
+            "overhead_gib": 2,
+            "held_gib": 10.844,
+            "unused_booking_gib": 2.756
+          },
+          {
+            "pid": 4091058,
+            "row": "QwenMC plain poc32 arc_challenge",
+            "tag": null,
+            "cap_gib": 2.8,
+            "overhead_gib": 2,
+            "held_gib": 2.232,
+            "unused_booking_gib": 2.568
+          }
+        ]
+      }
+    ],
+    "pending": [
+      {
+        "id": "qwen_sft_full_sft_probe_feb734fa",
+        "tag": "0.11_C",
+        "priority": 0,
+        "booking": 26.0
+      },
+      {
+        "id": "probe_K39d1b778_both",
+        "tag": "0.10_K",
+        "priority": 0,
+        "booking": 26.0
+      },
+      {
+        "id": "probe_J94acafca_clean_noattn",
+        "tag": "0.10_J",
+        "priority": 0,
+        "booking": 26.0
+      },
+      {
+        "id": "probe_B855b967d_square_pow_fix_noaux",
+        "tag": "0.10_B",
+        "priority": 0,
+        "booking": 26.0
+      },
+      {
+        "id": "probe_B855b967d_square_clean_fix_noaux",
+        "tag": "0.10_B",
+        "priority": 0,
+        "booking": 26.0
+      },
+      {
+        "id": "transformer_matched_011e_probe_1db1f373",
+        "tag": "0.11_E",
+        "priority": 0,
+        "booking": 24.0
+      },
+      {
+        "id": "qwen_choices_plain_s0_poc32_hellaswag_1edc47bc",
+        "tag": "0.11_Dmc",
+        "priority": 0,
+        "booking": 4.8
+      },
+      {
+        "id": "qwen_choices_plain_s1_poc32_hellaswag_1edc47bc",
+        "tag": "0.11_Dmc",
+        "priority": 0,
+        "booking": 4.8
+      },
+      {
+        "id": "qwen_layer_cost_probe_892948eb",
+        "tag": "0.11_Dcost",
+        "priority": 0,
+        "booking": 6.2
+      },
+      {
+        "id": "qwen_choices_square_s0_full_piqa_1edc47bc",
+        "tag": "0.11_Dmc",
+        "priority": 0,
+        "booking": 4.8
+      },
+      {
+        "id": "qwen_choices_square_s1_full_piqa_1edc47bc",
+        "tag": "0.11_Dmc",
+        "priority": 0,
+        "booking": 4.8
+      },
+      {
+        "id": "qwen_choices_all_lora_s0_full_piqa_1edc47bc",
+        "tag": "0.11_Dmc",
+        "priority": 0,
+        "booking": 4.8
+      },
+      {
+        "id": "qwen_choices_all_lora_s1_full_piqa_1edc47bc",
+        "tag": "0.11_Dmc",
+        "priority": 0,
+        "booking": 4.8
+      },
+      {
+        "id": "qwen_choices_plain_s0_full_piqa_1edc47bc",
+        "tag": "0.11_Dmc",
+        "priority": 0,
+        "booking": 4.8
+      },
+      {
+        "id": "qwen_choices_plain_s1_full_piqa_1edc47bc",
+        "tag": "0.11_Dmc",
+        "priority": 0,
+        "booking": 4.8
+      },
+      {
+        "id": "capacity_all_lora_s0_e00f3ace_68f13cad_probe",
+        "tag": "0.12_J",
+        "priority": 0,
+        "booking": 6.5
+      },
+      {
+        "id": "capacity_all_lora_s1_e00f3ace_68f13cad_probe",
+        "tag": "0.12_J",
+        "priority": 0,
+        "booking": 6.5
+      },
+      {
+        "id": "capacity_square_s0_e00f3ace_68f13cad_probe",
+        "tag": "0.12_J",
+        "priority": 0,
+        "booking": 6.5
+      },
+      {
+        "id": "capacity_square_s1_e00f3ace_68f13cad_probe",
+        "tag": "0.12_J",
+        "priority": 0,
+        "booking": 6.5
+      },
+      {
+        "id": "capacity_plain_s0_e00f3ace_68f13cad_probe",
+        "tag": "0.12_J",
+        "priority": 0,
+        "booking": 6.5
+      },
+      {
+        "id": "capacity_plain_s1_e00f3ace_68f13cad_probe",
+        "tag": "0.12_J",
+        "priority": 0,
+        "booking": 6.5
+      },
+      {
+        "id": "capacity_zero_shot_s0_e00f3ace_68f13cad_probe",
+        "tag": "0.12_J",
+        "priority": 0,
+        "booking": 6.5
+      },
+      {
+        "id": "qwen_choices_square_s0_full_arc_easy_1edc47bc",
+        "tag": "0.11_Dmc",
+        "priority": 0,
+        "booking": 4.8
+      },
+      {
+        "id": "qwen_choices_square_s1_full_arc_easy_1edc47bc",
+        "tag": "0.11_Dmc",
+        "priority": 0,
+        "booking": 4.8
+      },
+      {
+        "id": "qwen_choices_all_lora_s0_full_arc_easy_1edc47bc",
+        "tag": "0.11_Dmc",
+        "priority": 0,
+        "booking": 4.8
+      },
+      {
+        "id": "qwen_choices_all_lora_s1_full_arc_easy_1edc47bc",
+        "tag": "0.11_Dmc",
+        "priority": 0,
+        "booking": 4.8
+      },
+      {
+        "id": "qwen_choices_plain_s0_full_arc_easy_1edc47bc",
+        "tag": "0.11_Dmc",
+        "priority": 0,
+        "booking": 4.8
+      },
+      {
+        "id": "qwen_choices_plain_s1_full_arc_easy_1edc47bc",
+        "tag": "0.11_Dmc",
+        "priority": 0,
+        "booking": 4.8
+      },
+      {
+        "id": "values_twowiki_early_one_probe_s0_0b4f3961",
+        "tag": "0.12_I",
+        "priority": 0,
+        "booking": 5.5
+      },
+      {
+        "id": "values_wikitext_early_one_probe_s0_0b4f3961",
+        "tag": "0.12_I",
+        "priority": 0,
+        "booking": 6.5
+      },
+      {
+        "id": "values_twowiki_early_one_probe_s1_0b4f3961",
+        "tag": "0.12_I",
+        "priority": 0,
+        "booking": 5.5
+      },
+      {
+        "id": "values_wikitext_early_one_probe_s1_0b4f3961",
+        "tag": "0.12_I",
+        "priority": 0,
+        "booking": 6.5
+      },
+      {
+        "id": "values_twowiki_self_one_probe_s0_0b4f3961",
+        "tag": "0.12_I",
+        "priority": 0,
+        "booking": 5.5
+      },
+      {
+        "id": "values_wikitext_self_one_probe_s0_0b4f3961",
+        "tag": "0.12_I",
+        "priority": 0,
+        "booking": 6.5
+      },
+      {
+        "id": "values_twowiki_self_one_probe_s1_0b4f3961",
+        "tag": "0.12_I",
+        "priority": 0,
+        "booking": 5.5
+      },
+      {
+        "id": "values_wikitext_self_one_probe_s1_0b4f3961",
+        "tag": "0.12_I",
+        "priority": 0,
+        "booking": 6.5
+      },
+      {
+        "id": "values_twowiki_early_two_probe_s0_0b4f3961",
+        "tag": "0.12_I",
+        "priority": 0,
+        "booking": 5.5
+      },
+      {
+        "id": "values_wikitext_early_two_probe_s0_0b4f3961",
+        "tag": "0.12_I",
+        "priority": 0,
+        "booking": 6.5
+      },
+      {
+        "id": "values_twowiki_early_two_probe_s1_0b4f3961",
+        "tag": "0.12_I",
+        "priority": 0,
+        "booking": 5.5
+      },
+      {
+        "id": "values_wikitext_early_two_probe_s1_0b4f3961",
+        "tag": "0.12_I",
+        "priority": 0,
+        "booking": 6.5
+      },
+      {
+        "id": "frozen_wikitext_only8_s0_e00f3ace_4642ce7a_probe",
+        "tag": "0.12_H",
+        "priority": 1,
+        "booking": 6.5
+      },
+      {
+        "id": "frozen_hotpot_only8_s0_e00f3ace_4642ce7a_probe",
+        "tag": "0.12_H",
+        "priority": 1,
+        "booking": 5.5
+      },
+      {
+        "id": "frozen_twowiki_only8_s0_e00f3ace_4642ce7a_probe",
+        "tag": "0.12_H",
+        "priority": 1,
+        "booking": 5.5
+      },
+      {
+        "id": "frozen_wikitext_only8_s1_e00f3ace_4642ce7a_probe",
+        "tag": "0.12_H",
+        "priority": 1,
+        "booking": 6.5
+      },
+      {
+        "id": "frozen_hotpot_only8_s1_e00f3ace_4642ce7a_probe",
+        "tag": "0.12_H",
+        "priority": 1,
+        "booking": 5.5
+      },
+      {
+        "id": "frozen_twowiki_only8_s1_e00f3ace_4642ce7a_probe",
+        "tag": "0.12_H",
+        "priority": 1,
+        "booking": 5.5
+      },
+      {
+        "id": "frozen_wikitext_only20_s0_e00f3ace_4642ce7a_probe",
+        "tag": "0.12_H",
+        "priority": 1,
+        "booking": 6.5
+      },
+      {
+        "id": "frozen_hotpot_only20_s0_e00f3ace_4642ce7a_probe",
+        "tag": "0.12_H",
+        "priority": 1,
+        "booking": 5.5
+      },
+      {
+        "id": "frozen_twowiki_only20_s0_e00f3ace_4642ce7a_probe",
+        "tag": "0.12_H",
+        "priority": 1,
+        "booking": 5.5
+      },
+      {
+        "id": "frozen_wikitext_only20_s1_e00f3ace_4642ce7a_probe",
+        "tag": "0.12_H",
+        "priority": 1,
+        "booking": 6.5
+      },
+      {
+        "id": "frozen_hotpot_only20_s1_e00f3ace_4642ce7a_probe",
+        "tag": "0.12_H",
+        "priority": 1,
+        "booking": 5.5
+      },
+      {
+        "id": "frozen_twowiki_only20_s1_e00f3ace_4642ce7a_probe",
+        "tag": "0.12_H",
+        "priority": 1,
+        "booking": 5.5
+      },
+      {
+        "id": "wr07_square_final_hs2-4-8_s2_eval",
+        "tag": "0.10_H",
+        "priority": 2,
+        "booking": 8.0
+      }
+    ]
+  },
+  "penguin": {
+    "host": "penguin",
+    "observed": "2026-11-30T01:48:03+09:00",
+    "limit_gib": 115,
+    "committed_gib": 103.0,
+    "used_gib": 65.274,
+    "room_gib": 12.0,
+    "mem": {
+      "MemTotal": 121.6271743774414,
+      "MemAvailable": 56.353267669677734
+    },
+    "hot_c": 83.1,
+    "resident_pid_4605": true,
+    "live": [
+      {
+        "name": "train_B_square_pow_fix_noaux_s0_855b967d",
+        "unit": "pq-train_B_square_pow_fix_noaux_s0_855b967d-1795961589.scope",
+        "budget_gib": 34.0,
+        "memory.current": 4.173,
+        "memory.peak": 5.466,
+        "memory.max": 34.0
+      },
+      {
+        "name": "train_B_square_clean_fix_noaux_s0_855b967d",
+        "unit": "pq-train_B_square_clean_fix_noaux_s0_855b967d-1795961709.scope",
+        "budget_gib": 35.0,
+        "memory.current": 4.205,
+        "memory.peak": 5.014,
+        "memory.max": 35.0
+      },
+      {
+        "name": "train_K_pow810_s0_39d1b778",
+        "unit": "pq-train_K_pow810_s0_39d1b778-1795962010.scope",
+        "budget_gib": 34.0,
+        "memory.current": 4.08,
+        "memory.peak": 4.989,
+        "memory.max": 34.0
+      }
+    ],
+    "pending": [
+      {
+        "id": "probe_J_gdn_gb10_94acafca",
+        "budget_gib": 33.0
+      },
+      {
+        "id": "train_K_clean810_s0_39d1b778",
+        "budget_gib": 35.0
+      },
+      {
+        "id": "probe_A29434d0d",
+        "budget_gib": 44.0
+      }
+    ],
+    "fit": []
+  }
+}

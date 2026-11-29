@@ -1,0 +1,8 @@
+{
+ "version": "0.12_L",
+ "notebook": "code/0.12/0.12_L 새 질문에서 같은 가중치와 표준 SFT 비교.ipynb",
+ "notebook_sha256": "7393ca3a6aaa296150c4a02371445b75d3d6c26bfb13ca0a6ca3393c4864c4e7",
+ "verdict": "PASS",
+ "how": "cs103 CPU에서 기존 QA 128문항을 제외하고 고정한 두 새 512문항의 원자료·토큰 해시와 길이·정답 경계를 확인했다.",
+ "recorded": "2026-11-30 01:51 KST"
+}

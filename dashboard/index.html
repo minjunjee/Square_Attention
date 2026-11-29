@@ -255,6 +255,7 @@ details.more2 { margin-top:8px; } details.more2 summary { cursor:pointer; font-s
 .comp-scroll{overflow-x:auto;max-width:100%;overscroll-behavior-x:contain}#limits .rank-comparison{border-collapse:separate;border-spacing:0;width:100%;min-width:950px;table-layout:fixed;font-size:.84rem;line-height:1.5}#limits .rank-comparison :is(th,td){vertical-align:top;text-align:left;white-space:normal;padding:.75rem;overflow-wrap:anywhere;border-bottom:1px solid #e1e5ec}#limits .rank-comparison thead th{background:var(--soft);font-weight:700}#limits .rank-comparison :is(th,td):first-child{position:sticky;left:0;z-index:1;width:18%;background:var(--panel,#fff);box-shadow:1px 0 var(--line)}#limits .rank-comparison th[scope=row]{font-weight:normal}.rank-link{font:inherit;color:var(--accent);border:0;padding:0;background:none;cursor:pointer;text-decoration:underline;text-underline-offset:.22em}@media(max-width:650px){#limits .rank-comparison{min-width:880px}#limits .rank-comparison :is(th,td):first-child{width:120px}#limits .rank-comparison :is(th,td){padding:.55rem}}
 .rank-candidate{border:0;background:none;font:inherit;color:var(--ink);padding:0;cursor:pointer;text-align:left}.rank-candidate .ver,.rank-candidate .st{display:inline-block;margin:0 0 3px;white-space:nowrap}.rank-candidate strong{display:block;font-size:12px;line-height:1.35}.rank-candidate small,.rank-metric small{color:var(--muted);font-size:11px;display:block}.rank-metric+.rank-metric{margin-top:6px}.rank-comparison .rank-metric b{display:block;font-size:19px;line-height:1.08;font-variant-numeric:tabular-nums}.rank-metric small{font-weight:600;margin-top:2px}.vt .stage-evidence{display:block;color:var(--muted);font-size:11px;line-height:1.38;margin-top:4px}
 .rank-comparison .rank-secondary b{font-size:12px}.rank-secondary small{font-size:10px}.rank-comparison .up{color:var(--good)}.rank-comparison .down{color:var(--bad)}.rank-reference{font-weight:500}
+.rank-focus{margin:4px 0 12px;border-bottom:1px solid var(--line);padding-bottom:10px}.rank-focus-label{font-size:12px;color:var(--muted);margin-bottom:6px}.rank-focus-label strong{color:var(--ink)}.rank-focus-values{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 12px}.rank-focus-value{font-size:12px;font-variant-numeric:tabular-nums;line-height:1.35}.rank-focus-value small{display:block;font-size:11px;color:var(--muted)}.rank-focus-raw{white-space:nowrap}.rank-focus-raw b{font-size:16px}.rank-focus .up{color:var(--good)}.rank-focus .down{color:var(--bad)}@media(max-width:650px){.rank-focus-values{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 8px}.rank-focus{margin-bottom:8px}.rank-focus-value{font-size:11px}.rank-focus-raw b{font-size:15px}}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" onload="texify(document.getElementById('mbody'))"></script>
@@ -266,7 +267,7 @@ details.more2 { margin-top:8px; } details.more2 summary { cursor:pointer; font-s
     <div class="hr" id="hr"></div>
   </header>
   <nav class="tabs" id="tabs"></nav>
-  <div class="pane" data-pane="overview"><section class="card perf" id="limitsCard" style="display:none"><div class="lin-h"><h2>연구 후보 상위 3개</h2></div><div class="lim-conc" id="limConc"></div><div class="md" id="limits"></div></section><div class="ovp" id="ovp"></div><div class="grid-top">
+  <div class="pane" data-pane="overview"><section class="card perf" id="limitsCard" style="display:none"><div class="lin-h"><h2>연구 우선순위 상위 3개</h2></div><div class="lim-conc" id="limConc"></div><div id="rankFocus"></div><div class="md" id="limits"></div></section><div class="ovp" id="ovp"></div><div class="grid-top">
     <div class="card hero" id="hero"></div>
     <div class="card board" id="board"></div>
   </div>
@@ -660,7 +661,7 @@ function buildState(n) {
   if (all.some(r=>r.sft_mode)) {
     const sft=all.filter(r=>r.sft_mode), active=sft.filter(r=>r.status==="running"), finished=sft.filter(r=>r.sft_phase==="evaluated");
     st.progShort=active.length ? [...new Set(active.map(sftPhase))].join(" · ") : (finished.length ? "생성 평가 "+finished.length+"개 완료" : sftPhase(sft.slice().sort((a,b)=>(b.mtime||0)-(a.mtime||0))[0]));
-    st.progSents=active.map(r=>SFT_LABELS[r.variant]+" 시드 "+r.seed+"는 "+sftPhase(r)+(r.sft_phase==="training"?"이며 64회 중 "+r.step+"회를 마쳤다.":"이다."));
+    st.progSents=active.map(r=>sftLabel(r.variant)+" 시드 "+r.seed+"는 "+sftPhase(r)+(r.sft_phase==="training"?"이며 64회 중 "+r.step+"회를 마쳤다.":"이다."));
     st.progText=st.progSents.join(" ");
   }
   const ms = metricSents(st); st.brief = ms.brief; st.full = ms.full;
@@ -1115,10 +1116,11 @@ function render() {
   $("limConc").textContent=top && top.asof ? "근거 확인 "+top.asof+" KST" : "";
   $("limConc").style.display=top && top.asof ? "" : "none";
   $("limits").className="comp-scroll";
+  $("rankFocus").innerHTML=topComparisonHighlights(top);
   $("limits").innerHTML=topComparisonTable(top);
   $("board").innerHTML = `<h2>${esc(cur)} 기간 전체 후보</h2>
     <div class="md"><table class="vt"><thead><tr><th style="width:22%">후보</th><th style="width:17%">진행</th><th style="width:28%">달라진 것</th><th style="width:8%">판정</th><th>다음 버전에 가져갈 것</th></tr></thead><tbody>
-    ${[...newer, cur].map(p => (newer.length ? `<tr class="vg"><td colspan="5" style="background:var(--soft);font-weight:800;font-size:12px">${p} 기간${p === cur ? "" : " · 지금 진행"}</td></tr>` : "") + mineOf(p).map(({ n }) => { const c = candState(n); return `<tr data-v="${esc(n.version)}" style="cursor:pointer"><td class="vn"><b style="color:var(--accent)">${esc(n.version)}</b> ${esc(short(n))}</td><td data-l="진행"><span class="st ${c.stage[1]}" title="${esc(n.stage_why||"")}" style="white-space:nowrap">${esc(c.stage[0])}</span>${n.completed_measurements?.length ? `<div class="psub">${esc([...new Set(n.completed_measurements.map(r=>r.label))].join(" · "))} 완료</div>` : ""}${c.progShort ? `<div class="psub">${esc(c.progShort)}</div>` : ""}</td><td data-l="달라진 것">${c.linePos ? `<span class="up">${esc(c.line)}</span>` : esc(c.line)}</td><td data-l="판정">${c.verdictShow ? `<span class="st ${c.verdictCls}" style="white-space:nowrap">${esc(c.verdict)}</span>` : ""}</td><td data-l="다음 버전에 가져갈 것">${esc(c.adoptShort)}</td></tr>`; }).join("")).join("")}
+    ${[...newer, cur].map(p => (newer.length ? `<tr class="vg"><td colspan="5" style="background:var(--soft);font-weight:800;font-size:12px">${p} 기간${p === cur ? "" : " · 지금 진행"}</td></tr>` : "") + mineOf(p).map(({ n }) => { const c = candState(n); return `<tr data-v="${esc(n.version)}" style="cursor:pointer"><td class="vn"><b style="color:var(--accent)">${esc(n.version)}</b> ${esc(short(n))}</td><td data-l="진행"><span class="st ${c.stage[1]}" title="${esc(n.stage_why||"")}" style="white-space:nowrap">${esc(c.stage[0])}</span>${n.completed_measurements?.length ? `<div class="psub">측정 ${n.completed_measurements.length}건 완료</div>` : ""}${c.progShort ? `<div class="psub">${esc(c.progShort)}</div>` : ""}</td><td data-l="달라진 것">${c.linePos ? `<span class="up">${esc(c.line)}</span>` : esc(c.line)}</td><td data-l="판정">${c.verdictShow ? `<span class="st ${c.verdictCls}" style="white-space:nowrap">${esc(c.verdict)}</span>` : ""}</td><td data-l="다음 버전에 가져갈 것">${esc(c.adoptShort)}</td></tr>`; }).join("")).join("")}
     </tbody></table></div>`;
   // candidate cards
   const line = (label, k, text) => `<div class="st-row"><span class="lab l${k}">${label}</span><span class="txt${text ? "" : " empty"}">${text ? esc(text) : (k <= 1 ? "작성 중" : "결과가 나오면 적는다")}</span></div>`;
@@ -1547,12 +1549,41 @@ function limRowNum(x, n) {                                       // each candida
   if (kind === "lm") return c.kind === "lm" && c.main && c.main.vals.ppl ? `검증 perplexity ${lmNum(c.main.vals.ppl.m)}` : "–";
   return c.keyShort || "–"; }
 const limOpen = ns => ns.filter(n => { const c = candState(n); return c.live || (!c.decided && !/넘김|멈춤|보류/.test(c.stage[0])); });   /* as the comment says: a candidate with live processes always counts, even after its verdict (its launcher still holds a process) */   /* 진행 중 on a limit tile: undecided and not closed (passed on, stopped, on hold); a candidate with live processes always counts */
+function topComparisonHighlights(top) {
+  const row=top?.rows?.[0];if(!Array.isArray(row)||row.length!==6)return "";
+  const title=row[0].replace(/^\d+위\s*·\s*/,"").split(/\s+·\s+/)[0];
+  const parts=[...String(row[3]).split(/\s+\/\s+/),...String(row[5]).split(/\s+\/\s+/)];
+  const parsed=parts.map(part=>{const [value,label="",reference=""]=part.trim().split(/\s+·\s+/);
+    const rel=label.match(/^(.*?)\s*\(([+−–-]\d+(?:[.]\d+)?%)\)$/);
+    const ref=reference.match(/^(.+)\s+([+−–-]?\d[\d.,]*(?:%|×|점)?)$/);
+    return rel&&ref&&!/^[—–-]$/.test(value)?{value,label:rel[1],delta:rel[2],ref:ref[1],base:ref[2]}:null;
+  }).filter(Boolean);
+  const groups=[[/^HotpotQA F1/i,"HotpotQA F1"],[/^2Wiki F1/i,"2Wiki F1"],[/^(?:WikiText|FineWeb).*PPL/i,"PPL"],[/^WikiText.*다음 토큰/i,"다음 토큰 정답률"]];
+  const chosen=[];
+  for(const [pattern,label] of groups){
+    const r=parsed.find(item=>pattern.test(item.label));
+    if(r)chosen.push({...r,short:label==="PPL"?r.label.split(/[(（]/)[0]:label});
+  }
+  if(!chosen.length)return "";
+  const markers=chosen.map(r=>{
+    const delta=Number(r.delta.replace(/[−–]/,"-").replace("%",""));
+    const lower=/PPL|bpb/i.test(r.label);
+    const cls=delta===0?"":((lower?-delta:delta)>0?"up":"down");
+    const condition=r.label.match(/[(（]([^()（）]*)[)）]/);
+    const seed=condition && condition[1].match(/(\d+)시드/);
+    return '<div class="rank-focus-value"><small>'+esc(r.short)+(seed?' · '+esc(seed[1])+'시드':'')+'</small><span class="rank-focus-raw">'+esc(r.base)+' → <b class="'+cls+'">'+esc(r.value)+'</b></span> <span class="'+cls+'">'+esc(r.delta)+'</span></div>';
+  }).join("");
+  const references=[...new Set(chosen.map(x=>x.ref))];
+  if(references.length!==1)return "";
+  return '<div class="rank-focus"><div class="rank-focus-label">'+esc(references[0])+' → <strong>'+esc(title)+'</strong></div><div class="rank-focus-values">'+markers+'</div></div>';
+}
 function topComparisonTable(top) {
   if (!top || !Array.isArray(top.headers) || top.headers.length!==6 || !Array.isArray(top.rows) || top.rows.length!==3 || !top.rows.every(r=>r.length===6)) return "<p>후보 비교 자료를 동기화하고 있습니다.</p>";
   const metric=["","cost","synth58","realqa","lm1p7b","lm"], limits=limItems();
-  const valueCell=(raw,ix)=>{
+  const valueCell=(raw,ix,candidate)=>{
     const parts=String(raw).split(/\s+\/\s+|<br\s*\/?\s*>/i);
-    return parts.map((part,index)=>{
+    const groups=ix===1?parts:[...parts.filter(p=>!/^\s*[—–-]\s*(?:·|$)/.test(p)),...parts.filter(p=>/^\s*[—–-]\s*(?:·|$)/.test(p))];
+    return groups.map((part,index)=>{
       const [rawValue, label="", ...ref]=part.trim().split(/\s+·\s+/), value=rawValue.trim(), baseline=ref.join(" · ");
       const empty=/^[—–-]$/.test(value), ratio=value.match(/^([+−-]?\d+(?:[.,]\d+)?)×$/);
       const numeric=/^[+−–-]?\d[\d.,]*(?:\s*[~–…]\s*[+−-]?\d[\d.,]*)?\s*(?:%p|%|점|bpb|PPL)?(?:\s*(?:낮음|높음|나음|나쁨|↓|↑))?$/i.test(value);
@@ -1571,7 +1602,7 @@ function topComparisonTable(top) {
       const delta=relative?Number(relative[2].replace(/[−–]/,"-").replace("%","")):0;
       if(relative && !empty)cls=delta===0?"":((lower ? -delta : delta)>0?"up":"down");
       const lab=relative ? esc(relative[1])+' <span class="'+(delta===0?"":((lower ? -delta : delta)>0?"up":"down"))+'">'+esc(relative[2])+'</span>' : esc(label);
-      return '<div class="lvn rank-metric'+(small?' rank-secondary':'')+'"><b class="'+cls+'">'+esc(value)+'</b>'+(label?'<small>'+lab+'</small>':'')+(baseline?'<small class="rank-reference">기준 '+esc(baseline)+' → 후보</small>':'')+'</div>';
+      return '<div class="lvn rank-metric'+(small?' rank-secondary':'')+'"><b class="'+cls+'">'+esc(value)+'</b>'+(label?'<small>'+lab+'</small>':'')+(baseline?'<small class="rank-reference">기준 '+esc(baseline)+' → '+esc(candidate)+'</small>':'')+'</div>';
     }).join("");
   };
   const candidateCell=(raw,rowIndex)=>{
@@ -1586,8 +1617,18 @@ function topComparisonTable(top) {
     const ix=limits.findIndex(x=>(String(x.metric).match(/^\w+/)||[])[0]===metric[i]);
     return '<th scope="col">'+(i && ix>=0 ? '<button class="rank-link" data-v="lim'+ix+'">'+esc(v)+'</button>' : esc(v))+'</th>';
   }).join("");
-  const rows=top.rows.map((row,ix)=>'<tr>'+row.map((v,i)=>i ? '<td>'+valueCell(v,i)+'</td>' : '<th scope="row">'+candidateCell(v,ix)+'</th>').join("")+'</tr>').join("");
+  const rows=top.rows.map((row,ix)=>'<tr>'+row.map((v,i)=>i ? '<td>'+valueCell(v,i,row[0].replace(/^\d+위\s*·\s*/,"").split(/\s+·\s+/)[0])+'</td>' : '<th scope="row">'+candidateCell(v,ix)+'</th>').join("")+'</tr>').join("");
   return '<table class="rank-comparison"><thead><tr>'+header+'</tr></thead><tbody>'+rows+'</tbody></table>';
+}
+function formerRankRows(v) {
+  const top=D.top_comparison;
+  if(!top?.archive?.length)return "";
+  const rows=top.archive.filter(row=>row[0].split(/\s+·\s+/)[1]?.split(" ")[0]===v);
+  return rows.map(row=>{
+    const name=row[0].split(/\s+·\s+/)[1];
+    const body=row.slice(1).map((cell,i)=>"<tr><th>"+esc(top.headers[i+1])+"</th><td>"+cell.split(/\s+\/\s+/).map(esc).join("<br>")+"</td></tr>").join("");
+    return '<details class="msec l1" data-rank-archive><summary>'+esc(row[0])+'</summary><div class="tw md"><table><tbody>'+body+'</tbody></table></div>'+(top.details?.[name]?'<div class="md">'+mdHtml(top.details[name])+'</div>':"")+'</details>';
+  }).join("");
 }
 function limTile(x, i) {
   const c = limCalc(x), st = limState(c ? c.st : x.st), ns = limNotes(x), open = limOpen(ns).length, judged = ns.filter(n => candState(n).decided).length;
@@ -1623,13 +1664,17 @@ function openSituation() {                                     // the 현 상황
   OPEN = "sit"; location.hash = `tab=${TAB}${hp()}&open=sit`;
   setModal(`<div class="msec l2"><div class="md">${mdHtml(String(D.situation_md || "").replace(/^---[\s\S]*?---\s*/, ""))}</div></div>`);
 }
-const SFT_LABELS = {zero_shot:"학습 전 원본",full_sft:"전체 SFT",all_lora:"전체 텍스트 층 LoRA",base_lora:"두 선형층만 LoRA",plain:"한 번 읽기",query_control:"질문을 회전한 두 번 읽기",square:"첫 답으로 두 번 읽기"};
+const SFT_LABELS = {matched:"좌표 맞춤",shifted:"좌표 순환 대조",early_one:"첫 층 값·한 번 읽기",early_two:"첫 층 값·두 번 읽기",self_one:"현재 층 값·한 번 읽기",self_two:"현재 층 값·두 번 읽기",zero_shot:"학습 전 원본",full_sft:"전체 SFT",all_lora:"전체 텍스트 층 LoRA",base_lora:"두 선형층만 LoRA",plain:"한 번 읽기",query_control:"질문을 회전한 두 번 읽기",square:"첫 답으로 두 번 읽기"};
+function sftLabel(row){return SFT_LABELS[row]||String(row||"조건").replaceAll("_"," ");}
 function sftPhase(r) {
   return ({probe:"메모리 실측 중",probe_done:"메모리 실측 완료",training:"미세조정 중",generation:"생성 평가 중",evaluated:"생성 평가 완료",failed:"오류로 멈춤",waiting:"실행 확인 대기",queued:"배정 대기",retry:"재실측 대기"})[r.sft_phase] || "";
 }
 function sftPanel(rs) {
   if (!rs.some(r => r.sft_mode)) return "";
-  const cards = Object.entries(SFT_LABELS).filter(([row])=>!rs.some(r=>r.tag==="0.11_D")||row==="plain"||row==="square").map(([row,label]) => {
+  const observed=[...new Set(rs.filter(r=>r.sft_mode).map(r=>r.variant))];
+  const order=Object.keys(SFT_LABELS);
+  const cards=observed.sort((a,b)=>(order.includes(a)?order.indexOf(a):99)-(order.includes(b)?order.indexOf(b):99)||a.localeCompare(b)).map(row=>{
+    const label=sftLabel(row);
     const items=rs.filter(r=>r.sft_mode && r.variant===row).sort((a,b)=>(a.sft_mode==="probe"?0:1)-(b.sft_mode==="probe"?0:1)||a.seed-b.seed);
     const vals=items.map(r=>{
       let s=(r.host||"")+" · "+(r.sft_mode==="probe"?"실측":"시드 "+r.seed)+" · "+sftPhase(r);
@@ -1721,12 +1766,19 @@ function showCurvePoint(e) {
 ["click","mouseover","focusin"].forEach(event=>document.addEventListener(event,showCurvePoint));
 
 function measurementPanel(n){
-  const allocation=[...(n.allocations||[]).map(r=>r.host+" "+r.job+" · "+(r.phase==="active"?"실행 중":"예약")),...(n.partial_measurements||[]).map(r=>r.host+" "+r.job+" · "+r.rows.length+"개 행 완료"),...(n.dependencies||[]).map(r=>r.host+" "+r.source+(r.waiting?.length?" · 시드 "+r.waiting.join("·")+" 부모 결과 대기":"")+(r.ready?.length?" · 시드 "+r.ready.join("·")+" 부모 결과 완료":""))];
+  const allocation=[...(n.followup_progress||[]).map(r=>r.host+" "+r.label+" · "+r.done+"/"+r.planned+"행 완료"+(r.probes?" · 메모리 실측 "+r.probes+"행":"")),...(n.allocations||[]).map(r=>r.host+" "+r.job+" · "+(r.phase==="active"?"실행 중":"예약")),...(n.partial_measurements||[]).map(r=>r.host+" "+r.job+" · "+r.rows.length+"개 행 완료"),...(n.dependencies||[]).map(r=>r.host+" "+r.source+(r.waiting?.length?" · 시드 "+r.waiting.join("·")+" 부모 결과 대기":"")+(r.ready?.length?" · 시드 "+r.ready.join("·")+" 부모 결과 완료":""))];
   const tracking=allocation.length?'<div class="msec l1"><h4>배정과 결과 확인</h4><div class="md">'+allocation.map(t=>'<p>'+esc(t)+'</p>').join("")+'</div></div>':"";
   const evidence=n.completed_measurements||[];
   if(!evidence.length)return tracking;
   const row=e=>{
-    const seeds=e.seeds||[], stats=seeds.map(q=>q.only8!=null?"시드 "+q.seed+" F1 · 8번 "+(100*q.only8).toFixed(2)+" / 20번 "+(100*q.only20).toFixed(2)+"점":q.layer_contrast!=null?"시드 "+q.seed+" 7−11번 "+q.layer_contrast.toFixed(4)+" / 함께 "+q.joint.toFixed(4)+" nats":q.recovered!=null?"시드 "+q.seed+" 회복 "+q.recovered.toFixed(4)+" / 남음 "+q.remaining.toFixed(4)+" nats":"시드 "+q.seed+" PPL 변화 "+q.ppl_change.toFixed(2)+"%");
+    if(e.choices){const rows=Object.entries(e.choices),done=rows.reduce((a,[,v])=>a+v.length,0);
+      const scores=rows.map(([task,items])=>{const lines=items.map(q=>esc(q.row+" 시드 "+q.seed+" · "+q.n+"문항 · 정답률 "+(100*q.metrics.acc).toFixed(2)+"% · 길이 정규화 "+(100*q.metrics.acc_norm).toFixed(2)+"%"));return "<details><summary>"+esc(task+" · "+items.length+"/6개 완료")+"</summary>"+lines.join("<br>")+"</details>";});
+      return "<tr><td>"+esc(e.label)+"</td><td>"+done+"/"+e.planned+"개 완료</td><td>"+scores.join("")+"</td><td>"+esc(e.host)+"<br>"+esc(e.source)+"</td></tr>";}
+    if(e.paired_rows){const t=e.paired_rows.map(q=>{const b=q.metric==="bpb"?1:100;return q.row+" → Square "+q.metric.toUpperCase()+" "+(b*q.reference).toFixed(b===1?4:2)+" → "+(b*q.candidate).toFixed(b===1?4:2)+(q.metric==="em"?"%":"");});return "<tr><td>"+esc(e.label)+"</td><td>측정 완료</td><td>"+t.map(esc).join("<br>")+"<br>"+esc(e.interpretation)+"</td><td>"+esc(e.host)+"<br>"+esc(e.source)+"</td></tr>";}
+    if(e.eval_rows){const t=e.eval_rows.map(q=>q.metrics ? q.row+" 시드 "+q.seed+" · "+(q.metric==="ppl"?"PPL "+q.metrics.ppl.toFixed(3)+" · 다음 토큰 정답률 "+(100*q.metrics.token_accuracy).toFixed(2)+"%":"EM "+(100*q.metrics.em).toFixed(2)+"% · F1 "+(100*q.metrics.f1).toFixed(2)+"점 · 정답 bpb "+q.metrics.bpb.toFixed(4))+" · "+q.n+(q.metric==="ppl"?"토큰":"문항") : q.row+" 시드 "+q.seed+" · "+(q.metric==="acc"?"정답률":q.metric.toUpperCase())+" "+(q.value*(q.metric==="ppl"?1:100)).toFixed(2)+(q.metric==="acc"?"%":"")+" · "+q.n+(q.metric==="ppl"?"토큰":"문항"));return "<tr><td>"+esc(e.label)+"</td><td>"+esc(e.terminal?"측정 완료":e.eval_rows.length+"/"+e.planned+"행 완료"+(e.probes?" · 메모리 실측 "+e.probes+"행":""))+"</td><td>"+t.map(esc).join("<br>")+"</td><td>"+esc(e.host)+"<br>"+esc(e.source)+"</td></tr>";}
+    if(e.external){const scores=Object.values(e.external).map(entry=>{const m=entry.metrics;return esc(entry.comparison+" · 시드 "+entry.seeds.join("·")+" · EM "+(100*m.em.reference).toFixed(2)+" → "+(100*m.em.candidate).toFixed(2)+"% · F1 "+(100*m.f1.reference).toFixed(2)+" → "+(100*m.f1.candidate).toFixed(2)+"점 · 짝 95% 구간 "+m.f1.ci95_pp.map(a=>a.toFixed(2)).join("~")+"점");});
+      return "<tr><td>"+esc(e.label)+"</td><td>"+esc(e.rows===3?"측정 완료":"일부 완료")+"</td><td>"+scores.join("<br>")+"</td><td>"+esc(e.host)+"<br>"+esc(e.source)+"</td></tr>";}
+    const seeds=e.seeds||[], stats=seeds.map(q=>q.specificity_nats!=null?"시드 "+q.seed+" · 6번 제거의 차별 효과 "+q.specificity_nats.toFixed(5)+" nats":q.only8!=null?"시드 "+q.seed+" F1 · 8번 "+(100*q.only8).toFixed(2)+" / 20번 "+(100*q.only20).toFixed(2)+"점":q.layer_contrast!=null?"시드 "+q.seed+" 7−11번 "+q.layer_contrast.toFixed(4)+" / 함께 "+q.joint.toFixed(4)+" nats":q.recovered!=null?"시드 "+q.seed+" 회복 "+q.recovered.toFixed(4)+" / 남음 "+q.remaining.toFixed(4)+" nats":"시드 "+q.seed+" PPL 변화 "+q.ppl_change.toFixed(2)+"%");
     return '<tr><td>'+esc(e.label)+'</td><td><span class="st ok">측정 완료</span></td><td>'+esc(stats.join(" · ")||e.metric||"")+(e.adopt?"<br>"+esc(e.adopt+" · 상대 PPL "+e.effect_pct.toFixed(2)+"% 낮음 (95% 구간 "+e.ci_pct.map(x=>x.toFixed(2)+"%").join("~")+")"):e.interpretation?"<br>"+esc(e.interpretation):"")+'</td><td>'+esc(e.host)+'<br><small>'+esc(e.source)+'</small></td></tr>';
   };
   return tracking+'<div class="msec l1"><h4>측정별 결과</h4><div class="md tw"><table><thead><tr><th>측정</th><th>단계</th><th>실측</th><th>원본</th></tr></thead><tbody>'+evidence.map(row).join("")+'</tbody></table></div></div>';
@@ -1752,7 +1804,7 @@ function openModal(v, combination) {
   const vl = n.verdict_log, vlw = vl && String(n.verdict || "").split(/[(\s·]/)[0], vlog = c.decided && vl && vl.title && !String(n.result || "").includes(String(vl.time_kst).slice(11, 16)) && !(vlw && String(n.result || "").includes(vlw)) ? `<div class="md"><p><b>판정(연구 기록 ${esc(String(vl.time_kst).slice(11, 16))}).</b> ${esc(String(vl.title).replace(new RegExp("^" + v.replace(".", "\\.") + "\\s+"), ""))}. ${esc(vl.detail)}</p></div>` : "";   // the note's result section was written before the verdict (0.9_A: only the 17:16 interim text; main 21:0x): the verdict row of the research log, as written
   const MH = `<div class="mh"><span class="ver">${esc(v)}</span><span class="st ${sc}">${esc(sl)}</span>${c.verdictShow ? `<span class="st ${c.verdictCls}">${esc(c.verdict)}</span>` : ""}${c.hosts.length ? `<span class="host">${esc(c.hosts.join(" · "))}</span>` : ""}</div>
     <div class="mt">${esc(short(n))}</div>${par ? `<div class="mfrom">출발: ${esc(par)}</div>` : ""}
-    ${D.top_comparison && D.top_comparison.details && D.top_comparison.details[combination||v] ? sec(0,"상위 후보의 비교 조건",D.top_comparison.details[combination||v]) : ""}${n.companion_jobs?.length?`<div class="msec l1"><h4>후속 평가 실행</h4>${n.companion_jobs.map(r=>`<div class="md"><b>${esc(r.job)}</b> · ${esc(r.host)} · SHA ${esc(r.digest.slice(0,8))}</div>`).join("")}</div>`:""}${measurementPanel(n)}${combination && D.top_comparison?.stages ? `<details class="msec"><summary>단계별 대조</summary><div class="md">${mdHtml(D.top_comparison.stages+(D.top_comparison.latest?"\n\n"+D.top_comparison.latest:""))}</div></details>` : ""}${pairedCurveFigure(v, combination)}${sec(0, "아이디어", n.idea)}${dg ? `<div class="msec l0"><h4>구조 그림</h4>${dg}</div>` : ""}${sec(1, "실험", n.exp)}${sftPanel(rowsOfTag(v))}${real || resultExtra || vlog ? `<div class="msec l2"><h4>결과</h4>${resultExtra}${vlog}${real ? `<div class="md">${mdHtml(n.result)}</div>` : ""}</div>` : ""}${sec(3, "결과 분석", n.analysis)}${sec(4, "개선점", n.next)}
+    ${D.top_comparison && D.top_comparison.details && D.top_comparison.details[combination||v] ? sec(0,"상위 후보의 비교 조건",D.top_comparison.details[combination||v]) : ""}${n.companion_jobs?.length?`<div class="msec l1"><h4>후속 평가 실행</h4>${n.companion_jobs.map(r=>`<div class="md"><b>${esc(r.job)}</b> · ${esc(r.host)} · SHA ${esc(r.digest.slice(0,8))}</div>`).join("")}</div>`:""}${measurementPanel(n)}${formerRankRows(v)}${combination && D.top_comparison?.stages ? `<details class="msec"><summary>단계별 대조</summary><div class="md">${mdHtml(D.top_comparison.stages+(D.top_comparison.latest?"\n\n"+D.top_comparison.latest:""))}</div></details>` : ""}${pairedCurveFigure(v, combination)}${sec(0, "아이디어", n.idea)}${dg ? `<div class="msec l0"><h4>구조 그림</h4>${dg}</div>` : ""}${sec(1, "실험", n.exp)}${sftPanel(rowsOfTag(v))}${real || resultExtra || vlog ? `<div class="msec l2"><h4>결과</h4>${resultExtra}${vlog}${real ? `<div class="md">${mdHtml(n.result)}</div>` : ""}</div>` : ""}${sec(3, "결과 분석", n.analysis)}${sec(4, "개선점", n.next)}
     ${n.adopt_s && !placeholderTxt(n.adopt_s) ? sec(4, "다음 버전에 가져갈 것", n.adopt_s) : ""}
     ${n.notebook ? `<div class="mnb">노트북: ${esc(n.notebook)}</div>` : ""}`;
   setModal(MH);

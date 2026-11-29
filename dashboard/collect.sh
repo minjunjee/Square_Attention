@@ -404,29 +404,94 @@ def measurement_evidence(root):
                 code_hash=report["evaluator_sha"],paired_rows=scores,report_only=True,terminal=True,
                 interpretation=("두 시드에서 우세" if report["superior"] else "우세 기준 미달")+" · "+("방해문단 강건성 확인" if report["more_robust"] else "강건성 기준 미달"))
         except (TypeError,ValueError,KeyError,OSError):continue
+    for folder in glob.glob(root+"/public_recall_*"):
+        tag=os.path.basename(folder).removeprefix("public_recall_")
+        if not re.fullmatch(r"\d+\.\d+_[A-Z]",tag):continue
+        groups={}
+        for f in glob.glob(folder+"/*.json"):
+            if os.path.basename(f).startswith("probe_"):continue
+            try:
+                with open(f) as stream:r=json.load(stream)
+                if r.get("phase")!="eval" or r.get("count")!=512 or len(r.get("items",[]))!=512:continue
+                row,sd=r["row"],r["seed"]
+                sample=[i for i in r["items"] if i["size"]==64 and i["hops"]==2]
+                if len(sample)!=128 or len({x["id"] for x in sample})!=128 or not all(r.get(k) for k in ("manifest","evaluator_sha","gpu","weight_sha")):continue
+                key=r["evaluator_sha"],r["gpu"],r["manifest"]
+                groups.setdefault(key,{})[row,sd]=dict(row=row,seed=sd,metric="acc",value=sum(i["closed_correct"] for i in sample)/len(sample),n=len(sample),source="results/"+os.path.relpath(f,root))
+            except (TypeError,KeyError,OSError,ValueError):continue
+        expected={("zero_shot",0)}|{(row,i) for row in ("all_lora","plain","square") for i in (0,1)}
+        for (digest,gpu,signature),rows in groups.items():
+            out[tag,"public_recall"]=dict(tag=tag,part="public_recall",label="64개 사실 · 두 번 건너기",kind="measurement_artifact",
+                source="results/"+os.path.relpath(folder,root),code_hash=digest,terminal=expected<=set(rows),planned=len(expected),
+                eval_rows=list(sorted(rows.values(),key=lambda r:(r["row"],r["seed"]))),report_only=True)
+    for f in glob.glob(root+"/qwen_mc_*/*/progress.json"):
+        tag=os.path.basename(os.path.dirname(os.path.dirname(f))).removeprefix("qwen_mc_")
+        if not re.fullmatch(r"\d+\.\d+_[A-Z]",tag):continue
+        try:
+            with open(f) as stream:report=json.load(stream)
+            for stage,records in report["stages"].items():
+                if not records or stage not in ("poc32","full"):continue
+                counts={}
+                for r in records:
+                    task=r["task"]
+                    if r["n"]!=(32 if stage=="poc32" else report["task_sizes"][task]):raise ValueError("task size")
+                    counts.setdefault(task,[]).append({k:r[k] for k in ("row","seed","metrics","n","items_sha256","source")})
+                key="choices_"+stage
+                out[tag,key]=dict(tag=tag,part=key,label="객관식 32문항 예비평가" if stage=="poc32" else "객관식 공식 전체 평가",kind="measurement_artifact",source="results/"+os.path.relpath(f,root),evaluator_sha=report["evaluator_sha"],choices=counts,planned=len(report["task_sizes"])*len(report["rows"])*len(report["seeds"]),report_only=True)
+        except (KeyError,ValueError,OSError,TypeError):continue
+    for folder in glob.glob(root+"/frozen_sites_*"):
+        tag=os.path.basename(folder).removeprefix("frozen_sites_")
+        if not re.fullmatch(r"\d+\.\d+_[A-Z]",tag):continue
+        group={}
+        for f in glob.glob(folder+"/*.json"):
+            if os.path.basename(f).startswith("probe_") or f.endswith("_partial.json"):continue
+            try:
+                with open(f) as stream:row=json.load(stream)
+                if row.get("phase")!="eval" or row["mask"] not in ("neither","only8","only20") or row["seed"] not in (0,1):continue
+                task=row["task"]
+                if task not in ("hotpot","twowiki","wikitext") or not all(row.get(x) for x in ("adapter_sha","source_sha","weight_sha","evaluator_sha","manifest","gpu")):continue
+                metric="ppl" if task=="wikitext" else "f1"
+                if task=="wikitext" and not row.get("tokens"):continue
+                if task!="wikitext" and (row.get("count")!=len(row.get("items",[])) or not row.get("count")):continue
+                key=task,row["evaluator_sha"],row["gpu"],row["source_sha"],row["manifest"]
+                group.setdefault(key,{})[row["mask"],row["seed"]]=dict(row={"neither":"둘 다 끔","only8":"8번만","only20":"20번만"}[row["mask"]],seed=row["seed"],value=row[metric],metric=metric,n=row.get("tokens",row.get("count")),source="results/"+os.path.relpath(f,root))
+            except (TypeError,KeyError,ValueError,OSError):continue
+        expected={(m,s) for m in ("neither","only8","only20") for s in (0,1)}
+        for (task,digest,gpu,source,manifest),rows in group.items():
+            name="frozen_"+task
+            out[tag,name]=dict(tag=tag,part=name,label={"twowiki":"2Wiki F1","hotpot":"HotpotQA F1","wikitext":"WikiText PPL"}[task]+" · 같은 가중치",kind="measurement_artifact",source="results/"+os.path.relpath(folder,root),code_hash=digest,parent_sha=source,
+                terminal=expected<=set(rows),planned=len(expected),eval_rows=list(sorted(rows.values(),key=lambda r:(r["row"],r["seed"]))),report_only=True)
     for folder in glob.glob(root+"/general_*"):
         tag=os.path.basename(folder).removeprefix("general_")
         if not re.fullmatch(r"\d+\.\d+_[A-Z]",tag):continue
         by_task={}
+        default_plan=(("zero_shot",0),)+tuple((r,i) for r in ("square","plain","all_lora") for i in (0,1))
         for f in glob.glob(folder+"/*.json"):
-            if os.path.basename(f).startswith("probe_") or f.endswith("_partial.json"):continue
+            if f.endswith("_partial.json"):continue
             try:
                 with open(f) as stream: record=json.load(stream)
                 task=record["task"];row=record["row"];sd=record["seed"]
-                if task not in ("twowiki","wikitext") or record.get("phase")!="eval" or not all(record.get(k) for k in ("host","gpu","revision","evaluator_sha","dataset_sha","manifest")):continue
+                if task not in ("twowiki","wikitext") or record.get("phase") not in ("probe","eval") or not all(record.get(k) for k in ("host","gpu","revision","evaluator_sha","dataset_sha","manifest")):continue
+                plan=tuple(sorted(tuple(v) for v in record.get("planned_rows",default_plan)))
+                if (row,sd) not in plan:continue
+                key=(task,record["evaluator_sha"],record["host"],record["gpu"],record["dataset_sha"],record["manifest"],plan)
+                group=by_task.setdefault(key,{"probe":set(),"eval":{}})
+                if record["phase"]=="probe":
+                    if record["reserved_gib"]>0:group["probe"].add((row,sd))
+                    continue
                 metric="f1" if task=="twowiki" else "ppl"
-                if task=="twowiki" and not (record["count"]==len(record["items"]) and record["count"]>0):continue
-                if task=="wikitext" and not (record["tokens"]>0 and record["blocks"]):continue
-                key=(task,record["evaluator_sha"],record["gpu"],record["dataset_sha"],record["manifest"])
-                by_task.setdefault(key,{})[row,sd]=dict(row=row,seed=sd,value=record[metric],metric=metric,
-                    n=record["count"] if task=="twowiki" else record["tokens"],source="results/"+os.path.relpath(f,root))
+                n=record["count"] if task=="twowiki" else record["tokens"]
+                if n<=0 or (task=="twowiki" and n!=len(record["items"])) or (task=="wikitext" and not record["blocks"]):continue
+                metrics=("em","f1","bpb") if task=="twowiki" else ("ppl","token_accuracy")
+                group["eval"][row,sd]=dict(row=row,seed=sd,value=record[metric],metric=metric,
+                    metrics={m:record[m] for m in metrics},n=n,source="results/"+os.path.relpath(f,root))
             except (TypeError,KeyError,OSError,ValueError):continue
-        required={("zero_shot",0)}|{(r,i) for r in ("square","plain","all_lora") for i in (0,1)}
-        for (task,digest,gpu,dataset,manifest),rows in by_task.items():
+        for (task,digest,host,gpu,dataset,manifest,plan),group in by_task.items():
+            rows=group["eval"]
             name="general_"+task
             out[tag,name]=dict(tag=tag,part=name,label="2Wiki 생성 QA" if task=="twowiki" else "WikiText 일반문장 PPL",kind="measurement_artifact",
                 source="results/"+os.path.relpath(folder,root),code_hash=digest,eval_rows=list(sorted(rows.values(),key=lambda r:(r["row"],r["seed"]))),
-                terminal=required<=set(rows),planned=len(required),report_only=True)
+                terminal=set(plan)<=set(rows),probes=len(group["probe"]),planned=len(plan),report_only=True)
     for f in glob.glob(root+"/read6_restore7_*/*/paired.json"):
         try:
             source_path=os.path.relpath(f,root)
@@ -683,29 +748,94 @@ def measurement_evidence(root):
                 code_hash=report["evaluator_sha"],paired_rows=scores,report_only=True,terminal=True,
                 interpretation=("두 시드에서 우세" if report["superior"] else "우세 기준 미달")+" · "+("방해문단 강건성 확인" if report["more_robust"] else "강건성 기준 미달"))
         except (TypeError,ValueError,KeyError,OSError):continue
+    for folder in glob.glob(root+"/public_recall_*"):
+        tag=os.path.basename(folder).removeprefix("public_recall_")
+        if not re.fullmatch(r"\d+\.\d+_[A-Z]",tag):continue
+        groups={}
+        for f in glob.glob(folder+"/*.json"):
+            if os.path.basename(f).startswith("probe_"):continue
+            try:
+                with open(f) as stream:r=json.load(stream)
+                if r.get("phase")!="eval" or r.get("count")!=512 or len(r.get("items",[]))!=512:continue
+                row,sd=r["row"],r["seed"]
+                sample=[i for i in r["items"] if i["size"]==64 and i["hops"]==2]
+                if len(sample)!=128 or len({x["id"] for x in sample})!=128 or not all(r.get(k) for k in ("manifest","evaluator_sha","gpu","weight_sha")):continue
+                key=r["evaluator_sha"],r["gpu"],r["manifest"]
+                groups.setdefault(key,{})[row,sd]=dict(row=row,seed=sd,metric="acc",value=sum(i["closed_correct"] for i in sample)/len(sample),n=len(sample),source="results/"+os.path.relpath(f,root))
+            except (TypeError,KeyError,OSError,ValueError):continue
+        expected={("zero_shot",0)}|{(row,i) for row in ("all_lora","plain","square") for i in (0,1)}
+        for (digest,gpu,signature),rows in groups.items():
+            out[tag,"public_recall"]=dict(tag=tag,part="public_recall",label="64개 사실 · 두 번 건너기",kind="measurement_artifact",
+                source="results/"+os.path.relpath(folder,root),code_hash=digest,terminal=expected<=set(rows),planned=len(expected),
+                eval_rows=list(sorted(rows.values(),key=lambda r:(r["row"],r["seed"]))),report_only=True)
+    for f in glob.glob(root+"/qwen_mc_*/*/progress.json"):
+        tag=os.path.basename(os.path.dirname(os.path.dirname(f))).removeprefix("qwen_mc_")
+        if not re.fullmatch(r"\d+\.\d+_[A-Z]",tag):continue
+        try:
+            with open(f) as stream:report=json.load(stream)
+            for stage,records in report["stages"].items():
+                if not records or stage not in ("poc32","full"):continue
+                counts={}
+                for r in records:
+                    task=r["task"]
+                    if r["n"]!=(32 if stage=="poc32" else report["task_sizes"][task]):raise ValueError("task size")
+                    counts.setdefault(task,[]).append({k:r[k] for k in ("row","seed","metrics","n","items_sha256","source")})
+                key="choices_"+stage
+                out[tag,key]=dict(tag=tag,part=key,label="객관식 32문항 예비평가" if stage=="poc32" else "객관식 공식 전체 평가",kind="measurement_artifact",source="results/"+os.path.relpath(f,root),evaluator_sha=report["evaluator_sha"],choices=counts,planned=len(report["task_sizes"])*len(report["rows"])*len(report["seeds"]),report_only=True)
+        except (KeyError,ValueError,OSError,TypeError):continue
+    for folder in glob.glob(root+"/frozen_sites_*"):
+        tag=os.path.basename(folder).removeprefix("frozen_sites_")
+        if not re.fullmatch(r"\d+\.\d+_[A-Z]",tag):continue
+        group={}
+        for f in glob.glob(folder+"/*.json"):
+            if os.path.basename(f).startswith("probe_") or f.endswith("_partial.json"):continue
+            try:
+                with open(f) as stream:row=json.load(stream)
+                if row.get("phase")!="eval" or row["mask"] not in ("neither","only8","only20") or row["seed"] not in (0,1):continue
+                task=row["task"]
+                if task not in ("hotpot","twowiki","wikitext") or not all(row.get(x) for x in ("adapter_sha","source_sha","weight_sha","evaluator_sha","manifest","gpu")):continue
+                metric="ppl" if task=="wikitext" else "f1"
+                if task=="wikitext" and not row.get("tokens"):continue
+                if task!="wikitext" and (row.get("count")!=len(row.get("items",[])) or not row.get("count")):continue
+                key=task,row["evaluator_sha"],row["gpu"],row["source_sha"],row["manifest"]
+                group.setdefault(key,{})[row["mask"],row["seed"]]=dict(row={"neither":"둘 다 끔","only8":"8번만","only20":"20번만"}[row["mask"]],seed=row["seed"],value=row[metric],metric=metric,n=row.get("tokens",row.get("count")),source="results/"+os.path.relpath(f,root))
+            except (TypeError,KeyError,ValueError,OSError):continue
+        expected={(m,s) for m in ("neither","only8","only20") for s in (0,1)}
+        for (task,digest,gpu,source,manifest),rows in group.items():
+            name="frozen_"+task
+            out[tag,name]=dict(tag=tag,part=name,label={"twowiki":"2Wiki F1","hotpot":"HotpotQA F1","wikitext":"WikiText PPL"}[task]+" · 같은 가중치",kind="measurement_artifact",source="results/"+os.path.relpath(folder,root),code_hash=digest,parent_sha=source,
+                terminal=expected<=set(rows),planned=len(expected),eval_rows=list(sorted(rows.values(),key=lambda r:(r["row"],r["seed"]))),report_only=True)
     for folder in glob.glob(root+"/general_*"):
         tag=os.path.basename(folder).removeprefix("general_")
         if not re.fullmatch(r"\d+\.\d+_[A-Z]",tag):continue
         by_task={}
+        default_plan=(("zero_shot",0),)+tuple((r,i) for r in ("square","plain","all_lora") for i in (0,1))
         for f in glob.glob(folder+"/*.json"):
-            if os.path.basename(f).startswith("probe_") or f.endswith("_partial.json"):continue
+            if f.endswith("_partial.json"):continue
             try:
                 with open(f) as stream: record=json.load(stream)
                 task=record["task"];row=record["row"];sd=record["seed"]
-                if task not in ("twowiki","wikitext") or record.get("phase")!="eval" or not all(record.get(k) for k in ("host","gpu","revision","evaluator_sha","dataset_sha","manifest")):continue
+                if task not in ("twowiki","wikitext") or record.get("phase") not in ("probe","eval") or not all(record.get(k) for k in ("host","gpu","revision","evaluator_sha","dataset_sha","manifest")):continue
+                plan=tuple(sorted(tuple(v) for v in record.get("planned_rows",default_plan)))
+                if (row,sd) not in plan:continue
+                key=(task,record["evaluator_sha"],record["host"],record["gpu"],record["dataset_sha"],record["manifest"],plan)
+                group=by_task.setdefault(key,{"probe":set(),"eval":{}})
+                if record["phase"]=="probe":
+                    if record["reserved_gib"]>0:group["probe"].add((row,sd))
+                    continue
                 metric="f1" if task=="twowiki" else "ppl"
-                if task=="twowiki" and not (record["count"]==len(record["items"]) and record["count"]>0):continue
-                if task=="wikitext" and not (record["tokens"]>0 and record["blocks"]):continue
-                key=(task,record["evaluator_sha"],record["gpu"],record["dataset_sha"],record["manifest"])
-                by_task.setdefault(key,{})[row,sd]=dict(row=row,seed=sd,value=record[metric],metric=metric,
-                    n=record["count"] if task=="twowiki" else record["tokens"],source="results/"+os.path.relpath(f,root))
+                n=record["count"] if task=="twowiki" else record["tokens"]
+                if n<=0 or (task=="twowiki" and n!=len(record["items"])) or (task=="wikitext" and not record["blocks"]):continue
+                metrics=("em","f1","bpb") if task=="twowiki" else ("ppl","token_accuracy")
+                group["eval"][row,sd]=dict(row=row,seed=sd,value=record[metric],metric=metric,
+                    metrics={m:record[m] for m in metrics},n=n,source="results/"+os.path.relpath(f,root))
             except (TypeError,KeyError,OSError,ValueError):continue
-        required={("zero_shot",0)}|{(r,i) for r in ("square","plain","all_lora") for i in (0,1)}
-        for (task,digest,gpu,dataset,manifest),rows in by_task.items():
+        for (task,digest,host,gpu,dataset,manifest,plan),group in by_task.items():
+            rows=group["eval"]
             name="general_"+task
             out[tag,name]=dict(tag=tag,part=name,label="2Wiki 생성 QA" if task=="twowiki" else "WikiText 일반문장 PPL",kind="measurement_artifact",
                 source="results/"+os.path.relpath(folder,root),code_hash=digest,eval_rows=list(sorted(rows.values(),key=lambda r:(r["row"],r["seed"]))),
-                terminal=required<=set(rows),planned=len(required),report_only=True)
+                terminal=set(plan)<=set(rows),probes=len(group["probe"]),planned=len(plan),report_only=True)
     for f in glob.glob(root+"/read6_restore7_*/*/paired.json"):
         try:
             source_path=os.path.relpath(f,root)
@@ -1090,6 +1220,7 @@ for n in notes:                                                   # the note's o
             n["gain_s"]=f'{adopted["adopt"]}의 반복 읽기/GDN 상대 PPL이 다른 단독 복원 대비 {adopted["effect_pct"]:.2f}% 낮다(95% 구간 {ci[0]:.2f}~{ci[1]:.2f}%).'
             verdict=n["verdict"];decided=True
         n["companion_jobs"]=[r for r in companions if r["tag"]==v]
+        n["followup_progress"]=[{"label":r["label"],"host":r["host"],"done":sum(map(len,r["choices"].values())) if r.get("choices") else len(r.get("eval_rows",[])),"planned":r["planned"],"probes":r.get("probes",0)} for r in artifacts if r.get("code_hash")!=sha and r.get("planned") and (r.get("choices") is not None or "eval_rows" in r)]
         sft = [r for r in rs if r.get("sft_mode")]
         if sft and not decided and not lost:
             busy=[r for r in sft if r["status"]=="running"]
@@ -1241,7 +1372,8 @@ for n in notes:                                                   # the note's o
             st,why="실행 대기","다음 실행을 기다린다."
         supplied=[r for r in artifacts if r.get("code_hash")==sha]
         final_eval=[r for r in supplied if r.get("terminal") and r.get("paired_rows")]
-        general=[r for r in supplied if r.get("eval_rows")]
+        general=[r for r in supplied if r.get("eval_rows") and r["part"].startswith("general_")]
+        frozen=[r for r in supplied if r.get("eval_rows") and r["part"].startswith("frozen_")]
         sites=[r for r in n["partial_measurements"] if r.get("planned")==4]
         site_scope={(dep["host"],sd) for dep in n["dependencies"] if dep.get("job")=="Qwen 층별 평가" for sd in dep["ready"]+dep["waiting"]}
         site_done={(r["host"],s["seed"]) for r in supplied if r["part"].startswith("sites_s") for s in r.get("seeds",[])}
@@ -1249,6 +1381,17 @@ for n in notes:                                                   # the note's o
             st,why="측정 완료","계획한 장비와 시드에서 네 위치 조합의 짝지은 평가가 끝났다."
         elif final_eval and not decided and not live:
             st,why="측정 완료",final_eval[0]["label"]+"의 짝지은 결과와 사전 판정이 나왔다."
+        elif any(r.get("part")=="public_recall" for r in supplied) and not decided:
+            record=next(r for r in supplied if r.get("part")=="public_recall")
+            if record["terminal"]:st,why="측정 완료","계획한 모든 가중치와 시드의 문맥 회상 평가가 끝났다."
+            else:st,why=("실행 중" if live else "일부 끝남 · 나머지 대기"),f'64개 사실의 두 번 건너기에서 {len(record["eval_rows"])}/{record["planned"]}개 가중치·시드의 평가가 끝났다.'
+        elif frozen and not decided:
+            ready=sum(len(r["eval_rows"]) for r in frozen)
+            stages={r["part"] for r in frozen if r.get("terminal")}
+            if stages=={"frozen_hotpot","frozen_twowiki","frozen_wikitext"}:
+                st,why="측정 완료","같은 학습 가중치에서 세 과제의 모든 읽기 제거 조합을 평가했다."
+            else:
+                st,why=("실행 중" if live else "일부 끝남 · 나머지 대기"),f"같은 학습 가중치에서 읽기를 끈 {ready}/18개 과제·조건·시드의 평가가 끝났다."
         elif general and not decided:
             tasks={r["part"] for r in general if r.get("terminal")}
             ready=sum(len(r["eval_rows"]) for r in general)
@@ -1317,7 +1460,16 @@ if os.path.isfile(top_file):
                         references[cells[0]]={"baseline":cells[1],"control":cells[2] if re.fullmatch(r"\d+\.\d+_[A-Z] [\w.-]+",cells[2]) else None}
             stage_section=re.search(r"^## 단계별 대조\s*\n(.*?)(?=^## |\Z)",content,re.M|re.S)
             latest_section=re.search(r"^## 최신 짝지은 측정\s*\n(.*?)(?=^## |\Z)",content,re.M|re.S)
-            top_comparison=dict(latest=latest_section.group(1).strip() if latest_section else "",stages=stage_section.group(1).strip() if stage_section else "",headers=expected,rows=body,source=top_file,asof=stamp.group(1) if stamp else "",details=details,references=references)
+            archive=[]
+            for section in ("이전 상위 후보","상위 후보의 직접 대조군"):
+                match=re.search(r"^## "+section+r"\s*\n(.*?)(?=^## |\Z)",content,re.M|re.S)
+                if not match:continue
+                for line in match.group(1).splitlines():
+                    if not line.startswith("|"):continue
+                    cells=top_cells(line)
+                    if len(cells)==6 and re.match(r"^(이전 후보|대조군)\s*·\s*\d+\.\d+_[A-Z] ",cells[0]):
+                        archive.append(cells)
+            top_comparison=dict(archive=archive,latest=latest_section.group(1).strip() if latest_section else "",stages=stage_section.group(1).strip() if stage_section else "",headers=expected,rows=body,source=top_file,asof=stamp.group(1) if stamp else "",details=details,references=references)
         break
 cost_notes = []
 for title in ("비용_소형모델", "비용_0.10_C", "비용_Qwen"):
