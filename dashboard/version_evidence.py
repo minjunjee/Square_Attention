@@ -13,18 +13,19 @@ def self_checked_versions(row):
         if evidence:
             return [(period + "_" + suffix, digest[:8]) for suffix, digest in
                     re.findall(r"(?:^|,\s*)([A-Z])\s+([0-9a-f]{8,64})\b", evidence.group(1))]
-    if re.fullmatch(r"\d+\.\d+_[A-Z][a-z][a-zA-Z0-9_]*", period):
+    if re.fullmatch(r"\d+\.\d+_[A-Z](?:[a-z][a-zA-Z0-9_]*)?",period):
         from pathlib import Path
         import hashlib
         cited = set(re.findall(r"\b[0-9a-f]{8,64}\b",row.get("ref","")))
-        files = [*Path("drafts").glob(period+" *.ipynb"),*Path("code",period.split("_")[0]).glob(period+" *.ipynb")]
         verified = set()
-        for path in files:
-            digest=hashlib.sha256(path.read_bytes()).hexdigest()
-            if any(digest.startswith(prefix) for prefix in cited):
+        if cited:
+            files = [*Path("drafts").glob(period+" *.ipynb"),*Path("code",period.split("_")[0]).glob(period+" *.ipynb")]
+            for path in files:
+                digest=hashlib.sha256(path.read_bytes()).hexdigest()
+                if any(digest.startswith(prefix) for prefix in cited):
+                    verified.add((period,digest[:8]))
+        if re.fullmatch(r"\d+\.\d+_[A-Z]",period):
+            for digest in re.findall(r"(?:sha(?:256)?(?:[:= ]+)|노트북 v[0-9.]+ \()([0-9a-f]{8,64})\b",title+" "+detail,re.I):
                 verified.add((period,digest[:8]))
         return sorted(verified)
-    if re.fullmatch(r"\d+\.\d+_[A-Z]", period):
-        return [(period, digest[:8]) for digest in re.findall(
-            r"(?:sha(?:256)?(?:[:= ]+)|노트북 v[0-9.]+ \()([0-9a-f]{8,64})\b", title + " " + detail, re.I)]
     return []

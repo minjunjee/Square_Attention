@@ -196,9 +196,26 @@ for f in sorted(glob.glob("logs/[0-9]*.[0-9]*/*/*.log")):
                          curve=[[int(s), [float(x) for x in a.split(",") if x.strip()], [float(x) for x in b.split(",") if x.strip()]] for s, a, b in evals],
                          err=err, result=res, total=total, mtime=int(os.path.getmtime(f)), **keys))
 # Public Qwen SFT writes separate row locks, eight-step progress lines, and one atomic final result.
-def qwen_sft_runs(tag, prefix):
-    rows = ("zero_shot", "base_lora", "all_lora", "full_sft", "plain", "query_control", "square")
-    if tag=="0.11_D":rows=("plain","square")
+def sft_queue():
+    jobs={}
+    root="/data/daehan/tmp/l09/"
+    try:
+        with open(root+"sched_state.txt") as h: launched={line.split()[0] for line in h if line.split()}
+        with open(root+"queue.txt") as h:
+            for line in h:
+                w=line.split()
+                if len(w)<8 or w[1]!="CMD" or not re.fullmatch(r"[0-9a-f]{64}",w[2]):continue
+                if not re.fullmatch(r"\d+\.\d+_[A-Z]",w[3]) or not re.fullmatch(r"[A-Za-z0-9_-]+",w[4]):continue
+                flags=dict(x.split("=",1) for x in w[7].split(",") if "=" in x)
+                row,seed,mode=flags.get("NB_ROW",""),flags.get("NB_SEED","0"),flags.get("NB_MODE","")
+                if not re.fullmatch(r"[a-z][a-z0-9_]*",row) or not seed.isdigit() or mode not in ("probe","train"):continue
+                if not (os.path.isdir("results/sft_"+w[3]) or ("qwen" in w[4].lower() and "sft" in w[4].lower())):continue
+                jobs.setdefault(w[3],{})[w[4]]=(row,int(seed),mode,w[2][:8],"CMD_"+w[4] not in launched)
+    except OSError:pass
+    return jobs
+
+def qwen_sft_runs(tag,jobs):
+    rows={entry[0] for entry in jobs.values()}
     phases = {}
     def record(row, seed, mode, sha, status, stage, when, **extra):
         key = (row, seed, mode)
@@ -217,7 +234,8 @@ def qwen_sft_runs(tag, prefix):
             with open(f) as h:
                 a = json.load(h)
             row,seed,mode,sha = a["row"],a["seed"],a["mode"],a["notebook_sha"]
-            if row not in rows or seed not in (0,1) or mode not in ("probe","train") or a["tag"]!=tag or not re.fullmatch(r"[0-9a-f]{64}", sha):continue
+            if not re.fullmatch(r"[a-z][a-z0-9_]*",row) or not isinstance(seed,int) or seed<0 or mode not in ("probe","train") or a["tag"]!=tag or not re.fullmatch(r"[0-9a-f]{64}", sha) or a.get("host")!=os.uname().nodename:continue
+            rows.add(row)
             if mode=="probe" and a.get("reserved_gib") is not None:
                 records[row,seed,mode,sha[:8]]=(f,dict(status="idle",stage="probe_done",phase="probe",phase_exit=0,sft_mem=a["reserved_gib"]))
             elif mode=="train" and a.get("items") and len(a["items"])==a.get("dev_questions") and all(isinstance(a.get(k),(int,float)) for k in ("em","f1","bpb")):
@@ -231,26 +249,13 @@ def qwen_sft_runs(tag, prefix):
                 records[row,seed,mode,sha[:8]]=(f,dict(status="done",stage="evaluated",step=a.get("steps",0),sft_metrics=metrics,sft_pair=fingerprint,sft_gpu=a.get("gpu")))
         except (KeyError,ValueError,TypeError,OSError):
             continue
-    paths = {}
-    queued = set()
-    pattern=prefix+r"_(.+?)_(probe|train_s([01]))_([0-9a-f]{8})(?:_[\w-]+)?"
-    queuepath="/data/daehan/tmp/l09/"
-    if os.path.isfile(queuepath+"queue.txt") and os.path.isfile(queuepath+"sched_state.txt"):
-        with open(queuepath+"sched_state.txt") as h:
-            launched={line.split()[0] for line in h if line.strip()}
-        with open(queuepath+"queue.txt") as h:
-            for line in h:
-                w=line.split()
-                if len(w)<5 or w[1]!="CMD" or w[3]!=tag:continue
-                for token in w[4:]:
-                    m=re.fullmatch(pattern,token)
-                    if m and m[1] in rows and "CMD_"+token not in launched:
-                        queued.add((m[1],int(m[3] or 0),"probe" if m[2]=="probe" else "train",m[4]))
-    for f in glob.glob("logs/sched/CMD_"+prefix+"_*.out"):
-        m = re.fullmatch("CMD_"+pattern+r"[.]out",os.path.basename(f))
-        if not m or m[1] not in rows:continue
-        key=(m[1],int(m[3] or 0),"probe" if m[2]=="probe" else "train",m[4])
-        if key not in paths or os.path.getmtime(f)>os.path.getmtime(paths[key]):paths[key]=f
+    paths={}
+    queued=set()
+    for job,(row,seed,mode,sha,waiting) in jobs.items():
+        key=(row,seed,mode,sha)
+        if waiting:queued.add(key)
+        f="logs/sched/CMD_"+job+".out"
+        if os.path.isfile(f) and (key not in paths or os.path.getmtime(f)>os.path.getmtime(paths[key])):paths[key]=f
     held = {}
     try:
         with open("/proc/locks") as h:
@@ -262,9 +267,10 @@ def qwen_sft_runs(tag, prefix):
     except (OSError,ValueError):
         pass
     active=set()
-    for f in glob.glob("ckpt/0.11/"+tag+"_sft/*.lock"):
+    for f in glob.glob("ckpt/"+tag.split("_")[0]+"/"+tag+"_sft/*.lock"):
         m=re.fullmatch(r"(.+)_s([01])_[0-9a-f]{8}_([0-9a-f]{8})_(probe|train)[.]lock",os.path.basename(f))
-        if not m or m[1] not in rows:continue
+        if not m:continue
+        rows.add(m[1])
         st=os.stat(f); pid=held.get((os.major(st.st_dev),os.minor(st.st_dev),st.st_ino))
         if pid and any(pid==p and not stat.startswith("T") for p,pp,stat,ptag in _procs if ptag==tag):
             active.add((m[1],int(m[2]),m[4],m[3]))
@@ -290,8 +296,9 @@ def qwen_sft_runs(tag, prefix):
         elif f:
             record(row,seed,mode,sha,"idle","waiting",when,step=step)
     return list(phases.values())
-for sft_tag, job_prefix in (("0.11_C","qwen_sft"),("0.11_D","qwen_all_sft")):
-    runs.extend(qwen_sft_runs(sft_tag, job_prefix))
+sft_jobs=sft_queue()
+sft_tags=set(sft_jobs)|{os.path.basename(p)[4:] for p in glob.glob("results/sft_*") if os.path.isdir(p) and re.fullmatch(r"sft_\d+\.\d+_[A-Z]",os.path.basename(p))}
+for tag in sorted(sft_tags):runs.extend(qwen_sft_runs(tag,sft_jobs.get(tag,{})))
 
 seen = {r["tag"] for r in runs}
 for f in glob.glob("logs/nb_[0-9]*.[0-9]*_[A-Z]*.out"):           # a notebook without per-run logs (e.g. a benchmark): its own log tells whether it runs
@@ -381,6 +388,68 @@ def measurement_evidence(root):
                         out[version,part]["effect_pct"]=100*(-math.expm1(-estimate))
                         out[version,part]["ci_pct"]=[100*(-math.expm1(-x)) for x in bounds]
             except (ValueError,KeyError,TypeError,OSError):continue
+    for f in glob.glob(root+"/distractor_*/paired_*.json"):
+        try:
+            tag=os.path.basename(os.path.dirname(f)).removeprefix("distractor_")
+            with open(f) as stream: report=json.load(stream)
+            scores=[]; comparisons=report["results"]
+            if not re.fullmatch(r"\d+\.\d+_[A-Z]",tag) or set(comparisons)!={"plain","all_lora"}:continue
+            for row,m in comparisons.items():
+                for metric in ("f1","em","bpb"):
+                    raw=m[metric]["raw"]
+                    if {r["seed"] for r in raw}!={0,1}:raise ValueError("missing paired seed")
+                    ref=sum(r["reference"] for r in raw)/len(raw);cand=sum(r["square"] for r in raw)/len(raw)
+                    scores.append(dict(row=row,metric=metric,reference=ref,candidate=cand,ci=m[metric]["paired"]["ci95"]))
+            out[tag,"distractor"]=dict(tag=tag,part="distractor",label="방해문단 추가",kind="measurement_artifact",source="results/"+os.path.relpath(f,root),
+                code_hash=report["evaluator_sha"],paired_rows=scores,report_only=True,terminal=True,
+                interpretation=("두 시드에서 우세" if report["superior"] else "우세 기준 미달")+" · "+("방해문단 강건성 확인" if report["more_robust"] else "강건성 기준 미달"))
+        except (TypeError,ValueError,KeyError,OSError):continue
+    for folder in glob.glob(root+"/general_*"):
+        tag=os.path.basename(folder).removeprefix("general_")
+        if not re.fullmatch(r"\d+\.\d+_[A-Z]",tag):continue
+        by_task={}
+        for f in glob.glob(folder+"/*.json"):
+            if os.path.basename(f).startswith("probe_") or f.endswith("_partial.json"):continue
+            try:
+                with open(f) as stream: record=json.load(stream)
+                task=record["task"];row=record["row"];sd=record["seed"]
+                if task not in ("twowiki","wikitext") or record.get("phase")!="eval" or not all(record.get(k) for k in ("host","gpu","revision","evaluator_sha","dataset_sha","manifest")):continue
+                metric="f1" if task=="twowiki" else "ppl"
+                if task=="twowiki" and not (record["count"]==len(record["items"]) and record["count"]>0):continue
+                if task=="wikitext" and not (record["tokens"]>0 and record["blocks"]):continue
+                key=(task,record["evaluator_sha"],record["gpu"],record["dataset_sha"],record["manifest"])
+                by_task.setdefault(key,{})[row,sd]=dict(row=row,seed=sd,value=record[metric],metric=metric,
+                    n=record["count"] if task=="twowiki" else record["tokens"],source="results/"+os.path.relpath(f,root))
+            except (TypeError,KeyError,OSError,ValueError):continue
+        required={("zero_shot",0)}|{(r,i) for r in ("square","plain","all_lora") for i in (0,1)}
+        for (task,digest,gpu,dataset,manifest),rows in by_task.items():
+            name="general_"+task
+            out[tag,name]=dict(tag=tag,part=name,label="2Wiki 생성 QA" if task=="twowiki" else "WikiText 일반문장 PPL",kind="measurement_artifact",
+                source="results/"+os.path.relpath(folder,root),code_hash=digest,eval_rows=list(sorted(rows.values(),key=lambda r:(r["row"],r["seed"]))),
+                terminal=required<=set(rows),planned=len(required),report_only=True)
+    for f in glob.glob(root+"/read6_restore7_*/*/paired.json"):
+        try:
+            source_path=os.path.relpath(f,root)
+            tag=source_path.split("/")[0].removeprefix("read6_restore7_")
+            with open(f) as stream: report=json.load(stream)
+            seeds=report["seeds"]; paired=report["paired_fixed_3_seeds"]
+            if (not re.fullmatch(r"\d+\.\d+_[A-Z]",tag) or set(seeds)!={"0","1","2"}
+                or len(set(report["chunk_ids"]))!=64 or not report["token_sha256"]): continue
+            effect=paired["specificity"]
+            out[tag,"read_restore"]=dict(tag=tag,part="read_restore",label="6번 읽기와 7번 복원",
+                kind="measurement_artifact",source="results/"+source_path,
+                seeds=[dict(seed=int(s),specificity_nats=seeds[s]["nats"]["specificity"]) for s in sorted(seeds)],
+                interpretation=report["verdict"]+" · 6번 제거의 차별 효과 "+format(effect["ppl_ratio_reduction_percent"],".3f")+"% (95% 구간 "+ " ~ ".join(format(x,".3f")+"%" for x in effect["ppl_ratio_reduction_ci95_percent"])+")",
+                code_hash=report["recipe"].get("code_hash"),report_only=True)
+        except (ValueError,KeyError,TypeError,OSError): continue
+    for f in glob.glob(root+"/sft_*/paired.json"):
+        try:
+            with open(f) as h: paired=json.load(h)
+            version=os.path.basename(os.path.dirname(f))[4:]
+            if paired.get("tag")!=version or not isinstance(paired.get("comparisons"),dict):continue
+            entry=dict(tag=version,part="sft_external",label="공개 모델·같은 문항 대조",kind="measurement_artifact",source="results/"+os.path.relpath(f,root),external=paired["comparisons"],interpretation=paired.get("verdict"),report_only=True,rows=paired.get("rows",0))
+            if entry["rows"]:out[version,"sft_external"]=entry
+        except (TypeError,ValueError,OSError):continue
     for f in glob.glob(root+"/sites_*/*_paired.json"):
         version=os.path.basename(os.path.dirname(f))[6:]
         if not re.fullmatch(r"\d+\.\d+_[A-Z]",version):continue
@@ -389,7 +458,7 @@ def measurement_evidence(root):
             f1=report["metrics"]["f1"];seed=int(report["seed"])
             if not report.get("identity") or report["N"]<=0:continue
             key="sites_s"+str(seed)
-            out[version,key]=dict(tag=version,part=key,label="위치별 읽기 · 시드 "+str(seed),kind="measurement_artifact",source="results/"+os.path.relpath(f,root),seeds=[dict(seed=seed,only8=f1["raw"]["only8"],only20=f1["raw"]["only20"])],interval=f1["late_minus_early"]["ci95"],report_only=True)
+            out[version,key]=dict(tag=version,part=key,label="위치별 읽기 · 시드 "+str(seed),kind="measurement_artifact",code_hash=report["identity"][0],source="results/"+os.path.relpath(f,root),seeds=[dict(seed=seed,only8=f1["raw"]["only8"],only20=f1["raw"]["only20"])],interval=f1["late_minus_early"]["ci95"],report_only=True)
         except (KeyError,TypeError,ValueError,OSError):continue
     return list(out.values())
 
@@ -421,19 +490,38 @@ def tracked_allocations():
             items.append(dict(kind="allocation",tag=tag,digest=pinned[1] if pinned else None,job=job,phase=phase))
     except OSError:pass
     try:
-        sent=open("/data/daehan/tmp/l09/sched_state.txt").read()
+        sent={fields[0][4:] for ln in open("/data/daehan/tmp/l09/sched_state.txt")
+              if len(fields:=ln.split())>=2 and fields[0].startswith("CMD_") and fields[1] in ("started","failed","done")}
         for line in open("/data/daehan/tmp/l09/queue.txt"):
             w=line.split()
             if len(w)<5 or w[1]!="CMD" or not re.fullmatch(r"[0-9a-f]{64}",w[2]) or not re.fullmatch(r"\d+\.\d+_[A-Z]",w[3]) or not re.fullmatch(r"[A-Za-z0-9_.-]+",w[4]):continue
-            items.append(dict(kind="allocation",tag=w[3],digest=w[2],job=w[4],phase="dispatched" if re.search(r"(?<![\w.-])"+re.escape(w[4])+r"(?![\w.-])",sent) else "queued"))
+            items.append(dict(kind="allocation",tag=w[3],digest=w[2],job=w[4],phase="dispatched" if w[4] in sent else "queued"))
     except OSError:pass
-    for f in glob.glob("results/window_layer_factorial_*/*"):
+    for f in glob.glob("results/window_layer_factorial_*/*")+glob.glob("results/read6_restore7_*/*"):
         names=sorted(os.path.basename(p)[:-5] for p in glob.glob(f+"/*_s[0-9].json"))
         version=os.path.basename(os.path.dirname(f)).split("_")[-2:]
         if names and len(version)==2:
-            items.append(dict(kind="measurement_progress",tag="_".join(version),job="층별 복원",rows=names))
+            items.append(dict(kind="measurement_progress",tag="_".join(version),job="6번 읽기와 7번 복원" if "/read6_restore7_" in f else "층별 복원",rows=names))
+    # A completed JSON is evidence; an old worker lock file by itself is not.
+    for f in glob.glob("results/sites_*"):
+        tag=os.path.basename(f).removeprefix("sites_")
+        if not re.fullmatch(r"\d+\.\d+_[A-Z]",tag):continue
+        for lockpath in glob.glob(f+"/*_s[01]_*_*.lock"):
+            stem=lockpath[:-5]
+            pieces=[k for k in ("both","only8","only20","neither") if os.path.exists(stem+"_"+k+".json")]
+            if os.path.exists(stem+"_paired.json"):continue
+            owned=False
+            try:
+                import fcntl
+                with open(lockpath,"rb") as lk:
+                    try:fcntl.flock(lk,fcntl.LOCK_SH|fcntl.LOCK_NB);fcntl.flock(lk,fcntl.LOCK_UN)
+                    except BlockingIOError:owned=True
+            except OSError:pass
+            if pieces or owned:
+                sd=re.search(r"_s([01])_",os.path.basename(stem))
+                items.append(dict(kind="measurement_progress",tag=tag,job="읽기 위치 · 시드 "+sd[1],rows=pieces,planned=4,active=owned))
     controllers=[row for row in PS.splitlines() if "qwen_sites_after_sft" in row and re.search(r"^\s*\d+\s+\d+\s+[^T\s]\S*\s+\S*python\S*\s+",row)]
-    if controllers:
+    if controllers or os.path.isdir("results/sites_0.11_G"):
         required={1} if os.uname().nodename=="penguin" else {0,1}
         ready=set()
         for path in glob.glob("results/sft_0.11_C/square_s*_*.json"):
@@ -579,6 +667,68 @@ def measurement_evidence(root):
                         out[version,part]["effect_pct"]=100*(-math.expm1(-estimate))
                         out[version,part]["ci_pct"]=[100*(-math.expm1(-x)) for x in bounds]
             except (ValueError,KeyError,TypeError,OSError):continue
+    for f in glob.glob(root+"/distractor_*/paired_*.json"):
+        try:
+            tag=os.path.basename(os.path.dirname(f)).removeprefix("distractor_")
+            with open(f) as stream: report=json.load(stream)
+            scores=[]; comparisons=report["results"]
+            if not re.fullmatch(r"\d+\.\d+_[A-Z]",tag) or set(comparisons)!={"plain","all_lora"}:continue
+            for row,m in comparisons.items():
+                for metric in ("f1","em","bpb"):
+                    raw=m[metric]["raw"]
+                    if {r["seed"] for r in raw}!={0,1}:raise ValueError("missing paired seed")
+                    ref=sum(r["reference"] for r in raw)/len(raw);cand=sum(r["square"] for r in raw)/len(raw)
+                    scores.append(dict(row=row,metric=metric,reference=ref,candidate=cand,ci=m[metric]["paired"]["ci95"]))
+            out[tag,"distractor"]=dict(tag=tag,part="distractor",label="방해문단 추가",kind="measurement_artifact",source="results/"+os.path.relpath(f,root),
+                code_hash=report["evaluator_sha"],paired_rows=scores,report_only=True,terminal=True,
+                interpretation=("두 시드에서 우세" if report["superior"] else "우세 기준 미달")+" · "+("방해문단 강건성 확인" if report["more_robust"] else "강건성 기준 미달"))
+        except (TypeError,ValueError,KeyError,OSError):continue
+    for folder in glob.glob(root+"/general_*"):
+        tag=os.path.basename(folder).removeprefix("general_")
+        if not re.fullmatch(r"\d+\.\d+_[A-Z]",tag):continue
+        by_task={}
+        for f in glob.glob(folder+"/*.json"):
+            if os.path.basename(f).startswith("probe_") or f.endswith("_partial.json"):continue
+            try:
+                with open(f) as stream: record=json.load(stream)
+                task=record["task"];row=record["row"];sd=record["seed"]
+                if task not in ("twowiki","wikitext") or record.get("phase")!="eval" or not all(record.get(k) for k in ("host","gpu","revision","evaluator_sha","dataset_sha","manifest")):continue
+                metric="f1" if task=="twowiki" else "ppl"
+                if task=="twowiki" and not (record["count"]==len(record["items"]) and record["count"]>0):continue
+                if task=="wikitext" and not (record["tokens"]>0 and record["blocks"]):continue
+                key=(task,record["evaluator_sha"],record["gpu"],record["dataset_sha"],record["manifest"])
+                by_task.setdefault(key,{})[row,sd]=dict(row=row,seed=sd,value=record[metric],metric=metric,
+                    n=record["count"] if task=="twowiki" else record["tokens"],source="results/"+os.path.relpath(f,root))
+            except (TypeError,KeyError,OSError,ValueError):continue
+        required={("zero_shot",0)}|{(r,i) for r in ("square","plain","all_lora") for i in (0,1)}
+        for (task,digest,gpu,dataset,manifest),rows in by_task.items():
+            name="general_"+task
+            out[tag,name]=dict(tag=tag,part=name,label="2Wiki 생성 QA" if task=="twowiki" else "WikiText 일반문장 PPL",kind="measurement_artifact",
+                source="results/"+os.path.relpath(folder,root),code_hash=digest,eval_rows=list(sorted(rows.values(),key=lambda r:(r["row"],r["seed"]))),
+                terminal=required<=set(rows),planned=len(required),report_only=True)
+    for f in glob.glob(root+"/read6_restore7_*/*/paired.json"):
+        try:
+            source_path=os.path.relpath(f,root)
+            tag=source_path.split("/")[0].removeprefix("read6_restore7_")
+            with open(f) as stream: report=json.load(stream)
+            seeds=report["seeds"]; paired=report["paired_fixed_3_seeds"]
+            if (not re.fullmatch(r"\d+\.\d+_[A-Z]",tag) or set(seeds)!={"0","1","2"}
+                or len(set(report["chunk_ids"]))!=64 or not report["token_sha256"]): continue
+            effect=paired["specificity"]
+            out[tag,"read_restore"]=dict(tag=tag,part="read_restore",label="6번 읽기와 7번 복원",
+                kind="measurement_artifact",source="results/"+source_path,
+                seeds=[dict(seed=int(s),specificity_nats=seeds[s]["nats"]["specificity"]) for s in sorted(seeds)],
+                interpretation=report["verdict"]+" · 6번 제거의 차별 효과 "+format(effect["ppl_ratio_reduction_percent"],".3f")+"% (95% 구간 "+ " ~ ".join(format(x,".3f")+"%" for x in effect["ppl_ratio_reduction_ci95_percent"])+")",
+                code_hash=report["recipe"].get("code_hash"),report_only=True)
+        except (ValueError,KeyError,TypeError,OSError): continue
+    for f in glob.glob(root+"/sft_*/paired.json"):
+        try:
+            with open(f) as h: paired=json.load(h)
+            version=os.path.basename(os.path.dirname(f))[4:]
+            if paired.get("tag")!=version or not isinstance(paired.get("comparisons"),dict):continue
+            entry=dict(tag=version,part="sft_external",label="공개 모델·같은 문항 대조",kind="measurement_artifact",source="results/"+os.path.relpath(f,root),external=paired["comparisons"],interpretation=paired.get("verdict"),report_only=True,rows=paired.get("rows",0))
+            if entry["rows"]:out[version,"sft_external"]=entry
+        except (TypeError,ValueError,OSError):continue
     for f in glob.glob(root+"/sites_*/*_paired.json"):
         version=os.path.basename(os.path.dirname(f))[6:]
         if not re.fullmatch(r"\d+\.\d+_[A-Z]",version):continue
@@ -587,7 +737,7 @@ def measurement_evidence(root):
             f1=report["metrics"]["f1"];seed=int(report["seed"])
             if not report.get("identity") or report["N"]<=0:continue
             key="sites_s"+str(seed)
-            out[version,key]=dict(tag=version,part=key,label="위치별 읽기 · 시드 "+str(seed),kind="measurement_artifact",source="results/"+os.path.relpath(f,root),seeds=[dict(seed=seed,only8=f1["raw"]["only8"],only20=f1["raw"]["only20"])],interval=f1["late_minus_early"]["ci95"],report_only=True)
+            out[version,key]=dict(tag=version,part=key,label="위치별 읽기 · 시드 "+str(seed),kind="measurement_artifact",code_hash=report["identity"][0],source="results/"+os.path.relpath(f,root),seeds=[dict(seed=seed,only8=f1["raw"]["only8"],only20=f1["raw"]["only20"])],interval=f1["late_minus_early"]["ci95"],report_only=True)
         except (KeyError,TypeError,ValueError,OSError):continue
     return list(out.values())
 
@@ -954,8 +1104,8 @@ for n in notes:                                                   # the note's o
                 probes=sum(r.get("sft_mode")=="probe" and r.get("sft_phase") in ("queued","retry") for r in sft)
                 retry=sum(r.get("sft_phase")=="retry" for r in sft)
                 st,why="실행 대기",(f"실제 대기열에서 {probes}개 행의 메모리 실측 차례를 기다린다." if probes else "실제 대기열에서 미세조정 차례를 기다린다.")+(f" 그중 {retry}개는 앞선 실측을 고쳐 다시 배정했다." if retry else "")
-            elif len(training)==(4 if v=="0.11_D" else 13):
-                st,why="분석 중","모든 행의 생성 평가가 끝나 같은 시드끼리 비교한다."
+            elif {(r.get("variant"),sd) for r in sft for sd in ((0,) if r.get("variant")=="zero_shot" else (0,1))}.issubset({(r.get("variant"),r.get("seed")) for r in training}):
+                st,why="측정 완료","모든 등록 행과 계획한 시드의 생성 평가가 완료됐다."
             else:
                 st,why="다음 단계 대기","기록된 단계가 끝나 다음 실측이나 학습을 기다린다."
         elif live and decided:                                       # judged, but the notebook still writes its analysis files (0.8_J: per-token validation losses and a cost measurement after training; main 20:0x)
@@ -991,7 +1141,7 @@ for n in notes:                                                   # the note's o
         elif note_st == "stopped" and rs:                            # main stopped the remaining runs on purpose (2026-11-29): the verdict is written from the finished seeds
             st, why = "분석 중", "남은 실행을 일부러 멈췄고, 끝난 seed로 판정을 쓰는 중이다."
         elif not decided and not live and any(r["phase"]=="active" for r in schedules):
-            st,why="평가 중","배정표의 활성 실행 "+", ".join(r["job"] for r in schedules if r["phase"]=="active")+"이 진행 중이다."
+            st,why="평가 중","배정한 작업이 서버에서 평가를 진행 중이다."
         elif not decided and not live and not artifacts and any(r["phase"]=="queued" for r in schedules):
             st,why="실행 대기","배정표에 등록되어 실행을 기다린다."
         elif not decided and not live and not artifacts and n["dependencies"]:
@@ -1089,6 +1239,26 @@ for n in notes:                                                   # the note's o
                 st, why = "멈춤", f"자리를 내주려고 잠시 멈췄다({str(_pz[-1].get('time_kst', ''))[11:16]} 기록). 기각이 아니고, 다시 돌 차례를 기다린다."
         if tuple(map(int,v.split("_")[0].split("."))) >= (0,9) and not live and st in ("측정 중 · 곧 실행","독립 검증 통과 · 실행 대기"):
             st,why="실행 대기","다음 실행을 기다린다."
+        supplied=[r for r in artifacts if r.get("code_hash")==sha]
+        final_eval=[r for r in supplied if r.get("terminal") and r.get("paired_rows")]
+        general=[r for r in supplied if r.get("eval_rows")]
+        sites=[r for r in n["partial_measurements"] if r.get("planned")==4]
+        site_scope={(dep["host"],sd) for dep in n["dependencies"] if dep.get("job")=="Qwen 층별 평가" for sd in dep["ready"]+dep["waiting"]}
+        site_done={(r["host"],s["seed"]) for r in supplied if r["part"].startswith("sites_s") for s in r.get("seeds",[])}
+        if site_scope and site_scope<=site_done and not sites:
+            st,why="측정 완료","계획한 장비와 시드에서 네 위치 조합의 짝지은 평가가 끝났다."
+        elif final_eval and not decided and not live:
+            st,why="측정 완료",final_eval[0]["label"]+"의 짝지은 결과와 사전 판정이 나왔다."
+        elif general and not decided:
+            tasks={r["part"] for r in general if r.get("terminal")}
+            ready=sum(len(r["eval_rows"]) for r in general)
+            if tasks=={"general_twowiki","general_wikitext"}:
+                st,why="측정 완료","2Wiki와 WikiText의 계획한 모든 행·시드가 끝났다."
+            else:
+                st,why=("실행 중" if live else "일부 끝남 · 나머지 대기"),f"2Wiki·WikiText의 고정 가중치 평가 {ready}/14개 행·시드가 끝났다."
+        elif sites and not decided:
+            labels=[f'{r["host"]} {r["job"]} {len(r["rows"])}/{r["planned"]}개 조건 완료' for r in sites]
+            st,why=("실행 중" if any(r.get("active") for r in sites) else "일부 끝남 · 나머지 대기")," · ".join(labels)+" 상태이다."
         n.update(stage=st, stage_cls=STAGE_CLS.get(st, "gray"), stage_why=why, stage_between=bool(between), nb_sha256=sha, stop_mid=bool(_istop(v)))
         if not decided and tuple(map(int,v.split("_")[0].split("."))) >= (0,9):
             source_status={"평가 중":"evaluating","부모 결과 대기":"waiting_parent","후속 평가 중":"evaluating","측정 완료":"measured","일부 끝남 · 나머지 대기":"queued","다음 기간으로 넘김":"carried","모델 전체 측정으로 넘김":"carried","독립 검증 통과 · 실행 대기":"queued","측정 중 · 곧 실행":"queued","보류":"hold","실행 대기":"queued","다음 단계 대기":"queued","준비 중":"building","분석 중":"analyzing","멈춤":"stopped","오류로 멈춤":"error"}

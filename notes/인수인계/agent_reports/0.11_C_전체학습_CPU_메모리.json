@@ -1,0 +1,32 @@
+{
+  "notebook_sha": "feb734fa5d4a4cd1e89fce8897d034cfa6348d52cbb2d1758c7d7e536878bc39",
+  "device": "cpu",
+  "reference_kernels": true,
+  "length": 383,
+  "answer_logits": 25,
+  "gradient_accumulation": 4,
+  "rows": [
+    {
+      "step": 1,
+      "bf16_weights_gib": 1.5888100862503052,
+      "extra_fp32_master_gib": 3.1776201725006104,
+      "bf16_grads_gib": 1.401441216468811,
+      "fp32_grads_gib": 2.802882432937622,
+      "adam_state_gib": 5.60576605796814,
+      "persistent_gib": 14.576519966125488,
+      "max_saved_activations_gib": 1.756306305527687,
+      "peak_host_rss_gib": 18.116352081298828
+    },
+    {
+      "step": 2,
+      "bf16_weights_gib": 1.5888100862503052,
+      "extra_fp32_master_gib": 3.1776201725006104,
+      "bf16_grads_gib": 1.401441216468811,
+      "fp32_grads_gib": 2.802882432937622,
+      "adam_state_gib": 5.60576605796814,
+      "persistent_gib": 14.576519966125488,
+      "max_saved_activations_gib": 1.756306305527687,
+      "peak_host_rss_gib": 18.491397857666016
+    }
+  ]
+}
