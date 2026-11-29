@@ -1,0 +1,532 @@
+{
+  "sha": "0cfcce32b5c1b9222d1f34d71ca1e394ecb1710a440d62ef97509ada525eeb5c",
+  "accepted": false,
+  "arms": {
+    "standard": {
+      "counts": [
+        {
+          "seed": 0,
+          "switches": 0,
+          "changed": 0,
+          "recovered": 0,
+          "lost": 0,
+          "candidate_recoverable": 0
+        },
+        {
+          "seed": 1,
+          "switches": 0,
+          "changed": 0,
+          "recovered": 0,
+          "lost": 0,
+          "candidate_recoverable": 0
+        }
+      ],
+      "scores": {
+        "f1": 74.22619047619048,
+        "em": 61.328125
+      }
+    },
+    "vocabulary_linear": {
+      "counts": [
+        {
+          "seed": 0,
+          "switches": 0,
+          "changed": 0,
+          "recovered": 0,
+          "lost": 0,
+          "candidate_recoverable": 0
+        },
+        {
+          "seed": 1,
+          "switches": 0,
+          "changed": 0,
+          "recovered": 0,
+          "lost": 0,
+          "candidate_recoverable": 0
+        }
+      ],
+      "scores": {
+        "f1": 74.22619047619048,
+        "em": 61.328125
+      }
+    },
+    "vocabulary_threshold": {
+      "counts": [
+        {
+          "seed": 0,
+          "switches": 5,
+          "changed": 5,
+          "recovered": 0,
+          "lost": 2,
+          "candidate_recoverable": 0
+        },
+        {
+          "seed": 1,
+          "switches": 0,
+          "changed": 0,
+          "recovered": 0,
+          "lost": 0,
+          "candidate_recoverable": 0
+        }
+      ],
+      "scores": {
+        "f1": 73.31473214285715,
+        "em": 60.546875
+      }
+    },
+    "one_linear": {
+      "counts": [
+        {
+          "seed": 0,
+          "switches": 0,
+          "changed": 0,
+          "recovered": 0,
+          "lost": 0,
+          "candidate_recoverable": 4
+        },
+        {
+          "seed": 1,
+          "switches": 0,
+          "changed": 0,
+          "recovered": 0,
+          "lost": 0,
+          "candidate_recoverable": 2
+        }
+      ],
+      "scores": {
+        "f1": 74.22619047619048,
+        "em": 61.328125
+      }
+    },
+    "one_threshold": {
+      "counts": [
+        {
+          "seed": 0,
+          "switches": 0,
+          "changed": 0,
+          "recovered": 0,
+          "lost": 0,
+          "candidate_recoverable": 4
+        },
+        {
+          "seed": 1,
+          "switches": 0,
+          "changed": 0,
+          "recovered": 0,
+          "lost": 0,
+          "candidate_recoverable": 2
+        }
+      ],
+      "scores": {
+        "f1": 74.22619047619048,
+        "em": 61.328125
+      }
+    },
+    "two_linear": {
+      "counts": [
+        {
+          "seed": 0,
+          "switches": 0,
+          "changed": 0,
+          "recovered": 0,
+          "lost": 0,
+          "candidate_recoverable": 3
+        },
+        {
+          "seed": 1,
+          "switches": 0,
+          "changed": 0,
+          "recovered": 0,
+          "lost": 0,
+          "candidate_recoverable": 2
+        }
+      ],
+      "scores": {
+        "f1": 74.22619047619048,
+        "em": 61.328125
+      }
+    },
+    "two_threshold": {
+      "counts": [
+        {
+          "seed": 0,
+          "switches": 0,
+          "changed": 0,
+          "recovered": 0,
+          "lost": 0,
+          "candidate_recoverable": 3
+        },
+        {
+          "seed": 1,
+          "switches": 0,
+          "changed": 0,
+          "recovered": 0,
+          "lost": 0,
+          "candidate_recoverable": 2
+        }
+      ],
+      "scores": {
+        "f1": 74.22619047619048,
+        "em": 61.328125
+      }
+    },
+    "scrambled_linear": {
+      "counts": [
+        {
+          "seed": 0,
+          "switches": 0,
+          "changed": 0,
+          "recovered": 0,
+          "lost": 0,
+          "candidate_recoverable": 0
+        },
+        {
+          "seed": 1,
+          "switches": 0,
+          "changed": 0,
+          "recovered": 0,
+          "lost": 0,
+          "candidate_recoverable": 1
+        }
+      ],
+      "scores": {
+        "f1": 74.22619047619048,
+        "em": 61.328125
+      }
+    },
+    "scrambled_threshold": {
+      "counts": [
+        {
+          "seed": 0,
+          "switches": 0,
+          "changed": 0,
+          "recovered": 0,
+          "lost": 0,
+          "candidate_recoverable": 0
+        },
+        {
+          "seed": 1,
+          "switches": 0,
+          "changed": 0,
+          "recovered": 0,
+          "lost": 0,
+          "candidate_recoverable": 1
+        }
+      ],
+      "scores": {
+        "f1": 74.22619047619048,
+        "em": 61.328125
+      }
+    }
+  },
+  "two_linear_minus": {
+    "standard": {
+      "f1": {
+        "seed_pp": [
+          0.0,
+          0.0
+        ],
+        "mean_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "em": {
+        "seed_pp": [
+          0.0,
+          0.0
+        ],
+        "mean_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "one_linear": {
+      "f1": {
+        "seed_pp": [
+          0.0,
+          0.0
+        ],
+        "mean_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "em": {
+        "seed_pp": [
+          0.0,
+          0.0
+        ],
+        "mean_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "vocabulary_linear": {
+      "f1": {
+        "seed_pp": [
+          0.0,
+          0.0
+        ],
+        "mean_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "em": {
+        "seed_pp": [
+          0.0,
+          0.0
+        ],
+        "mean_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "scrambled_linear": {
+      "f1": {
+        "seed_pp": [
+          0.0,
+          0.0
+        ],
+        "mean_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "em": {
+        "seed_pp": [
+          0.0,
+          0.0
+        ],
+        "mean_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "two_threshold": {
+      "f1": {
+        "seed_pp": [
+          0.0,
+          0.0
+        ],
+        "mean_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "em": {
+        "seed_pp": [
+          0.0,
+          0.0
+        ],
+        "mean_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "costs": [
+    {
+      "seed": 0,
+      "train_n": 256,
+      "train_responses": 493,
+      "train_s": 245.708701107651,
+      "elapsed_s": 384.6963598616421,
+      "reserved_gib": 1.697265625
+    },
+    {
+      "seed": 1,
+      "train_n": 256,
+      "train_responses": 494,
+      "train_s": 248.94505924731493,
+      "elapsed_s": 387.44913747161627,
+      "reserved_gib": 1.697265625
+    }
+  ],
+  "policies": [
+    {
+      "vocabulary": {
+        "linear": {
+          "kind": "linear",
+          "threshold": null,
+          "crossfit_passes": null,
+          "coef": [
+            -0.25164854498079464,
+            0.31295601893910796,
+            0.0,
+            0.0398809702682869,
+            0.11252843474136118
+          ]
+        },
+        "threshold": {
+          "kind": "threshold",
+          "threshold": 0.25,
+          "crossfit_passes": [
+            5,
+            1.6666666666666665,
+            1.0
+          ],
+          "coef": []
+        }
+      },
+      "one": {
+        "linear": {
+          "kind": "linear",
+          "threshold": null,
+          "crossfit_passes": null,
+          "coef": [
+            -0.2676432180255121,
+            0.9296597395012195,
+            -0.0835073796317186,
+            -0.07380218878818237,
+            -0.12523937870249777
+          ]
+        },
+        "threshold": {
+          "kind": "threshold",
+          "threshold": null,
+          "crossfit_passes": null,
+          "coef": []
+        }
+      },
+      "two": {
+        "linear": {
+          "kind": "linear",
+          "threshold": null,
+          "crossfit_passes": null,
+          "coef": [
+            -0.3369686864229023,
+            0.45764111858597756,
+            0.05866471837593218,
+            -0.4193647319102854,
+            0.12757890732806396
+          ]
+        },
+        "threshold": {
+          "kind": "threshold",
+          "threshold": null,
+          "crossfit_passes": null,
+          "coef": []
+        }
+      },
+      "scrambled": {
+        "linear": {
+          "kind": "linear",
+          "threshold": null,
+          "crossfit_passes": null,
+          "coef": [
+            -0.42390265247135894,
+            0.10944938545719368,
+            0.05118782320659115,
+            -0.20998615821553457,
+            -0.061024940806522196
+          ]
+        },
+        "threshold": {
+          "kind": "threshold",
+          "threshold": null,
+          "crossfit_passes": null,
+          "coef": []
+        }
+      }
+    },
+    {
+      "vocabulary": {
+        "linear": {
+          "kind": "linear",
+          "threshold": null,
+          "crossfit_passes": null,
+          "coef": [
+            0.03663630816694823,
+            0.009747583412650066,
+            0.0,
+            -0.01797382477624448,
+            0.060074860262581894
+          ]
+        },
+        "threshold": {
+          "kind": "threshold",
+          "threshold": null,
+          "crossfit_passes": null,
+          "coef": []
+        }
+      },
+      "one": {
+        "linear": {
+          "kind": "linear",
+          "threshold": null,
+          "crossfit_passes": null,
+          "coef": [
+            0.18915831943862205,
+            0.13241426260789269,
+            -0.004452630502826989,
+            -0.543216436197355,
+            -0.06304418809989563
+          ]
+        },
+        "threshold": {
+          "kind": "threshold",
+          "threshold": null,
+          "crossfit_passes": null,
+          "coef": []
+        }
+      },
+      "two": {
+        "linear": {
+          "kind": "linear",
+          "threshold": null,
+          "crossfit_passes": null,
+          "coef": [
+            -0.07869453159672618,
+            -0.03745309190519967,
+            0.010920222810294635,
+            -0.6471899207964965,
+            0.10746463866718069
+          ]
+        },
+        "threshold": {
+          "kind": "threshold",
+          "threshold": null,
+          "crossfit_passes": null,
+          "coef": []
+        }
+      },
+      "scrambled": {
+        "linear": {
+          "kind": "linear",
+          "threshold": null,
+          "crossfit_passes": null,
+          "coef": [
+            -0.1737623941588419,
+            -0.02104477209911883,
+            0.04147337859833359,
+            -0.35903816784696213,
+            -0.1311232416088542
+          ]
+        },
+        "threshold": {
+          "kind": "threshold",
+          "threshold": null,
+          "crossfit_passes": null,
+          "coef": []
+        }
+      }
+    }
+  ]
+}
