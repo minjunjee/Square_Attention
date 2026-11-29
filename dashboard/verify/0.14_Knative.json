@@ -1,0 +1,11 @@
+{
+  "version": "0.14_Knative",
+  "notebook": "code/0.14/0.14_Knative 같은 Qwen 가중치에서 첫 단어 주소로 다시 읽기.ipynb",
+  "notebook_sha256": "d498575b777fbcc89ab557ba9f6e7bd704cff70b02e77505888433045cc85224",
+  "verdict": "PASS",
+  "how": "원 부모 SHA, 체크포인트·문항 일치, 단일 GPU 93 GiB 이내 상한, probe 예약, 연속 대조의 원 답 재현 검사를 확인했다.",
+  "observed_probes": [
+    "backup/cs103/results/cleanup_native_0.14_K/0.14_F/probe_0_d498575b.json"
+  ],
+  "recorded": "2026-11-30 04:45:19 KST"
+}

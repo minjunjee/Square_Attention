@@ -10,6 +10,7 @@ from pathlib import Path
 PRIMARY_F1 = {
     '0.15_A': ('직접 1:3 교체', ('spread7-vs-none','spread7-vs-once7'), 'spread7-vs-none', 14),
     '0.15_D': ('동결 출력의 채널 정렬', ('aligned-vs-shifted','aligned-vs-spread7'), 'aligned-vs-none', 4),
+    '0.15_E': ('창 밖 장기 기억의 두 번째 읽기', ('twice-vs-local','twice-vs-once','twice-vs-none'), 'twice-vs-none', 6),
     '0.15_F': ('첫 읽기의 질의 좌표 복원', ('aligned-vs-shifted','aligned-vs-direct'), 'aligned-vs-none', 4),
     '0.15_G': ('토큰별 출력 크기 복원', ('rms-vs-perm',), 'rms-vs-none', 6),
     '0.15_H': ('단일층 손실에 따른 위치 선택', ('protected-vs-damaged','protected-vs-direct'), 'protected-vs-none', 4),
@@ -26,6 +27,20 @@ def paired_decision(folder,version,digest,completed):
         data=json.loads((folder/'paired.json').read_bytes())
         if data.get('sha')!=digest:
             return None
+        if version=='0.15_E':
+            replay=json.loads((folder.parent/'cache_0.15_E'/'paired_generation.json').read_bytes())
+            for condition in ('native','local','once','twice'):
+                for seed in (0,1):
+                    key=f'{condition}/s{seed}'
+                    source=replay['sources'][key]
+                    if replay['trained_replay'][key]['original_disagreements']!=0:
+                        return None
+                    if not source['path'].endswith('_05840d3c.json') or not re.fullmatch('[a-f0-9]{64}',source['sha256']):
+                        return None
+            observed=replay['arm_comparisons']['trained/twice-vs-native']['cached']['f1']
+            primary_scores=data['comparisons']['twice-vs-none']['f1']
+            if any(abs(observed[k]-primary_scores[k])>1e-9 for k in ('candidate','reference')):
+                return None
         comparisons=data['comparisons']
         flags=[comparisons[key]['f1']['pass_preregistered'] for key in primary]
         if any(type(value) is not bool for value in flags):
