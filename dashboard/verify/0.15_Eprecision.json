@@ -1,0 +1,8 @@
+{
+ "version": "0.15_Eprecision",
+ "notebook": "code/0.15/0.15_Eprecision 같은 접두사의 커널과 정밀도.ipynb",
+ "notebook_sha256": "db5d40c46878d2bb4f30d50dc5e4e81f2f4eccea86815e8477d56749b7e8021c",
+ "verdict": "PASS",
+ "how": "작성자 점검. 동일 고정 65토큰 접두사, 28층 위치와 RoPE 대조, 기본·수학 SDPA와 공식 KDA 기준 점화식 분리, 6 GiB 실측 상한. 학습 없음.",
+ "recorded": "2026-11-30 04:36 KST"
+}
