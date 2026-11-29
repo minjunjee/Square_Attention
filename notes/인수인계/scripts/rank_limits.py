@@ -162,6 +162,7 @@ def updated_limits(original, ranking, mirror):
     gate = records.get("0.12_K content", {})
     residual = records.get("0.13_A matched", {})
     ridge = records.get("0.14_F aligned_two", {})
+    clean = records.get("0.14_K predicted_write", {})
     bridge = records.get("0.14_A standard_free", {})
 
     def measured(source, key, short=None):
@@ -188,6 +189,8 @@ def updated_limits(original, ranking, mirror):
     ridge_scores = join(measured(ridge, "두 단계 중간·끝 동시 정답", "역할 제공"),
                         measured(ridge, "두 단계 공백 변경", "열쇠 앞 공백 제거"))
     bridge_score = measured(bridge, "두 단계 전체 어휘 정답률", "표준 Qwen 재조회")
+    trained_ridge = measured(ridge, "두 단계 Qwen 128선택 동시 정답", "실제 Qwen 128선택")
+    cleanup = measured(clean, "두 단계 중간·끝 동시 정답", "29,200단어 사전")
     gate_qa = join(measured(gate, "HotpotQA F1"), measured(gate, "HotpotQA EM"))
     residual_qa = join(measured(residual, "HotpotQA F1"), measured(residual, "2Wiki F1"),
                        measured(residual, "같은 비용 좌표 회전 대비 HotpotQA F1", "같은 비용 회전 대조"))
@@ -209,10 +212,11 @@ def updated_limits(original, ranking, mirror):
             join(capacity, measured(d, "두 단계 문맥 회상 64선택 정답률 1회 대비", "1회 직접 대조"),
                  measured(d, "두 단계 문맥 회상 원문·교환문 모두 정답률", "원문·교환문 모두 정답")) + "." + cache_exchange(mirror) + trained_cache_exchange(ranking, mirror) +
             (" 0.13_E 그래프 SFT · " + join(measured(trained, "두 단계 64선택 정답률"), measured(trained, "같은 가중치 한 번 대비 64선택 정답률")) + "." if trained else "") +
-            (" 0.14_F 쓰기 진단 · " + ridge_scores + "." if ridge_scores else "") +
+            (" 0.14_F · " + join(trained_ridge, ridge_scores) + "." if ridge_scores else "") +
+            (" 0.14_K 역할 제공 재조회 · " + cleanup + "." if cleanup else "") +
             (" 0.14_A · " + bridge_score + "." if bridge_score else ""),
             "0.12_D의 앞 근거 선택은 무작위 좌표 30/128 → 맞춤 27/128(10% 낮음). " + route_result(mirror),
-            ("0.12_D", "0.12_F", "0.12_J", "0.13_E", "0.13_F", "0.13_G", "0.13_H", "0.14_A", "0.14_B", "0.14_F")),
+            ("0.12_D", "0.12_F", "0.12_J", "0.13_E", "0.13_F", "0.13_G", "0.13_H", "0.14_A", "0.14_B", "0.14_F", "0.14_K")),
         "배운 깊이 정답률": (
             join(measured(d, "HotpotQA F1"), measured(d, "2Wiki F1")),
             "0.11_D · " + join(measured(d, "방해문단 HotpotQA F1"), measured(d, "HotpotQA EM"), measured(d, "2Wiki EM"), measured(d, "2Wiki 정답 bpb")) +
