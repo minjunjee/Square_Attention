@@ -22,6 +22,7 @@ frozen=json.loads((out/'frozen.json').read_bytes())
 assert frozen['sha']==SHA and len(frozen['ids'])==64*2*len(LOADS)*len(QUERIES)
 data={}
 timing={}
+closed={}
 scope={}
 for (arm,seed),path in files.items():
     row=json.loads(path.read_bytes())
@@ -33,6 +34,10 @@ for (arm,seed),path in files.items():
     for load in LOADS:
         for query in QUERIES:
             matrix=[[points[load,query,g,v] for v in (0,1)] for g in range(64)]
+            restricted=[r['closed'] for pair in matrix for r in pair if r['closed'] is not None]
+            if restricted:
+                assert len(restricted)==128
+                closed[arm,seed,load,query]={'acc':np.mean([v['closed'] for v in restricted]),'rank':np.mean([v['rank'] for v in restricted])}
             data[arm,seed,load,query]=np.asarray([[r['open_correct'] for r in pair] for pair in matrix],dtype=float)
             for g,pair in enumerate(matrix):
                 for v,r in enumerate(pair):
@@ -56,6 +61,9 @@ for load in LOADS:
             arrays[arm]=a
             stats[key][arm]={'accuracy':float(a.mean()),'per_seed':a.mean((1,2)).tolist(),
                              'both_endpoints_correct':float(a.prod(2).mean())}
+            if (arm,0,load,query) in closed:
+                stats[key][arm]['closed_accuracy']=float(np.mean([closed[arm,s,load,query]['acc'] for s in (0,1)]))
+                stats[key][arm]['closed_mean_rank']=float(np.mean([closed[arm,s,load,query]['rank'] for s in (0,1)]))
         for reference in ('standard','selected_one'):
             diff=arrays['selected_two']-arrays[reference]
             delta=diff.mean(2).mean(0)
