@@ -276,6 +276,16 @@ def recent_language_cells(note, root):
                     groups[arm] = group
                 candidate, alternate, base_name = 'selected_two', 'selected_one', 'Qwen3 표준 SFT'
                 resources = {}
+                cap_sha = 'a6d22f8b969dff61dcda8a7ba5e2357d75e3b475c9cdee04d7379483c0d64d2e'
+                cap_path = mirror/'capacity_0.16_Acapacity'/f'paired_{cap_sha[:8]}.json'
+                if cap_path.is_file():
+                    cap = json.loads(cap_path.read_bytes())
+                    if (cap['sha'],cap['primary'],cap['graph_clusters']) == (cap_sha,'64/compose',64):
+                        condition = cap['conditions']['64/compose']
+                        own = condition['selected_two']['accuracy']
+                        ref = condition['standard']['accuracy']
+                        details = f'64사실·두 연결·64그래프·2시드 · 표준 {ref*100:.2f}% → 두 번 {own*100:.2f}% · {cap_path}'
+                        resources['capacity'] = cell(f'{own*100:.2f}%','64사실 조합 정답률',details,100*(own/ref-1),base=base_name)
             else:
                 folder = mirror/'sft_0.16_B'
                 report = json.loads((folder/f'paired_{digest[:8]}.json').read_bytes())
