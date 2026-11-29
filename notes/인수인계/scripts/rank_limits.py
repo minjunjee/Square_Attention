@@ -46,12 +46,27 @@ def route_result(mirror):
     return ""
 
 
+def cache_exchange(mirror):
+    path = mirror / "results/qwen_state_swap_0.13_F/paired.json"
+    books = list(Path("code/0.13").glob("0.13_F *.ipynb"))
+    if not path.is_file() or len(books) != 1:
+        return ""
+    data = json.loads(path.read_bytes())
+    if (data.get("notebook_sha"), data.get("seeds"), data.get("n_graphs")) != (hashlib.sha256(books[0].read_bytes()).hexdigest(), [0,1], 64):
+        return ""
+    two,one=data["scores"]["2"]["effects"],data["scores"]["1"]["effects"]
+    return (f" 0.13_F 두 단계·64그래프에서 전체 캐시 교환의 답 방향 변화 대비 전체 어텐션 KV {100*two['full_kv']['fraction_of_full']:.2f}%, "
+            f"8·20번 행렬 {100*two['target_matrices']['fraction_of_full']:.2f}%, 전체 선형 행렬 {100*two['linear_matrices']['fraction_of_full']:.2f}%. "
+            f"한 단계 KV는 {100*one['full_kv']['fraction_of_full']:.2f}%였다.")
+
+
 def updated_limits(original, ranking, mirror):
     records = candidate_scores(ranking)
     expected = ("0.11_D square", "0.12_I early_two", "0.8_J plain")
     if any(name not in records for name in expected):
         return original
     d, i, small = (records[name] for name in expected)
+    trained = records.get("0.13_E answer_square", {})
     gate = records.get("0.12_K content", {})
     residual = records.get("0.13_A matched", {})
 
@@ -92,9 +107,10 @@ def updated_limits(original, ranking, mirror):
             "훈련 MQAR · GDN 84.8% → 0.7_S 98.1% (+15.7%)",
             "학습한 64쌍 MQAR의 세 시드 차이 95% 하한은 +9.0%p다. 가중치를 고정한 0.12_J의 두 단계 문맥 회상 · " +
             join(capacity, measured(d, "두 단계 문맥 회상 64선택 정답률 1회 대비", "1회 직접 대조"),
-                 measured(d, "두 단계 문맥 회상 원문·교환문 모두 정답률", "원문·교환문 모두 정답")) + ".",
+                 measured(d, "두 단계 문맥 회상 원문·교환문 모두 정답률", "원문·교환문 모두 정답")) + "." + cache_exchange(mirror) +
+            (" 0.13_E 그래프 SFT · " + join(measured(trained, "두 단계 64선택 정답률"), measured(trained, "같은 가중치 한 번 대비 64선택 정답률")) + "." if trained else ""),
             "0.12_D의 앞 근거 선택은 무작위 좌표 30/128 → 맞춤 27/128(10% 낮음). " + route_result(mirror),
-            ("0.12_D", "0.12_F", "0.12_J")),
+            ("0.12_D", "0.12_F", "0.12_J", "0.13_E", "0.13_F", "0.13_G", "0.13_H", "0.14_B")),
         "배운 깊이 정답률": (
             join(measured(d, "HotpotQA F1"), measured(d, "2Wiki F1")),
             "0.11_D · " + join(measured(d, "방해문단 HotpotQA F1"), measured(d, "HotpotQA EM"), measured(d, "2Wiki EM"), measured(d, "2Wiki 정답 bpb")) +

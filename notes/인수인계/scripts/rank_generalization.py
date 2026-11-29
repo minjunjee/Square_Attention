@@ -360,7 +360,8 @@ def update_general_cells(cells, metrics):
         span = f"{size[0]:,}{size[1]}·" if size else ""
         ref_name = size[2] if len(size) > 2 else "표준 LoRA"
         if metric == "time_ratio":
-            parts = [part for part in parts if part != "— · 층 시간"]
+            placeholder = "— · 전체 시간" if label.startswith("전체 ") else "— · 층 시간"
+            parts = [part for part in parts if part != placeholder]
             index = next((i for i, part in enumerate(parts) if " · " + label + " · " in part), len(parts))
             parts[index:index + 1] = [f"{value/baseline:.3f}× · {label} · {ref_name} 1.000×"]
         else:

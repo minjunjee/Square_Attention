@@ -256,7 +256,7 @@ details.more2 { margin-top:8px; } details.more2 summary { cursor:pointer; font-s
 .rank-candidate{border:0;background:none;font:inherit;color:var(--ink);padding:0;cursor:pointer;text-align:left}.rank-candidate .ver,.rank-candidate .st{display:inline-block;margin:0 0 3px;white-space:nowrap}.rank-candidate strong{display:block;font-size:12px;line-height:1.35}.rank-candidate small,.rank-metric small{color:var(--muted);font-size:11px;display:block}.rank-metric+.rank-metric{margin-top:6px}.rank-comparison .rank-metric b{display:block;font-size:19px;line-height:1.08;font-variant-numeric:tabular-nums}.rank-metric small{font-weight:600;margin-top:2px}.vt .stage-evidence{display:block;color:var(--muted);font-size:11px;line-height:1.38;margin-top:4px}
 .rank-comparison .rank-secondary b{font-size:12px}.rank-secondary small{font-size:10px}.rank-comparison .up{color:var(--good)}.rank-comparison .down{color:var(--bad)}.rank-reference{font-weight:500}
 .rank-focus{margin:4px 0 12px;border-bottom:1px solid var(--line);padding-bottom:10px}.rank-focus-label{font-size:12px;color:var(--muted);margin-bottom:6px}.rank-focus-label strong{color:var(--ink)}.rank-focus-values{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 12px}.rank-focus-value{font-size:12px;font-variant-numeric:tabular-nums;line-height:1.35}.rank-focus-value small{display:block;font-size:11px;color:var(--muted)}.rank-focus-raw{white-space:nowrap}.rank-focus-raw b{font-size:16px}.rank-focus .up{color:var(--good)}.rank-focus .down{color:var(--bad)}@media(max-width:650px){.rank-focus-values{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 8px}.rank-focus{margin-bottom:8px}.rank-focus-value{font-size:11px}.rank-focus-raw b{font-size:15px}}
-.paired-rank-figure{margin:10px 0}.paired-rank-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:12px}.paired-rank-item{min-width:0;font-size:12px}.paired-rank-item>strong{font-weight:700}.paired-rank-bar{display:grid;grid-template-columns:6.6em minmax(0,1fr) 4.3em;gap:5px;align-items:center;font-size:11px;margin-top:3px}.paired-rank-bar span{color:var(--muted);overflow-wrap:anywhere}.paired-rank-bar i{display:block;height:5px;border-radius:3px;background:var(--good)}.paired-rank-bar .reference{background:var(--muted)}.paired-rank-bar b{text-align:right;font-variant-numeric:tabular-nums}.paired-rank-figure .up{color:var(--good)}.paired-rank-figure .down{color:var(--bad)}
+.paired-rank-figure{margin:10px 0}.paired-rank-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:12px}.paired-rank-item{min-width:0;font-size:12px}.paired-rank-item>strong{font-weight:700}.paired-rank-bar{display:grid;grid-template-columns:6.6em minmax(0,1fr) 4.3em;gap:5px;align-items:center;font-size:11px;margin-top:3px}.paired-rank-bar span{color:var(--muted);overflow-wrap:anywhere}.paired-rank-bar i{display:block;height:5px;border-radius:3px;background:var(--good)}.paired-rank-bar .reference,.paired-rank-bar .candidate{background:var(--muted)}.paired-rank-bar .candidate.up{background:var(--good)}.paired-rank-bar .candidate.down{background:var(--bad)}.paired-rank-bar b{text-align:right;font-variant-numeric:tabular-nums}.paired-rank-figure .up{color:var(--good)}.paired-rank-figure .down{color:var(--bad)}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" onload="texify(document.getElementById('mbody'))"></script>
@@ -1558,7 +1558,7 @@ function limRowNum(x, n) {                                       // each candida
   return c.keyShort || "–"; }
 const limOpen = ns => ns.filter(n => { const c = candState(n); return c.live || (!c.decided && !/넘김|멈춤|보류|^끝남$/.test(c.stage[0])); });   /* as the comment says: a candidate with live processes always counts, even after its verdict (its launcher still holds a process) */   /* 진행 중 on a limit tile: undecided and not closed (passed on, stopped, on hold); a candidate with live processes always counts */
 function pairedRankMetrics(row) {
-  const parts=[...String(row[3]).split(/\s+\/\s+/),...String(row[5]).split(/\s+\/\s+/)];
+  const parts=[2,3,5].flatMap(col=>String(row[col]).split(/\s+\/\s+/));
   return parts.map(part=>{const [value,label="",reference=""]=part.trim().split(/\s+·\s+/);
     const rel=label.match(/^(.*?)\s*\(([+−–-]\d+(?:[.]\d+)?%)\)$/);
     const ref=reference.match(/^(.+)\s+([+−–-]?\d[\d.,]*(?:%|×|점)?)$/);
@@ -1570,7 +1570,7 @@ function rankedResultFigure(selected) {
   if (!selected) return "";
   const row=(D.top_comparison?.rows||[]).find(r=>r[0].replace(/^\d+위\s*·\s*/,"").split(/\s+·\s+/)[0]===selected);
   if (!row) return "";
-  const metrics=pairedRankMetrics(row).filter(r=>/^(?:HotpotQA|2Wiki|WikiText-2) /.test(r.label) && !/방해/.test(r.label));
+  const metrics=pairedRankMetrics(row).filter(r=>/^(?:HotpotQA|2Wiki|WikiText-2|두 단계) /.test(r.label) && !/방해/.test(r.label));
   if (!metrics.length) return "";
   const pairs=metrics.map(r=>{
     const num=s=>Number(s.replace(/[%×점,]/g,""));
@@ -1580,7 +1580,7 @@ function rankedResultFigure(selected) {
     const cls=delta===0?"":((lower?-delta:delta)>0?"up":"down");
     const scale=Math.max(a,b);
     const bar=(v,score,who,series)=>'<div class="paired-rank-bar"><span>'+esc(who)+'</span><i class="'+series+'" style="width:'+Math.min(100,100*v/scale).toFixed(3)+'%"></i><b>'+esc(score)+'</b></div>';
-    return '<div class="paired-rank-item"><strong>'+esc(r.label)+'</strong> <span class="'+cls+'">'+esc(r.delta)+'</span>'+bar(a,r.base,r.ref,"reference")+bar(b,r.value,selected,"candidate")+'</div>';
+    return '<div class="paired-rank-item"><strong>'+esc(r.label)+'</strong> <span class="'+cls+'">'+esc(r.delta)+'</span>'+bar(a,r.base,r.ref,"reference")+bar(b,r.value,selected,"candidate "+cls)+'</div>';
   }).join("");
   return pairs?'<figure class="msec l2 paired-rank-figure"><h4>같은 조건의 성능 비교</h4><div class="paired-rank-grid">'+pairs+'</div></figure>':"";
 }
