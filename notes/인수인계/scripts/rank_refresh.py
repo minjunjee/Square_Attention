@@ -12,6 +12,7 @@ import tempfile
 import time
 from pathlib import Path
 from statistics import mean
+from rank_gates import gate_scores
 from rank_values import value_metrics
 from rank_sites import frozen_site_details, frozen_site_metrics, qwen_timing
 from rank_generalization import choice_details, direct_transfer_details, general_metrics, matched_metrics, pinned_results, public_recall, update_general_cells
@@ -231,8 +232,8 @@ def preserve_detail_tables(previous, measured):
         tables = {}
         for table in re.findall(r"(?:^\|[^\n]*\|\n?)+", text, re.M):
             lines = table.rstrip("\n").splitlines()
-            if len(lines) >= 3 and lines[0].startswith("| 0.11_D "):
-                kind = (lines[0].split(" |")[0] if "같은 가중치 ·" in lines[0] or "공개 Qwen 문맥 회상" in lines[0] or "선택 층·전체 학습 시간" in lines[0] else "공식 1회" if "공식 객관식 1회" in lines[0] else "공식" if "공식 객관식" in lines[0] else "예비" if "객관식 예비" in lines[0] else "직접 대조")
+            if len(lines) >= 3 and lines[0].startswith(("| 0.11_D ", "| 0.12_K ")):
+                kind = (lines[0].split(" |")[0] if lines[0].startswith("| 0.12_K ") or "같은 가중치 ·" in lines[0] or "공개 Qwen 문맥 회상" in lines[0] or "선택 층·전체 학습 시간" in lines[0] else "공식 1회" if "공식 객관식 1회" in lines[0] else "공식" if "공식 객관식" in lines[0] else "예비" if "객관식 예비" in lines[0] else "직접 대조")
                 tables[kind] = lines
         return tables
 
@@ -246,6 +247,8 @@ def preserve_detail_tables(previous, measured):
             return int(match[1]) if match else 0
 
         def score_name(row):
+            if key.startswith("| 0.12_K "):
+                return tuple(parts(row)[:2])
             return re.sub(r" · [\d,]+문항(?:·\d+시드)?$", "", parts(row)[0])
 
         retained = {score_name(row): row for row in tables.get(key, [])[2:]}
@@ -306,7 +309,7 @@ def updated_note(original, curves, choices, qwen, snapshot=None, general=None, m
         if candidate in ("0.11_C square", "0.11_D square"):
             update_qwen_row(cells, qwen, "D_square" if candidate.startswith("0.11_D") else "square")
             update_general_cells(cells, (general or {}).get(candidate, {}))
-        if candidate == "0.12_I early_two":
+        if candidate in ("0.12_I early_two", "0.12_K content"):
             update_general_cells(cells, (general or {}).get(candidate, {}))
         if candidate in ("0.10_C stack_nowin_plain", "0.10_C stack_nowin"):
             c, direct, ref = (square, square_parent, "한 번 읽기") if candidate.endswith("_plain") else (stack, stack_parent, "값 잔차 GDN")
@@ -374,6 +377,7 @@ def refresh(curves, choices, mirror, note=NOTE):
         records = pinned_results(mirror, versions)
         cross_task = general_metrics(mirror, versions, records)
         cross_task["0.12_I early_two"] = value_metrics(mirror, C_NOTEBOOK, D_NOTEBOOK)
+        cross_task["0.12_K content"], gate_details = gate_scores(mirror, D_NOTEBOOK)
         gb10 = pinned_results(mirror.parent / "penguin", versions, "0.11_C", "0.11_Cgeneral", "penguin", "NVIDIA GB10")
         gb10_scores = matched_metrics(gb10, ("0.11_C", "square"), ("0.11_C", "all_lora"))
         if gb10_scores:
@@ -389,7 +393,7 @@ def refresh(curves, choices, mirror, note=NOTE):
         controls.update(recall_scores)
         timing_scores, timing_details = qwen_timing(mirror, versions)
         controls.update(timing_scores)
-        details = direct_transfer_details(records) + frozen_site_details(frozen, mirror) + choice_details(mirror, versions) + recall_details + timing_details
+        details = direct_transfer_details(records) + frozen_site_details(frozen, mirror) + choice_details(mirror, versions) + recall_details + timing_details + gate_details
         return updated_note(original, curves, choices, qwen_scores(mirror), paired_snapshot(mirror), cross_task, details)
 
     edit_note(note, build)
