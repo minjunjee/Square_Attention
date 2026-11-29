@@ -1,0 +1,43 @@
+{
+  "host": "penguin",
+  "seed": 1,
+  "sources": {
+    "standard": [
+      "results/sft_0.11_C/all_lora_s1_1ded13fd_feb734fa.json",
+      "bf90df2112aab07505509f599feac61675b826de8e980cf4af5860a5b4516bf5"
+    ],
+    "one": [
+      "results/sft_0.14_P/one_s1_1ded13fd_051aa433.json",
+      "bd7cea2eb0d0e7be2bc9fa4c103070795c0cea4e957cd2ee630c1d4848af2ff3"
+    ],
+    "two": [
+      "results/sft_0.14_P/two_s1_1ded13fd_051aa433.json",
+      "417549ce385937c514f17ec698faac3235fa927a10a077391d81de3d33eee99b"
+    ]
+  },
+  "standard": {
+    "f1": 0.7139136904761905,
+    "em": 0.59375,
+    "bpb": 0.21799893671977366
+  },
+  "one": {
+    "f1": 0.7057477678571429,
+    "em": 0.5859375,
+    "bpb": 0.2173693581196997
+  },
+  "two": {
+    "f1": 0.7109561011904761,
+    "em": 0.5859375,
+    "bpb": 0.2171690687913731
+  },
+  "one_relative_pct": {
+    "f1": 0.7379879286260049,
+    "em": 0.0,
+    "bpb": -0.0921423930489329
+  },
+  "standard_relative_pct": {
+    "f1": -0.4142782699322667,
+    "em": -1.3157894736842146,
+    "bpb": -0.3806752183692086
+  }
+}
