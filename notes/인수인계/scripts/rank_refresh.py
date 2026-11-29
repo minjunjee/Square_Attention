@@ -270,8 +270,8 @@ def preserve_detail_tables(previous, measured):
 
 
 def research_priorities(content):
-    order = ("0.16_A selected_two", "0.12_K content", "0.11_D square")
-    archive_order = ("0.14_P two", "0.14_F aligned_two")
+    order = ("0.12_K content", "0.11_D square", "0.14_F aligned_two")
+    archive_order = ("0.16_A selected_two", "0.14_P two")
     reviewed = {*order, *archive_order}
     pattern = r"^\| ([123]위|이전 후보) · ([^·|]+?) · [^\n]+"
     rows = [m for m in re.finditer(pattern, content, re.M) if m[2] in reviewed]
@@ -294,7 +294,7 @@ def research_priorities(content):
         edits.append((match, row))
     for match, row in reversed(edits):
         content = content[:match.start()] + row + content[match.end():]
-    summary = "후속 연구는 단일 교체층의 독립 문항 재현, 2Wiki 고정 비율 대조의 전이, 표준 LoRA 재비교 순서다. 세 후보 모두 강한 표준 대비 종합 우위 미확인."
+    summary = "첫째는 독립 2Wiki에서 고정 비율을 이긴 K, 둘째는 실제 언어 평가가 가장 넓은 D, 셋째는 두 사실을 기억하는 능력이 확인된 F다. 강한 표준보다 언어 성능이 확실히 높은 후보는 아직 없다."
     content = re.sub(r"^(?:강한 표준 대비 다섯 지표의 종합 우위 미확인 · |실제 생성 답에 따른 후속 연구 순서다[.] )[^\n]+\n\n", "", content, flags=re.M)
     if summary not in content:
         content = content.replace("| 종합 | 비용 |", summary + "\n\n| 종합 | 비용 |", 1)

@@ -246,6 +246,71 @@ def completed_answer_cells(note,root):
     return {}
 
 
+def recent_language_cells(note, root):
+    tag, digest = note['version'], note.get('nb_sha256', '')
+    if tag not in ('0.16_A', '0.16_B') or not re.fullmatch('[a-f0-9]{64}', digest):
+        return {}
+    for mirror in (root/'backup/cs103/results', root/'results'):
+        try:
+            if tag == '0.16_A':
+                held_sha = 'edf0f0f4b1172dd2cc6a892cbaa23e709f67e284df0eb129e21dd3eb0444024c'
+                folder = mirror/'held_0.16_Aheld'
+                report = json.loads((folder/'paired.json').read_bytes())
+                frozen = json.loads((folder/'frozen.json').read_bytes())
+                if not report['complete_replay'] or report['sha'] != held_sha or frozen['sha'] != held_sha:
+                    continue
+                groups, n, dataset = {}, 512, '독립 Hotpot'
+                for arm in ('selected_two', 'standard', 'selected_one'):
+                    group = []
+                    for seed in (0,1):
+                        r = json.loads((folder/f'rows_{arm}_{seed}_{held_sha[:8]}.json').read_bytes())
+                        ident = r['identity']
+                        if (ident[0],ident[2],ident[-2:]) != (held_sha,frozen['token_and_gold_sha'],[seed,arm]):
+                            raise ValueError('held-out identity')
+                        if arm != 'standard' and ident[3] != digest:
+                            raise ValueError('training checkpoint revision')
+                        items = [q for q in r['items'] if q['part']=='heldout']
+                        if len(items)!=n or [q['id'] for q in items] != frozen['ids']:
+                            raise ValueError('held-out question mismatch')
+                        group.extend(items)
+                    groups[arm] = group
+                candidate, alternate, base_name = 'selected_two', 'selected_one', 'Qwen3 표준 SFT'
+                resources = {}
+            else:
+                folder = mirror/'sft_0.16_B'
+                report = json.loads((folder/f'paired_{digest[:8]}.json').read_bytes())
+                if report['sha'] != digest:
+                    continue
+                groups = {name:[] for name in ('two','one','standard')}
+                step_times = {name:[] for name in groups}
+                n, dataset = 128, 'Hotpot'
+                for seed in (0,1):
+                    standard = json.loads((mirror/'sft_0.15_C/standard'/f'all_lora_s{seed}_e00f3ace_6facf072.json').read_bytes())
+                    if standard['notebook_sha'] != '6facf072d4534475f8daadc1cbb2e211be3576aa71790b099ef4fc946828a17f':
+                        raise ValueError('standard checkpoint revision')
+                    for arm in groups:
+                        r = standard if arm=='standard' else json.loads((folder/arm/f'{arm}_s{seed}_e00f3ace_{digest[:8]}.json').read_bytes())
+                        if arm!='standard' and (r['notebook_sha'],r['row'])!=(digest,arm):
+                            raise ValueError('candidate revision')
+                        if r['seed']!=seed or r['steps']!=64 or len(r['items'])!=n or any(r[k]!=standard[k] for k in ('stage1_sha','order_sha','train_manifest','dev_manifest','weight_sha','total_train_tokens')):
+                            raise ValueError('unmatched training')
+                        if [q['id'] for q in r['items']]!=[q['id'] for q in standard['items']]:
+                            raise ValueError('unmatched questions')
+                        groups[arm].extend(r['items'])
+                        step_times[arm].append(r['step_time_s'])
+                candidate, alternate, base_name = 'two','one','Qwen3.5 2단계 SFT'
+                ratio = mean(step_times[candidate])/mean(step_times['standard'])
+                resources = {'cost':cell(f'{ratio:.3f}×','전체 학습 걸음','두 시드 · 공유 GPU · '+str(folder),100*(ratio-1),True,base_name)}
+            for axis, field, ref, label in (('language','f1','standard',base_name),('accuracy','em','standard',base_name),('structure','f1',alternate,'같은 층 독립 1회')):
+                own, base = [100*mean(q[field] for q in groups[g]) for g in (candidate,ref)]
+                description = f'{label} {base:.2f}% → {own:.2f}% · {n}문항·두 시드 · {folder}'
+                resources[axis] = cell(f'{own:.2f}%',dataset+' '+field.upper(),description,100*(own/base-1),base=label)
+            return resources
+        except (OSError,KeyError,ValueError,TypeError,ZeroDivisionError,IndexError):
+            continue
+    return {}
+
+
 def overview_cells(notes,top,standards,costs,root=Path('.')):
     output={n['version']:{} for n in notes if n['type']=='candidate'}
     for row in sorted(standards,key=lambda t:(not bool(t.get('interim')),str(t.get('time','')))):
@@ -278,6 +343,9 @@ def overview_cells(notes,top,standards,costs,root=Path('.')):
         for row in reversed(top.get('rows',[])+top.get('archive',[])):
             parts=row[0].split(' · ');name=parts[1];tag=name.split()[0]
             if tag in output:output[tag].update(from_rank(row,name+' · '+str(top.get('source',''))))
+    for n in notes:
+        if n['version'] in ('0.16_A','0.16_B') and n['version'] in output:
+            output[n['version']].update(recent_language_cells(n,root))
     # The same 128 question strings and answer bytes were passed through different tokenizers.
     m=root/'backup/cs103/results/sft_0.14_M/paired.json'
     if m.is_file():
