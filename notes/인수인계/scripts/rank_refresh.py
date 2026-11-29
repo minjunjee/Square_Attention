@@ -18,6 +18,7 @@ NOTE = Path("notes/후보 상위 비교.md")
 START = "<!-- rank-live "
 END = "<!-- /rank-live -->"
 QWEN_ROWS = ("zero_shot", "base_lora", "all_lora", "full_sft", "plain", "query_control", "square")
+PRIMARY_QWEN = "cs103/1f4ffc65340d3f65"  # Fixed notebook, weights, GPU and train/dev manifests of the ranked run.
 
 
 def signed(value):
@@ -151,6 +152,38 @@ def snapshot_cells(pair):
     return cells
 
 
+def update_qwen_row(cells, groups):
+    primary = groups.get(PRIMARY_QWEN)
+    if primary is None:
+        return
+    _, scores = primary
+    comparisons = (
+        (3, "base_lora", "두 층 LoRA", 1, "HotpotQA F1", "HotpotQA F1(128문항·2시드)", 2),
+        (3, "base_lora", "두 층 LoRA", 0, "HotpotQA EM", "HotpotQA EM", 2),
+        (4, "query_control", "회전 두 번", 1, "회전 읽기 대비 F1", "회전 읽기 대비 F1", 2),
+        (4, "full_sft", "전체 SFT", 1, "전체 SFT F1", "전체 SFT F1", 1),
+        (4, "all_lora", "표준 LoRA", 1, "표준 LoRA F1", "표준 LoRA F1", 1),
+        (5, "plain", "한 번 읽기", 2, "정답 bpb", "정답 bpb", 2),
+        (5, "plain", "한 번 읽기", 1, "한 번 읽기 대비 F1", "한 번 읽기 대비 F1", 2),
+    )
+    for col, row, ref_name, metric, marker, label, minimum in comparisons:
+        pairs = [(scores[f"square.{seed}"], scores[f"{row}.{seed}"]) for seed in (0, 1)
+                 if f"square.{seed}" in scores and f"{row}.{seed}" in scores]
+        if len(pairs) < minimum:
+            continue
+        trial = mean(a[metric] for a, _ in pairs)
+        baseline = mean(b[metric] for _, b in pairs)
+        if row in ("full_sft", "all_lora"):
+            label += f"({len(pairs)}시드)"
+        delta = f" ({signed(100*(trial/baseline-1))})" if baseline else ""
+        display = (lambda v: f"{v:.5f}") if metric == 2 else (lambda v: f"{100*v:.2f}%")
+        replacement = f"{display(trial)} · {label}{delta} · {ref_name} {display(baseline)}"
+        parts = cells[col].split(" / ")
+        idx = next((i for i, part in enumerate(parts) if " · " + marker in part), len(parts))
+        parts[idx:idx + 1] = [replacement]
+        cells[col] = " / ".join(parts)
+
+
 def updated_note(original, curves, choices, qwen, snapshot=None):
     block = re.search(re.escape(START) + r"(\{[^\n]*\}) -->.*?" + re.escape(END), original, re.S)
     if not block:  # The editor removed or rearranged the live block.
@@ -187,12 +220,14 @@ def updated_note(original, curves, choices, qwen, snapshot=None):
 
     lines = original.splitlines(keepends=True)
     for i, line in enumerate(lines):
-        if not re.match(r"^\| \d+위 · ", line):
+        if not re.match(r"^\| (?:\d+위|대조군) · ", line):
             continue
         cells = [s.strip() for s in line.strip().strip("|").split("|")]
         if len(cells) != 6:
             continue
         candidate = cells[0].split(" · ")[1]
+        if candidate == "0.11_C square":
+            update_qwen_row(cells, qwen)
         if candidate in ("0.10_C stack_nowin_plain", "0.10_C stack_nowin"):
             c, direct, ref = (square, square_parent, "한 번 읽기") if candidate.endswith("_plain") else (stack, stack_parent, "값 잔차 GDN")
             cells[3] = replace_part(cells[3], "합성 사슬", score(c, "accuracy", "합성 사슬", "GDN"))
