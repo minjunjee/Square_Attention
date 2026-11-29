@@ -79,28 +79,55 @@ def pinned_results(mirror, source_versions):
     return groups
 
 
-def general_metrics(mirror, source_versions):
+def matched_metrics(records, candidate, reference):
+    target = {}
+    for frame, rows in records.items():
+        pairs = []
+        count = None
+        shared_frame = None
+        for seed in (0, 1):
+            a, b = rows.get((*candidate, seed)), rows.get((*reference, seed))
+            if a and b and a[0] == b[0] and a[2:] == b[2:]:
+                if shared_frame is not None and shared_frame != a[0]:
+                    raise ValueError(f"Different evaluation samples across seeds for {candidate}, {frame[0]}")
+                shared_frame = a[0]
+                pairs.append((a[1], b[1]))
+                count = len(a[0]) if frame[0] == "twowiki" else a[0][0]
+        if not pairs:
+            continue
+        task = frame[0]
+        definitions = ([(3, "2Wiki F1", "f1"), (3, "2Wiki EM", "em"), (5, "2Wiki 정답 bpb", "bpb")] if task == "twowiki"
+                       else [(5, "WikiText-2 PPL", "ppl"), (5, "WikiText-2 다음 토큰 정답률", "token_accuracy")])
+        for col, label, metric in definitions:
+            vals = ([math.exp(mean(a["mean_nll"] for a, _ in pairs)), math.exp(mean(b["mean_nll"] for _, b in pairs))]
+                    if metric == "ppl" else [mean(a[metric] for a, _ in pairs), mean(b[metric] for _, b in pairs)])
+            key = (col, label)
+            if key in target:
+                raise ValueError(f"Multiple manifests for {candidate}, {task}, {metric}")
+            target[key] = (len(pairs), metric, *vals, count, "문항" if task == "twowiki" else "토큰")
+    return target
+
+
+def direct_transfer_details(records):
+    rows = matched_metrics(records, ("0.11_D", "square"), ("0.11_D", "plain"))
+    if not rows:
+        return []
+    lines = ["", "| 0.11_D · 같은 변수 수·별도 학습 | 표본·시드 | 한 번 읽기 | 두 번 읽기 | 한 번 대비 |", "|---|---:|---:|---:|---:|"]
+    for (_, label), (n, metric, a, b, count, unit) in sorted(rows.items()):
+        fmt = (lambda x: f"{100*x:.3f}%") if metric in ("f1", "em", "token_accuracy") else (lambda x: f"{x:.5f}")
+        delta = f"{100*(a/b-1):+.2f}%".replace("-", "−") if b else "—"
+        lines.append(f"| {label} | {count:,}{unit}·{n}시드 | {fmt(b)} | {fmt(a)} | {delta} |")
+    return lines
+
+
+def general_metrics(mirror, source_versions, records=None):
+    if records is None:
+        records = pinned_results(mirror, source_versions)
     complete = {}
-    for frame, rows in pinned_results(mirror, source_versions).items():
-        for tag in ("0.11_C", "0.11_D"):
-            pairs = []
-            for seed in (0, 1):
-                a, b = rows.get((tag, "square", seed)), rows.get(("0.11_C", "all_lora", seed))
-                if a and b and a[0] == b[0] and a[2:] == b[2:]:
-                    pairs.append((a[1], b[1]))
-            if not pairs:
-                continue
-            task = frame[0]
-            definitions = ([(3, "2Wiki F1", "f1"), (3, "2Wiki EM", "em"), (5, "2Wiki 정답 bpb", "bpb")] if task == "twowiki"
-                           else [(5, "WikiText-2 PPL", "ppl"), (5, "WikiText-2 다음 토큰 정답률", "token_accuracy")])
-            target = complete.setdefault(tag + " square", {})
-            for col, label, metric in definitions:
-                vals = ([math.exp(mean(a["mean_nll"] for a, _ in pairs)), math.exp(mean(b["mean_nll"] for _, b in pairs))]
-                        if metric == "ppl" else [mean(a[metric] for a, _ in pairs), mean(b[metric] for _, b in pairs)])
-                key = (col, label)
-                if key in target:
-                    raise ValueError(f"Multiple manifests for {tag}, {task}, {metric}")
-                target[key] = (len(pairs), metric, *vals)
+    for tag in ("0.11_C", "0.11_D"):
+        paired = matched_metrics(records, (tag, "square"), ("0.11_C", "all_lora"))
+        if paired:
+            complete[tag + " square"] = paired
     distractor = distractor_metrics(mirror, source_versions)
     if distractor:
         complete.setdefault("0.11_D square", {}).update(distractor)
@@ -155,11 +182,11 @@ def distractor_metrics(mirror, source_versions):
             a, b = matched[item["seed"]]
             if not math.isclose(item["square"], a[key]) or not math.isclose(item["reference"], b[key]):
                 return {}
-        metrics[(col, label)] = (2, key, mean(i["square"] for i in raw), mean(i["reference"] for i in raw))
+        metrics[(col, label)] = (2, key, mean(i["square"] for i in raw), mean(i["reference"] for i in raw), 128, "문항")
     return metrics
 
 
-def official_qwen_metrics(mirror, source_versions):
+def official_qwen_metrics(mirror, source_versions, both=False):
     path = mirror / "results/qwen_mc_0.11_D/aiclass/full/paired.json"
     notebooks = list(Path("code/0.11").glob("0.11_Dmc*.ipynb"))
     if not path.is_file() or len(notebooks) != 1:
@@ -186,25 +213,39 @@ def official_qwen_metrics(mirror, source_versions):
             return {}
         checkpoints = ck
         # The official paired artifact checks item ids, harness sources and both adapter seeds before publishing.
-        d = task["comparisons"]["all_lora_acc_norm"]
-        if (len(d["per_seed"]) != 2 or not 0 <= d["square"] <= 1 or not 0 <= d["reference"] <= 1 or
-            not math.isclose(d["square"] - d["reference"], d["delta"], abs_tol=1e-10)):
-            return {}
-        result[(3, label + " acc_norm")] = (2, "acc_norm", d["square"], d["reference"])
+        representative = "acc" if name in ("piqa", "arc_easy") else "acc_norm"
+        for metric in (("acc", "acc_norm") if both else (representative,)):
+            d = task["comparisons"]["all_lora_" + metric]
+            if (len(d["per_seed"]) != 2 or not 0 <= d["square"] <= 1 or not 0 <= d["reference"] <= 1 or
+                not math.isclose(d["square"] - d["reference"], d["delta"], abs_tol=1e-10)):
+                return {}
+            result[(3, label + " " + metric)] = (2, metric, d["square"], d["reference"], count, "문항")
     return result
 
 
+def choice_details(mirror, source_versions):
+    scores = official_qwen_metrics(mirror, source_versions, both=True)
+    if not scores:
+        return []
+    lines = ["", "| 0.11_D 공식 객관식 · 2시드 | 표준 LoRA | Square | 상대 차이 |", "|---|---:|---:|---:|"]
+    for (_, name), (_, _, a, b, count, _) in scores.items():
+        delta = f"{100*(a/b-1):+.2f}%".replace("-", "−") if b else "—"
+        lines.append(f"| {name} · {count:,}문항 | {100*b:.2f}% | {100*a:.2f}% | {delta} |")
+    return lines
+
+
 def update_general_cells(cells, metrics):
-    for (col, label), (n, metric, value, baseline) in metrics.items():
+    for (col, label), (n, metric, value, baseline, *size) in metrics.items():
         parts = cells[col].split(" / ")
         index = next((i for i, x in enumerate(parts) if " · " + label in x), len(parts))
-        if index == len(parts) and label.endswith(" acc_norm"):
-            pending = "— · " + label.removesuffix(" acc_norm")
+        if index == len(parts) and metric in ("acc", "acc_norm"):
+            pending = "— · " + label.rsplit(" ", 1)[0]
             index = next((i for i, x in enumerate(parts) if x == pending), len(parts))
-        old = re.search(r"\((\d+)시드\)", parts[index]) if index < len(parts) else None
+        old = re.search(r"\((?:[^()]*·)?(\d+)시드\)", parts[index]) if index < len(parts) else None
         if old and int(old[1]) > n:
             continue
-        display = (lambda x: f"{100*x:.2f}%") if metric in ("f1", "em", "token_accuracy", "acc_norm") else (lambda x: f"{x:.2f}" if metric == "ppl" else f"{x:.5f}")
+        display = (lambda x: f"{100*x:.2f}%") if metric in ("f1", "em", "token_accuracy", "acc", "acc_norm") else (lambda x: f"{x:.2f}" if metric == "ppl" else f"{x:.5f}")
         delta = f" ({100*(value/baseline-1):+.2f}%)".replace("-", "−") if baseline else ""
-        parts[index:index + 1] = [f"{display(value)} · {label}({n}시드){delta} · 표준 LoRA {display(baseline)}"]
+        span = f"{size[0]:,}{size[1]}·" if size else ""
+        parts[index:index + 1] = [f"{display(value)} · {label}({span}{n}시드){delta} · 표준 LoRA {display(baseline)}"]
         cells[col] = " / ".join(parts)

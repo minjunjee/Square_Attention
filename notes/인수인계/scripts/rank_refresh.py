@@ -12,7 +12,7 @@ import tempfile
 import time
 from pathlib import Path
 from statistics import mean
-from rank_generalization import general_metrics, update_general_cells
+from rank_generalization import choice_details, direct_transfer_details, general_metrics, pinned_results, update_general_cells
 
 
 NOTE = Path("notes/후보 상위 비교.md")
@@ -193,10 +193,10 @@ def update_qwen_row(cells, groups, candidate):
         comparisons = (
             (3, "all_lora", "표준 LoRA", 1, "HotpotQA F1", "HotpotQA F1(128문항·2시드)", 2),
             (3, "all_lora", "표준 LoRA", 0, "HotpotQA EM", "HotpotQA EM", 2),
-            (4, "D_plain", "한 번 읽기", 1, "한 번 읽기 대비 F1", "한 번 읽기 대비 F1", 2),
+            (4, "D_plain", "별도 학습 1회", 1, "한 번 읽기 대비 F1", "한 번 읽기 대비 F1", 2),
             (4, "full_sft", "전체 SFT", 1, "전체 SFT F1", "전체 SFT F1", 1),
             (5, "all_lora", "표준 LoRA", 2, "HotpotQA 정답 bpb", "HotpotQA 정답 bpb", 2),
-            (5, "D_plain", "한 번 읽기", 2, "HotpotQA 한 번 읽기 대비 bpb", "HotpotQA 한 번 읽기 대비 bpb", 2),
+            (5, "D_plain", "별도 학습 1회", 2, "HotpotQA 한 번 읽기 대비 bpb", "HotpotQA 한 번 읽기 대비 bpb", 2),
         )
     for col, row, ref_name, metric, marker, label, minimum in comparisons:
         parts = cells[col].split(" / ")
@@ -223,7 +223,36 @@ def update_qwen_row(cells, groups, candidate):
         cells[col] = " / ".join(parts)
 
 
-def updated_note(original, curves, choices, qwen, snapshot=None, general=None):
+def preserve_detail_tables(previous, measured):
+    """Keep verified scores when a mirror is absent or syncing an earlier seed."""
+    def split_tables(text):
+        tables = {}
+        for table in re.findall(r"(?:^\|[^\n]*\|\n?)+", text, re.M):
+            lines = table.rstrip("\n").splitlines()
+            if len(lines) >= 3 and lines[0].startswith("| 0.11_D "):
+                kind = "객관식" if "공식 객관식" in lines[0] else "직접 대조"
+                tables[kind] = lines
+        return tables
+
+    tables = split_tables(previous)
+    for key, rows in split_tables("\n".join(measured or [])).items():
+        def parts(row):
+            return [c.strip() for c in row.strip("|").split("|")]
+
+        def seeds(row):
+            match = re.search(r"(\d+)시드", row)
+            return int(match[1]) if match else 0
+
+        retained = {parts(row)[0]: row for row in tables.get(key, [])[2:]}
+        for row in rows[2:]:
+            label = parts(row)[0]
+            if label not in retained or seeds(retained[label]) <= seeds(row):
+                retained[label] = row
+        tables[key] = rows[:2] + list(retained.values())
+    return [line for rows in tables.values() for line in ["", *rows]]
+
+
+def updated_note(original, curves, choices, qwen, snapshot=None, general=None, mc_details=None):
     block = re.search(re.escape(START) + r"(\{[^\n]*\}) -->.*?" + re.escape(END), original, re.S)
     if not block:  # The editor removed or rearranged the live block.
         return original
@@ -295,6 +324,7 @@ def updated_note(original, curves, choices, qwen, snapshot=None, general=None):
     output = [START + json.dumps(state, ensure_ascii=False) + " -->", " · ".join(stamps) + "."]
     for _, (label, scores) in sorted(qwen.items()):
         output.extend(qwen_table(label, scores))
+    output.extend(preserve_detail_tables(block[0], mc_details))
     output.append(END)
     content = content.replace(block[0], "\n".join(output))
     if content != original:
@@ -313,8 +343,11 @@ def refresh(curves, choices, mirror, note=NOTE):
         except BlockingIOError:
             return
         original = current.read()
-        cross_task = general_metrics(mirror, {C_NOTEBOOK: "0.11_C", D_NOTEBOOK: "0.11_D"})
-        new = updated_note(original, curves, choices, qwen_scores(mirror), paired_snapshot(mirror), cross_task)
+        versions = {C_NOTEBOOK: "0.11_C", D_NOTEBOOK: "0.11_D"}
+        records = pinned_results(mirror, versions)
+        cross_task = general_metrics(mirror, versions, records)
+        details = direct_transfer_details(records) + choice_details(mirror, versions)
+        new = updated_note(original, curves, choices, qwen_scores(mirror), paired_snapshot(mirror), cross_task, details)
         if new == original:
             return
         with tempfile.NamedTemporaryFile("w", dir=note.parent, prefix=".rank-", delete=False) as tmp:
