@@ -72,7 +72,9 @@ def pinned_results(mirror, source_versions):
         data_frame, values = checked
         group = tuple(r[k] for k in ("task", "evaluator_sha", "host", "gpu", "manifest", "dataset_sha", "weight_sha", "tokenizer_revision"))
         run = (tag, r["row"], r["seed"])
-        entry = (data_frame, values, src.get("order_sha"), src.get("total_train_tokens"))
+        if r["row"] != "zero_shot" and not src.get("order_sha"):
+            continue
+        entry = (data_frame, values, src["train_manifest"], src["dev_manifest"], src.get("order_sha"), src["total_train_tokens"])
         if run in groups[group] and groups[group][run] != entry:
             raise ValueError(f"Conflicting {r['task']} records for {run}")
         groups[group][run] = entry
@@ -131,7 +133,7 @@ def general_metrics(mirror, source_versions, records=None):
     distractor = distractor_metrics(mirror, source_versions)
     if distractor:
         complete.setdefault("0.11_D square", {}).update(distractor)
-    choices = official_qwen_metrics(mirror, source_versions)
+    choices = {**pilot_qwen_metrics(mirror, source_versions), **official_qwen_metrics(mirror, source_versions)}
     if choices:
         complete.setdefault("0.11_D square", {}).update(choices)
     return complete
@@ -223,29 +225,83 @@ def official_qwen_metrics(mirror, source_versions, both=False):
     return result
 
 
+def pilot_qwen_metrics(mirror, source_versions, both=False):
+    folder = mirror / "results/qwen_mc_0.11_D/aiclass/poc32"
+    notebooks = list(Path("code/0.11").glob("0.11_Dmc*.ipynb"))
+    if not folder.is_dir() or len(notebooks) != 1:
+        return {}
+    evaluator = hashlib.sha256(notebooks[0].read_bytes()).hexdigest()
+    group_fields = ("host", "gpu", "revision", "weight_sha", "train_manifest", "dev_manifest",
+                    "split", "harness", "task_version", "num_fewshot", "max_context", "selection",
+                    "items_sha256", "installed_task_files")
+    result = {}
+    for task, label in (("piqa", "PIQA"), ("arc_easy", "ARC-Easy"), ("arc_challenge", "ARC-Challenge"), ("hellaswag", "HellaSwag")):
+        frames, paired = [], []
+        for seed in (0, 1):
+            arms = []
+            for row, tag in (("square", "0.11_D"), ("all_lora", "0.11_C")):
+                path = folder / f"{row}_s{seed}__{task}.json"
+                if not path.is_file():
+                    break
+                r = json.loads(path.read_text())
+                if (r.get("mode"), r.get("probe"), r.get("host"), r.get("gpu"), r.get("evaluator_sha"), r.get("n"),
+                    r.get("task"), r.get("row"), r.get("seed"), r.get("source_tag"), source_versions.get(r.get("source_notebook_sha"))) != (
+                    "poc32", False, "aiclass", "NVIDIA RTX PRO 6000 Blackwell Server Edition", evaluator, 32, task, row, seed, tag, tag):
+                    break
+                training = mirror / "results" / f"sft_{tag}" / f"{row}_s{seed}_e00f3ace_{r['source_notebook_sha'][:8]}.json"
+                if not training.is_file():
+                    break
+                trained = json.loads(training.read_text())
+                if (any(r[k] != trained[k] for k in (*group_fields[:6], "order_sha")) or
+                    not r.get("installed_task_files") or not re.fullmatch("[0-9a-f]{64}", r.get("checkpoint_sha256", ""))):
+                    break
+                samples = r.get("samples", [])
+                items = [[s[k] for k in ("doc_id", "doc_hash", "prompt_hash", "target_hash")] for s in samples]
+                if (len(items) != 32 or len({x[0] for x in items}) != 32 or items != r.get("items") or
+                    hashlib.sha256(json.dumps(items, separators=(",", ":")).encode()).hexdigest() != r["items_sha256"]):
+                    break
+                scores = {metric: mean(s[metric] for s in samples) for metric in ("acc", "acc_norm")}
+                if any(not math.isclose(v, r["metrics"][k]) for k, v in scores.items()):
+                    break
+                arms.append((tuple(r[k] for k in group_fields), r["order_sha"], scores))
+            if len(arms) == 2 and arms[0][:2] == arms[1][:2]:
+                frames.append(arms[0][0])
+                paired.append((arms[0][2], arms[1][2]))
+        if len(paired) != 2 or frames[0] != frames[1]:
+            continue
+        primary = "acc" if task in ("piqa", "arc_easy") else "acc_norm"
+        for metric in (("acc", "acc_norm") if both else (primary,)):
+            result[(3, label + " 예비 " + metric)] = (
+                len(paired), metric, mean(a[metric] for a, _ in paired), mean(b[metric] for _, b in paired), 32, "문항")
+    return result
+
+
 def choice_details(mirror, source_versions):
-    scores = official_qwen_metrics(mirror, source_versions, both=True)
-    if not scores:
-        return []
-    lines = ["", "| 0.11_D 공식 객관식 · 2시드 | 표준 LoRA | Square | 상대 차이 |", "|---|---:|---:|---:|"]
-    for (_, name), (_, _, a, b, count, _) in scores.items():
-        delta = f"{100*(a/b-1):+.2f}%".replace("-", "−") if b else "—"
-        lines.append(f"| {name} · {count:,}문항 | {100*b:.2f}% | {100*a:.2f}% | {delta} |")
+    lines = []
+    for title, scores in (("공식 객관식", official_qwen_metrics(mirror, source_versions, both=True)),
+                          ("객관식 예비 32문항", pilot_qwen_metrics(mirror, source_versions, both=True))):
+        if not scores:
+            continue
+        lines.extend(["", f"| 0.11_D {title} · 2시드 | 표준 LoRA | Square | 상대 차이 |", "|---|---:|---:|---:|"])
+        for (_, name), (_, _, a, b, count, _) in scores.items():
+            delta = f"{100*(a/b-1):+.2f}%".replace("-", "−") if b else "—"
+            lines.append(f"| {name} · {count:,}문항 | {100*b:.2f}% | {100*a:.2f}% | {delta} |")
     return lines
 
 
 def update_general_cells(cells, metrics):
     for (col, label), (n, metric, value, baseline, *size) in metrics.items():
         parts = cells[col].split(" / ")
-        index = next((i for i, x in enumerate(parts) if " · " + label in x), len(parts))
-        if index == len(parts) and metric in ("acc", "acc_norm"):
+        index = next((i for i, x in enumerate(parts) if len(fields := x.split(" · ")) > 1 and fields[1].split("(")[0].strip() == label), len(parts))
+        if index == len(parts) and metric in ("acc", "acc_norm") and "예비" not in label:
             pending = "— · " + label.rsplit(" ", 1)[0]
-            index = next((i for i, x in enumerate(parts) if x == pending), len(parts))
+            index = next((i for i, x in enumerate(parts) if x in (pending, pending + "(전체)")), len(parts))
         old = re.search(r"\((?:[^()]*·)?(\d+)시드\)", parts[index]) if index < len(parts) else None
         if old and int(old[1]) > n:
             continue
         display = (lambda x: f"{100*x:.2f}%") if metric in ("f1", "em", "token_accuracy", "acc", "acc_norm") else (lambda x: f"{x:.2f}" if metric == "ppl" else f"{x:.5f}")
         delta = f" ({100*(value/baseline-1):+.2f}%)".replace("-", "−") if baseline else ""
         span = f"{size[0]:,}{size[1]}·" if size else ""
-        parts[index:index + 1] = [f"{display(value)} · {label}({span}{n}시드){delta} · 표준 LoRA {display(baseline)}"]
+        ref_name = size[2] if len(size) > 2 else "표준 LoRA"
+        parts[index:index + 1] = [f"{display(value)} · {label}({span}{n}시드){delta} · {ref_name} {display(baseline)}"]
         cells[col] = " / ".join(parts)

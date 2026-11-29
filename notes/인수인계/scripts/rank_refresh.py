@@ -12,6 +12,7 @@ import tempfile
 import time
 from pathlib import Path
 from statistics import mean
+from rank_sites import frozen_site_details, frozen_site_metrics
 from rank_generalization import choice_details, direct_transfer_details, general_metrics, pinned_results, update_general_cells
 
 
@@ -230,7 +231,7 @@ def preserve_detail_tables(previous, measured):
         for table in re.findall(r"(?:^\|[^\n]*\|\n?)+", text, re.M):
             lines = table.rstrip("\n").splitlines()
             if len(lines) >= 3 and lines[0].startswith("| 0.11_D "):
-                kind = "객관식" if "공식 객관식" in lines[0] else "직접 대조"
+                kind = (lines[0] if "같은 가중치 ·" in lines[0] else "공식" if "공식 객관식" in lines[0] else "예비" if "객관식 예비" in lines[0] else "직접 대조")
                 tables[kind] = lines
         return tables
 
@@ -346,7 +347,12 @@ def refresh(curves, choices, mirror, note=NOTE):
         versions = {C_NOTEBOOK: "0.11_C", D_NOTEBOOK: "0.11_D"}
         records = pinned_results(mirror, versions)
         cross_task = general_metrics(mirror, versions, records)
-        details = direct_transfer_details(records) + choice_details(mirror, versions)
+        frozen = frozen_site_metrics(mirror, D_NOTEBOOK)
+        controls = cross_task.setdefault("0.11_D square", {})
+        for label in ("HotpotQA F1", "2Wiki F1", "WikiText-2 PPL"):
+            if label in frozen.get("neither", {}):
+                controls[4, "같은 가중치 " + label] = (*frozen["neither"][label], "같은 D 두 층 끔")
+        details = direct_transfer_details(records) + frozen_site_details(frozen) + choice_details(mirror, versions)
         new = updated_note(original, curves, choices, qwen_scores(mirror), paired_snapshot(mirror), cross_task, details)
         if new == original:
             return

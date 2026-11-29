@@ -1,0 +1,94 @@
+"""Verify the frozen 0.11_D checkpoints against their own unchanged-weight control."""
+
+import hashlib
+import json
+import math
+import re
+from pathlib import Path
+from statistics import mean
+
+from rank_generalization import checked_scores
+
+
+def frozen_site_metrics(mirror, source_sha):
+    bases = list(Path("code/0.12").glob("0.12_E*.ipynb"))
+    evaluators = list(Path("code/0.12").glob("0.12_H*.ipynb"))
+    if len(bases) != 1 or len(evaluators) != 1:
+        return {}
+    sha = hashlib.sha256(evaluators[0].read_bytes()).hexdigest()
+    base_sha = hashlib.sha256(bases[0].read_bytes()).hexdigest()
+    by_mask = {}
+    home = mirror / "results"
+    keys = {"hotpot": ("HotpotQA", ("f1", "em", "bpb")), "twowiki": ("2Wiki", ("f1", "em", "bpb")),
+            "wikitext": ("WikiText-2", ("ppl", "token_accuracy"))}
+    for mask in ("neither", "only8", "only20"):
+        scores = {}
+        for task, (label, metrics) in keys.items():
+            pairs = []
+            frame = None
+            for seed in (0, 1):
+                stem = f"square_s{seed}_e00f3ace_{source_sha[:8]}"
+                source = home / "sft_0.11_D" / (stem + ".json")
+                path = home / "frozen_sites_0.12_H" / f"{task}_{mask}_s{seed}_e00f3ace_{sha[:8]}.json"
+                anchor = home / "qwen_mc_0.11_D/aiclass/poc32" / f"square_s{seed}__piqa.json"
+                if not all(f.is_file() for f in (source, path, anchor)):
+                    continue
+                raw = source.read_bytes()
+                fit, modified, pin = json.loads(raw), json.loads(path.read_text()), json.loads(anchor.read_text())
+                if (fit.get("steps") != 64 or fit.get("mode") != "train" or fit.get("identity", [])[-2:] != ["square", seed] or
+                    fit.get("notebook_sha") != source_sha or modified.get("phase") != "eval" or
+                    (modified.get("task"), modified.get("mask"), modified.get("seed"), modified.get("evaluator_sha")) != (task, mask, seed, sha) or
+                    modified.get("source_file_sha") != hashlib.sha256(raw).hexdigest() or modified.get("source_sha") != source_sha or
+                    any(modified.get(k) != fit.get(k) or pin.get(k) != fit.get(k) for k in ("host", "gpu", "weight_sha")) or
+                    modified.get("host") != "aiclass" or modified.get("gpu") != "NVIDIA RTX PRO 6000 Blackwell Server Edition" or
+                    pin.get("source_notebook_sha") != source_sha or pin.get("seed") != seed or pin.get("row") != "square" or
+                    not re.fullmatch("[0-9a-f]{64}", str(modified.get("adapter_sha", ""))) or modified["adapter_sha"] != pin.get("checkpoint_sha256")):
+                    continue
+                if task == "hotpot":
+                    if modified["manifest"] != fit["dev_manifest"]:
+                        continue
+                    reference = dict(fit, task="twowiki", count=len(fit["items"]))
+                    reduced = dict(modified, task="twowiki")
+                else:
+                    original = home / "general_0.12_E" / f"{task}_square_s{seed}_e00f3ace_{base_sha[:8]}.json"
+                    if not original.is_file():
+                        continue
+                    reference = json.loads(original.read_text())
+                    if (reference.get("phase") != "eval" or reference.get("evaluator_sha") != base_sha or
+                        reference.get("row") != "square" or reference.get("seed") != seed or reference.get("task") != task or
+                        any(reference.get(k) != modified.get(k) for k in ("manifest", "weight_sha", "source_sha", "source_file_sha", "host", "gpu"))):
+                        continue
+                    reduced = dict(modified)
+                    if task == "wikitext":
+                        # The pinned H evaluator imports E's tokenization and scoring windows.
+                        reduced.update({k: reference[k] for k in ("context", "stride", "wikitext_revision")})
+                full, partial = checked_scores(reference), checked_scores(reduced)
+                if full is None or partial is None or full[0] != partial[0] or (frame is not None and full[0] != frame):
+                    continue
+                frame = full[0]
+                pairs.append((full[1], partial[1]))
+            if not pairs:
+                continue
+            for m in metrics:
+                a, b = (math.exp(mean(side["mean_nll"] for side in arm)) if m == "ppl"
+                        else mean(side[m] for side in arm) for arm in zip(*pairs))
+                name = {"f1": "F1", "em": "EM", "bpb": "정답 bpb", "ppl": "PPL", "token_accuracy": "다음 토큰 정답률"}[m]
+                size, unit = (frame[0], "토큰") if task == "wikitext" else (len(frame), "문항")
+                scores[f"{label} {name}"] = (len(pairs), m, a, b, size, unit)
+        if scores:
+            by_mask[mask] = scores
+    return by_mask
+
+
+def frozen_site_details(by_mask):
+    lines = []
+    masks = {"neither": "두 층 끔", "only8": "8번만 켬", "only20": "20번만 켬"}
+    for mask, scores in by_mask.items():
+        reference = masks[mask]
+        lines.extend(["", f"| 0.11_D 같은 가중치 · {reference} → 모두 켬 | 문항·시드 | {reference} | 모두 켬 | 상대 차이 |",
+                      "|---|---:|---:|---:|---:|"])
+        for label, (n, metric, a, b, count, unit) in scores.items():
+            fmt = (lambda x: f"{100*x:.3f}%") if metric in ("f1", "em", "token_accuracy") else (lambda x: f"{x:.5f}")
+            delta = f"{100*(a/b-1):+.2f}%".replace("-", "−") if b else "—"
+            lines.append(f"| {label} | {count:,}{unit}·{n}시드 | {fmt(b)} | {fmt(a)} | {delta} |")
+    return lines
