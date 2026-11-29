@@ -257,6 +257,7 @@ details.more2 { margin-top:8px; } details.more2 summary { cursor:pointer; font-s
 .rank-comparison .rank-secondary b{font-size:12px}.rank-secondary small{font-size:10px}.rank-comparison .up{color:var(--good)}.rank-comparison .down{color:var(--bad)}.rank-reference{font-weight:500}
 .rank-focus{margin:4px 0 12px;border-bottom:1px solid var(--line);padding-bottom:10px}.rank-focus-label{font-size:12px;color:var(--muted);margin-bottom:6px}.rank-focus-label strong{color:var(--ink)}.rank-focus-values{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 12px}.rank-focus-value{font-size:12px;font-variant-numeric:tabular-nums;line-height:1.35}.rank-focus-value small{display:block;font-size:11px;color:var(--muted)}.rank-focus-raw{white-space:nowrap}.rank-focus-raw b{font-size:16px}.rank-focus .up{color:var(--good)}.rank-focus .down{color:var(--bad)}@media(max-width:650px){.rank-focus-values{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 8px}.rank-focus{margin-bottom:8px}.rank-focus-value{font-size:11px}.rank-focus-raw b{font-size:15px}}
 .paired-rank-figure{margin:10px 0}.paired-rank-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:12px}.paired-rank-item{min-width:0;font-size:12px}.paired-rank-item>strong{font-weight:700}.paired-rank-bar{display:grid;grid-template-columns:6.6em minmax(0,1fr) 4.3em;gap:5px;align-items:center;font-size:11px;margin-top:3px}.paired-rank-bar span{color:var(--muted);overflow-wrap:anywhere}.paired-rank-bar i{display:block;height:5px;border-radius:3px;background:var(--good)}.paired-rank-bar .reference,.paired-rank-bar .candidate{background:var(--muted)}.paired-rank-bar .candidate.up{background:var(--good)}.paired-rank-bar .candidate.down{background:var(--bad)}.paired-rank-bar b{text-align:right;font-variant-numeric:tabular-nums}.paired-rank-figure .up{color:var(--good)}.paired-rank-figure .down{color:var(--bad)}
+.board-metric b{white-space:normal;overflow-wrap:anywhere}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" onload="texify(document.getElementById('mbody'))"></script>
@@ -268,7 +269,7 @@ details.more2 { margin-top:8px; } details.more2 summary { cursor:pointer; font-s
     <div class="hr" id="hr"></div>
   </header>
   <nav class="tabs" id="tabs" role="tablist" aria-label="연구 대시보드"></nav>
-  <div class="pane" data-pane="priority" id="pane-priority" role="tabpanel" aria-labelledby="tab-priority"><section class="card perf" id="limitsCard" style="display:none"><div class="lin-h"><h2>연구 우선순위 상위 3개</h2></div><div class="lim-conc" id="limConc"></div><div class="md" id="limits"></div><details id="allRankMetrics"><summary>상위 후보 전체 지표</summary><div id="rankFocus"></div><div class="comp-scroll" id="allRank"></div><div id="adoptedComponents"></div></details></section></div>
+  <div class="pane" data-pane="priority" id="pane-priority" role="tabpanel" aria-labelledby="tab-priority"><section class="card perf" id="limitsCard" style="display:none"><div class="lin-h"><h2>후속 연구 우선순위 상위 3개</h2></div><div class="lim-conc" id="limConc"></div><div class="md" id="limits"></div><details id="allRankMetrics"><summary>상위 후보 전체 지표</summary><div id="rankFocus"></div><div class="comp-scroll" id="allRank"></div><div id="adoptedComponents"></div></details></section></div>
   <div class="pane" data-pane="overview" id="pane-overview" role="tabpanel" aria-labelledby="tab-overview"><div class="ovp" id="ovp"></div><div class="grid-top">
     <div class="card hero" id="hero"></div>
     <div class="card board" id="board"></div>
@@ -660,7 +661,7 @@ function buildState(n) {
   if (live && liveTr.length && !decided && st.planned > tr.length) st.progShort += ` · 시작 전 ${st.planned - tr.length}`;   // planned runs not started yet (no launcher may hold them: not a queue)
   { const nStop = tr.filter(r => r.status === "stopped" || r.status === "paused").length; if (live && !decided && nStop) { st.progShort += ` · 멈춤 ${nStop}`; P.push(n.stop_mid ? `멈춰 둔 실행이 ${nStop}개다(자리를 내주려고, 또는 중간 판정으로 멈췄고, 끝나지 않았다).` : `멈춰 둔 실행이 ${nStop}개다(자리를 내주려고 멈췄고, 끝나지 않았다).`); st.progText = P.join(" "); } }   // runs stopped or paused on purpose while the candidate is still running
   if (st.err && !decided) st.progShort = st.progShort ? `${st.progShort} · 오류 ${st.err}` : `오류 ${st.err}`;
-  if (all.some(r=>r.sft_mode)) {
+  if (all.some(r=>r.sft_mode) && (stage[0] !== "끝남" || all.some(r=>r.sft_mode && r.status==="running"))) {
     const sft=all.filter(r=>r.sft_mode), active=sft.filter(r=>r.status==="running"), finished=sft.filter(r=>r.sft_phase==="evaluated");
     st.progShort=active.length ? [...new Set(active.map(sftPhase))].join(" · ") : (finished.length ? "생성 평가 "+finished.length+"개 완료" : sftPhase(sft.slice().sort((a,b)=>(b.mtime||0)-(a.mtime||0))[0]));
     st.progSents=active.map(r=>sftLabel(r.variant)+" 시드 "+r.seed+"는 "+sftPhase(r)+(r.sft_phase==="training"?"이며 64회 중 "+r.step+"회를 마쳤다.":"이다."));
@@ -1115,7 +1116,7 @@ function render() {
   $("hero").innerHTML = heroHtml(cur, P);
   const top=D.top_comparison;
   $("limitsCard").style.display="";
-  $("limConc").textContent=top && top.asof ? "근거 확인 "+top.asof+" KST" : "";
+  $("limConc").textContent=top && top.asof ? "강한 표준 대비 다섯 지표의 종합 우위 미확인 · 후속 연구 우선순위 · "+top.asof : "";
   $("limConc").style.display=top && top.asof ? "" : "none";
   $("limits").className="comp-scroll";
   $("rankFocus").innerHTML=topComparisonHighlights(top);

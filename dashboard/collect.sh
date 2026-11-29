@@ -1771,7 +1771,10 @@ try:
     mlml = mlml_state()
 except Exception:
     mlml = None
-json.dump(dict(stage_schema=2,updated=now, gpus=g, gpus_penguin=gp, penguin_hw=penguin_hw, hosts=HOSTS, runs=runs, notes=notes, baseline=base, limits_md=limits_md, cost_notes=cost_notes, top_comparison=top_comparison, situation_md=situation_md, model_cost=mcost, bench=bench, std_results=sres, page_stamp=page_stamp, mlml=mlml), open("dashboard/status.json.tmp", "w"), ensure_ascii=False)
+from pathlib import Path
+from role_metrics import role_metrics
+board_metrics=role_metrics(Path("."), notes)
+json.dump(dict(stage_schema=2,board_metrics=board_metrics,updated=now, gpus=g, gpus_penguin=gp, penguin_hw=penguin_hw, hosts=HOSTS, runs=runs, notes=notes, baseline=base, limits_md=limits_md, cost_notes=cost_notes, top_comparison=top_comparison, situation_md=situation_md, model_cost=mcost, bench=bench, std_results=sres, page_stamp=page_stamp, mlml=mlml), open("dashboard/status.json.tmp", "w"), ensure_ascii=False)
 import os; os.replace("dashboard/status.json.tmp", "dashboard/status.json")
 PY
   sleep 5

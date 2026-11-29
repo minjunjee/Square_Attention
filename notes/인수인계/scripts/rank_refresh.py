@@ -269,6 +269,23 @@ def preserve_detail_tables(previous, measured):
     return [line for rows in tables.values() for line in ["", *rows]]
 
 
+def research_priorities(content):
+    # Reorder only this reviewed trio. Preserve later editorial decisions on new candidates.
+    order = ("0.12_K content", "0.14_F aligned_two", "0.11_D square")
+    rows = list(re.finditer(r"^\| [123]위 · ([^·|]+?) · [^\n]+", content, re.M))
+    if len(rows) != 3 or {m[1] for m in rows} != set(order):
+        return content
+    by_name = {m[1]: m[0] for m in rows}
+    for index, match in reversed(list(enumerate(rows))):
+        row = re.sub(r"^\| [123]위", f"| {index + 1}위", by_name[order[index]])
+        content = content[:match.start()] + row + content[match.end():]
+    summary = "강한 표준 대비 다섯 지표의 종합 우위 미확인 · 후속 연구는 2Wiki 전이 재현, 합성 두 단계 기전, 표준 LoRA 재비교 순서."
+    content = content.replace("강한 표준 대비 다섯 지표의 종합 우위 미확인 · 아래 세 후보는 후속 연구 우선순위.\n\n", "")
+    if summary not in content:
+        content = content.replace("| 종합 | 비용 |", summary + "\n\n| 종합 | 비용 |", 1)
+    return content
+
+
 def updated_note(original, curves, choices, qwen, snapshot=None, general=None, mc_details=None):
     block = re.search(re.escape(START) + r"(\{[^\n]*\}) -->.*?" + re.escape(END), original, re.S)
     if not block:  # The editor removed or rearranged the live block.
@@ -342,6 +359,7 @@ def updated_note(original, curves, choices, qwen, snapshot=None, general=None, m
             cells[5] = re.sub(r"[^/|]+ · 객관식 4과제\(\d+시드\) \([^)]*\) · GDN [\d.]+%", lambda _: " " + mc, cells[5])
         lines[i] = "| " + " | ".join(cells) + " |\n"
     content = "".join(lines)
+    content = research_priorities(content)
     stamps = [f"{r['candidate'][1]} 대 {r['reference'][1]} {r['step']}걸음(시드 {'·'.join(map(str, r['seeds']))})"
               for r in curves]
     output = [START + json.dumps(state, ensure_ascii=False) + " -->", " · ".join(stamps) + "."]
