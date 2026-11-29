@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 810 270" role="img">
+<style>text{font-family:sans-serif;fill:#18334a}</style>
+<rect width="810" height="270" fill="white"/>
+<text x="18" y="32" font-size="21" font-weight="bold">학습 주소가 검색과 실제 생성에 준 변화</text>
+<text x="18" y="57" font-size="14">두 시드 문항짝 차이(%p) · 검색 111문항(97.5% 구간), 생성 128문항(95% 구간)</text>
+<line x1="365" x2="365" y1="72" y2="238" stroke="#8295a7" stroke-dasharray="4 4"/>
+<text x="18" y="98" font-size="16">정답 감독 − 오답 감독</text>
+<line x1="388.42" x2="552.39" y1="93" y2="93" stroke="#116d70" stroke-width="4"/>
+<circle cx="464.55" cy="93" r="6" fill="#116d70"/>
+<text x="585" y="98" font-size="15">+7.66 [+1.80, +14.41]</text>
+<text x="18" y="137" font-size="16">정답 감독 − 원 질문</text>
+<line x1="324.01" x2="505.54" y1="132" y2="132" stroke="#526b86" stroke-width="4"/>
+<circle cx="411.85" cy="132" r="6" fill="#526b86"/>
+<text x="585" y="137" font-size="15">+3.60 [-3.15, +10.81]</text>
+<text x="18" y="176" font-size="16">생성 F1 − 표준 SFT</text>
+<line x1="314.81" x2="395.22" y1="171" y2="171" stroke="#526b86" stroke-width="4"/>
+<circle cx="353.55" cy="171" r="6" fill="#526b86"/>
+<text x="585" y="176" font-size="15">-0.88 [-3.86, +2.32]</text>
+<text x="18" y="215" font-size="16">생성 EM − 표준 SFT</text>
+<line x1="319.30" x2="415.78" y1="210" y2="210" stroke="#526b86" stroke-width="4"/>
+<circle cx="365.00" cy="210" r="6" fill="#526b86"/>
+<text x="585" y="215" font-size="15">+0.00 [-3.52, +3.91]</text>
+<text x="18" y="257" font-size="14">0은 두 조건의 동률이다. H의 본학습 실행 조건은 충족되지 않았다.</text>
+</svg>

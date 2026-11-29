@@ -1,0 +1,46 @@
+{
+  "one": {
+    "0": {
+      "questions": 56,
+      "hits": {
+        "actual_ridge": 0,
+        "correct_add": 0,
+        "correct_ridge": 1,
+        "wrong_add": 0,
+        "wrong_ridge": 0
+      }
+    },
+    "1": {
+      "questions": 56,
+      "hits": {
+        "actual_ridge": 0,
+        "correct_add": 0,
+        "correct_ridge": 3,
+        "wrong_add": 0,
+        "wrong_ridge": 0
+      }
+    }
+  },
+  "multiple": {
+    "0": {
+      "questions": 55,
+      "hits": {
+        "actual_ridge": 6,
+        "correct_add": 7,
+        "correct_ridge": 8,
+        "wrong_add": 6,
+        "wrong_ridge": 1
+      }
+    },
+    "1": {
+      "questions": 55,
+      "hits": {
+        "actual_ridge": 5,
+        "correct_add": 8,
+        "correct_ridge": 7,
+        "wrong_add": 6,
+        "wrong_ridge": 1
+      }
+    }
+  }
+}
