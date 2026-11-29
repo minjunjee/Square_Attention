@@ -1,0 +1,95 @@
+{
+ "task": "wikitext",
+ "left": [
+  "0.13_B",
+  "true",
+  "square"
+ ],
+ "right": [
+  "0.13_B",
+  "shuffled",
+  "square"
+ ],
+ "sources": [
+  [
+   {
+    "train_sha": "099d6c78285b32db463c8b2f86074f0b1136eb0b1515fde4bf811e74c4cbd9a5",
+    "eval_sha": "7952d797284a987ff98591d70d914e66aaa874413ff64df5e7a2eafeeabd2b81",
+    "arm": [
+     "0.13_B",
+     "true",
+     "square"
+    ],
+    "seed": 0
+   },
+   {
+    "train_sha": "43d8456ac67bf11e93fb6a1d44ab35a3dc7ba0a4d76e203a70279a91183e36b0",
+    "eval_sha": "fe0b658403ceb8dd5ebd33d994118ca2d8f2fb0034770b189506847990d73f07",
+    "arm": [
+     "0.13_B",
+     "shuffled",
+     "square"
+    ],
+    "seed": 0
+   }
+  ],
+  [
+   {
+    "train_sha": "6b13f83577ec1d048d52220ba123dee935ecc3eea6ecc1fd5a19fdac8fbf6d33",
+    "eval_sha": "63de7142e29b73d32213a0d3ba1902cf4535ce12f3063c16fa231cc8768323e7",
+    "arm": [
+     "0.13_B",
+     "true",
+     "square"
+    ],
+    "seed": 1
+   },
+   {
+    "train_sha": "1d2162c9609d0d5683e4a3c1f9b7fd17e57717374abe11d352cccef75e54e666",
+    "eval_sha": "9e80437e7fc3cb84470042339554ba2a9b00f2592f4680a4190710c818ba010f",
+    "arm": [
+     "0.13_B",
+     "shuffled",
+     "square"
+    ],
+    "seed": 1
+   }
+  ]
+ ],
+ "manifest": [
+  "610a0a5ec1e8b1a33cd89d312bdfb2f5b7cb85687005397791c17c66e234b7a1",
+  "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c"
+ ],
+ "metrics": {
+  "ppl": {
+   "left": 14.74092238276289,
+   "right": 14.740257113064578,
+   "delta": 0.0006652696983113771,
+   "relative_pct": 0.004513284220264424,
+   "ci95": [
+    -0.0008462567913505302,
+    0.002166577572703066
+   ],
+   "each_seed": [
+    0.0016498015556596357,
+    -0.0003194154107273306
+   ]
+  },
+  "token_accuracy": {
+   "left": 0.46721421221151527,
+   "right": 0.4672046486540249,
+   "delta": 9.563557490377406e-06,
+   "relative_pct": 0.002046973958402809,
+   "ci95": [
+    -0.0001735687255859375,
+    0.0001926422119140625
+   ],
+   "each_seed": [
+    -4.9730498949907e-05,
+    6.885761393066181e-05
+   ]
+  }
+ },
+ "gate": false,
+ "unit": "fixed-seed paired 95% interval"
+}

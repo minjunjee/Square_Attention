@@ -1,0 +1,81 @@
+{
+ "task": "twowiki",
+ "reference": "off",
+ "n": 512,
+ "seeds": [
+  0,
+  1
+ ],
+ "manifest": "849009b3cd5f5f14500b1e668b4355863034cb6df28b8fefa9a38ee13bba8f0d",
+ "sources": {
+  "square": [
+   {
+    "seed": 0,
+    "adapter_sha": "c114e5ffc22d36f4a3c2a472f564ef0041ef052dc613d86001d1144d61aec34a",
+    "file_sha": "24e870f1f8712f6135aaf46a150e286b44346e025878c15a2cd7c6be0bdc1232"
+   },
+   {
+    "seed": 1,
+    "adapter_sha": "ed42ff6b377df8ef0481be3b5c4a02f08bf7adcdf79f0714000717a8d814c1bc",
+    "file_sha": "0f6327de7e0c7fd2a73b30bed4fab17c2817540c8b9734e295dac2e00a66145a"
+   }
+  ],
+  "off": [
+   {
+    "seed": 0,
+    "adapter_sha": "c114e5ffc22d36f4a3c2a472f564ef0041ef052dc613d86001d1144d61aec34a",
+    "file_sha": "8f1709e04de27f39c326603ace566de06ef9dbcb6541ba924f0034ae91907478"
+   },
+   {
+    "seed": 1,
+    "adapter_sha": "ed42ff6b377df8ef0481be3b5c4a02f08bf7adcdf79f0714000717a8d814c1bc",
+    "file_sha": "b47f03835f63bc3e28a49576c0f1a75a06c7b1027135b26ce18c03f044af32e7"
+   }
+  ]
+ },
+ "scores": {
+  "f1": {
+   "left": 0.5762393043154762,
+   "right": 0.5770042782738095,
+   "delta": -0.0007649739583333037,
+   "relative_pct": -0.13257682605436472,
+   "ci95": [
+    -0.007796223958333348,
+    0.00642944335937493
+   ],
+   "each_seed": [
+    -0.004150390625,
+    0.0026204427083333925
+   ]
+  },
+  "em": {
+   "left": 0.482421875,
+   "right": 0.486328125,
+   "delta": -0.00390625,
+   "relative_pct": -0.8032128514056214,
+   "ci95": [
+    -0.01171875,
+    0.00390625
+   ],
+   "each_seed": [
+    -0.0078125,
+    0.0
+   ]
+  },
+  "bpb": {
+   "left": 0.23356080610160712,
+   "right": 0.2331618630401987,
+   "delta": 0.00039894306140841884,
+   "relative_pct": 0.17110133544422368,
+   "ci95": [
+    -0.0014160497858929956,
+    0.0021565958144896345
+   ],
+   "each_seed": [
+    0.00028645808020155705,
+    0.0005114280426152529
+   ]
+  }
+ },
+ "f1_gate": false
+}
