@@ -1,0 +1,8 @@
+{
+ "version": "0.12_Kheld",
+ "notebook": "code/0.12/0.12_Kheld 새 2Wiki 문항에서 동적 게이트와 같은 훈련의 상수 비교.ipynb",
+ "notebook_sha256": "ba5daf01c0599d8f4120cfa1daf1d71c66f026d95ef338a85afde20f78f09682",
+ "verdict": "PASS",
+ "how": "같은 원 어댑터와 게이트·훈련 원자료 21개 SHA 고정, 640개의 기존 ID 및 정규화 질문 제외, 보호 PID·UUID/12GiB cgroup/최장 입력 상한 확인. 모델별 전체 생성 저장.",
+ "recorded": "2026-11-30 05:36:10 KST"
+}
