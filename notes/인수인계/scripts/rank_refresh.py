@@ -344,7 +344,7 @@ def updated_note(original, curves, choices, qwen, snapshot=None, general=None, m
     return content
 
 
-def refresh(curves, choices, mirror, note=NOTE):
+def edit_note(note, build):
     # The collector and the ranking agent can run at the same time.
     with note.open() as current:
         if time.time() - os.fstat(current.fileno()).st_mtime < 2:
@@ -354,6 +354,22 @@ def refresh(curves, choices, mirror, note=NOTE):
         except BlockingIOError:
             return
         original = current.read()
+        new = build(original)
+        if new == original:
+            return
+        with tempfile.NamedTemporaryFile("w", dir=note.parent, prefix=".rank-", delete=False) as tmp:
+            tmp.write(new)
+            temp = Path(tmp.name)
+        try:
+            if note.read_text() == original:
+                os.chmod(temp, note.stat().st_mode & 0o777)
+                os.replace(temp, note)
+        finally:
+            temp.unlink(missing_ok=True)
+
+
+def refresh(curves, choices, mirror, note=NOTE):
+    def build(original):
         versions = {C_NOTEBOOK: "0.11_C", D_NOTEBOOK: "0.11_D"}
         records = pinned_results(mirror, versions)
         cross_task = general_metrics(mirror, versions, records)
@@ -368,15 +384,6 @@ def refresh(curves, choices, mirror, note=NOTE):
         timing_scores, timing_details = qwen_timing(mirror, versions)
         controls.update(timing_scores)
         details = direct_transfer_details(records) + frozen_site_details(frozen, mirror) + choice_details(mirror, versions) + recall_details + timing_details
-        new = updated_note(original, curves, choices, qwen_scores(mirror), paired_snapshot(mirror), cross_task, details)
-        if new == original:
-            return
-        with tempfile.NamedTemporaryFile("w", dir=note.parent, prefix=".rank-", delete=False) as tmp:
-            tmp.write(new)
-            temp = Path(tmp.name)
-        try:
-            if note.read_text() == original:
-                os.chmod(temp, note.stat().st_mode & 0o777)
-                os.replace(temp, note)
-        finally:
-            temp.unlink(missing_ok=True)
+        return updated_note(original, curves, choices, qwen_scores(mirror), paired_snapshot(mirror), cross_task, details)
+
+    edit_note(note, build)

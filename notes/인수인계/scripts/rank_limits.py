@@ -1,0 +1,126 @@
+"""Show the same measured candidate scores alongside the five fixed research decisions."""
+
+import hashlib
+import json
+import re
+import os
+import subprocess
+from pathlib import Path
+
+
+def candidate_scores(note):
+    scores = {}
+    for line in note.splitlines():
+        if not re.match(r"^\| (?:\d+위|이전 후보|대조군) · ", line):
+            continue
+        fields = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(fields) != 6:
+            continue
+        name = fields[0].split(" · ")[1]
+        metrics = {}
+        for cell in fields[1:]:
+            for entry in cell.split(" / "):
+                parts = entry.split(" · ")
+                if len(parts) != 3 or parts[0] == "—":
+                    continue
+                value, raw, ref = parts
+                label = raw.split("(")[0].strip()
+                delta = re.search(r"\(([+−-][\d.]+%)\)$", raw)
+                conditions = raw[len(label):].split(" (")[0].strip("() ")
+                comparable = f"{ref} → {value}" + (f" ({delta[1]})" if delta else "")
+                metrics[label if not value.endswith("×") else raw] = (comparable, conditions)
+        scores[name] = metrics
+    return scores
+
+
+def route_result(mirror):
+    path = mirror / "results/native_route_0.12_F/paired.json"
+    notebook = next(iter(Path("code/0.12").glob("0.12_F*.ipynb")), None)
+    if not path.is_file() or notebook is None:
+        return ""
+    report = json.loads(path.read_bytes())
+    if report.get("notebook_sha") != hashlib.sha256(notebook.read_bytes()).hexdigest():
+        return ""
+    if not report.get("sft_eligible") and report.get("lexical_pass"):
+        return "0.12_F의 학습된 투영은 실제 질문 끝의 근거 선택에서 같은 비용 교란을 넘지 못해 SFT 승급 기준에 미달했다."
+    return ""
+
+
+def updated_limits(original, ranking, mirror):
+    records = candidate_scores(ranking)
+    expected = ("0.11_D square", "0.12_I early_two", "0.8_J plain")
+    if any(name not in records for name in expected):
+        return original
+    d, i, small = (records[name] for name in expected)
+
+    def measured(source, key, short=None):
+        if key not in source:
+            return ""
+        value, conditions = source[key]
+        return f"{short or key} {value}" + (f" [{conditions}]" if conditions and "시드" in conditions else "")
+
+    def join(*parts):
+        return " · ".join(p for p in parts if p)
+
+    cost = [measured(d, k, k.split("(")[0] + ("(단독)" if "단독" in k else "(공유)"))
+            for k in d if re.match(r"(?:8번 층|20번 층|전체 업데이트) 시간", k)]
+    if not cost:
+        cost = [measured(d, k) for k in d if k.startswith("전체 시간(")]
+    flops = measured(d, "전체 FLOPs", "학습 주요 FLOPs")
+    capacity = measured(d, "두 단계 문맥 회상 64선택 정답률", "공개 Qwen 64선택")
+    regular = measured(d, "WikiText-2 PPL")
+    transfer = measured(i, "WikiText-2 PPL", "0.12_I WikiText-2 PPL")
+    general_i = measured(i, "2Wiki F1", "0.12_I 2Wiki F1")
+    full = [measured(d, t) for t in ("PIQA acc", "ARC-Easy acc", "HellaSwag acc_norm", "ARC-Challenge acc_norm")]
+    if not all((capacity, regular, flops, measured(i, "HotpotQA F1"), measured(small, "FineWeb PPL"))):
+        return original
+    values = {
+        "학습 비용": (
+            "0.7_E 단독 학습 시간 · GDN 1.000× → 1.074×",
+            "길이 4,096·micro 8·cs103 단독에서 기준층 두 곳의 전체 학습 시간이 1.2배 기준을 충족했다. 공개 Qwen 0.11_D · " +
+            join(*cost, flops) + ". 0.12_I · " + join(*(measured(i, k) for k in i if k.startswith("전체 시간("))) + ".",
+            "공유 GPU 측정과 단독 판정을 구분한다. 1.2B 모양의 비용과 실제 성능은 따로 판정한다.",
+            ("0.12_I",)),
+        "표현 용량": (
+            "훈련 MQAR · GDN 84.8% → 0.7_S 98.1% (+15.7%)",
+            "학습한 64쌍 MQAR의 세 시드 차이 95% 하한은 +9.0%p다. 가중치를 고정한 0.12_J의 두 단계 문맥 회상 · " +
+            join(capacity, measured(d, "두 단계 문맥 회상 64선택 정답률 1회 대비", "1회 직접 대조"),
+                 measured(d, "두 단계 문맥 회상 원문·교환문 모두 정답률", "원문·교환문 모두 정답")) + ".",
+            "0.12_D의 앞 근거 선택은 무작위 좌표 30/128 → 맞춤 27/128(10% 낮음). " + route_result(mirror),
+            ("0.12_D", "0.12_F", "0.12_J")),
+        "배운 깊이 정답률": (
+            join(measured(d, "HotpotQA F1"), measured(d, "2Wiki F1")),
+            "0.11_D · " + join(measured(d, "방해문단 HotpotQA F1"), measured(d, "HotpotQA EM"), measured(d, "2Wiki EM"), measured(d, "2Wiki 정답 bpb")) +
+            ". 0.12_H의 같은 가중치에서 · " + join(measured(d, "같은 가중치 HotpotQA F1", "HotpotQA F1"), measured(d, "같은 가중치 2Wiki F1", "2Wiki F1")) +
+            ". 두 F1의 문항 짝 구간이 0을 포함했다. 0.12_I · " + join(measured(i, "HotpotQA F1"), measured(i, "HotpotQA 정답 bpb"), general_i) + ".",
+            "0.12_I가 정답 bpb의 시드별 2% 감소 조건을 충족했다. 생성 F1과 겹치지 않는 질문에서의 전이는 별도로 판정한다.",
+            ("0.12_C", "0.12_E", "0.12_H", "0.12_I", "0.12_L", "0.12_M")),
+        "다른 구조와 비교": (
+            measured(d, "외부 전체 어텐션 F1", "HotpotQA F1 · 외부 Qwen3 대비"),
+            "Qwen3.5 자체의 표준 LoRA도 외부 Qwen3-0.6B보다 F1이 6.04% 높았다. 같은 Qwen3.5의 공식 전체 객관식 · " + join(*full) +
+            ". 소형 0.8_J의 공식 네 과제 · " + measured(small, "객관식 4과제", "평균 acc_norm") + ".",
+            "같은 예산의 0.11_E Transformer++와 GDN을 최종 세 시드로 비교한다. 1.2B·24B 토큰의 판정 시점은 사용자가 정한다.",
+            ("0.11_I", "0.12_E", "0.12_H", "0.12_I")),
+        "언어 모델 안의 이득": (
+            join(measured(small, "FineWeb PPL", "0.8_J FineWeb PPL"), regular),
+            "GDN과 같은 소형 조건 · " + measured(small, "SWDE·FDA·NQ 회상 bpb") + ". 0.12_E의 공개 Qwen · " +
+            join(regular, measured(d, "WikiText-2 다음 토큰 정답률", "다음 토큰 정답률")) + ". 0.12_H의 같은 가중치 · " +
+            measured(d, "같은 가중치 WikiText-2 PPL", "WikiText-2 PPL") + ". 두 시드의 PPL이 모두 올랐고 짝 구간도 악화 쪽이다." +
+            (" " + transfer + "." if transfer else ""),
+            "0.11_H는 6번의 추가 읽기가 7번 복원 이득의 원인이라는 가설을 기각했다. 공개 후보의 WikiText-2와 QA는 같은 체크포인트에서 따로 비교한다.",
+            ("0.12_E", "0.12_H", "0.12_I", "0.12_K", "0.13_A")),
+    }
+    changed = []
+    for line in original.splitlines(keepends=True):
+        fields = [v.strip() for v in line.strip().strip("|").split("|")] if line.startswith("|") else []
+        if len(fields) == 8 and fields[0] in values:
+            num, why, following, candidates = values[fields[0]]
+            prior = re.findall(r"\d+\.\d+_[A-Z]", fields[7])
+            versions = sorted(set([*prior, *candidates]), key=lambda t: (-int(t.split(".")[0]), -int(t.split(".")[1].split("_")[0]), t.split("_")[1]))
+            line = "| " + " | ".join([*fields[:4], num, why, following.strip(), ", ".join(versions)]) + " |\n"
+        changed.append(line)
+    content = "".join(changed)
+    if content != original:
+        stamp = subprocess.check_output(["date", "+%F %T %Z"], text=True, env={**os.environ, "TZ": "Asia/Seoul"}).strip()
+        content = re.sub(r"(?m)^근거 확인 시각 .+$", "근거 확인 시각 " + stamp, content, count=1)
+    return content

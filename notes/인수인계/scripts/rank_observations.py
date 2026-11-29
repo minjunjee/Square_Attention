@@ -150,7 +150,8 @@ def paired_curves():
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["--refresh-note"]:
-        from rank_refresh import refresh
+        from rank_limits import updated_limits
+        from rank_refresh import NOTE, edit_note, refresh
         mirror = Path("backup/cs103")
         LOG_DIR = mirror / "run_logs"
         MC_DIR = mirror / MC_DIR
@@ -160,6 +161,11 @@ if __name__ == "__main__":
                 refresh(paired_curves(), official_choices(), mirror)
             except (OSError, ValueError, KeyError) as err:
                 print(f"Ranking source retained: {err}", file=sys.stderr)
+        try:
+            if NOTE.is_file():
+                edit_note(Path("notes/한계 현황.md"), lambda current: updated_limits(current, NOTE.read_text(), mirror))
+        except (OSError, ValueError, KeyError) as err:
+            print(f"Limit source retained: {err}", file=sys.stderr)
     else:
         print(json.dumps(dict(paired_curves=paired_curves(), official_0_8_J=official_choices(),
                               recall_0_8_J=answer_recall()), ensure_ascii=False))
