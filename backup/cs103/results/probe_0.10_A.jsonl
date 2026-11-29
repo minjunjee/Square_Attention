@@ -1,0 +1,1 @@
+{"kind": "probe_a", "version": "0.10_A", "seqs": 128, "eig_seqs": 32, "n_max": 3840, "cap_gb": 6.0, "host": "cs103", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "code_hash": "3479eba513", "notebook": "code/0.10/0.10_A 정보가 어디서 사라지나.ipynb", "oom": false, "peak_gb": 4.496, "seconds": 90.9, "time": "2026-11-29T20:38:29+09:00"}
