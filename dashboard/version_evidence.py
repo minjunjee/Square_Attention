@@ -18,6 +18,17 @@ def self_checked_versions(row):
         import hashlib
         cited = set(re.findall(r"\b[0-9a-f]{8,64}\b",row.get("ref","")))
         verified = set()
+        # Older builder records put the notebook in ref and its hash first in detail.
+        ref_path = Path(row.get("ref") or "")
+        companion = re.fullmatch(r"(\d+\.\d+_[A-Z][a-z][A-Za-z0-9_]*) .+\.ipynb", ref_path.name)
+        prefix = re.match(r"^([0-9a-f]{8,64})(?=[.\s]|$)", detail)
+        if (companion and prefix and companion[1].startswith(period) and
+                ref_path.parent == Path("code", period.split("_")[0]) and
+                re.search(r"(?<!\w)" + re.escape(companion[1]) + r"(?!\w)", title) and
+                ref_path.is_file()):
+            digest = hashlib.sha256(ref_path.read_bytes()).hexdigest()
+            if digest.startswith(prefix[1]):
+                verified.add((companion[1], digest[:8]))
         if cited:
             ref=row.get("ref","")
             names={period}
