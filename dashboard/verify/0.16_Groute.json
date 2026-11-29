@@ -1,0 +1,8 @@
+{
+ "version": "0.16_Groute",
+ "notebook": "code/0.16/0.16_Groute 답의 근거에 더 쓸 때 원래 답이 바뀌는가.ipynb",
+ "notebook_sha256": "b3a9aa989db82fda550fae6b3e9e8ea9d6a1c86afbbe200d84a599ef389e1220",
+ "verdict": "PASS",
+ "how": "동료가 원 SHA·토큰 오프셋·서로소 동수 마스크·프리필 전용 개입·원답 512개 재현 조건을 직접 확인했다. 양쪽에 같은 크기의 개입을 주며 실제 값은 기존 β와 clamp에 따른다.",
+ "recorded": "2026-11-30 05:56 KST"
+}
