@@ -1,0 +1,8 @@
+{
+ "version": "0.9_Q",
+ "notebook": "code/0.9/0.9_Q 값 잔차와 짧은 창 기억.ipynb",
+ "notebook_sha256": "7db4700b2df6b82f7c707b910b19fc9246840f2a142bd59e5a72d4697e477ebf",
+ "verdict": "PASS",
+ "how": "93 GiB 한도 수정 검증: 수정 전 사본 sha = 기존 PASS 기록, 바이트·셀 비교로 assert 한 줄과 메시지 한 줄만 바뀜(메타데이터·출력 동일), 다른 곳은 GPU_GB_LIMIT 변수만 써서 90 숫자에 기대는 곳 없음(설명 주석 '90 이하'만 남음), 프로세스 상한·장부 규칙·MLML 80% 그대로, ast 통과, pyflakes 정의 안 된 이름 0",
+ "recorded": "2026-11-29 19:27 KST"
+}

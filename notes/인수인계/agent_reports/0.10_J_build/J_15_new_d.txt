@@ -1,0 +1,20 @@
+def gap_panel(ax, ko):
+    """The figure's third panel: the gap to the hybrid's gdn (0.8_J) per row without attention, L(row, s) - L(gdn, s) per seed
+    (dots) and seed mean (bar); 0 = as good as the hybrid with its three attention layers."""
+    last = finished_runs()
+    ax.set_title("섞은 구조 gdn(어텐션 3층)과의 거리" if ko else "gap to the hybrid gdn (3 attention layers)", fontsize=9, loc="left")
+    ax.set_ylabel("nats (0이면 섞은 구조만큼 낮다)" if ko else "nats (0 = as low as the hybrid)")
+    rows = (BASE, *JUDGED)
+    for i, row in enumerate(rows):
+        vals = [v for _, (v, _) in sorted(gap_of(last, row).items())]
+        if vals:
+            ax.bar([i], [float(np.mean(vals))], width=0.6, color=FIG_COLOR.get(row, "#868c96"), alpha=0.55)
+            ax.scatter([i] * len(vals), vals, s=10, color=FIG_COLOR.get(row, "#868c96"), lw=0)
+    ax.axhline(0, color="#868c96", lw=0.6)
+    ax.set_xticks(list(range(len(rows))))
+    ax.set_xticklabels(rows, fontsize=7, rotation=10)
+
+
+probe_table()
+results_table()
+result_figure(finished_runs(), extra=gap_panel)

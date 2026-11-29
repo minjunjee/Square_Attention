@@ -1,8 +1,8 @@
 {
  "version": "0.9_L",
  "notebook": "code/0.9/0.9_L 읽기의 빠른 고침 선별.ipynb",
- "notebook_sha256": "c07f9da78d98c5eedd6793213e5ec2f512b63088b74f25f9c103b71cf796a721",
+ "notebook_sha256": "673b58a8cf8386a01e02c43d2fdbed2bdaf0d1263c7f3919543bc5c6f8858144",
  "verdict": "PASS",
- "how": "독립 정적 검증 1회(sha c07f9da7): 0.9_A v3 대비 diff 전부 읽음. R1 α=hop_gate 그대로(σ 없음, torch.full 0.0, 무감쇠), amp=|o0| 유지; R2 --hops_r 1 --square_identity 0, hops_sample 없음 → unit(S unit(S q)) 학습·시험 2번; R3 hop_raw: 마지막 읽기 S·unit(..)/√D, amp=1, α=0에서 o=o0 정확(y 유한); R4 B=I+Δ(zeros, ndim3·_no_weight_decay 없음 → AdamW decay 그룹 wd 0.1로 Δ→0), 출력 읽기는 다리 안 거침. LM._init은 Linear/Embedding만 → RNG 불변, init fairness + start_function_check(logit, bf16) + fastfix_selftest(5 cases, admit_gpu 뒤·manual_seed 앞, fork_rng). 3e8=1144 step, warmup 22, cosine 끝까지(min 0.1), 모든 행 같은 FLAGS, eval 143×8, eval_bs 8, data 폴더 이름 assert(0.8_J 612M), 데이터 순서 (seed,step) 순수 함수. 자동 멈춤 없음(EARLY_STOP_RECOMMEND 출력만), NB_GPU_LIMIT_GB≤90, 런처·장부·상한 0.9_A와 동일, penguin marker 고침 0.9_I와 동일. 판정 규칙·report_only/solves_limit false, 그림 부분 데이터 안전. ast OK, pyflakes 정의 안 된 이름 0(경고 9개 0.9_A와 동일). 비차단: RESULT_PATH가 result_0.9_L.jsonl(노트는 _<host>), R1 7회 연쇄 읽기 2e-2 허용오차는 GPU에서 미확인(실패 시 시작 전 assert).",
- "recorded": "2026-11-29 16:24 KST"
+ "how": "93 GiB 한도 수정 검증: 수정 전 사본 sha = 기존 PASS 기록, 바이트·셀 비교로 assert 한 줄과 메시지 한 줄만 바뀜(메타데이터·출력 동일), 다른 곳은 GPU_GB_LIMIT 변수만 써서 90 숫자에 기대는 곳 없음(설명 주석 '90 이하'만 남음), 프로세스 상한·장부 규칙·MLML 80% 그대로, ast 통과, pyflakes 정의 안 된 이름 0",
+ "recorded": "2026-11-29 19:27 KST"
 }

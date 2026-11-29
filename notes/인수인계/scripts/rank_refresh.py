@@ -1,0 +1,251 @@
+"""Update measured ranking cells from the local result mirror, preserving editorial rank and notes."""
+
+import fcntl
+import hashlib
+from collections import defaultdict
+import json
+import math
+import os
+import re
+import subprocess
+import tempfile
+import time
+from pathlib import Path
+from statistics import mean
+
+
+NOTE = Path("notes/후보 상위 비교.md")
+START = "<!-- rank-live "
+END = "<!-- /rank-live -->"
+QWEN_ROWS = ("zero_shot", "base_lora", "all_lora", "full_sft", "plain", "query_control", "square")
+
+
+def signed(value):
+    return f"{value:+.2f}%".replace("-", "−")
+
+
+def qwen_scores(mirror):
+    grouped = defaultdict(list)
+    identity = ("host", "gpu", "notebook_sha", "revision", "weight_sha", "train_manifest", "dev_manifest")
+    for server in (mirror, mirror.parent / "penguin"):
+        folder = server / "results/sft_0.11_C"
+        for path in sorted(folder.glob("*_s[01]_*.json")):
+            r = json.loads(path.read_text())
+            if r.get("mode") != "train" or r.get("tag") != "0.11_C" or r.get("row") not in QWEN_ROWS:
+                continue
+            frame = tuple(r.get(k) for k in identity)
+            if not all(frame) or r.get("seed") not in (0, 1):
+                continue
+            grouped[(server.name, *frame)].append(r)
+    groups = {}
+    for frame, records in grouped.items():
+        original = next((r for r in records if r["row"] == "zero_shot" and r["seed"] == 0), None)
+        if not original:
+            continue
+        items = [(i["id"], i["answer"], i["answer_bytes"]) for i in original["items"]]
+        if len(items) != 128 or len({q[0] for q in items}) != 128:
+            continue
+        scores = {}
+        for r in records:
+            if [(i["id"], i["answer"], i["answer_bytes"]) for i in r.get("items", [])] != items:
+                continue
+            if r["row"] == "zero_shot" and r["seed"] != 0:
+                continue
+            if any(not math.isclose(mean(i[k] for i in r["items"]), r[k]) for k in ("em", "f1", "bpb")):
+                continue
+            key = f'{r["row"]}.{r["seed"]}'
+            values = tuple(r[k] for k in ("em", "f1", "bpb"))
+            if key in scores and values != scores[key]:
+                raise ValueError(f"Conflicting Qwen results for {frame[0]} {frame[2]} {key}")
+            scores[key] = values
+        if "zero_shot.0" not in scores:
+            continue
+        source, host, gpu, sha, *_ = frame
+        digest = hashlib.sha256(json.dumps(frame).encode()).hexdigest()[:16]
+        groups[f"{source}/{digest}"] = (f"{source} · {gpu} · {sha[:8]}", scores)
+    return groups
+
+
+def qwen_table(label, qwen):
+    output = ["", f"| {label} · HotpotQA 128문항 | EM | F1 | 정답 bpb |", "|---|---:|---:|---:|"]
+    for row in QWEN_ROWS:
+        matched = sorted((k.split(".")[1], v) for k, v in qwen.items() if k.split(".")[0] == row)
+        for seed, (em, f1, bpb) in matched:
+            cells = [f"{100*em:.2f}%", f"{100*f1:.2f}%", f"{bpb:.5f}"]
+            if row != "zero_shot" and "zero_shot.0" in qwen:
+                cells = [cell + (f" ({signed(100*(val/ref-1))})" if ref else "")
+                         for cell, val, ref in zip(cells, (em, f1, bpb), qwen["zero_shot.0"])]
+            output.append(f"| {row} · 시드 {seed} | " + " | ".join(cells) + " |")
+        if not matched:
+            output.append(f"| {row} | — | — | — |")
+    direct = []
+    for seed in (0, 1):
+        candidate = qwen.get(f"square.{seed}")
+        if candidate is None:
+            continue
+        for row in ("plain", "query_control", "base_lora", "all_lora", "full_sft"):
+            ref = qwen.get(f"{row}.{seed}")
+            if ref is None:
+                continue
+            cells = []
+            for index, (base, val) in enumerate(zip(ref, candidate)):
+                raw = f"{100*base:.2f}% → {100*val:.2f}%" if index != 2 else f"{base:.5f} → {val:.5f}"
+                cells.append(raw + (f" ({signed(100*(val/base-1))})" if base else ""))
+            direct.append(f"| {row} → square · 시드 {seed} | " + " | ".join(cells) + " |")
+    if direct:
+        output.extend(["", "| 같은 SFT 문항·시드의 직접 대조 | EM | F1 | 정답 bpb |", "|---|---:|---:|---:|", *direct])
+    return output
+
+
+def paired_snapshot(mirror):
+    """Read the published paired bootstrap and check its means against the actual checkpoint files."""
+    results = {}
+    for root in (mirror, Path(".")):
+        path = root / "results/eval_0.10_C_snapshot/answer_scores_32.json"
+        if not path.is_file():
+            continue
+        summary = json.loads(path.read_text())
+        for pair in summary.get("same_checkpoint_429", []):
+            task, seeds = pair["task"], pair["seeds"]
+            if task not in ("hotpotqa", "piqa") or pair["n"] != 32 or seeds not in ([0], [0, 1]):
+                continue
+            if task in results and len(results[task]["seeds"]) >= len(seeds):
+                continue
+            arms = []
+            for field in ("one_sources", "eight_sources"):
+                files = [root / src for src in pair[field]]
+                if len(files) != len(seeds) or not all(f.is_file() for f in files):
+                    break
+                arms.append([json.loads(f.read_text()) for f in files])
+            if len(arms) != 2:
+                continue
+            good = True
+            for seed, low, high in zip(seeds, *arms):
+                l, h = low["identity"], high["identity"]
+                good &= (l["seed"] == seed and l["step"] == 429 and l["row"] == "stack_nowin_plain" and
+                         l["notebook"] == summary["one_read_notebook"] and h["notebook"] == summary["native_notebook"] and
+                         l.get("read_hops") == 1 and high.get("read_hops", 8) == 8 and
+                         low["n"] == 32 and low["task"] == task and len(low["items"]) == 32 and
+                         all(low[k] == high[k] for k in ("gpu", "task", "n", "items", "items_sha256")) and
+                         all(l[k] == h[k] for k in ("row", "step", "seed", "weights_sha", "args_sha", "best_sha", "training")))
+            if not good:
+                continue
+            for metric, vals in pair["metrics"].items():
+                for arm, field in zip(arms, ("one", "eight")):
+                    good &= math.isclose(mean(r["metrics"][metric] for r in arm), vals[field])
+            if good:
+                results[task] = pair
+    return results
+
+
+def snapshot_cells(pair):
+    seeds, task = len(pair["seeds"]), pair["task"]
+    label = f"429걸음·32문항·{seeds}시드"
+    names = {"f1": "HotpotQA F1", "em": "HotpotQA EM", "acc": "PIQA 정답률"}
+    cells = []
+    for metric in (("f1", "em") if task == "hotpotqa" else ("acc",)):
+        vals = pair["metrics"][metric]
+        scale = 3 if metric == "f1" else 2
+        delta = f" ({signed(vals['relative_improvement_pct'])})" if vals["relative_improvement_pct"] is not None else ""
+        cells.append(f"{100*vals['eight']:.{scale}f}% · {names[metric]}({label}){delta} · 같은 가중치 1회 {100*vals['one']:.{scale}f}%")
+    return cells
+
+
+def updated_note(original, curves, choices, qwen, snapshot=None):
+    block = re.search(re.escape(START) + r"(\{[^\n]*\}) -->.*?" + re.escape(END), original, re.S)
+    if not block:  # The editor removed or rearranged the live block.
+        return original
+    old = json.loads(block[1])
+    keys = sorted(f"{group}:{row}" for group, (_, scores) in qwen.items() for row in scores)
+    previous_qwen = old["qwen"]
+    if previous_qwen == ["zero_shot.0"]:  # First version recorded only the cs103 original.
+        previous_qwen = ["cs103"] if not any(k.startswith("cs103/") and k.endswith(":zero_shot.0") for k in keys) else []
+    state = dict(steps=[r["step"] for r in curves], mc=choices["all_task_seeds"], qwen=keys)
+    if (len(old["steps"]) != len(state["steps"]) or
+        any(a > b for a, b in zip(old["steps"], state["steps"])) or
+        not set(old["mc"]).issubset(state["mc"]) or not set(previous_qwen).issubset(state["qwen"])):
+        return original
+    active_snapshot = {}
+    known = old.get("snapshot", {"hotpotqa": [0, 1], "piqa": [0]})
+    for task, pair in (snapshot or {}).items():
+        if set(known.get(task, [])).issubset(pair["seeds"]):
+            active_snapshot[task] = pair
+    state["snapshot"] = {**known, **{k: v["seeds"] for k, v in active_snapshot.items()}}
+    square, square_parent, stack, stack_parent = curves
+
+    def score(r, key, label, ref):
+        values, delta = (r["ppl"], r["ppl_relative_pct"]) if key == "ppl" else (r["accuracy_pct"], r["accuracy_relative_pct"])
+        unit = "" if key == "ppl" else "%"
+        return f"{values[0]:.2f}{unit} · {label} ({signed(delta)}) · {ref} {values[1]:.2f}{unit}"
+
+    def replace_part(cell, label, replacement):
+        parts = cell.split(" / ")
+        for i, part in enumerate(parts):
+            if f" · {label} (" in part:
+                parts[i] = replacement
+        return " / ".join(parts)
+
+    lines = original.splitlines(keepends=True)
+    for i, line in enumerate(lines):
+        if not re.match(r"^\| \d+위 · ", line):
+            continue
+        cells = [s.strip() for s in line.strip().strip("|").split("|")]
+        if len(cells) != 6:
+            continue
+        candidate = cells[0].split(" · ")[1]
+        if candidate in ("0.10_C stack_nowin_plain", "0.10_C stack_nowin"):
+            c, direct, ref = (square, square_parent, "한 번 읽기") if candidate.endswith("_plain") else (stack, stack_parent, "값 잔차 GDN")
+            cells[3] = replace_part(cells[3], "합성 사슬", score(c, "accuracy", "합성 사슬", "GDN"))
+            cells[4] = replace_part(cells[4], "PPL", score(direct, "ppl", "PPL", ref))
+            cells[5] = replace_part(cells[5], "PPL", score(c, "ppl", "PPL", "GDN"))
+            if candidate.endswith("_plain"):
+                for task in ("hotpotqa", "piqa"):
+                    if task not in active_snapshot:
+                        continue
+                    tags = ("HotpotQA F1(", "HotpotQA EM(") if task == "hotpotqa" else ("PIQA 정답률(",)
+                    parts = cells[3].split(" / ")
+                    pos = next((j for j, v in enumerate(parts) if any(t in v for t in tags)), len(parts))
+                    parts = [v for v in parts if not any(t in v for t in tags)]
+                    parts[pos:pos] = snapshot_cells(active_snapshot[task])
+                    cells[3] = " / ".join(parts)
+        if candidate == "0.8_J plain" and choices["all_task_seeds"]:
+            a, b = choices["acc_norm_pct"]
+            mc = f"{a:.2f}% · 객관식 4과제({len(state['mc'])}시드) ({signed(choices['relative_pct'])}) · GDN {b:.2f}%"
+            cells[5] = re.sub(r"[^/|]+ · 객관식 4과제\(\d+시드\) \([^)]*\) · GDN [\d.]+%", lambda _: " " + mc, cells[5])
+        lines[i] = "| " + " | ".join(cells) + " |\n"
+    content = "".join(lines)
+    stamps = [f"{r['candidate'][1]} 대 {r['reference'][1]} {r['step']}걸음(시드 {'·'.join(map(str, r['seeds']))})"
+              for r in curves]
+    output = [START + json.dumps(state, ensure_ascii=False) + " -->", " · ".join(stamps) + "."]
+    for _, (label, scores) in sorted(qwen.items()):
+        output.extend(qwen_table(label, scores))
+    output.append(END)
+    content = content.replace(block[0], "\n".join(output))
+    if content != original:
+        stamp = subprocess.check_output(["date", "+%F %T %Z"], text=True, env={**os.environ, "TZ": "Asia/Seoul"}).strip()
+        content = re.sub(r"(?m)^근거 확인 시각 .+$", "근거 확인 시각 " + stamp, content, count=1)
+    return content
+
+
+def refresh(curves, choices, mirror, note=NOTE):
+    # The collector and the ranking agent can run at the same time.
+    with note.open() as current:
+        if time.time() - os.fstat(current.fileno()).st_mtime < 2:
+            return
+        try:
+            fcntl.flock(current, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return
+        original = current.read()
+        new = updated_note(original, curves, choices, qwen_scores(mirror), paired_snapshot(mirror))
+        if new == original:
+            return
+        with tempfile.NamedTemporaryFile("w", dir=note.parent, prefix=".rank-", delete=False) as tmp:
+            tmp.write(new)
+            temp = Path(tmp.name)
+        try:
+            if note.read_text() == original:
+                os.chmod(temp, note.stat().st_mode & 0o777)
+                os.replace(temp, note)
+        finally:
+            temp.unlink(missing_ok=True)

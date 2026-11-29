@@ -1,8 +1,8 @@
 {
  "version": "0.9_M",
  "notebook": "code/0.9/0.9_M 여러 번 쓰기.ipynb",
- "notebook_sha256": "4242bb4b225985d33b661d226b1dad47bcc696a628a7f108567572b9405dacbd",
+ "notebook_sha256": "95afa97573a4fdb6f7c0ec63fad40712032c8e2bca0859e0ee9ed5855db14d0f",
  "verdict": "PASS",
- "how": "독립 검증 1회(정적만, sha 4242bb4b 확인). cs103 fla 0.6.0 소스 읽기: chunk_gated_delta_product 모양 k/v/beta [B,T·n,H,·], 순서 t·n+j, g [B,T,H]는 j=0에만(token마다 첫 쓰기 앞 한 번), q float32 assert, qk l2norm 안에서; naive 참조 인자 순서·정규화 없음 맞음. pw: il=stack(dim2).flatten(1,2)로 2t+j, 첫 쓰기 k(β1=σ(b)), 둘째 y⁽²⁾=unit((I+S)²q̂)(hop_read의 i+2≤2), 한 번 쓴 S_t에서 계산되어 인과, 모든 평가 forward가 bf16 autocast. gdp2: fla 기본 β=2σ, 잊기 token당 한 번(논문과 같음); parameter 1,190,400×9 − 27,648×384 = +96,768 확인(층 소스 대조). 모든 행 같은 FLAGS·306M build(cs103 meta.json 확인)·seed 순열·lr 3e-3·warmup 19·eval 59·eval_bs 8; 953 step×256 ≤ 298,536 조각, 되풀이 없음. ref_over write_y 0, gdp2 기준 ffn 1664 유지; MODEL_KEYS에 ffn. 상한은 자체 시험 전 admit_gpu, 장부·잠금 0.9_A 그대로, NB_GPU_LIMIT_GB ≤ 90 assert. 판정 1·2 따로, 비용 1.2배, 기록 gdp2 기본·pw 한 단계 높을 때, solves_limit 최종 채택+비용 측정 ≤1.2. 자동 멈춤 없음. 그림 부분 자료 견딤. ast 통과, pyflakes 정의 안 된 이름 없음(경고 9개는 0.9_A와 같음). 막지 않는 것: gdp2−gdp1n에 MLP 폭 차이가 섞임; pw 키는 한 번 쓴 그림자 상태에서 계산(설계대로); 바쁜 카드 비용도 solves_limit에 쓰임.",
- "recorded": "2026-11-29 16:23 KST"
+ "how": "93 GiB 한도 수정 검증: 수정 전 사본 sha = 기존 PASS 기록, 바이트·셀 비교로 assert 한 줄과 메시지 한 줄만 바뀜(메타데이터·출력 동일), 다른 곳은 GPU_GB_LIMIT 변수만 써서 90 숫자에 기대는 곳 없음(설명 주석 '90 이하'만 남음), 프로세스 상한·장부 규칙·MLML 80% 그대로, ast 통과, pyflakes 정의 안 된 이름 0",
+ "recorded": "2026-11-29 19:27 KST"
 }

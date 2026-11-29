@@ -30,6 +30,8 @@
 #                                                     be set higher (3090: 0.8 x 23.56 = 18.85 GiB -> 18.8; A6000: 0.8 x 47.40 = 37.92
 #                                                     GiB -> 37.9, measured by gpucheck). Log logs/nb_<version>.out; resumable (--requeue; TERM to the batch
 #                                                     shell 600 s before the time limit, forwarded to the launcher and every run)
+#                                                     --remote-sha <sha256> (nb and job): do not push; run the copy already on the
+#                                                     server, only if its sha256 is exactly that (the local file may have moved on)
 #   scripts/mlml.sh <server> job <name> "<notebook>" --mem <M> --time <T> --args '<notebook args>' [--gpus 1] [--cpus C] [--env "..."]
 #                                                     one notebook command (a smoke run, one --train run) as a Slurm job; log logs/<name>.out
 #   scripts/mlml.sh <server> gpucheck                 a 5-minute 1-GPU job (-t 00:10:00, -c 8, --mem 8G): CUDA_VISIBLE_DEVICES as Slurm
@@ -493,10 +495,16 @@ echo "== done $(TZ=Asia/Seoul date '+%F %T KST')"
 EOF
 }
 
-submit() {     # submit <job name> <log name> <notebook> <gpus> <cpus> <mem> <time> <probe first> <env words> <notebook args>
+submit() {     # submit <job name> <log name> <notebook> <gpus> <cpus> <mem> <time> <probe first> <env words> <notebook args> [remote sha]
   take_lock
   pre_submit "$1" "$4" 1
-  push_nb "$3"                                                     # this notebook only, and it always wins
+  if [ -n "${11:-}" ]; then                                        # --remote-sha: run the copy already on the server, only if it is exactly that file
+    rs=$(ssh_ "sha256sum $(esc "$REMOTE_REPO/$3") 2>/dev/null | cut -c1-64; cd $REMOTE_REPO && mkdir -p results logs && { [ -f results/res_server.jsonl ] || : > results/res_server.jsonl; }") || die "cannot read the server's copy of $3"
+    [ "$rs" = "${11}" ] || die "the server's copy of $3 is sha256 '$rs', not --remote-sha ${11}: nothing submitted"
+    echo "[mlml] the server's copy of $3 is sha256 ${11} (not pushed)"
+  else
+    push_nb "$3"                                                   # this notebook only, and it always wins
+  fi
   JID=$(gen_batch "$@" | ssh_ "mkdir -p $REMOTE_REPO/logs/slurm && cat > $REMOTE_REPO/logs/slurm/$1.sbatch && cd $REMOTE_REPO && sbatch --parsable logs/slurm/$1.sbatch") || die "sbatch refused the job"
   JID=${JID%%;*}
   case "$JID" in ''|*[!0-9]*) die "sbatch gave no job id: $JID" ;; esac
@@ -568,7 +576,8 @@ set -eu
 WORK=/work/daehan; R=$WORK/Square_Attention
 cd "$R"
 export CUDA_VISIBLE_DEVICES= TMPDIR=$WORK/tmp UV_CACHE_DIR=$WORK/tmp/uv_cache UV_PYTHON_INSTALL_DIR=$WORK/tools/python \
-  PIP_CACHE_DIR=$WORK/tmp/pip_cache XDG_CACHE_HOME=$WORK/tmp/xdg_cache UV_CONCURRENT_INSTALLS=4 UV_CONCURRENT_BUILDS=2
+  PIP_CACHE_DIR=$WORK/tmp/pip_cache XDG_CACHE_HOME=$WORK/tmp/xdg_cache UV_CONCURRENT_INSTALLS=4 UV_CONCURRENT_BUILDS=2 \
+  UV_HTTP_TIMEOUT=600 UV_CONCURRENT_DOWNLOADS=2   # hinton's downloads from download.pytorch.org reset or stall at uv's 30 s default
 mkdir -p "$TMPDIR" "$WORK/tools"
 echo "setup on $(hostname) $(TZ=Asia/Seoul date '+%F %T KST'): Python $PY_VERSION, torch $TORCH_VERSION ($TORCH_CUDA), triton $TRITON_VERSION, fla $FLA_VERSION, $PINS"
 UV=$(command -v uv || true)
@@ -579,8 +588,12 @@ fi
 "$UV" --version
 "$UV" python install "$PY_VERSION"
 [ -x .venv/bin/python ] || "$UV" venv --python "$PY_VERSION" .venv
-"$UV" pip install --python .venv/bin/python --index-url "https://download.pytorch.org/whl/$TORCH_CUDA" "torch==$TORCH_VERSION"
-"$UV" pip install --python .venv/bin/python "triton==$TRITON_VERSION" "flash-linear-attention==$FLA_VERSION" $PINS
+n=0; until "$UV" pip install --python .venv/bin/python --index-url "https://download.pytorch.org/whl/$TORCH_CUDA" "torch==$TORCH_VERSION"; do
+  n=$((n + 1)); [ "$n" -lt 6 ] || { echo "SETUP FAILED: torch install, $n tries"; exit 1; }; echo "retry $n of the torch install (finished downloads stay in the uv cache)"; sleep 20
+done
+n=0; until "$UV" pip install --python .venv/bin/python "triton==$TRITON_VERSION" "flash-linear-attention==$FLA_VERSION" $PINS; do
+  n=$((n + 1)); [ "$n" -lt 6 ] || { echo "SETUP FAILED: package install, $n tries"; exit 1; }; echo "retry $n of the package install"; sleep 20
+done
 TORCH_VERSION=$TORCH_VERSION TRITON_VERSION=$TRITON_VERSION FLA_VERSION=$FLA_VERSION .venv/bin/python - <<'PY'
 import os, torch, triton, numpy, tokenizers, huggingface_hub, pyarrow, einops, transformers, datasets   # no CUDA here (no GPU in the shell)
 import importlib.metadata as m
@@ -649,7 +662,7 @@ EOF
     [ "$#" -ge 1 ] || { echo "usage: $0 $SERVER nb \"<notebook>\" --mem <M> --time <T> [--gpus 1] [--cpus C] [--env \"NB_X=v ...\"] [--probe-first]" >&2; exit 64; }
     NB=$1; shift
     check_nb "$NB"
-    G=1; MEM=; TIME=; CPUS=; ENVW=; PF=0; ARGS=
+    G=1; MEM=; TIME=; CPUS=; ENVW=; PF=0; ARGS=; RSHA=
     while [ "$#" -gt 0 ]; do
       case "$1" in
         --gpus) G=${2:-}; shift 2 ;;
@@ -660,6 +673,8 @@ EOF
         --power) die "--power is not used: the servers' guide names no Power pressure reading, and its sinfo-all/sq-all checks replace it (user decision 2026-11-29)" ;;
         --args) [ "$CMD" = job ] || die "--args is for job"; ARGS=${2:-}; shift 2 ;;
         --probe-first) [ "$CMD" = nb ] || die "--probe-first is for nb"; PF=1; shift ;;
+        --remote-sha) RSHA=${2:-}; shift 2
+          printf '%s\n' "$RSHA" | grep -Eq '^[0-9a-f]{64}$' || die "--remote-sha takes the full 64-digit sha256 of the server's copy" ;;
         *) die "unknown option $1" ;;
       esac
     done
@@ -679,13 +694,13 @@ EOF
         case "$w" in NB_MODE=probe) SUF="${SUF}_probe" ;; NB_GROUP=*) SUF="${SUF}_g${w#*=}" ;; NB_SEEDS=*) SUF="${SUF}_s$(printf '%s' "${w#*=}" | tr ',' '-')" ;; NB_ROWS=*) SUF="${SUF}_r$(printf '%s' "${w#*=}" | tr ',' '-')" ;; esac
       done
       set +f
-      JNAME="sa_${V}${SUF}"; LOGN="nb_$V"
+      JNAME="sa_${V}${SUF}"; LOGN="nb_${V}${SUF}"                  # one launcher log per job (several jobs of one notebook run at once)
     else
       check_args "$ARGS"
       [ -n "$ARGS" ] || die "job needs --args '<notebook args>' (e.g. --train --smoke 1 ...)"
       LOGN=$JNAME
     fi
-    submit "$JNAME" "$LOGN" "$NB" "$G" "$CPUS" "$MEM" "$TIME" "$PF" "$ENVW" "$ARGS"
+    submit "$JNAME" "$LOGN" "$NB" "$G" "$CPUS" "$MEM" "$TIME" "$PF" "$ENVW" "$ARGS" "$RSHA"
     ;;
   gpucheck)
     [ "$#" -eq 0 ] || { echo "usage: $0 $SERVER gpucheck" >&2; exit 64; }

@@ -1,8 +1,8 @@
 {
  "version": "0.9_B",
  "notebook": "code/0.9/0.9_B 실제 회상·다단계 QA 벤치마크의 정답 bits per byte.ipynb",
- "notebook_sha256": "9b261cb1e72f3ceb9db570f58dc085947932e845e66c75556c429babd8d63f4c",
+ "notebook_sha256": "80ea422d0c7308061c108c1abc4c255882f8cf51e83e2fad47b8d59c970a63fa",
  "verdict": "PASS",
- "how": "v2 sha 9b261cb1 확인. v1(546112b7) 대비 셀 단위 diff: 셀 0의 중간 조건 문장(읽기 1번 정답 bpb 추가)과 셀 16 verdict_pair의 중간 조건(or new1 is None)·메시지만 바뀜, 메타데이터·출력·다른 셀 동일. 경로 확인: new1은 짝의 모든 seed에 세 과제 bpb_h1이 있을 때만 값 -> 없으면 짝 판정 None(중간); write_result는 짝 하나라도 None이면 interim=True, solves_limit은 채택이고 interim 아닐 때만, 채택은 c4(측정된 lost>=0.5) 필수; 그림은 판정을 쓰지 않음. bpb_h1은 H1_ROWS(plain, plain_w)=두 짝의 새 층에 대해 만들어지므로 영구 중간 아님. 13개 코드 셀 ast 통과, pyflakes 정의 안 된 이름 없음(기존 중복 import 경고만). 정적 검사만.",
- "recorded": "2026-11-29 15:25 KST"
+ "how": "v3(sha 80ea422d) 독립 검증 통과: v2와 칸별·AST 비교에서 회상 세 과제의 채점·판정 함수는 그대로이고 cs103에서는 admit_b가 admit_gpu만 부른다. 다단계 QA는 dev 파일만 쓰고(판·sha256 고정), 0.9_C 순열에서 정한 2,000문항씩, 0.9_C 문단 틀(975 token 안), 같은 정답 bpb 채점. 노트 6절 규칙과 verdict_mh 코드가 같다. penguin 규칙(상한+6≤100, 잠금 아래 사용량+(1+최근)×(상한+6)≤115, 첫 GPU 텐서 전 상한)은 0.9_L과 같다. ast 통과, pyflakes 미정의 이름 없음(경고는 v2와 같음). 막지 않는 참고: penguin의 '최근 프로세스' 수는 이 노트북 것만 세므로 다른 노트북 시작 10분 안에는 띄우지 않기, penguin에서는 CUDA_VISIBLE_DEVICES를 UUID로",
+ "recorded": "2026-11-29 18:04 KST"
 }

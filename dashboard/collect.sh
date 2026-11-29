@@ -12,14 +12,41 @@ try:
 except Exception:
     PS = ""
 LIVE, PAUSED, CHILD = set(), set(), set()                           # runner alive / runner stopped (SIGSTOP, state T) / a child process of a runner alive
+# DASH_PINNED_WORKER_START
+def pinned_worker(command):
+    words = command.split()
+    if len(words) < 3 or not re.fullmatch(r"python(?:[0-9.]+)?", words[0].rsplit("/", 1)[-1]):
+        return None
+    script = re.fullmatch(r"(?:.*?/Square_Attention/tmp/nbrun|/data/daehan/tmp/nbrun)/nb_([0-9a-f]{64})_[0-9a-f]+[.]py", words[1])
+    if not script or "--train" not in words or "--tag" not in words:
+        return None
+    flags = dict(zip(words, words[1:]))
+    tag = flags.get("--tag", "")
+    if not re.fullmatch(r"[0-9]+[.][0-9]+_[A-Z]", tag):
+        return None
+    if not ("--probe_configs" in words or (flags.get("--row") and
+            re.search(r"/Square_Attention/ckpt/[0-9]+[.][0-9]+/" + re.escape(tag) + r"_", flags.get("--save", "")))):
+        return None
+    return tag, script.group(1)
+# DASH_PINNED_WORKER_END
 _procs = []
 for _l in PS.splitlines():
     _p = _l.strip().split(None, 3)
     if len(_p) == 4:
         _m = re.search(r"nbrun/nb_([0-9]+\.[0-9]+_[A-Z])_\w+\.py", _p[3])
-        if _m:
-            _procs.append((_p[0], _p[1], _p[2], _m.group(1)))
+        _pinned = pinned_worker(_p[3]) if not _m else None
+        if _m or _pinned:
+            _procs.append((_p[0], _p[1], _p[2], _m.group(1) if _m else _pinned[0]))
 _pids = {(_pid, _tag) for _pid, _pp, _st, _tag in _procs}
+_args = {}                                                          # pid -> its command line, to read the launcher shell of a runner
+for _l in PS.splitlines():
+    _p = _l.strip().split(None, 3)
+    if len(_p) == 4:
+        _args[_p[0]] = _p[3]
+EVALN = {}                                                          # per candidate: live runners started for evaluation only (their launcher shell sets NB_MODE=eval), e.g. the benchmark evaluations of 0.9_B on penguin (2026-11-29 20:3x: eight ran while the page said only 측정 중)
+for _pid, _pp, _st, _tag in _procs:
+    if (_pp, _tag) not in _pids and not _st.startswith("T") and re.search(r"\bNB_MODE=eval\b", _args.get(_pp, "")):
+        EVALN[_tag] = EVALN.get(_tag, 0) + 1
 for _pid, _pp, _st, _tag in _procs:                                  # the runner is the notebook process whose parent is not a process of the same notebook (it may carry arguments); the others are its children
     if (_pp, _tag) in _pids:
         if not _st.startswith("T"):
@@ -39,8 +66,10 @@ for _l in PS.splitlines():
     _p = _l.strip().split(None, 3)
     if len(_p) == 4 and not _p[2].startswith("T") and " --train" in _p[3]:
         _m = re.search(r"nbrun/nb_([0-9]+\.[0-9]+_[A-Z])_\w+\.py", _p[3])
-        if _m:
-            TRAINN[_m.group(1)] = TRAINN.get(_m.group(1), 0) + 1
+        _pinned = pinned_worker(_p[3]) if not _m else None
+        _tag = _m.group(1) if _m else _pinned[0] if _pinned else None
+        if _tag:
+            TRAINN[_tag] = TRAINN.get(_tag, 0) + 1
 SAVED, SAVE_TAGS = set(), set()                                    # the runs that have a process (paused ones too), by checkpoint path: --save <ckpt>/<A.B>/<log folder>/<run>.pt -> "<log folder>/<run>"
 for _l in PS.splitlines():
     if "nbrun/nb_" in _l:
@@ -83,13 +112,20 @@ for f in sorted(glob.glob("logs/[0-9]*.[0-9]*/*/*.log")):
         if m:
             keys = dict(variant=m.group(1), seed=int(m.group(2)))
     txt = open(f, errors="ignore").read()
+    txt = re.sub(r"^\d+\.\d+_[A-Z] \S+ (?=step \d+/\d+ (?:\S+ \d+ )*loss )", "", txt, flags=re.M)   # a notebook that starts its step lines with the candidate and the run (0.9_C fine-tuning: "0.9_C 0.8_J/gdn_s1 step 1700/1800 loss ..."): the same step line
     lm = re.search(r"^step \d+/\d+ (?:\S+ \d+ )*loss ", txt, re.M) is not None     # language-model log format
     if lm:
         sl = list(re.finditer(r"^step (\d+)/(\d+) (?:\S+ \d+ )*loss ([\d.]+)(.*)$", txt, re.M))
         last = sl[-1] if sl else None
         tps = re.search(r"([\d,]+) tok/s", last.group(4)) if last else None
         sec = re.search(r" t (\d+)s", last.group(4)) if last else None
-        ev = re.findall(r"^\s*eval step (\d+) val loss ([\d.]+) ppl ([\d.]+)", txt, re.M)
+        ev = re.findall(r"^[ \t]*eval step (\d+) val loss ([\d.]+) ppl ([\d.]+)([^\n]*)", txt, re.M)
+        lm_curve=[]
+        for st,loss,ppl,tail in ev:
+            point=[int(st),float(loss),float(ppl)]
+            score=re.search(r"\(filler 0\) ([\d.]+)",tail)
+            if score:point.append(float(score.group(1)))
+            lm_curve.append(point)
         tm = re.search(r"--(?:steps|total_steps) (\d+)", txt)
         step, total = (int(last.group(1)), int(last.group(2))) if last else (0, int(tm.group(1)) if tm else None)
     else:
@@ -99,7 +135,7 @@ for f in sorted(glob.glob("logs/[0-9]*.[0-9]*/*/*.log")):
         total = int(tm.group(1)) if tm else None
     _starts = [x.start() for x in re.finditer(r"^(?:rank \d+: GPU memory capped|fla version |row \S+.*\bparameters\b|first synthetic sequence)", txt, re.M)]   # a run started again in the same log: its status comes only from the part after its latest start (2026-11-29 08:3x: an old AssertionError above a resumed run flagged it)
     _cur = txt[_starts[-1]:] if _starts else txt
-    if "RESULT" in txt:
+    if "RESULT" in txt or re.search(r"^\d+\.\d+_[A-Z]: \S+: done\s*$", txt, re.M):   # its own end line ("0.9_C: 0.8_J/gdn_s0: done") also means the run is over
         st = "done"
     elif new:                                                         # an error counts only after the last step line, so a re-run in the same log is running again
         e = [x.end() for x in re.finditer(ERR, _cur)]
@@ -153,12 +189,110 @@ for f in sorted(glob.glob("logs/[0-9]*.[0-9]*/*/*.log")):
         runs.append(dict(tag=tag, name=(group + "/" if group else "") + name, group=group, kind="lm", status=st, step=step, total=total, loss=float(last.group(3)) if last else None,
                          tps=int(tps.group(1).replace(",", "")) if tps else None, sec=int(sec.group(1)) if sec else 0,
                          val_loss=float(ev[-1][1]) if ev else None, ppl=float(ev[-1][2]) if ev else None,
-                         curve=[[int(a), float(b), float(c)] for a, b, c in ev], err=err, result=None, lm_result=scal or None, mtime=int(os.path.getmtime(f)), **keys))
+                         curve=lm_curve, err=err, result=None, lm_result=scal or None, mtime=int(os.path.getmtime(f)), **keys))
     else:
         runs.append(dict(tag=tag, name=(group + "/" if group else "") + name, group=group, status=st, step=int(steps[-1][0]) if steps else 0, loss=float(steps[-1][1]) if steps else None,
                          acc=float(steps[-1][2]) if steps else None, sec=int(steps[-1][3]) if steps else 0,
                          curve=[[int(s), [float(x) for x in a.split(",") if x.strip()], [float(x) for x in b.split(",") if x.strip()]] for s, a, b in evals],
                          err=err, result=res, total=total, mtime=int(os.path.getmtime(f)), **keys))
+# Public Qwen SFT writes separate row locks, eight-step progress lines, and one atomic final result.
+def qwen_sft_runs(tag, prefix):
+    rows = ("zero_shot", "base_lora", "all_lora", "full_sft", "plain", "query_control", "square")
+    if tag=="0.11_D":rows=("plain","square")
+    phases = {}
+    def record(row, seed, mode, sha, status, stage, when, **extra):
+        key = (row, seed, mode)
+        if key in phases and when < phases[key].get("mtime", 0):
+            return
+        phases[key] = dict(tag=tag, name="sft/" + row + "_" + mode + "_s" + str(seed), group="sft",
+                           kind="nb" if mode=="probe" else "sft", variant=row, seed=seed, status=status,
+                           sft_phase=stage, sft_mode=mode, source_sha=sha, step=0,
+                           total=64 if mode=="train" and row!="zero_shot" else None,
+                           loss=None, sec=0, err="", result=None, curve=[], verdict=[], table=[],
+                           mtime=when)
+        phases[key].update(extra)
+    records = {}
+    for f in glob.glob("results/sft_"+tag+"/*.json"):
+        try:
+            with open(f) as h:
+                a = json.load(h)
+            row,seed,mode,sha = a["row"],a["seed"],a["mode"],a["notebook_sha"]
+            if row not in rows or seed not in (0,1) or mode not in ("probe","train") or a["tag"]!=tag or not re.fullmatch(r"[0-9a-f]{64}", sha):continue
+            if mode=="probe" and a.get("reserved_gib") is not None:
+                records[row,seed,mode,sha[:8]]=(f,dict(status="idle",stage="probe_done",phase="probe",phase_exit=0,sft_mem=a["reserved_gib"]))
+            elif mode=="train" and a.get("items") and len(a["items"])==a.get("dev_questions") and all(isinstance(a.get(k),(int,float)) for k in ("em","f1","bpb")):
+                import hashlib
+                items=a.get("items",[])
+                item_keys=[(q.get("id"),q.get("answer")) for q in items]
+                fingerprint=None
+                if len(items)==a["dev_questions"] and all(i and ans is not None for i,ans in item_keys) and all(a.get(k) for k in ("revision","weight_sha","train_manifest","dev_manifest","gpu")):
+                    fingerprint=hashlib.sha256(json.dumps([a[k] for k in ("revision","weight_sha","notebook_sha","train_manifest","dev_manifest","gpu")]+[item_keys],ensure_ascii=False,separators=(",",":")).encode()).hexdigest()
+                metrics={k:a[k] for k in ("em","f1","bpb","dev_questions")}
+                records[row,seed,mode,sha[:8]]=(f,dict(status="done",stage="evaluated",step=a.get("steps",0),sft_metrics=metrics,sft_pair=fingerprint,sft_gpu=a.get("gpu")))
+        except (KeyError,ValueError,TypeError,OSError):
+            continue
+    paths = {}
+    queued = set()
+    pattern=prefix+r"_(.+?)_(probe|train_s([01]))_([0-9a-f]{8})(?:_[\w-]+)?"
+    queuepath="/data/daehan/tmp/l09/"
+    if os.path.isfile(queuepath+"queue.txt") and os.path.isfile(queuepath+"sched_state.txt"):
+        with open(queuepath+"sched_state.txt") as h:
+            launched={line.split()[0] for line in h if line.strip()}
+        with open(queuepath+"queue.txt") as h:
+            for line in h:
+                w=line.split()
+                if len(w)<5 or w[1]!="CMD" or w[3]!=tag:continue
+                for token in w[4:]:
+                    m=re.fullmatch(pattern,token)
+                    if m and m[1] in rows and "CMD_"+token not in launched:
+                        queued.add((m[1],int(m[3] or 0),"probe" if m[2]=="probe" else "train",m[4]))
+    for f in glob.glob("logs/sched/CMD_"+prefix+"_*.out"):
+        m = re.fullmatch("CMD_"+pattern+r"[.]out",os.path.basename(f))
+        if not m or m[1] not in rows:continue
+        key=(m[1],int(m[3] or 0),"probe" if m[2]=="probe" else "train",m[4])
+        if key not in paths or os.path.getmtime(f)>os.path.getmtime(paths[key]):paths[key]=f
+    held = {}
+    try:
+        with open("/proc/locks") as h:
+            for line in h:
+                w=line.split()
+                if len(w)>=6 and w[1]=="FLOCK" and w[3]=="WRITE" and w[4] in _args:
+                    dev,minor,inode=w[5].split(":")
+                    held[int(dev,16),int(minor,16),int(inode)]=w[4]
+    except (OSError,ValueError):
+        pass
+    active=set()
+    for f in glob.glob("ckpt/0.11/"+tag+"_sft/*.lock"):
+        m=re.fullmatch(r"(.+)_s([01])_[0-9a-f]{8}_([0-9a-f]{8})_(probe|train)[.]lock",os.path.basename(f))
+        if not m or m[1] not in rows:continue
+        st=os.stat(f); pid=held.get((os.major(st.st_dev),os.minor(st.st_dev),st.st_ino))
+        if pid and any(pid==p and not stat.startswith("T") for p,pp,stat,ptag in _procs if ptag==tag):
+            active.add((m[1],int(m[2]),m[4],m[3]))
+    for key in set(paths)|active|set(records)|queued:
+        row,seed,mode,sha=key
+        if key in records:
+            f,fields=records[key]
+            record(row,seed,mode,sha,when=os.path.getmtime(f),**fields)
+            continue
+        f=paths.get(key); txt=""
+        if f:
+            with open(f,"rb") as h:
+                h.seek(max(0,os.fstat(h.fileno()).st_size-65536));txt=h.read().decode(errors="replace")
+        step=max([int(x) for x in re.findall(r"(?m)^"+row+r" "+str(seed)+r" (\d+) optimizer steps\s*$",txt)]+[0])
+        when=os.path.getmtime(f) if f else 0
+        if key in active:
+            stage="probe" if mode=="probe" else ("generation" if row=="zero_shot" or step>=64 else "training")
+            record(row,seed,mode,sha,"running",stage,_t.time(),step=step)
+        elif key in queued:
+            record(row,seed,mode,sha,"idle","retry" if f and "LAUNCHER EXIT 1" in txt else "queued",_t.time(),step=step)
+        elif re.search(r"^LAUNCHER EXIT [1-9]\d*$|^Traceback \(most recent call last\):",txt,re.M):
+            record(row,seed,mode,sha,"error","failed",when,step=step)
+        elif f:
+            record(row,seed,mode,sha,"idle","waiting",when,step=step)
+    return list(phases.values())
+for sft_tag, job_prefix in (("0.11_C","qwen_sft"),("0.11_D","qwen_all_sft")):
+    runs.extend(qwen_sft_runs(sft_tag, job_prefix))
+
 seen = {r["tag"] for r in runs}
 for f in glob.glob("logs/nb_[0-9]*.[0-9]*_[A-Z]*.out"):           # a notebook without per-run logs (e.g. a benchmark): its own log tells whether it runs
     _nm = re.match(r"nb_(\d+\.\d+_[A-Z])(?:_(\w+))?\.out$", os.path.basename(f))   # nb_0.7_E_v2.out, nb_0.7_K_B.out: a second version or a part of the same notebook, kept as its own record
@@ -197,20 +331,131 @@ for f in glob.glob("logs/nb_[0-9]*.[0-9]*_[A-Z]*.out"):           # a notebook w
     key = [l[:300] for l in ls if l.startswith("- ") and re.search(r"판정|조건|^- 기준|T=4096|문맥 4096|모양, \S+ 자리", l)]   # the lines that carry a verdict or the headline measurement, wherever they are in the log
     verdict = (key[-25:] + [x for x in lastblock(lambda x: x.startswith("- ")) if x not in key])[-40:]
     table = lastblock(lambda x: x.startswith("|"))
-    runs.append(dict(tag=tag, name="notebook" + ("_" + _sfx if _sfx else ""), group="", kind="nb", status=st, step=0, total=None, err="", result=None, verdict=verdict, table=table[:30], mtime=int(os.path.getmtime(f)), timing=_timing, train_procs=TRAINN.get(tag, 0) if st == "running" else 0, wait=_wait))
+    runs.append(dict(tag=tag, name="notebook" + ("_" + _sfx if _sfx else ""), group="", kind="nb", status=st, step=0, total=None, err="", result=None, verdict=verdict, table=table[:30], mtime=int(os.path.getmtime(f)), timing=_timing, train_procs=TRAINN.get(tag, 0) if st == "running" else 0, eval_procs=EVALN.get(tag, 0) if st == "running" else 0, wait=_wait))
 for tag in sorted(PAUSED):                                         # a paused launcher: shown as waiting, never as running
     runs.append(dict(tag=tag, name="launcher", group="", kind="nb", status="paused", step=0, total=None, err="", result=None, verdict=[], table=[]))
 for tag in sorted(LIVE - {r["tag"] for r in runs if r.get("status") == "running" or r.get("wait")}):   # a live notebook without a running record (a probe, a data preparation, the next phase before its log appears): running
     if tuple(int(x) for x in tag.split("_")[0].split(".")) >= (0, 4):
-        runs.append(dict(tag=tag, name="notebook", group="", kind="nb", status="running", step=0, total=None, err="", result=None, verdict=[], table=[], train_procs=TRAINN.get(tag, 0)))
+        runs.append(dict(tag=tag, name="notebook", group="", kind="nb", status="running", step=0, total=None, err="", result=None, verdict=[], table=[], train_procs=TRAINN.get(tag, 0), eval_procs=EVALN.get(tag, 0)))
+def measurement_evidence(root):
+    import glob, json, os, re
+    out={}
+    for filename in glob.glob(root+"/result_*.jsonl"):
+        try:
+            with open(filename,errors="replace") as f:
+                for line in f:
+                    try: row=json.loads(line)
+                    except ValueError: continue
+                    version=row.get("version") if isinstance(row,dict) else ""
+                    part=str(row.get("part") or "") if version else ""
+                    if not part or not re.fullmatch(r"[A-Za-z0-9_-]{1,24}",part) or row.get("kind")!="result" or row.get("interim") or row.get("value") is None: continue
+                    key=(version,part);ts=str(row.get("time") or "")
+                    if key in out and ts<out[key].get("time",""):continue
+                    out[key]=dict(tag=version,part=part,label=part+"부",kind="measurement_artifact",source="results/"+os.path.basename(filename),time=ts,metric=row.get("metric"),value=row.get("value"),verdict=row.get("verdict"),report_only=row.get("report_only"))
+        except OSError: continue
+    for scope,name,part,label in (("window","summary.json","W","평가 창 변경 (W)"),("window_downstream","downstream.json","downstream","창 변경 후속"),("window_layer_factorial","factorial.json","factorial","7·11번 층 복원")):
+        for f in glob.glob(root+"/"+scope+"_*/*/"+name):
+            version=os.path.basename(os.path.dirname(os.path.dirname(f)))[len(scope)+1:]
+            if not re.fullmatch(r"\d+\.\d+_[A-Z]",version):continue
+            try:
+                with open(f) as h: report=json.load(h)
+                seed_data=report["seeds"];recipe=report["recipe"]
+                if not seed_data or not isinstance(recipe,dict):continue
+                seed_stats=[]
+                for seed,record in sorted(seed_data.items(),key=lambda it:int(it[0])):
+                    if part=="factorial":
+                        seed_stats.append(dict(seed=int(seed),layer_contrast=record["layer7_minus_layer11_recovery"],joint=record["joint_recovery"]))
+                    elif part=="W":
+                        seed_stats.append(dict(seed=int(seed),ppl_change=record["ppl_ratio_change_pct"]))
+                    else:
+                        seed_stats.append(dict(seed=int(seed),recovered=record["recovered"]["mean_nats"],remaining=record["remaining"]["mean_nats"]))
+                out[version,part]=dict(tag=version,part=part,label=label,kind="measurement_artifact",source="results/"+os.path.relpath(f,root),seeds=seed_stats,code_hash=recipe.get("code_hash"),interpretation=report.get("interpretation") or report.get("verdict"),interval=report.get("paired_fixed_seeds_ci95"),report_only=True)
+                if part=="factorial" and len(seed_stats)==3 and all(r["joint"]>0 for r in seed_stats):
+                    import math
+                    contrast=[r["layer_contrast"] for r in seed_stats]
+                    low,high=report["paired_fixed_seeds_ci95"]
+                    chosen=7 if min(contrast)>0 and low>0 else 11 if max(contrast)<0 and high<0 else None
+                    if chosen and report.get("verdict")==str(chosen)+"번 층의 복원 효과가 더 큼":
+                        estimate=abs(report["primary_mean_nats"]);bounds=sorted(abs(x) for x in [low,high])
+                        out[version,part]["adopt"]=str(chosen)+"번 층 복원"
+                        out[version,part]["effect_pct"]=100*(-math.expm1(-estimate))
+                        out[version,part]["ci_pct"]=[100*(-math.expm1(-x)) for x in bounds]
+            except (ValueError,KeyError,TypeError,OSError):continue
+    for f in glob.glob(root+"/sites_*/*_paired.json"):
+        version=os.path.basename(os.path.dirname(f))[6:]
+        if not re.fullmatch(r"\d+\.\d+_[A-Z]",version):continue
+        try:
+            with open(f) as h: report=json.load(h)
+            f1=report["metrics"]["f1"];seed=int(report["seed"])
+            if not report.get("identity") or report["N"]<=0:continue
+            key="sites_s"+str(seed)
+            out[version,key]=dict(tag=version,part=key,label="위치별 읽기 · 시드 "+str(seed),kind="measurement_artifact",source="results/"+os.path.relpath(f,root),seeds=[dict(seed=seed,only8=f1["raw"]["only8"],only20=f1["raw"]["only20"])],interval=f1["late_minus_early"]["ci95"],report_only=True)
+        except (KeyError,TypeError,ValueError,OSError):continue
+    return list(out.values())
+
+seen_aux=set()
+for cmd in PS.splitlines():
+    if "nbrun.sh" not in cmd or not re.search(r"^[ \t]*\d+\s+\d+\s+[^T\s]",cmd):continue
+    task=re.search(r"code/\d+\.\d+/(\d+\.\d+_[A-Z])([a-z][A-Za-z0-9_]*)\b",cmd)
+    sha=re.search(r"=\s+([0-9a-f]{64})\b",cmd)
+    if task and sha:
+        key=(task.group(1),task.group(1)+task.group(2),sha.group(1))
+        if key not in seen_aux:
+            seen_aux.add(key)
+            runs.append(dict(tag=key[0],job=key[1],digest=key[2],kind="companion_notebook"))
+def tracked_allocations():
+    import hashlib
+    items=[]
+    try:
+        current={l.split()[-1] for l in open("tmp/ops/pqueue.live") if l.split()}
+        launched={l.split()[0] for l in open("tmp/ops/pqueue.done") if l.split()}
+        for line in open("tmp/ops/pqueue.txt"):
+            fields=line.rstrip().split("|",2)
+            if len(fields)!=3:continue
+            job,_,cmd=fields
+            pinned=re.search(r"tmp/ops/(?:[^ /]+/)?([0-9a-f]{64})(?:[.]ipynb|/)",cmd)
+            formal=re.search(r"code/(\d+\.\d+)/(\d+\.\d+_[A-Z])(?:[ ]|[.]ipynb)",cmd)
+            tag=formal[2] if formal else None
+            if not pinned and not formal:continue
+            phase="active" if job in current else "dispatched" if job in launched else "queued"
+            items.append(dict(kind="allocation",tag=tag,digest=pinned[1] if pinned else None,job=job,phase=phase))
+    except OSError:pass
+    try:
+        sent=open("/data/daehan/tmp/l09/sched_state.txt").read()
+        for line in open("/data/daehan/tmp/l09/queue.txt"):
+            w=line.split()
+            if len(w)<5 or w[1]!="CMD" or not re.fullmatch(r"[0-9a-f]{64}",w[2]) or not re.fullmatch(r"\d+\.\d+_[A-Z]",w[3]) or not re.fullmatch(r"[A-Za-z0-9_.-]+",w[4]):continue
+            items.append(dict(kind="allocation",tag=w[3],digest=w[2],job=w[4],phase="dispatched" if re.search(r"(?<![\w.-])"+re.escape(w[4])+r"(?![\w.-])",sent) else "queued"))
+    except OSError:pass
+    for f in glob.glob("results/window_layer_factorial_*/*"):
+        names=sorted(os.path.basename(p)[:-5] for p in glob.glob(f+"/*_s[0-9].json"))
+        version=os.path.basename(os.path.dirname(f)).split("_")[-2:]
+        if names and len(version)==2:
+            items.append(dict(kind="measurement_progress",tag="_".join(version),job="층별 복원",rows=names))
+    controllers=[row for row in PS.splitlines() if "qwen_sites_after_sft" in row and re.search(r"^\s*\d+\s+\d+\s+[^T\s]\S*\s+\S*python\S*\s+",row)]
+    if controllers:
+        required={1} if os.uname().nodename=="penguin" else {0,1}
+        ready=set()
+        for path in glob.glob("results/sft_0.11_C/square_s*_*.json"):
+            try:
+                with open(path) as h: parent=json.load(h)
+                checkpoint="ckpt/0.11/0.11_C_sft/"+os.path.basename(path)[:-5]+".pt"
+                if parent.get("host")==os.uname().nodename and parent.get("tag")=="0.11_C" and parent.get("mode")=="train" and parent.get("steps")==64 and len(parent.get("items",[]))==128 and os.path.isfile(checkpoint):
+                    ready.add(parent["seed"])
+            except (OSError,KeyError,ValueError,TypeError):continue
+        items.append(dict(kind="dependency",tag="0.11_G",source="0.11_C square",job="Qwen 층별 평가",phase="watching",waiting=sorted(required-ready),ready=sorted(required&ready)))
+    return items
+
+runs.extend(tracked_allocations())
+runs.extend(measurement_evidence("results"))
 print(json.dumps(runs))
 PY'
 G=""                                                              # run lists go through files: they are too large for argv (ARG_MAX)
 for h in cs103 penguin; do [ -s dashboard/.runs_$h.json ] || cp dashboard/.last_$h dashboard/.runs_$h.json 2>/dev/null || echo "[]" > dashboard/.runs_$h.json; done
 TO() { perl -e 'alarm shift; exec @ARGV' "$@"; }                 # every remote call is cut off after this many seconds, so a hung ssh cannot freeze the loop
-write() { .venv_dash/bin/python - dashboard/.runs_cs103.json dashboard/.runs_penguin.json "$G" < dashboard/.writer.py; }
-sed -n '/^  .venv_dash\/bin\/python - dashboard\/.runs_cs103.json dashboard\/.runs_penguin.json "$G" <<.PY.$/,/^PY$/p' "$0" | sed '1d;$d' > dashboard/.writer.py
-write                                                             # notes and the last known runs at once, before any server answers
+G=$(cat dashboard/.gpus_cs103 2>/dev/null); GP=$(cat dashboard/.gpus_penguin 2>/dev/null)
+sed -n '/^  .venv_dash\/bin\/python - dashboard\/.runs_cs103.json dashboard\/.runs_penguin.json "$G" "$GP" <<.PY.$/,/^PY$/p' "$0" | sed '1d;$d' > dashboard/.writer.py
+[ -s dashboard/.writer.py ] && .venv_dash/bin/python - dashboard/.runs_cs103.json dashboard/.runs_penguin.json "$G" "$GP" < dashboard/.writer.py
 ok() { case "$1" in \[*\]) [ "$1" != "[]" ];; *) false;; esac; }   # keep the last good list when a server does not answer
 cs103_uuids() {                                                   # GPUs 6 and 7, plus every GPU with an unexpired line in gpu_grant.txt: the only cs103 GPUs whose numbers are read
   u=$(grep -E '^GPU[67]=' scripts/cs103.sh | cut -d= -f2 | tr '\n' '|'); now=$(date +%s)
@@ -235,20 +480,30 @@ fetch() {                                                         # fetch <host>
   ) &
   echo $! > "dashboard/.fetch_$h.pid"
 }
-MLML_Q="squeue -u daehan -h -o '%i|%j|%T|%b|%M|%N|%n' 2>/dev/null && echo SQUEUE_OK"   # read only: my jobs on the whole cluster (id|name|state|GPUs|elapsed|node|requested node)
+MLML_ST=120                                                       # my jobs (scripts/mlml.sh <server> status: sq-all) at most every 2 minutes; mlml.sh itself keeps every queue read >= 60 s apart
 MLML_M='( cd /work/daehan/Square_Attention 2>/dev/null && find logs -maxdepth 4 -name "*.log" -mmin -5 2>/dev/null | while read -r f; do m=$(tail -c 20000 "$f" | grep -oE " mem [0-9.]+ ?Gi?B" | tail -1 | grep -oE "[0-9.]+" | head -1); [ -n "$m" ] && echo "MEM|$f|$m"; done ); true'   # read only, no Slurm: the GPU memory each live run logs on its step lines ("mem 6.3GB"), runs written in the last 5 minutes
+MLML_R='( cd /work/daehan/Square_Attention 2>/dev/null && find logs -maxdepth 4 -name "*.log" -mmin -720 2>/dev/null | while read -r f; do s=$(grep -E "^step [0-9]+/[0-9]+ " "$f" | tail -1 | cut -c1-40); echo "RUN|$f|$s|$(( $(date +%s) - $(stat -c %Y "$f") ))|$(grep -c "^RESULT" "$f")"; grep -E "^ *eval step [0-9]+ val loss" "$f" | sed -E "s#^ *eval step ([0-9]+) val loss ([0-9.]+).*#EV|$f|\1|\2#"; done ); true'   # read only: each run log of the last 12 hours, its last step line, age in seconds, RESULT count, and its evaluation lines (17:18: MLML runs shown as runs with progress and curves)
 fetch_mlml() {                                                    # MLML lab servers (hinton, bengio, lecun), read only, at most once a minute, in the background.
-  now=$(date +%s); last=$(cat dashboard/.mlml_at 2>/dev/null || echo 0)   # The three share one Slurm queue: one squeue per minute (on the first server that answers), the others only answer
-  [ $((now - last)) -ge 60 ] || return 0
+  now=$(date +%s); last=$(cat dashboard/.mlml_at 2>/dev/null || echo 0)   # Reachability and run memory: a plain shell command on each server (no Slurm; mlml.sh run refuses squeue).
+  [ $((now - last)) -ge 60 ] || return 0                          # My jobs: 'mlml.sh <server> status' (sq-all over every cluster, rate-limited by mlml.sh) on the first server that answers
   if [ -f dashboard/.fetch_mlml.pid ] && kill -0 "$(cat dashboard/.fetch_mlml.pid)" 2>/dev/null; then return 0; fi
   echo "$now" > dashboard/.mlml_at
   (
-    q=0
+    sq_last=$(cut -d' ' -f1 dashboard/.mlml_squeue_at 2>/dev/null || echo 0); case "$sq_last" in ''|*[!0-9.]*) sq_last=0 ;; esac
+    q=0; [ $((now - ${sq_last%.*})) -ge $MLML_ST ] || q=1
     for s in hinton bengio lecun; do
-      if [ $q = 0 ]; then c="echo MLML_OK; $MLML_Q; $MLML_M"; else c="echo MLML_OK; $MLML_M"; fi
-      X=$(TO 45 scripts/mlml.sh "$s" run "$c" 2>/dev/null)
-      case "$X" in *MLML_OK*) date +%s > "dashboard/.mlml_ok_$s"; printf '%s\n' "$X" | grep '^MEM|' > "dashboard/.mlml_mem_$s" ;; *) date +%s > "dashboard/.mlml_fail_$s" ;; esac   # .mlml_fail_<s> newer than .mlml_ok_<s>: 연결 안 됨
-      case "$X" in *SQUEUE_OK*) [ $q = 0 ] && { printf '%s\n' "$X" | grep -v -e '^MLML_OK$' -e '^SQUEUE_OK$' -e '^MEM|' > dashboard/.mlml_squeue.tmp; mv dashboard/.mlml_squeue.tmp dashboard/.mlml_squeue; printf '%s %s\n' "$(date +%s)" "$s" > dashboard/.mlml_squeue_at; q=1; } ;; esac
+      X=$(TO 45 scripts/mlml.sh "$s" run "echo MLML_OK; $MLML_M; $MLML_R" 2>/dev/null)
+      case "$X" in *MLML_OK*) date +%s > "dashboard/.mlml_ok_$s"; printf '%s\n' "$X" | grep '^MEM|' > "dashboard/.mlml_mem_$s"; printf '%s\n' "$X" | grep -E '^(RUN|EV)\|' > "dashboard/.mlml_runs_$s" ;; *) date +%s > "dashboard/.mlml_fail_$s"; continue ;; esac   # .mlml_fail_<s> newer than .mlml_ok_<s>: 연결 안 됨
+      if [ $q = 0 ]; then
+        Y=$(TO 150 scripts/mlml.sh "$s" status 2>/dev/null)
+        case "$Y" in
+          *"my GPUs on the MLML clusters"*/\ 4*)
+            case "$Y" in *"(unreadable"*|*"clusters (both projects): ERR"*) ;; *)
+              printf '%s\n' "$Y" | awk '/^my jobs on every MLML cluster/ { f = 1; next } /^my GPUs on the MLML clusters/ { f = 0 } f && /\|/ { sub(/^ +/, ""); print }' > dashboard/.mlml_squeue.tmp
+              mv dashboard/.mlml_squeue.tmp dashboard/.mlml_squeue; printf '%s %s\n' "$(date +%s)" "$s" > dashboard/.mlml_squeue_at; q=1 ;;
+            esac ;;
+        esac
+      fi
     done
   ) &
   echo $! > dashboard/.fetch_mlml.pid
@@ -259,6 +514,13 @@ while true; do
   G=$(cat dashboard/.gpus_cs103 2>/dev/null); GP=$(cat dashboard/.gpus_penguin 2>/dev/null)
   (scripts/backup.sh >/dev/null 2>&1 &)                           # results and run logs copied from both servers, at most every ten minutes
   (scripts/dashcheck.sh >/dev/null 2>&1 &)                        # server-versus-page cross-check, written to dashboard/sync_problems.txt
+  if [ -f notes/인수인계/scripts/rank_refresh.py ]; then
+    if .venv_dash/bin/python notes/인수인계/scripts/rank_observations.py --refresh-note > dashboard/.rank_refresh.log 2>&1; then
+      echo ok > dashboard/.rank_refresh_status
+    else
+      echo error > dashboard/.rank_refresh_status
+    fi
+  fi
   .venv_dash/bin/python - dashboard/.runs_cs103.json dashboard/.runs_penguin.json "$G" "$GP" <<'PY'
 import glob, json, re, sys, time
 from datetime import datetime, timedelta, timezone
@@ -273,6 +535,114 @@ def load(s, host):
         r["host"] = host
     return rs
 runs = load(a, "cs103") + load(b, "penguin")
+def measurement_evidence(root):
+    import glob, json, os, re
+    out={}
+    for filename in glob.glob(root+"/result_*.jsonl"):
+        try:
+            with open(filename,errors="replace") as f:
+                for line in f:
+                    try: row=json.loads(line)
+                    except ValueError: continue
+                    version=row.get("version") if isinstance(row,dict) else ""
+                    part=str(row.get("part") or "") if version else ""
+                    if not part or not re.fullmatch(r"[A-Za-z0-9_-]{1,24}",part) or row.get("kind")!="result" or row.get("interim") or row.get("value") is None: continue
+                    key=(version,part);ts=str(row.get("time") or "")
+                    if key in out and ts<out[key].get("time",""):continue
+                    out[key]=dict(tag=version,part=part,label=part+"부",kind="measurement_artifact",source="results/"+os.path.basename(filename),time=ts,metric=row.get("metric"),value=row.get("value"),verdict=row.get("verdict"),report_only=row.get("report_only"))
+        except OSError: continue
+    for scope,name,part,label in (("window","summary.json","W","평가 창 변경 (W)"),("window_downstream","downstream.json","downstream","창 변경 후속"),("window_layer_factorial","factorial.json","factorial","7·11번 층 복원")):
+        for f in glob.glob(root+"/"+scope+"_*/*/"+name):
+            version=os.path.basename(os.path.dirname(os.path.dirname(f)))[len(scope)+1:]
+            if not re.fullmatch(r"\d+\.\d+_[A-Z]",version):continue
+            try:
+                with open(f) as h: report=json.load(h)
+                seed_data=report["seeds"];recipe=report["recipe"]
+                if not seed_data or not isinstance(recipe,dict):continue
+                seed_stats=[]
+                for seed,record in sorted(seed_data.items(),key=lambda it:int(it[0])):
+                    if part=="factorial":
+                        seed_stats.append(dict(seed=int(seed),layer_contrast=record["layer7_minus_layer11_recovery"],joint=record["joint_recovery"]))
+                    elif part=="W":
+                        seed_stats.append(dict(seed=int(seed),ppl_change=record["ppl_ratio_change_pct"]))
+                    else:
+                        seed_stats.append(dict(seed=int(seed),recovered=record["recovered"]["mean_nats"],remaining=record["remaining"]["mean_nats"]))
+                out[version,part]=dict(tag=version,part=part,label=label,kind="measurement_artifact",source="results/"+os.path.relpath(f,root),seeds=seed_stats,code_hash=recipe.get("code_hash"),interpretation=report.get("interpretation") or report.get("verdict"),interval=report.get("paired_fixed_seeds_ci95"),report_only=True)
+                if part=="factorial" and len(seed_stats)==3 and all(r["joint"]>0 for r in seed_stats):
+                    import math
+                    contrast=[r["layer_contrast"] for r in seed_stats]
+                    low,high=report["paired_fixed_seeds_ci95"]
+                    chosen=7 if min(contrast)>0 and low>0 else 11 if max(contrast)<0 and high<0 else None
+                    if chosen and report.get("verdict")==str(chosen)+"번 층의 복원 효과가 더 큼":
+                        estimate=abs(report["primary_mean_nats"]);bounds=sorted(abs(x) for x in [low,high])
+                        out[version,part]["adopt"]=str(chosen)+"번 층 복원"
+                        out[version,part]["effect_pct"]=100*(-math.expm1(-estimate))
+                        out[version,part]["ci_pct"]=[100*(-math.expm1(-x)) for x in bounds]
+            except (ValueError,KeyError,TypeError,OSError):continue
+    for f in glob.glob(root+"/sites_*/*_paired.json"):
+        version=os.path.basename(os.path.dirname(f))[6:]
+        if not re.fullmatch(r"\d+\.\d+_[A-Z]",version):continue
+        try:
+            with open(f) as h: report=json.load(h)
+            f1=report["metrics"]["f1"];seed=int(report["seed"])
+            if not report.get("identity") or report["N"]<=0:continue
+            key="sites_s"+str(seed)
+            out[version,key]=dict(tag=version,part=key,label="위치별 읽기 · 시드 "+str(seed),kind="measurement_artifact",source="results/"+os.path.relpath(f,root),seeds=[dict(seed=seed,only8=f1["raw"]["only8"],only20=f1["raw"]["only20"])],interval=f1["late_minus_early"]["ci95"],report_only=True)
+        except (KeyError,TypeError,ValueError,OSError):continue
+    return list(out.values())
+
+companions=[r for r in runs if r.get("kind")=="companion_notebook"]
+allocations=[r for r in runs if r.get("kind") in ("allocation","measurement_progress","dependency")]
+metadata={}
+for host in ("cs103","penguin"):
+    for item in measurement_evidence("backup/"+host+"/results"):
+        metadata[item["tag"],item["part"],host]=dict(item,host=host)
+for item in runs:
+    if item.get("kind")=="measurement_artifact":
+        metadata[item["tag"],item["part"],item["host"]]=item
+runs=[r for r in runs if r.get("kind") not in ("measurement_artifact","companion_notebook","allocation","measurement_progress","dependency")]
+try:                                                              # MLML Slurm jobs named sa_<candidate>_... that RUNNING in the latest fresh job list (dashboard/.mlml_squeue, under 200 s old): that candidate runs there (0.9_K on bengio, 2026-11-29 17:00); one notebook record per job
+    _sq_at = float(open("dashboard/.mlml_squeue_at").read().split()[0])
+    if time.time() - _sq_at < 200:
+        for _l in open("dashboard/.mlml_squeue", errors="replace").read().splitlines():
+            _p = [x.strip() for x in _l.split("|")]
+            _m = re.match(r"sa_(\d+\.\d+_[A-Z])_", _p[1]) if len(_p) == 5 else None
+            if _m and _p[4] == "RUNNING":
+                runs.append(dict(tag=_m.group(1), name="mlml_job_" + _p[0], group="", kind="nb", status="running", host=_p[3] or "mlml", step=0, total=None, err="", result=None, verdict=[], table=[], train_procs=0))
+except Exception:
+    pass
+for _s in ("hinton", "bengio", "lecun"):                          # MLML run logs (dashboard/.mlml_runs_<server>, from the same read-only poll, fresh within 200 s): one language-model run record each, with its step and evaluation curve
+    try:
+        if time.time() - float(open(f"dashboard/.mlml_ok_{_s}").read().split()[0]) > 200:
+            continue
+        _R = {}
+        for _l in open(f"dashboard/.mlml_runs_{_s}", errors="replace").read().splitlines():
+            _p = _l.split("|")
+            _m = re.match(r"logs/\d+\.\d+/(\d+\.\d+_[A-Z])_([^/]+)/([^/]+)\.log$", _p[1]) if len(_p) >= 3 else None
+            if not _m:
+                continue
+            _k = _R.setdefault(_p[1], dict(tag=_m.group(1), name=_m.group(2) + "/" + _m.group(3), group=_m.group(2), kind="lm", status="running", host=_s, step=0, total=None, curve=[], err="", result=None, lm_result=None, sec=0, loss=None, tps=None, val_loss=None, ppl=None, mtime=int(time.time())))
+            if _p[0] == "RUN" and len(_p) >= 5:
+                _sm = re.match(r"step (\d+)/(\d+)", _p[2])
+                if _sm:
+                    _k["step"], _k["total"] = int(_sm.group(1)), int(_sm.group(2))
+                _age = int(_p[3]) if _p[3].isdigit() else 0
+                _k["status"] = "skip" if _p[4].strip() not in ("", "0") else ("running" if _age < 600 else "stopped")   # a finished run (RESULT) is left to the result records
+                _k["mtime"] = int(time.time()) - _age
+            elif _p[0] == "EV" and len(_p) >= 4:
+                _k["curve"].append([int(_p[2]), float(_p[3]), round(2.718281828 ** float(_p[3]), 2)])
+        for _k in _R.values():
+            if _k["status"] == "skip":
+                continue
+            _sd = re.match(r"[^/]+/(.+?)_s(\d+)$", _k["name"])
+            if _sd:
+                _k["variant"], _k["seed"] = _sd.group(1), int(_sd.group(2))
+            _k["curve"].sort()
+            if _k["curve"]:
+                _k["val_loss"], _k["ppl"] = _k["curve"][-1][1], _k["curve"][-1][2]
+            runs.append(_k)
+    except Exception:
+        pass
 TAG_MAP = {"1.0_A": "0.4_C"}                                       # runs started before the renaming still write to their old log folder
 for r in runs:
     if r["tag"] in TAG_MAP:
@@ -309,7 +679,12 @@ for r in runs:                                                    # v1..., v2...
 import nbformat
 notes, problems = [], []
 REQ = {"period": ["version", "status"], "candidate": ["version", "status", "parent"]}
-for f in sorted(glob.glob("notes/*/*.md")):
+import os
+note_files = glob.glob("notes/*/*.md")
+for tag in ("0.11_C","0.11_D"):
+    if any(r.get("tag")==tag and r.get("sft_mode") for r in runs) and not glob.glob("notes/0.11/"+tag+" *.md"):
+        note_files += glob.glob("drafts/"+tag+" *.md")
+for f in sorted(note_files):
     t = open(f).read()
     fm = dict(re.findall(r'^(\w+): "?([^"\n]*)"?$', t.split("---")[1], re.M)) if t.startswith("---") else {}
     body = t.split("---", 2)[-1] if t.startswith("---") else t
@@ -318,16 +693,26 @@ for f in sorted(glob.glob("notes/*/*.md")):
     for k in ("아이디어", "실험", "결과", "분석", "개선점"):                # text after "**k.**" up to the next "**...**" heading; empty if none
         m = re.search(rf"\*\*{k}\.\*\*[ \t]*(.*?)(?=\n\s*\*\*(?:아이디어|실험|결과|분석|개선점)\.\*\*|\Z)", body, re.S)   # only the five fixed labels split sections
         sec[k] = m.group(1).strip() if m else ""
+    result_heading = re.search(r"^## 결과(?:와 판정)?(?:[ \t]*\([^\n]*\))?[ \t]*$\n(.*?)(?=^## |\Z)", body, re.M | re.S)
+    if result_heading and not sec["결과"]:
+        sec["결과"] = result_heading.group(1).strip()
+    if not fm.get("verdict") and sec["결과"]:
+        final_word = re.match(r"\*\*판정[:：]\s*(채택|일부 채택|기각|보류)[.]?\*\*", sec["결과"])
+        if final_word:
+            fm["verdict"] = final_word.group(1)
     kind = fm.get("type", "")
     for k in REQ.get(kind, []):
-        if not fm.get(k) and not (k == "parent" and kind == "period"):
+        if not fm.get(k) and not (k == "parent" and (kind == "period" or f.startswith("drafts/"))):
             problems.append(f"{f}: frontmatter에 {k}가 없다")
     nb, steps, grid, grid_main, src = None, None, None, None, ""
     if kind == "candidate":
-        cands = glob.glob(f"code/{fm.get('version', 'x')[:3]}/{fm.get('version', 'x')} *.ipynb")
+        cands = glob.glob(f"code/{fm.get('version', 'x').split('_')[0]}/{fm.get('version', 'x')} *.ipynb")   # the period folder is the part before "_" (0.10_D -> code/0.10, never code/0.1)
+        if f.startswith("drafts/") and not cands:
+            cands=glob.glob("drafts/"+fm.get("version","x")+" *.ipynb")
         if fm.get("status") not in ("planned", "building") and not cands and fm.get("version", "").split("_")[0] != "0.0":
             problems.append(f"{f}: 같은 버전의 노트북이 code/에 없다")
         if cands:
+            cands.sort(key=lambda path: os.path.splitext(os.path.basename(path))[0] != os.path.splitext(os.path.basename(f))[0])
             nb = cands[0]
             src = "\n".join(c.source for c in nbformat.read(nb, 4).cells if c.cell_type == "code")
             fl = re.search(r'^FLAGS = "(.*)"$', src, re.M)
@@ -366,8 +751,9 @@ for f in sorted(glob.glob("notes/*/*.md")):
             m = re.match(r"^`([\w.\-]+)`$", cells[ci]) if ci is not None else None
             if m and len(cells) > 1:
                 if m.group(1) not in models:
-                    if ci == 0:
-                        desc = cells[1]
+                    if ci == 0:                                    # the description column: the first one whose header is not flags, seeds, groups or places ("| 행 | 플래그 | 바꾼 것 |": 바꾼 것; main 21:36: 0.9_S, 0.10_C showed 이름 없는 설정 and raw flags)
+                        di = next((i for i, h in enumerate(hdr or []) if i != ci and i < len(cells) and re.search(r"바꾼 것|내용|무엇|쓰임|설명|뜻", h) and len(re.findall("[가-힣]", re.sub(r"`[^`]*`", "", cells[i]))) >= 2), None) if len(hdr or []) > 1 and re.search(r"플래그|flag", (hdr or ["", ""])[1], re.I) else None   # only when the second column is the flags
+                        desc = cells[di] if di is not None else cells[1]
                     else:                                          # "| Square 층 + ③ | 반복 횟수 흔들기 | `square_rsample` |": the name, its circled number spelled out
                         desc = cells[0]
                         if re.search("[①-⑳]", desc) and ci > 1:
@@ -412,9 +798,20 @@ for nbp in sorted(glob.glob("code/*/*.ipynb")):
     v = nbp.split("/")[-1].split(" ")[0]
     if "_" in v and not any(n["version"] == v for n in notes) and not v.startswith("0.0"):
         problems.append(f"{nbp}: 같은 버전의 노트가 notes/에 없다")
+        if re.fullmatch(r"\d+\.\d+_[A-Z]",v) and tuple(map(int,v.split("_")[0].split("."))) >= (0,9):
+            title=os.path.splitext(os.path.basename(nbp))[0]
+            n=dict.fromkeys(("file","parent","verdict","gain_s","adopt_s","idea_s","exp_s","analysis_s","next_s","wait_s","idea","exp","result","analysis","next","task","diagram"),"")
+            n.update(type="candidate",version=v,status="building",title=title,headline="공식 노트북이 등록되어 후보 노트를 기다린다.",seeds="",conds="",notebook=nbp,steps=None,grid=None,grid_main=None,models=[],problems=[],notebook_only=True)
+            notes.append(n)
 import csv, os
 KST = timezone(timedelta(hours=9))
 LOG = list(csv.DictReader(open("notes/research_log.csv")))
+def _istop(v):                                                    # the latest interim stop of a candidate ("중간 판정 … 멈춤", status stopped) with no later launch of it: its runs were stopped on purpose from mid-run numbers
+    _s = [x for x in LOG if x.get("exp") == v and x.get("kind") in ("verdict", "stop", "decision") and "멈춤" in str(x.get("title", "")) and x.get("status") == "stopped"]   # also a deliberate stop for room (0.9_H, 18:08)
+    if not _s:
+        return None
+    _l = [x for x in LOG if (x.get("kind") == "launch" or (x.get("kind") == "decision" and "다시 넣" in str(x.get("title", "")))) and v in str(x.get("exp", "")) and x.get("time_kst", "") > _s[-1].get("time_kst", "")]   # a later launch, or a later decision that puts its runs back in the queue (0.9_L, 19:53: R1~R4 back at low priority)
+    return None if _l else _s[-1]
 FINAL = {"keep", "best-so-far", "partial", "rejected", "done", "adopted", "replaced"}
 for n in notes:                                                   # stage from facts: notebook, verification log, server runs
     if n["type"] != "candidate" or n["status"] in FINAL or n["version"].startswith("0.0"):
@@ -441,9 +838,12 @@ for n in notes:                                                   # stage from f
         st = n["status"] if n["status"] in ("planned", "building") else "planned"
     n["status_note"], n["status"] = n["status"], st
 import hashlib
-STAGE_CLS = {"실행 중": "run", "끝남": "ok", "중간에 멈춤": "stop", "문서만 있음 · 노트북 만드는 중": "idea", "독립 검증 중": "mid", "독립 검증 통과 · 실행 대기": "wait",
+STAGE_CLS = {"실행 중": "run", "판정 끝 · 분석 파일 쓰는 중": "ana", "끝남": "ok", "중간에 멈춤": "stop", "문서만 있음 · 노트북 만드는 중": "idea", "독립 검증 중": "mid", "독립 검증 통과 · 실행 대기": "wait",
              "독립 검증에서 문제가 나와 고치는 중": "fix", "검증 뒤 노트북이 바뀌어 다시 검증하는 중": "mid", "일부 끝남 · 나머지 대기": "wait", "분석 중": "ana", "오류로 멈춤": "bad", "멈춤": "stop",
              "실행 대기": "wait", "측정 중 · 곧 실행": "run", "다음 단계 대기": "wait", "보류": "stop", "준비 중": "gray", "서버 응답 없음": "bad", "다음 기간으로 넘김": "gray", "모델 전체 측정으로 넘김": "gray"}
+for _p in "ABCDEFGH":                                             # an earlier part of a notebook in parts is over and nothing runs (0.10_A)
+    STAGE_CLS[f"측정 끝 ({_p}부)"] = "wait"
+STAGE_CLS["측정 완료"]="ok"
 PERIOD_DONE = {n["version"] for n in notes if n["type"] == "period" and n["status"] == "done"}   # closed periods: a held candidate there was carried to the next period
 for r in runs:                                                    # an error of a closed period is history, not a live error: kept as stopped with its message
     if r.get("status") == "error" and str(r.get("tag", "")).split("_")[0] in PERIOD_DONE:
@@ -454,7 +854,33 @@ def _sha256(path):
         for blk in iter(lambda: fh.read(1 << 20), b""):
             h.update(blk)
     return h.hexdigest()
+PASSED8 = set()                                                   # every verified notebook version (first 8 hex characters of its sha256): dashboard/verify/*.json that passed and the research log's verify rows that passed, as in scripts/dashcheck.sh
+for _f in glob.glob("dashboard/verify/*.json"):
+    try:
+        _r = json.load(open(_f))
+        if str(_r.get("verdict", "")).upper() == "PASS" and _r.get("notebook_sha256"):
+            PASSED8.add(str(_r["notebook_sha256"])[:8])
+    except Exception:
+        pass
+for _x in LOG:
+    if _x.get("kind") == "verify" and "PASS" in str(_x.get("title", "")) + str(_x.get("detail", ""))[:40]:
+        PASSED8 |= {s[:8] for s in re.findall(r"\b[0-9a-f]{8,64}\b", str(_x.get("title", "")) + " " + str(_x.get("detail", "")))}
+SELFOK = {}                                                       # per candidate: the notebook versions its builder reported as passing the one-minute self-check ("자가 점검 OK (sha …)"), the gate before a run since 2026-11-29 20:2x (user)
+sys.path.insert(0, "dashboard")
+from version_evidence import self_checked_versions
+for _x in LOG:
+    for _v, _hash in self_checked_versions(_x):
+        SELFOK.setdefault(_v, set()).add(_hash)
+    _tt = str(_x.get("title", ""))
+    if re.search(r"자가 점검\s*(?:OK|통과)", _tt) and not re.fullmatch(r"\d+\.\d+", _x.get("exp", "")):
+        for _v in set(re.findall(r"\d+\.\d+_[A-Z]", str(_x.get("exp", "")) + " " + _tt[:12])):
+            SELFOK.setdefault(_v, set()).update(s[:8] for s in re.findall(r"\b[0-9a-f]{8,64}\b", _tt + " " + str(_x.get("detail", ""))))
+for n in notes:                                                   # the note's headline that names the version it self-checked ("노트북 v2(sha a512d72f, …)를 만들었고 1분 자가 점검을 마쳤다"; 0.10_D, main 21:36)
+    _hl = str(n.get("headline") or "")
+    if n.get("type") == "candidate" and re.search(r"자가 점검(?:을)? (?:마쳤|통과|OK)", _hl):
+        SELFOK.setdefault(n["version"], set()).update(s[:8] for s in re.findall(r"sha(?:256)?[ :]*([0-9a-f]{8,64})", _hl))
 FINALV = set()                                                    # candidates with a final standard result record (not interim) on any server
+FINALP = {}                                                       # per candidate: (time, part) of its latest final record; part is the notebook part it closes ("A" of a notebook with parts A and B), or None
 for _f in glob.glob("backup/*/results/result_*.jsonl"):
     try:
         for _l in open(_f, errors="replace").read().splitlines():
@@ -464,6 +890,8 @@ for _f in glob.glob("backup/*/results/result_*.jsonl"):
                 continue
             if isinstance(_r, dict) and _r.get("kind") == "result" and _r.get("version") and not _r.get("interim") and _r.get("value") is not None:
                 FINALV.add(_r["version"])
+                if str(_r.get("time", "")) >= FINALP.get(_r["version"], ("", None))[0]:   # the latest final record decides which part is over
+                    FINALP[_r["version"]] = (str(_r.get("time", "")), str(_r.get("part") or "").strip() or None)
     except Exception:
         pass
 for n in notes:                                                   # the note's own status field is only the page's fallback when this fails
@@ -476,6 +904,8 @@ for n in notes:                                                   # the note's o
         live = any(r.get("status") == "running" for r in rs)
         verdict, note_st = n.get("verdict") or "", n.get("status_note", n["status"])
         decided = bool(verdict and not re.search("진행 중|다시 실행|검증 중|준비 중|실행 중|대기|판정 전|^중간", verdict)) or (not verdict and note_st in FINAL)
+        if decided and live and re.search(r"\d\d:\d[\dx]x? 다시 띄움", str(n.get("result") or "")):   # judged, then deliberately launched again (the note's result section says "22:2x 다시 띄움: …"; 0.9_H, main 22:3x): running, not 판정 끝
+            decided, n["relaunch"] = False, True
         between = False                                           # "실행 중" needs a live process; a notebook between two phases is waiting
         earlier = bool(tr) or any(r.get("kind") == "nb" and (r.get("status") == "done" or r.get("verdict") or r.get("table")) for r in rs)
         okd = lambda r: r.get("status") == "done" or (r.get("kind") == "nb" and bool(r.get("verdict") or r.get("table")))
@@ -488,8 +918,60 @@ for n in notes:                                                   # the note's o
         nbp = n.get("notebook"); sha = _sha256(nbp) if nbp and os.path.exists(nbp) else None
         vv = str((vr or {}).get("verdict", "")).upper(); same = bool(vr) and vr.get("notebook_sha256") == sha
         lost = [r for r in rs if r.get("status") == "lost"]
-        if live:
-            st, why = "실행 중", ""
+        _pd = (FINALP.get(v) or ("", None))[1] if not decided else None   # a notebook in parts (0.10_A: part A measured, then part B): the part its latest final record closes, and the next part the note describes
+        _pn = chr(ord(_pd) + 1) if _pd and len(_pd) == 1 and _pd.isalpha() else None
+        if not _pn or not re.search(rf"{_pn}부", " ".join(str(n.get(_k) or "") for _k in ("exp_s", "exp", "idea", "headline"))):   # a part name that is not one letter, or a next part the note does not describe: no part stage
+            _pd = _pn = None
+        if _pd:
+            n["part_done"], n["part_next"] = _pd, _pn
+        jobs=[r for r in allocations if (r.get("tag")==v or (r.get("digest") and r.get("digest")==sha)) and (not r.get("digest") or r.get("digest")==sha)]
+        schedules=[r for r in jobs if r["kind"]=="allocation"]
+        n["allocations"]=[{k:r.get(k) for k in ("job","phase","host")} for r in schedules if r["phase"]!="dispatched"]
+        n["partial_measurements"]=[r for r in jobs if r["kind"]=="measurement_progress"]
+        n["dependencies"]=[r for r in jobs if r["kind"]=="dependency"]
+        artifacts=sorted([item for (tag,part,h),item in metadata.items() if tag==v],key=lambda r:(r["part"],r["host"]))
+        if artifacts:n["completed_measurements"]=artifacts
+        adopted=next((r for r in artifacts if r.get("adopt")),None)
+        if adopted and not verdict:
+            n["verdict"]="채택("+adopted["adopt"]+")"
+            n["status"]="adopted"
+            n["adopt_s"]=adopted["adopt"]
+            ci=adopted["ci_pct"]
+            n["gain_s"]=f'{adopted["adopt"]}의 반복 읽기/GDN 상대 PPL이 다른 단독 복원 대비 {adopted["effect_pct"]:.2f}% 낮다(95% 구간 {ci[0]:.2f}~{ci[1]:.2f}%).'
+            verdict=n["verdict"];decided=True
+        n["companion_jobs"]=[r for r in companions if r["tag"]==v]
+        sft = [r for r in rs if r.get("sft_mode")]
+        if sft and not decided and not lost:
+            busy=[r for r in sft if r["status"]=="running"]
+            training=[r for r in sft if r.get("sft_phase")=="evaluated"]
+            if busy or live:
+                stages={"probe":"메모리 실측","training":"미세조정","generation":"생성 평가"}
+                words="·".join(dict.fromkeys(stages.get(r["sft_phase"],"시작 준비") for r in busy))
+                st,why="실행 중",(words or "시작 준비")+" 중이다."
+            elif any(r["status"]=="error" for r in sft):
+                st,why="오류로 멈춤","실측 또는 실행이 오류로 끝났다. 행별 상태는 상세 화면에 있다."
+            elif any(r.get("sft_phase") in ("queued","retry") for r in sft):
+                probes=sum(r.get("sft_mode")=="probe" and r.get("sft_phase") in ("queued","retry") for r in sft)
+                retry=sum(r.get("sft_phase")=="retry" for r in sft)
+                st,why="실행 대기",(f"실제 대기열에서 {probes}개 행의 메모리 실측 차례를 기다린다." if probes else "실제 대기열에서 미세조정 차례를 기다린다.")+(f" 그중 {retry}개는 앞선 실측을 고쳐 다시 배정했다." if retry else "")
+            elif len(training)==(4 if v=="0.11_D" else 13):
+                st,why="분석 중","모든 행의 생성 평가가 끝나 같은 시드끼리 비교한다."
+            else:
+                st,why="다음 단계 대기","기록된 단계가 끝나 다음 실측이나 학습을 기다린다."
+        elif live and decided:                                       # judged, but the notebook still writes its analysis files (0.8_J: per-token validation losses and a cost measurement after training; main 20:0x)
+            st, why = "판정 끝 · 분석 파일 쓰는 중", "판정이 났고, 노트북이 남은 분석 파일(token별 검증 손실, 비용 측정)을 쓰는 중이다."
+        elif live and _pd:                                           # the next part runs now (main 21:0x: 0.10_A showed 독립 검증 중 and 0% · 비교 200% although part A had finished)
+            st, why = "실행 중", f"{_pd}부 측정이 끝나 결과 기록이 나왔고, 지금은 {_pn}부가 도는 중이다."
+        elif live:                                                 # since 2026-11-29 20:2x (user) independent verification is no longer a gate: a run launched after the one-minute self-check is a normal run; the detail view says the verification is still going on
+            _txt_only = [x for x in LOG if x.get("kind") == "verify" and x.get("exp") == v and "독립 검증" in str(x.get("title", ""))]   # the latest independent check failed on text only and the text was fixed (0.9_S 20:33 FAIL(글만), v1.1 20:35; main 21:36)
+            _txt_only = bool(_txt_only) and "FAIL" in str(_txt_only[-1].get("title", "")) and "글만" in str(_txt_only[-1].get("title", "")) and any(x.get("kind") == "change" and x.get("exp") == v and "글만" in str(x.get("title", "")) and x.get("time_kst", "") >= _txt_only[-1].get("time_kst", "") for x in LOG)
+            st, why = "실행 중", ("" if not sha or (sha[:8] in PASSED8 and not (vv == "FAIL" and same)) else "독립 검증은 계산을 통과했고, 지적된 글은 고쳤다." if _txt_only else "독립 검증에서 문제가 나와 노트북을 고치는 중이다. 지금 도는 실행은 계속 돈다." if vv == "FAIL" and same else "1분 자가 점검을 거쳐 띄웠고, 독립 검증은 실행과 함께 진행 중이다.")
+        elif n.get("notebook_only") and not live and not earlier:
+            st,why="준비 중",n["headline"]
+        elif not live and not earlier and not decided and note_st=="verified" and re.search(r"배정기(?:에|에서) 등록|배정기에 등록|대기열에 등록",str(n.get("headline",""))):
+            st,why="실행 대기",n["headline"]
+        elif not live and not earlier and not decided and note_st=="building" and not nbp and tuple(map(int,v.split("_")[0].split("."))) >= (0,11):
+            st,why="준비 중",n.get("headline") or "후보를 검증할 노트북을 작성 중이다."
         elif not decided and any(r.get("wait") == "quiet card" for r in rs):   # alive, but waiting for a quiet card before it measures: an existing stage word, with the reason
             st, why = "실행 대기", "노트북은 떠 있고, 측정에 쓸 조용한 카드(다른 실행이 없는 카드)가 빌 때까지 기다린다."
         elif lost and not decided:
@@ -503,17 +985,39 @@ for n in notes:                                                   # the note's o
             st, why = ("끝남", "판정이 나서 남은 실행을 멈췄다.") if ns_ > nd else ("끝남", "판정이 났다.")   # judged: the verdict chip speaks; stopped runs only in the reason (08:36 audit)
         elif note_st in ("hold", "on_hold") or str(n.get("headline", "")).startswith("보류"):   # put on hold by decision (the note says why): stopped, with its reason
             hl = str(n.get("headline", "")).strip()
-            st, why = ("멈춤" if tr else "보류"), (hl.split(". ")[0].rstrip(".") + "." if hl.startswith("보류") else "보류: 판정 없이 실행을 멈춰 두었다.")   # put on hold before any run started: 보류; runs were started and then stopped: 멈춤
+            st, why = ("멈춤" if tr else "보류"), (hl if hl and tuple(map(int,v.split("_")[0].split("."))) >= (0,11) else (hl.split(". ")[0].rstrip(".") + "." if hl.startswith("보류") else "보류: 판정 없이 실행을 멈춰 두었다."))   # put on hold before any run started: 보류; runs were started and then stopped: 멈춤
             if v.rsplit("_", 1)[0] in PERIOD_DONE:                  # its period is closed: carried to the next period, not a stop of this board
                 st = "다음 기간으로 넘김"
         elif note_st == "stopped" and rs:                            # main stopped the remaining runs on purpose (2026-11-29): the verdict is written from the finished seeds
             st, why = "분석 중", "남은 실행을 일부러 멈췄고, 끝난 seed로 판정을 쓰는 중이다."
+        elif not decided and not live and any(r["phase"]=="active" for r in schedules):
+            st,why="평가 중","배정표의 활성 실행 "+", ".join(r["job"] for r in schedules if r["phase"]=="active")+"이 진행 중이다."
+        elif not decided and not live and not artifacts and any(r["phase"]=="queued" for r in schedules):
+            st,why="실행 대기","배정표에 등록되어 실행을 기다린다."
+        elif not decided and not live and not artifacts and n["dependencies"]:
+            st,why="부모 결과 대기","같은 장비에서 부모 모델의 학습과 생성 평가가 끝나면 배정한다."
+        elif n["companion_jobs"] and not live:
+            st,why="후속 평가 중"," · ".join(sorted(set(r["job"] for r in n["companion_jobs"])))+" 평가 노트북이 실행 중이다."
+        elif artifacts and not tr and not live and not _pn and not any(r.get("status")=="error" for r in rs):
+            st,why="측정 완료"," · ".join(dict.fromkeys(r["label"] for r in artifacts))+" 결과가 나왔다."
+        elif _pd and any(r.get("status") == "error" for r in rs):   # the next part failed: an error, never "waiting"
+            st, why = "오류로 멈춤", f"{_pd}부 측정은 끝났고, {_pn}부 실행이 오류로 멈췄다."
+        elif _pd:                                                  # an earlier part is over and nothing runs: that part is measured, the next one waits (never a verification stage)
+            st, why = f"측정 끝 ({_pd}부)", f"{_pd}부 측정이 끝나 결과 기록이 나왔다. {_pn}부는 아직 돌지 않고 차례를 기다린다."
+        elif not earlier and not live and note_st in ("verified","ready") and sha:
+            st,why="실행 대기","노트북이 준비되었고 실행을 기다린다."
         elif note_st == "planned" and sha:                           # a verified notebook deliberately deferred (the note says to what): not waiting for a GPU
             st, why = "준비 중", "검증은 통과했고, 먼저 끝나야 하는 실험의 결과가 나올 때까지 실행을 미뤄 두었다."
         elif tr and not live and v in FINALV and not any(r.get("status") == "error" for r in tr):   # runs are over and the notebook wrote its final result record: the verdict is being written, whatever the verification log says
             st, why = "분석 중", "실행이 모두 끝났고 최종 결과 기록이 나왔다. 판정을 노트에 옮기는 중이다."
-        elif sha and not live and not (tr and all(r.get("status") == "done" for r in tr)) and [x for x in LOG if x.get("kind") == "incident" and x.get("status") != "done" and (x.get("exp") == v or str(x.get("title", "")).startswith(v + " ")) and x.get("time_kst", "") >= "2026-11-29 03:30"]:   # a run stopped as invalid (open incident): the stage says why and where the fixed version stands
-            _ic = [x for x in LOG if x.get("kind") == "incident" and x.get("status") != "done" and (x.get("exp") == v or str(x.get("title", "")).startswith(v + " "))][-1]
+        elif not tr and not live and v in FINALV and not any(r.get("status") == "error" for r in rs):   # (its notebook record is gone once the process exits: 0.10_A part B, 22:11)   # a measuring notebook (no training runs) that wrote its final record and stopped: the same
+            st, why = "분석 중", "측정이 끝났고 최종 결과 기록이 나왔다. 판정을 노트에 옮기는 중이다."
+        elif not live and _istop(v):
+            _r = _istop(v); _rs = re.search(r"\(([^()]*)\)\s*$", str(_r.get("title", "")))
+            _mid = "중간 판정" in str(_r.get("title", ""))
+            st, why = "멈춤", ("중간 판정으로 남은 실행을 멈췄다" if _mid else "남은 실행을 일부러 멈췄다") + (f"({_rs.group(1)})." if _rs and not re.search(r"\b[a-z][a-z0-9]*_[a-z0-9_]+\b", _rs.group(1)) else ("(미리 정한 목표에 닿을 수 없음)." if _mid else "."))
+        elif sha and not live and not (tr and all(r.get("status") == "done" for r in tr)) and [x for x in LOG if x.get("kind") == "incident" and x.get("status") not in ("done", "fixed") and (x.get("exp") == v or str(x.get("title", "")).startswith(v + " ")) and x.get("time_kst", "") >= "2026-11-29 03:30"]:   # a run stopped as invalid (open incident): the stage says why and where the fixed version stands
+            _ic = [x for x in LOG if x.get("kind") == "incident" and x.get("status") not in ("done", "fixed") and (x.get("exp") == v or str(x.get("title", "")).startswith(v + " "))][-1]
             _vf = [y for y in LOG if y.get("kind") == "verify" and y.get("exp") == v and y.get("time_kst", "") >= _ic.get("time_kst", "")]
             _m = re.search(r"반복 [\d·]+번에서 NaN", str(_ic.get("title", "")) + " " + str(_ic.get("detail", "")))
             _pre = f"앞 판은 {_m.group(0)[:-len(' NaN')]} 손실이 숫자가 아닌 값이 되어 판정에 쓸 수 없어 멈췄고, " if _m else "앞 판은 판정에 쓸 수 없어 멈췄고, "
@@ -521,9 +1025,13 @@ for n in notes:                                                   # the note's o
                 _pre = "앞 판은 메모리 측정을 시작하지 못했고, "
             if not _m and re.search(r"prep 실패|데이터 준비.*(실패|멈)", str(_ic.get("title", ""))):   # the data preparation of the notebook failed (0.9_F, 2026-11-29): no training run was started
                 _pre = "앞 판은 데이터 준비에서 멈췄고, "
+            _km = re.search(r"공유 메모리 (\d+) ?KB 요구, GPU 한도 (\d+) ?KB", str(_ic.get("detail", "")))
+            if not _m and re.search(r"커널", str(_ic.get("title", ""))):   # a kernel that runs on none of our GPUs (0.9_N, 2026-11-29 17:22)
+                _pre = f"앞 판은 커널이 공유 메모리 {_km.group(1)} KB를 요구해(GPU 한도 {_km.group(2)} KB) 어느 GPU에서도 돌지 않았고, " if _km else "앞 판은 커널이 우리 GPU에서 돌지 않았고, "
+            _fx = [y for y in LOG if y.get("kind") in ("build", "change", "code", "notebook") and v in str(y.get("exp", "")) and y.get("time_kst", "") >= _ic.get("time_kst", "")]   # a new version was written after the incident
             if _vf and re.search(r"PASS", str(_vf[-1].get("title", ""))):
                 st, why = "독립 검증 통과 · 실행 대기", _pre + "고친 판이 독립 검증을 통과해 실행을 기다린다."
-            elif same and vv == "PASS":                               # the notebook is still the verified version that failed: it is being fixed, no new version yet (0.9_F, 2026-11-29)
+            elif not _fx:                                             # no new version written since the incident: it is being fixed (0.9_F v1, 0.9_N v3, 2026-11-29)
                 st, why = "오류로 멈춤", _pre + "노트북을 고치는 중이다. 고친 판은 다시 독립 검증을 받는다."
             else:
                 st, why = "독립 검증 중", _pre + "고친 판을 독립 검증하는 중이다."
@@ -531,6 +1039,8 @@ for n in notes:                                                   # the note's o
             st, why = "준비 중", "노트만 있고 노트북은 아직 만들기 시작하지 않았다."
         elif not sha:
             st, why = "문서만 있음 · 노트북 만드는 중", "노트는 있고 노트북 파일은 아직 없다."
+        elif sha[:8] in SELFOK.get(v, set()) and not earlier and not (vv in ("PASS", "FAIL") and same):   # the notebook as it is now passed the builder's one-minute self-check: it waits for its turn in the queue (independent verification runs alongside, no longer a gate)
+            st, why = "실행 대기", "1분 자가 점검을 통과해 대기열에서 차례를 기다린다. 독립 검증은 뒤에서 따로 한다."
         elif vv == "PASS" and not same:
             st, why = "검증 뒤 노트북이 바뀌어 다시 검증하는 중", "독립 검증을 통과한 뒤 노트북 파일이 바뀌어 다시 검증해야 한다."
         elif vv == "FAIL" and same:
@@ -557,12 +1067,44 @@ for n in notes:                                                   # the note's o
             st, why = "측정 중 · 곧 실행", "실행을 띄웠다. 지금은 메모리를 재는 단계이고, 측정이 끝나면 런처가 실행을 시작한다."
         elif vv == "PASS":                                           # waiting to start: the note's headline when it states when and where it starts ("검증을 통과했고 곧 시작한다. …")
             hl = str(n.get("headline", "")).strip()
-            st, why = "실행 대기", (hl if hl.startswith("검증을 통과") else "독립 검증을 통과했고 실행을 기다린다.")
+            st, why = "독립 검증 통과 · 실행 대기", (hl if hl.startswith("검증을 통과") else "독립 검증을 통과했고 실행을 기다린다.")   # the same words as after a fixed version passed (main 18:38: 0.9_M, 0.9_N, 0.9_O read alike)
         else:
             st, why = "독립 검증 중", "노트북을 독립 검증하는 중이다. 통과하면 실행한다."
-        n.update(stage=st, stage_cls=STAGE_CLS.get(st, "gray"), stage_why=why, stage_between=bool(between), nb_sha256=sha)
+        if st in ("다음 단계 대기", "독립 검증 통과 · 실행 대기") and not live and not decided:   # paused on purpose to make room (main 20:0x~20:3x: 0.9_M, 0.9_R, 0.9_O, 0.9_E, 0.9_P): the log row that paused it, never "waiting for the next stage"
+            _lt = v.split("_")[1]
+            def _paused_by(x):                                     # the candidate is the one stopped: named before the stop word in its clause, outside parentheses ("…를 멈춤(0.9_T 측정 자리)" pauses 0.9_E, not 0.9_T)
+                _tt = str(x.get("title", ""))
+                if x.get("kind") not in ("decision", "ops") or not re.search(r"잠시|자리", _tt):
+                    return False
+                for _seg in re.split(r"[;,]", _tt):
+                    if "멈" not in _seg:
+                        continue
+                    _pre = re.sub(r"\([^()]*\)", "", _seg.split("멈")[0])
+                    if v in _pre or (v in re.findall(r"\d+\.\d+_[A-Z]", str(x.get("exp", ""))) and re.search(rf"(?<![A-Za-z0-9_.]){_lt}(?=\s)", _pre)):
+                        return True
+                return False
+            _pz = [x for x in LOG if _paused_by(x)]
+            _pz = [x for x in _pz if v in str(x.get("title", ""))] or _pz   # a row that names the candidate itself first (0.9_L 19:41), then one that names it by letter
+            if _pz:
+                st, why = "멈춤", f"자리를 내주려고 잠시 멈췄다({str(_pz[-1].get('time_kst', ''))[11:16]} 기록). 기각이 아니고, 다시 돌 차례를 기다린다."
+        if tuple(map(int,v.split("_")[0].split("."))) >= (0,9) and not live and st in ("측정 중 · 곧 실행","독립 검증 통과 · 실행 대기"):
+            st,why="실행 대기","다음 실행을 기다린다."
+        n.update(stage=st, stage_cls=STAGE_CLS.get(st, "gray"), stage_why=why, stage_between=bool(between), nb_sha256=sha, stop_mid=bool(_istop(v)))
+        if not decided and tuple(map(int,v.split("_")[0].split("."))) >= (0,9):
+            source_status={"평가 중":"evaluating","부모 결과 대기":"waiting_parent","후속 평가 중":"evaluating","측정 완료":"measured","일부 끝남 · 나머지 대기":"queued","다음 기간으로 넘김":"carried","모델 전체 측정으로 넘김":"carried","독립 검증 통과 · 실행 대기":"queued","측정 중 · 곧 실행":"queued","보류":"hold","실행 대기":"queued","다음 단계 대기":"queued","준비 중":"building","분석 중":"analyzing","멈춤":"stopped","오류로 멈춤":"error"}
+            if st in source_status:
+                n["status"]=source_status[st]
+            elif st=="실행 중":
+                phases={r.get("sft_phase") for r in sft if r["status"]=="running"}
+                n["status"]="measuring" if phases=={"probe"} else "evaluating" if phases=={"generation"} else "running"
+
     except Exception as e:
         problems.append(f"{n.get('version')}: 단계 계산 실패 {e}")
+for n in notes:                                                   # the candidate's latest verdict row of the research log: the detail view shows it when the note's result section was written before the verdict (0.9_A, main 21:0x)
+    if n["type"] == "candidate":
+        _vl = [x for x in LOG if x.get("kind") == "verdict" and (x.get("exp") == n["version"] or str(x.get("title", "")).startswith(n["version"] + " "))]
+        if _vl:
+            n["verdict_log"] = {k: str(_vl[-1].get(k) or "") for k in ("time_kst", "title", "detail")}
 tags = {r["tag"] for r in runs}
 for n in notes:
     if n["type"] == "candidate" and n["grid"] and n["version"] in tags:
@@ -577,6 +1119,44 @@ for line in open("results/res_server.jsonl"):
         base.setdefault(f'{r["n"]}_{r["d"]}', []).append(dict(ind=r["acc_in_dist"], deep=r["acc_deep"], byr=r.get("acc_deep_by_squarings"), seed=r["seed"]))
 open("dashboard/problems.txt", "w").write("\n".join(problems))
 limits_md = open("notes/한계 현황.md").read() if os.path.exists("notes/한계 현황.md") else ""
+situation_md = open("notes/현 상황 정리.md").read() if os.path.exists("notes/현 상황 정리.md") else ""   # the 현 상황 정리 window (user request 2026-11-29 18:45)
+top_comparison = None
+top_file = "notes/후보 상위 비교.md"
+if os.path.isfile(top_file):
+    with open(top_file) as h:
+        content = h.read()
+    expected = ["종합","비용","표현 용량","정답률","다른 구조와 비교","언어 모델 안에서 이득"]
+    lines = content.splitlines()
+    def top_cells(line):
+        return [x.strip().replace("\\|","|") for x in re.split(r"(?<!\\)\|",line.strip().strip("|"))]
+    for ix,line in enumerate(lines):
+        if not line.lstrip().startswith("|") or top_cells(line)!=expected:continue
+        body=[]
+        for line in lines[ix+2:]:
+            if not line.lstrip().startswith("|"):break
+            body.append(top_cells(line))
+        if len(body)==3 and all(len(row)==6 and all(row) for row in body):
+            stamp=re.search(r"(\d{4}-\d\d-\d\d \d\d:\d\d(?::\d\d)?)\s*KST",content)
+            details={m.group(1).strip():m.group(2).strip() for m in re.finditer(r"^## (\d+\.\d+_[A-Z](?:[ \t]+[\w.-]+)?)[^\n]*\n(.*?)(?=^## |\Z)",content,re.M|re.S)}
+            ref_section=re.search(r"^## 그래프 비교 기준\s*\n(.*?)(?=^## |\Z)",content,re.M|re.S)
+            references={}
+            if ref_section:
+                for row in ref_section.group(1).splitlines():
+                    cells=top_cells(row) if row.startswith("|") else []
+                    if len(cells)==3 and all(re.fullmatch(r"\d+\.\d+_[A-Z] [\w.-]+",c) for c in cells[:2]):
+                        references[cells[0]]={"baseline":cells[1],"control":cells[2] if re.fullmatch(r"\d+\.\d+_[A-Z] [\w.-]+",cells[2]) else None}
+            stage_section=re.search(r"^## 단계별 대조\s*\n(.*?)(?=^## |\Z)",content,re.M|re.S)
+            latest_section=re.search(r"^## 최신 짝지은 측정\s*\n(.*?)(?=^## |\Z)",content,re.M|re.S)
+            top_comparison=dict(latest=latest_section.group(1).strip() if latest_section else "",stages=stage_section.group(1).strip() if stage_section else "",headers=expected,rows=body,source=top_file,asof=stamp.group(1) if stamp else "",details=details,references=references)
+        break
+cost_notes = []
+for title in ("비용_소형모델", "비용_0.10_C", "비용_Qwen"):
+    file = "notes/인수인계/agent_reports/" + title + ".md"
+    if os.path.isfile(file):
+        with open(file) as h:
+            text = h.read().strip()
+        section = re.search(r"^## 대시보드[ \t]*\n(.*?)(?=^## |\Z)",text,re.M|re.S)
+        cost_notes.append(dict(file=file,title=title,text=section.group(1).strip() if section else text))
 def model_cost():
     """Whole-model training-step measurements (bench and probe records copied back from the servers): each model with
     Square layers against the model without them, measured in the same session with the same batch."""
@@ -603,7 +1183,7 @@ def model_cost():
                     continue
                 groups.setdefault(key, []).append(dict(tag=r.get("tag"), host=host, gpu=r.get("gpu"), params=r.get("params"), n_square=int(r.get("n_square") or 0),
                                                        hops_r=r.get("hops_r"), row=str(r.get("row") or r.get("variant") or r.get("square_spec") or ""),
-                                                       aux=float(r.get("hop_aux") or 0), bs=bs, ms=round(ms, 2)))
+                                                       aux=float(r.get("hop_aux") or 0), bs=bs, ms=round(ms, 2), quiet=r.get("quiet")))   # quiet False: measured on a busy card
             except Exception:
                 continue
         for key, rs in groups.items():
@@ -612,7 +1192,7 @@ def model_cost():
                 continue
             for x in rs:
                 if x["n_square"] > 0:
-                    out.append(dict(x, ratio=round(x["ms"] / base[-1]["ms"], 3), kind=key[0]))
+                    out.append(dict(x, ratio=round(x["ms"] / base[-1]["ms"], 3), kind=key[0], busy=bool(x.get("quiet") is False or base[-1].get("quiet") is False)))   # either side measured on a busy card (main 21:36)
     return out
 
 def bench_recs():
@@ -684,7 +1264,20 @@ def std_results():
             except Exception:
                 continue
             if isinstance(r, dict) and r.get("kind") == "result" and r.get("version"):
-                out.append(dict({k: r.get(k) for k in ("version", "limit", "metric", "value", "compare", "target", "better", "setting", "seeds", "interim", "verdict", "time", "report_only", "solves_limit")}, host=host))
+                e = dict({k: r.get(k) for k in ("version", "limit", "metric", "value", "compare", "target", "better", "setting", "seeds", "interim", "verdict", "time", "report_only", "solves_limit", "part")}, host=host)
+                try:                                              # answer-in-context recall bpb per task and seed (0.10_A part B, field m3): (new − old) / old in %, negative = the new layer is better (main 22:1x)
+                    m3 = r.get("m3")
+                    if isinstance(m3, dict):
+                        e["m3pct"] = {t: [round(100 * (p_ - g_) / g_, 2) for g_, p_ in zip(x["bpb"]["gdn"]["in"], x["bpb"]["plain"]["in"]) if g_] for t, x in m3.items() if isinstance(x, dict) and isinstance(x.get("bpb"), dict)}
+                except Exception:
+                    pass
+                try:                                              # the notebook's own summary next to the record (0.10_H: results/h_<tag>/<part>/summary.json): the new − old pair (P1) per group of places, nats, per seed
+                    for sf in glob.glob(f"backup/{host}/results/h_{r['version']}/*/summary.json"):
+                        pp = (json.load(open(sf)).get("pairs") or {}).get("P1") or {}
+                        e["p1"] = {gk: dict(point=gv.get("point"), seeds=[q[0] for q in (gv.get("per_seed") or {}).values() if isinstance(q, list) and q]) for gk, gv in pp.items() if isinstance(gv, dict) and isinstance(gv.get("point"), (int, float))}
+                except Exception:
+                    pass
+                out.append(e)   # part: the notebook part a record belongs to ("A", "B"; 0.10_A, 2026-11-29 21:0x)
     return out
 try:
     sres = std_results()
@@ -712,11 +1305,10 @@ def mlml_state():
         jobs = []
         for l in open("dashboard/.mlml_squeue", errors="replace").read().splitlines():
             p = l.strip().split("|")
-            if len(p) < 7 or not p[0].strip():
+            if len(p) != 5 or not p[0].strip():                   # scripts/mlml.sh status: id|name|gres|partition|state (the partition is the server's name)
                 continue
-            m = re.search(r"gpu(?::[\w.-]+)?[:=](\d+)", p[3])
-            node = p[5] if p[5] and p[5] not in ("(null)", "n/a") else p[6]
-            jobs.append(dict(id=p[0].strip(), name=p[1].strip(), state=p[2].strip(), gpus=int(m.group(1)) if m else 0, elapsed=p[4].strip(), node=node.strip()))
+            m = re.search(r"gpu(?::[\w.-]+)?[:=](\d+)", p[2])
+            jobs.append(dict(id=p[0].strip(), name=p[1].strip(), state=p[4].strip(), gpus=int(m.group(1)) if m else 0, elapsed="", node=p[3].strip()))
         out.update(total=sum(j["gpus"] for j in jobs), squeue_at=hm(at), squeue_from=frm)
         for s, x in out["servers"].items():
             x["jobs"] = [j for j in jobs if re.search(rf"\b{s}\b", j["node"])]
@@ -740,7 +1332,7 @@ try:
     mlml = mlml_state()
 except Exception:
     mlml = None
-json.dump(dict(updated=now, gpus=g, gpus_penguin=gp, penguin_hw=penguin_hw, hosts=HOSTS, runs=runs, notes=notes, baseline=base, limits_md=limits_md, model_cost=mcost, bench=bench, std_results=sres, page_stamp=page_stamp, mlml=mlml), open("dashboard/status.json.tmp", "w"), ensure_ascii=False)
+json.dump(dict(stage_schema=2,updated=now, gpus=g, gpus_penguin=gp, penguin_hw=penguin_hw, hosts=HOSTS, runs=runs, notes=notes, baseline=base, limits_md=limits_md, cost_notes=cost_notes, top_comparison=top_comparison, situation_md=situation_md, model_cost=mcost, bench=bench, std_results=sres, page_stamp=page_stamp, mlml=mlml), open("dashboard/status.json.tmp", "w"), ensure_ascii=False)
 import os; os.replace("dashboard/status.json.tmp", "dashboard/status.json")
 PY
   sleep 5

@@ -1,0 +1,32 @@
+# 0.10_J 어텐션 없는 모델에서 여러 번 읽기
+
+**무엇을 보나.** 12층 섞은 구조(GDN 9층 + 전체 어텐션 3층)에서 우리 층(여러 번 읽기)은 perplexity를 GDN보다 0.2~0.4%만 낮췄다(0.8_J). 크게 나은 곳은 어텐션이 못 맞히는 자리뿐이었다(드문 먼 회상 약 20%, 답이 문맥에 있는 FDA 회상 16~23%). 어텐션이 최근 128 token만 보게 하자 1.5% 나빴다(0.8_L). main의 원인 분석은 이렇다. 전체 어텐션 층이 정확한 찾기를 이미 하므로 우리 층의 몫이 가려진다. 이 노트북은 같은 12층 모델에서 어텐션 층을 모두 GDN 층으로 바꾸고(`--attn_every 0`), 기존 층과 우리 층을 견준다. main이 22:3x에 정확한 읽기 행을 더했다. 다듬은 이론은 "여러 번 읽기에는 긴 기억과 정확한 읽기가 둘 다 필요하다"이다. 그래서 흐리게 읽는 plain은 부하에 무너지고 정확한 읽기는 이득을 낼 것으로 본다.
+
+**기준.** 노트 `notes/0.10/0.10_J 어텐션 없는 모델에서 여러 번 읽기.md`가 행, 규칙, parameter 수, 비용 규칙의 기준이다. 아래는 요약이다.
+
+### 1. 행 (공통: FLAGS, DESIGN_FLAGS `--square_layers 2,6 --hops_r 3 --tie_kv 1 --square_identity 1 --hop_fp32 0 --tap_w 12 --gate_init 2.0`)
+
+| 행 | 플래그 | seed | 어디서 |
+|---|---|---|---|
+| `gdn` | `--variant gdn` | 0, 1 | 0.8_J의 기록(섞은 구조, 참고) |
+| `plain` | `--variant square --tie_kv 0 --hops_sample 2,4,8 --tap_attn 0` | 0, 1 | 0.8_J의 기록(섞은 구조, 참고) |
+| `gdn_noattn` | `--variant gdn --attn_every 0` | 0, 1 | 이 노트북(기준 행) |
+| `plain_noattn` | `--variant square --tie_kv 0 --hops_sample 2,4,8 --tap_attn 0 --attn_every 0` | 0, 1 | 이 노트북 |
+| `clean_noattn` | `--variant square --square_identity 0 --hop_aux 0.0 --hop_aux_on rand --hop_aux_frac 0.05 --hops_sample 2,4,8 --tap_attn 0 --hop_clean 20.0 --attn_every 0` | 0, 1 | 이 노트북 |
+| `plain_noattn_all` | `--variant square --tie_kv 0 --hops_sample 2,4,8 --tap_attn 0 --attn_every 0 --square_layers all` | 0, 1 | 이 노트북(부담 행: 측정한 step 시간이 gdn_noattn의 2.5배 이하일 때만) |
+
+우리 층은 0.8_J와 같은 2·6번 층에 넣는다. 그래서 0.8_J와 합쳐 2 × 2 표가 되고, 바뀌는 것은 어텐션 하나뿐이다. parameter(손으로 셈): 섞은 구조 gdn 115,005,420, gdn_noattn 116,830,608(+1.59%), plain_noattn 116,830,620, clean_noattn 114,453,336(묶은 코드라 2·6번 층의 투영이 빠짐), plain_noattn_all 116,830,680. 너비는 바꾸지 않았다.
+
+### 2. 규칙 (결과를 보기 전에 정함, 2026-11-29 22:3x KST)
+
+step 2288의 최종 검증 손실(학습에 쓰지 않은 1,025 token 조각 약 3,900개, 마지막 가중치)을 같은 seed끼리 짝지어 뺀다. 판정 짝은 `plain_noattn` − `gdn_noattn`, `clean_noattn` − `gdn_noattn`, `clean_noattn` − `plain_noattn`, `plain_noattn_all` − `gdn_noattn`이다(seed 0·1).
+- **뚜렷한 이득:** 두 seed 모두 차이 ≤ −0.0202(perplexity 2% 넘게 낮음).
+- **작은 이득:** 그렇지 않고 두 seed 모두 0 미만.
+- **이득 없음:** 그 밖.
+- 보고: 각 행 − 0.8_J `gdn`(섞은 구조와의 거리), 메운 비율 (L(gdn_noattn) − L(행)) / (L(gdn_noattn) − L(0.8_J gdn)), 겹침 (plain_noattn − gdn_noattn) − (0.8_J plain − 0.8_J gdn), 거리별 회상 손실, step 시간 비.
+- step 1001: 학습 중 검증 손실의 판정 짝 차이를 보고만 한다.
+- 뜻(결과 전에 적음): 뚜렷한 이득이면 1.2B에서 어텐션 층을 줄이고 순수 순환 최신 모델(Mamba2, DeltaNet, RWKV-7, GDN)과 견준다. 이득 없음이면 우리 층은 섞은 구조의 회상 덧붙임으로만 가치가 있다.
+
+### 3. 0.10_E에서 바꾼 것
+
+0.10_E 노트북(sha256 f60bce32…)을 복사했다. 0번 칸, VERSION·NOTEBOOK. 모델 칸: 0.10_B의 정확한 읽기(`hop_clean`, `hop_clean_ref`, GDNMix의 `hop_tau`와 `hop_read`의 정리, LM·build_model의 `--hop_clean`, 자체 시험 `clean_selftest`)를 글자 그대로 옮겼다(0을 넘을 때만 만들고 돈다). 학습 칸: `--hop_clean` 인자와 확인, 자체 시험 호출, 기록의 `clean_tau`, 측정 기록을 맞추는 모델 키에 `attn_every`·`hop_clean`. 실험 칸: 행, 기준 행, 부담 행의 비용 규칙(`stress_drop`), 기록의 `attn_every` 확인. 결과 칸: 판정 짝, 섞은 구조와의 거리, step 1001 보고, 결과 기록, 결과 그림. 데이터, 학습, 평가, 런처, 장부, 측정 고침은 0.10_E와 같다. 0.10_E의 `--sel_*` 코드는 그대로 두었고 이 노트북의 행은 쓰지 않는다.

@@ -1,0 +1,271 @@
+{
+  "cpu_threads": 2,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "fla": "0.6.0",
+  "model_revision": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+  "example_id": "5a879ab05542996e4f30887e",
+  "prompt": 82,
+  "answer": 1,
+  "results": [
+    {
+      "row": "zero_shot",
+      "phase": "prefill",
+      "ops": {
+        "aten.mm": 82117394432,
+        "aten.convolution": 75202560,
+        "aten.bmm": 5435817984
+      },
+      "sum": 87628414976
+    },
+    {
+      "row": "zero_shot",
+      "phase": "decode",
+      "ops": {
+        "aten.mm": 1503789056,
+        "aten.convolution": 1769472
+      },
+      "sum": 1505558528
+    },
+    {
+      "row": "base_lora",
+      "phase": "prefill",
+      "ops": {
+        "aten.mm": 82121424896,
+        "aten.convolution": 75202560,
+        "aten.bmm": 5435817984
+      },
+      "sum": 87632445440
+    },
+    {
+      "row": "base_lora",
+      "phase": "decode",
+      "ops": {
+        "aten.mm": 1503838208,
+        "aten.convolution": 1769472
+      },
+      "sum": 1505607680
+    },
+    {
+      "row": "base_lora",
+      "phase": "train",
+      "ops": {
+        "aten.mm": 137972482048,
+        "aten.convolution": 76087296,
+        "aten.bmm": 11341398016,
+        "aten.convolution_backward": 46497792
+      },
+      "sum": 149436465152
+    },
+    {
+      "row": "plain",
+      "phase": "prefill",
+      "ops": {
+        "aten.mm": 82121424896,
+        "aten.convolution": 75202560,
+        "aten.bmm": 5435817984
+      },
+      "sum": 87632445440
+    },
+    {
+      "row": "plain",
+      "phase": "decode",
+      "ops": {
+        "aten.mm": 1503838208,
+        "aten.convolution": 1769472
+      },
+      "sum": 1505607680
+    },
+    {
+      "row": "plain",
+      "phase": "train",
+      "ops": {
+        "aten.mm": 138321969152,
+        "aten.convolution": 76087296,
+        "aten.bmm": 11341398016,
+        "aten.convolution_backward": 46497792
+      },
+      "sum": 149785952256
+    },
+    {
+      "row": "query_control",
+      "phase": "prefill",
+      "ops": {
+        "aten.mm": 82121424896,
+        "aten.convolution": 75202560,
+        "aten.bmm": 6039797760
+      },
+      "sum": 88236425216
+    },
+    {
+      "row": "query_control",
+      "phase": "decode",
+      "ops": {
+        "aten.mm": 1503838208,
+        "aten.convolution": 1769472
+      },
+      "sum": 1505607680
+    },
+    {
+      "row": "query_control",
+      "phase": "train",
+      "ops": {
+        "aten.mm": 138321969152,
+        "aten.convolution": 76087296,
+        "aten.bmm": 12482248704,
+        "aten.convolution_backward": 46497792
+      },
+      "sum": 150926802944
+    },
+    {
+      "row": "square",
+      "phase": "prefill",
+      "ops": {
+        "aten.mm": 82121424896,
+        "aten.convolution": 75202560,
+        "aten.bmm": 6039797760
+      },
+      "sum": 88236425216
+    },
+    {
+      "row": "square",
+      "phase": "decode",
+      "ops": {
+        "aten.mm": 1503838208,
+        "aten.convolution": 1769472
+      },
+      "sum": 1505607680
+    },
+    {
+      "row": "square",
+      "phase": "train",
+      "ops": {
+        "aten.mm": 138321969152,
+        "aten.convolution": 76087296,
+        "aten.bmm": 12482248704,
+        "aten.convolution_backward": 46497792
+      },
+      "sum": 150926802944
+    },
+    {
+      "row": "all_lora",
+      "phase": "prefill",
+      "ops": {
+        "aten.mm": 82561123328,
+        "aten.convolution": 75202560,
+        "aten.bmm": 5435817984
+      },
+      "sum": 88072143872
+    },
+    {
+      "row": "all_lora",
+      "phase": "decode",
+      "ops": {
+        "aten.mm": 1509200384,
+        "aten.convolution": 1769472
+      },
+      "sum": 1510969856
+    },
+    {
+      "row": "all_lora",
+      "phase": "train",
+      "ops": {
+        "aten.mm": 167189119488,
+        "aten.convolution": 76087296,
+        "aten.bmm": 15099494400,
+        "aten.convolution_backward": 76087296
+      },
+      "sum": 182440788480
+    },
+    {
+      "row": "D_plain",
+      "phase": "prefill",
+      "ops": {
+        "aten.mm": 82561123328,
+        "aten.convolution": 75202560,
+        "aten.bmm": 5435817984
+      },
+      "sum": 88072143872
+    },
+    {
+      "row": "D_plain",
+      "phase": "decode",
+      "ops": {
+        "aten.mm": 1509200384,
+        "aten.convolution": 1769472
+      },
+      "sum": 1510969856
+    },
+    {
+      "row": "D_plain",
+      "phase": "train",
+      "ops": {
+        "aten.mm": 167189119488,
+        "aten.convolution": 76087296,
+        "aten.bmm": 15099494400,
+        "aten.convolution_backward": 76087296
+      },
+      "sum": 182440788480
+    },
+    {
+      "row": "D_square",
+      "phase": "prefill",
+      "ops": {
+        "aten.mm": 82561123328,
+        "aten.convolution": 75202560,
+        "aten.bmm": 6039797760
+      },
+      "sum": 88676123648
+    },
+    {
+      "row": "D_square",
+      "phase": "decode",
+      "ops": {
+        "aten.mm": 1509200384,
+        "aten.convolution": 1769472
+      },
+      "sum": 1510969856
+    },
+    {
+      "row": "D_square",
+      "phase": "train",
+      "ops": {
+        "aten.mm": 167189119488,
+        "aten.convolution": 76087296,
+        "aten.bmm": 16777216000,
+        "aten.convolution_backward": 76087296
+      },
+      "sum": 184118510080
+    },
+    {
+      "row": "full_sft",
+      "phase": "prefill",
+      "ops": {
+        "aten.mm": 82117394432,
+        "aten.convolution": 75202560,
+        "aten.bmm": 5435817984
+      },
+      "sum": 87628414976
+    },
+    {
+      "row": "full_sft",
+      "phase": "decode",
+      "ops": {
+        "aten.mm": 1503789056,
+        "aten.convolution": 1769472
+      },
+      "sum": 1505558528
+    },
+    {
+      "row": "full_sft",
+      "phase": "train",
+      "ops": {
+        "aten.mm": 250863550464,
+        "aten.convolution": 76087296,
+        "aten.bmm": 15099494400,
+        "aten.convolution_backward": 467556433920
+      },
+      "sum": 733595566080
+    }
+  ]
+}

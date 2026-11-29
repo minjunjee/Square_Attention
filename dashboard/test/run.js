@@ -16,7 +16,7 @@ for (const t of ["tick(); setInterval(tick, 15000);", "watchPage(); setInterval(
   if (!js.includes(t)) { console.log(`FAIL the timer line "${t}" was not found`); console.log("TEST FAILED"); process.exit(0); }
   js = js.replace(t, "");
 }
-process.env.DASH_STATUS = status; process.env.DASH_LIMITS = limits;
+process.env.DASH_STATUS = status; process.env.DASH_LIMITS = limits; process.env.DASH_PAGE = page;
 const code = fs.readFileSync(path.join(__dirname, "stub.js"), "utf8") + "\n" + js + "\n" + fs.readFileSync(path.join(__dirname, "checks.js"), "utf8");
 global.require = require;                                  // the stub and the checks read files
 try { vm.runInThisContext(code, { filename: "dashboard-test.js" }); }

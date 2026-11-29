@@ -1,0 +1,8 @@
+{
+ "version": "0.9_P",
+ "notebook": "code/0.9/0.9_P Triadic 키 상태.ipynb",
+ "notebook_sha256": "1455949e4fc2f5ca35213b1a581ac2a97ee97d939e4d009d42e21f49e304948b",
+ "verdict": "PASS",
+ "how": "93 GiB 한도 수정 검증: 수정 전 사본 sha = 기존 PASS 기록, 바이트·셀 비교로 assert 한 줄과 메시지 한 줄만 바뀜(메타데이터·출력 동일), 다른 곳은 GPU_GB_LIMIT 변수만 써서 90 숫자에 기대는 곳 없음(설명 주석 '90 이하'만 남음), 프로세스 상한·장부 규칙·MLML 80% 그대로, ast 통과, pyflakes 정의 안 된 이름 0",
+ "recorded": "2026-11-29 19:27 KST"
+}
