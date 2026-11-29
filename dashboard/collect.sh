@@ -219,6 +219,12 @@ def sft_queue():
                     logical=re.search(r"_sft_"+re.escape(row)+r"_(?:probe|train_s[0-9]+)_([0-9a-f]{8})$",w[4])
                     if not logical:continue
                     digest=logical[1]
+                folder="results/sft_"+family[1]
+                arm=flags.get("NB_ARM") or flags.get("NB_LAYOUT")
+                if not arm:
+                    matches={value for key,value in flags.items() if key!="NB_ROW" and re.fullmatch(r"[a-z][a-z0-9_]*",value) and os.path.isdir(os.path.join(folder,value))}
+                    arm=next(iter(matches)) if len(matches)==1 else None
+                if arm and re.fullmatch(r"[a-z][a-z0-9_]*",arm):row=row+" / "+arm
                 jobs.setdefault(family[1],{})[w[4]]=(row,int(seed),mode,digest,"CMD_"+w[4] not in launched)
     except OSError:pass
     return jobs
@@ -238,12 +244,19 @@ def qwen_sft_runs(tag,jobs):
                            mtime=when)
         phases[key].update(extra)
     records = {}
-    for f in glob.glob("results/sft_"+tag+"/*.json")+glob.glob("results/sft_offload_validation_"+tag+"/probe_*.json"):
+    folder="results/sft_"+tag
+    result_files=glob.glob(folder+"/*.json")+glob.glob(folder+"/*/*.json")+glob.glob("results/sft_offload_validation_"+tag+"/probe_*.json")
+    for f in result_files:
+        if f.endswith(".partial.json") or os.path.basename(f)=="paired.json":continue
         try:
             with open(f) as h:
                 a = json.load(h)
             row,seed,mode,sha = a["row"],a["seed"],a["mode"],a["notebook_sha"]
             if not re.fullmatch(r"[a-z][a-z0-9_]*",row) or not isinstance(seed,int) or seed<0 or mode not in ("probe","train") or a["tag"]!=tag or not re.fullmatch(r"[0-9a-f]{64}", sha) or a.get("host")!=os.uname().nodename:continue
+            if os.path.dirname(os.path.dirname(f))==folder:
+                arm=os.path.basename(os.path.dirname(f))
+                if not re.fullmatch(r"[a-z][a-z0-9_]*",arm):continue
+                row=row+" / "+arm
             rows.add(row)
             if mode=="probe" and a.get("reserved_gib") is not None:
                 records[row,seed,mode,sha[:8]]=(f,dict(status="idle",stage="probe_done",phase="probe",phase_exit=0,sft_mem=a["reserved_gib"]))
@@ -276,14 +289,16 @@ def qwen_sft_runs(tag,jobs):
     except (OSError,ValueError):
         pass
     active=set()
-    for f in glob.glob("ckpt/"+tag.split("_")[0]+"/"+tag+"_sft/*.lock"):
+    lock_dir="ckpt/"+tag.split("_")[0]+"/"+tag+"_sft"
+    for f in glob.glob(lock_dir+"/*.lock")+glob.glob(lock_dir+"/*/*.lock"):
         m=re.fullmatch(r"(.+)_s([01])_[0-9a-f]{8}_([0-9a-f]{8})_(probe|train)[.]lock",os.path.basename(f))
         if not m:continue
-        rows.add(m[1])
+        variant=m[1] if os.path.dirname(f)==lock_dir else m[1]+" / "+os.path.basename(os.path.dirname(f))
+        rows.add(variant)
         st=os.stat(f); pid=held.get((os.major(st.st_dev),os.minor(st.st_dev),st.st_ino))
         if pid and (any(pid==p and not stat.startswith("T") for p,pp,stat,ptag in _procs if ptag==tag)
                     or re.search(r"nbrun/nb_"+re.escape(tag)+r"[a-z][A-Za-z0-9]*_[a-f0-9]+[.]py",_args.get(pid,""))):
-            active.add((m[1],int(m[2]),m[4],m[3]))
+            active.add((variant,int(m[2]),m[4],m[3]))
     for key in set(paths)|active|set(records)|queued:
         row,seed,mode,sha=key
         if key in records:
@@ -294,7 +309,7 @@ def qwen_sft_runs(tag,jobs):
         if f:
             with open(f,"rb") as h:
                 h.seek(max(0,os.fstat(h.fileno()).st_size-65536));txt=h.read().decode(errors="replace")
-        step=max([int(x) for x in re.findall(r"(?m)^"+row+r" "+str(seed)+r" (\d+) optimizer steps\s*$",txt)]+[0])
+        step=max([int(x) for x in re.findall(r"(?m)^"+re.escape(row.split(" / ")[0])+r" "+str(seed)+r" (\d+) optimizer steps\s*$",txt)]+[0])
         when=os.path.getmtime(f) if f else 0
         if key in active:
             stage="probe" if mode=="probe" else ("generation" if row=="zero_shot" or step>=64 else "training")
