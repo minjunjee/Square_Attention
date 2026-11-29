@@ -6,6 +6,7 @@ from qwen_capacity_sft_report import atomic,paired,sha
 
 VERSION='0.15_E'
 SHA='b36c888e1affc81bd790340b37843985d7cc7547a8e9ed9aeef6730e7bce9f77'
+NO_WINDOW='ac14f091a51c812ccf6e4f1683cedfd151a00bb7975dbbf74a8700606f5ec7c1'
 BASE='39e11ea54bcb997fe92a252ed39242839d8e1b3f09f771bf2b852926dc7f0e4e'
 SPOOL=Path('/data/daehan/tmp/l09')
 OUT=Path('results/sft_'+VERSION)
@@ -35,14 +36,16 @@ def submit():
 
 def report():
     gathered={};sources={};signatures={};question_ids=None;token_inputs={}
-    for layout in ['none',*LAYOUTS]:
-        expected=BASE if layout=='none' else SHA
-        root=Path('results/sft_0.11_I') if layout=='none' else OUT/layout
+    for layout in ['none','no_window',*LAYOUTS]:
+        expected={'none': BASE, 'no_window': NO_WINDOW}.get(layout, SHA)
+        root={'none': Path('results/sft_0.11_I'), 'no_window': Path('results/sft_0.15_A/spread7')}.get(layout, OUT/layout)
         for seed in (0,1):
             p=root/f'all_lora_s{seed}_e00f3ace_{expected[:8]}.json'
             if not p.exists():continue
             r=json.loads(p.read_bytes());assert r['notebook_sha']==expected and r['gpu']==GPU and r['steps']==64 and r['seed']==seed and r['trainable']==2523136
-            if layout!='none':assert r['layout']==layout and len(r['selected'])==LAYOUTS[layout] and r['full_layers']+len(r['selected'])==28
+            if layout!='none':
+                assert r['layout']==('spread7' if layout=='no_window' else layout)
+                assert r['selected']==[2,6,10,14,18,22,26] and r['full_layers']==21
             sig=tuple(r[k] for k in ('weight_sha','revision','order_sha','train_manifest','dev_manifest','raw_dev','raw_train','total_train_tokens','train_answer_tokens'))
             assert signatures.setdefault(seed,sig)==sig
             ids=[(x['id'],x['answer'],x['answer_bytes']) for x in r['items']]
@@ -53,7 +56,7 @@ def report():
                 token_inputs[f'{layout}/{seed}']=before
             key=f'{layout}/{seed}';sources[key]=dict(path=str(p),sha256=sha(p),whole_step_s=r['step_time_s'],reserved=r['reserved_gib'],tokens=r['total_train_tokens'],trainable=r['trainable'])
             gathered[layout,seed]=np.array([[x[m] for m in ('f1','em','bpb')] for x in r['items']])
-    pairs=[('twice',x,.05/3) for x in ('none','once','local')]
+    pairs=[('twice',x,.05/3) for x in ('none','once','local')] + [('twice','no_window',.05)]
     comparisons={}
     for a,b,alpha in pairs:
         if not all((key,s) in gathered for key in (a,b) for s in (0,1)):continue
