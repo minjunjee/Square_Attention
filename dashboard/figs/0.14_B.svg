@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 186" role="img" aria-labelledby="t d">
+<title id="t">같은 가중치에서 묻기 직전의 기억 교환</title><desc id="d">그래프의 끝점만 바꾸고 같은 질문을 한다. 전체 어텐션과 선형층 및 G의 별도 주소가 답을 얼마나 옮기는지 쌍으로 측정한다.</desc>
+<rect width="640" height="186" rx="10" fill="#f7f8fa"/><g font-family="sans-serif" fill="#202936">
+<rect x="18" y="19" width="130" height="62" rx="8" fill="#e5ecff"/><text x="32" y="43" font-size="13">같은 시작 A · 원문</text><text x="32" y="68" font-size="18" font-weight="700">A → B → C₁</text>
+<rect x="18" y="104" width="130" height="62" rx="8" fill="#e5f5ed"/><text x="32" y="128" font-size="13">같은 시작 A · 교환문</text><text x="32" y="153" font-size="18" font-weight="700">A → B → C₂</text>
+<path d="M149 51h22l17 22m-39 61h22l17-22M374 91h34" fill="none" stroke="#65758e" stroke-width="2"/>
+<rect x="188" y="38" width="185" height="109" rx="8" fill="#fff" stroke="#bcc8d9"/><text x="202" y="64" font-size="15" font-weight="700">질문 직전 기억 교환</text><text x="202" y="89" font-size="13">선형층 행렬 · 합성곱</text><text x="202" y="111" font-size="13">전체 어텐션 KV</text><text x="202" y="132" font-size="13">G의 별도 주소 · 15토큰 이력</text>
+<rect x="408" y="49" width="213" height="86" rx="8" fill="#fff" stroke="#bcc8d9"/><text x="421" y="74" font-size="15" font-weight="700">어느 답으로 바뀌었나?</text><text x="421" y="99" font-size="14">C₂ 로그잇 − C₁ 로그잇</text><text x="421" y="120" font-size="13">64그래프 · 양방향 · 두 시드</text></g></svg>
