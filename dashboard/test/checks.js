@@ -10,6 +10,12 @@
  let bad = 0, warn = 0; const fail = (...a) => { bad++; console.log("FAIL", ...a); }, note = (...a) => { warn++; console.log("WARN", ...a); }, doc = (...a) => console.log("DOC", ...a);
  const C = D.notes.filter(n => n.type === "candidate"), periods = [...new Set(C.map(n => n.version.split("_")[0]))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));   // by number: 0.10 after 0.9 (2026-11-29 20:3x)
  { const pp = [...new Set(C.map(n => n.version.split("_")[0]).concat(D.notes.filter(n => n.type === "period" && n.status === "running").map(n => n.version)))]; TAB = "overview"; OPEN = null; OVP = null; render();   // every running period (one that has just started, with no candidate yet, too) has its tab, newest first, and the overview shows the newest
+   const priority = H("tabs").indexOf('data-tab="priority"'), overview = H("tabs").indexOf('data-tab="overview"');
+   if (priority < 0 || priority >= overview) fail("PRIORITY separate tab missing or out of order");
+   for (const key of ["priority","overview","lineage"]) {
+     const selected = String(key === TAB);
+     if (!H("tabs").includes(`data-tab="${key}" role="tab" aria-controls="pane-${key}" aria-selected="${selected}"`)) fail("TAB missing selected state or pane",key);
+   }
    const tabs = [...H("tabs").matchAll(/data-tab="p([\d.]+)"/g)].map(m => m[1]), want = pp.sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
    for (const p of pp) if (!tabs.includes(p)) fail("PERIOD tab missing", p);
    if (tabs.join() !== tabs.slice().sort((a, b) => b.localeCompare(a, undefined, { numeric: true })).join()) fail("PERIOD tabs not newest first by number", tabs.join());
@@ -113,7 +119,8 @@
  // ---- limit tiles: the running count agrees with the live processes (every candidate of the limit with a live process counts; nothing closed or stopped counts)
  for (const x of limItems()) { const ns = limNotes(x), op = limOpen(ns), live = ns.filter(n => candState(n).live);
    for (const n of live) if (!op.includes(n)) fail("TILE running count misses a live candidate", x.name, n.version);
-   for (const n of op) { const c = candState(n); if (!c.live && /넘김|멈춤|보류|끝남/.test(c.stage[0])) fail("TILE running count includes a closed candidate", x.name, n.version, c.stage[0]); } }
+   for (const n of ns) {const c=candState(n);if(!c.decided && c.stage[0]==="일부 끝남 · 나머지 대기" && !op.includes(n))fail("TILE partial assessment was treated as closed",x.name,n.version);}
+   for (const n of op) { const c = candState(n); if (!c.live && /넘김|멈춤|보류|^끝남$/.test(c.stage[0])) fail("TILE running count includes a closed candidate", x.name, n.version, c.stage[0]); } }
  for (const x of limItems()){
    const selected=limNotes(x).map(n=>n.version),expected=[...new Set(x.cands||[])].filter(v=>D.notes.some(n=>n.type==="candidate" && n.version===v)).sort((a,b)=>vcmp(b.split("_")[0],a.split("_")[0])||a.split("_")[1].localeCompare(b.split("_")[1]));
    const history=limitHistory(x);

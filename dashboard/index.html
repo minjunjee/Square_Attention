@@ -256,6 +256,7 @@ details.more2 { margin-top:8px; } details.more2 summary { cursor:pointer; font-s
 .rank-candidate{border:0;background:none;font:inherit;color:var(--ink);padding:0;cursor:pointer;text-align:left}.rank-candidate .ver,.rank-candidate .st{display:inline-block;margin:0 0 3px;white-space:nowrap}.rank-candidate strong{display:block;font-size:12px;line-height:1.35}.rank-candidate small,.rank-metric small{color:var(--muted);font-size:11px;display:block}.rank-metric+.rank-metric{margin-top:6px}.rank-comparison .rank-metric b{display:block;font-size:19px;line-height:1.08;font-variant-numeric:tabular-nums}.rank-metric small{font-weight:600;margin-top:2px}.vt .stage-evidence{display:block;color:var(--muted);font-size:11px;line-height:1.38;margin-top:4px}
 .rank-comparison .rank-secondary b{font-size:12px}.rank-secondary small{font-size:10px}.rank-comparison .up{color:var(--good)}.rank-comparison .down{color:var(--bad)}.rank-reference{font-weight:500}
 .rank-focus{margin:4px 0 12px;border-bottom:1px solid var(--line);padding-bottom:10px}.rank-focus-label{font-size:12px;color:var(--muted);margin-bottom:6px}.rank-focus-label strong{color:var(--ink)}.rank-focus-values{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 12px}.rank-focus-value{font-size:12px;font-variant-numeric:tabular-nums;line-height:1.35}.rank-focus-value small{display:block;font-size:11px;color:var(--muted)}.rank-focus-raw{white-space:nowrap}.rank-focus-raw b{font-size:16px}.rank-focus .up{color:var(--good)}.rank-focus .down{color:var(--bad)}@media(max-width:650px){.rank-focus-values{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 8px}.rank-focus{margin-bottom:8px}.rank-focus-value{font-size:11px}.rank-focus-raw b{font-size:15px}}
+.paired-rank-figure{margin:10px 0}.paired-rank-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:12px}.paired-rank-item{min-width:0;font-size:12px}.paired-rank-item>strong{font-weight:700}.paired-rank-bar{display:grid;grid-template-columns:6.6em minmax(0,1fr) 4.3em;gap:5px;align-items:center;font-size:11px;margin-top:3px}.paired-rank-bar span{color:var(--muted);overflow-wrap:anywhere}.paired-rank-bar i{display:block;height:5px;border-radius:3px;background:var(--good)}.paired-rank-bar .reference{background:var(--muted)}.paired-rank-bar b{text-align:right;font-variant-numeric:tabular-nums}.paired-rank-figure .up{color:var(--good)}.paired-rank-figure .down{color:var(--bad)}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" onload="texify(document.getElementById('mbody'))"></script>
@@ -266,13 +267,14 @@ details.more2 { margin-top:8px; } details.more2 summary { cursor:pointer; font-s
     <div><h1>Square Attention <button class="pill" data-open="sit" id="sitb" style="cursor:pointer;vertical-align:middle;margin-left:10px">현 상황 정리</button></h1><p>상태를 제곱해서 읽는 layer를 완성해, 언어 모델에서 기존 방법보다 높은 성능이나 낮은 비용을 보인다</p></div>
     <div class="hr" id="hr"></div>
   </header>
-  <nav class="tabs" id="tabs"></nav>
-  <div class="pane" data-pane="overview"><section class="card perf" id="limitsCard" style="display:none"><div class="lin-h"><h2>연구 우선순위 상위 3개</h2></div><div class="lim-conc" id="limConc"></div><div id="rankFocus"></div><div class="md" id="limits"></div></section><div class="ovp" id="ovp"></div><div class="grid-top">
+  <nav class="tabs" id="tabs" role="tablist" aria-label="연구 대시보드"></nav>
+  <div class="pane" data-pane="priority" id="pane-priority" role="tabpanel" aria-labelledby="tab-priority"><section class="card perf" id="limitsCard" style="display:none"><div class="lin-h"><h2>연구 우선순위 상위 3개</h2></div><div class="lim-conc" id="limConc"></div><div id="rankFocus"></div><div class="md" id="limits"></div></section></div>
+  <div class="pane" data-pane="overview" id="pane-overview" role="tabpanel" aria-labelledby="tab-overview"><div class="ovp" id="ovp"></div><div class="grid-top">
     <div class="card hero" id="hero"></div>
     <div class="card board" id="board"></div>
   </div>
   <section class="card perf"><div class="lin-h"><h2>성능 지표</h2><span id="perfDesc"></span></div><div id="perf"></div></section></div>
-  <div class="pane" data-pane="lineage"><section class="card lineage"><div class="lin-h"><h2>발전 경로</h2></div><div class="lin" id="lineage"></div></section></div>
+  <div class="pane" data-pane="lineage" id="pane-lineage" role="tabpanel" aria-labelledby="tab-lineage"><section class="card lineage"><div class="lin-h"><h2>발전 경로</h2></div><div class="lin" id="lineage"></div></section></div>
   <div id="periodPanes"></div>
   <div class="modal" id="modal"><div class="mbox"><button class="mx" id="mx" aria-label="닫기">×</button><div id="mbody"></div></div></div>
 </div>
@@ -1134,10 +1136,16 @@ function render() {
   const cardsOf = (p, past) => { const pn = D.notes.find(n => n.type === "period" && n.version === p), mineP = mineOf(p); return `<div class="sec-h"><span class="tag">${p}</span><h2>${esc(pn ? pn.title.replace(p + " ", "") : "")}</h2><span class="c">${past ? "끝난 기간 · " : ""}후보 ${mineP.length}개</span></div>
     <div class="cards">${mineP.map(({ n }) => cardHtml(n)).join("")}</div>`; };
   perfPanel(cur, P);
-  $("periodPanes").innerHTML = [...newerP, curP].map(p => `<div class="pane" data-pane="p${p}">${cardsOf(p)}</div>`).join("") + periods.filter(p => vcmp(p, curP) < 0).reverse().map(p => `<div class="pane" data-pane="p${p}">${cardsOf(p, true)}</div>`).join("");
-  const tabs = [["overview", "한눈에"], ["lineage", "발전 경로"], ...periods.slice().reverse().map(p => [`p${p}`, `${p} 후보`, C.filter(n => n.version.startsWith(p + "_")).length])];
-  $("tabs").innerHTML = tabs.map(([k, l, c]) => `<button class="tab${k === TAB ? " on" : ""}" data-tab="${k}">${l}${c ? `<span class="tc">${c}</span>` : ""}</button>`).join("");
-  document.querySelectorAll(".pane").forEach(p => p.classList.toggle("on", p.dataset.pane === TAB));
+  $("periodPanes").innerHTML = [...newerP, curP].map(p => `<div class="pane" data-pane="p${p}" id="pane-p${p}" role="tabpanel" aria-labelledby="tab-p${p}">${cardsOf(p)}</div>`).join("") + periods.filter(p => vcmp(p, curP) < 0).reverse().map(p => `<div class="pane" data-pane="p${p}" id="pane-p${p}" role="tabpanel" aria-labelledby="tab-p${p}">${cardsOf(p, true)}</div>`).join("");
+  const tabs = [["priority", "연구 우선순위"], ["overview", "한눈에"], ["lineage", "발전 경로"], ...periods.slice().reverse().map(p => [`p${p}`, `${p} 후보`, C.filter(n => n.version.startsWith(p + "_")).length])];
+  if (!tabs.some(([key]) => key === TAB)) TAB = "overview";
+  const focusedTab = document.activeElement?.closest(".tab")?.dataset.tab;
+  $("tabs").innerHTML = tabs.map(([k, l, c]) => `<button class="tab${k === TAB ? " on" : ""}" id="tab-${k}" data-tab="${k}" role="tab" aria-controls="pane-${k}" aria-selected="${k === TAB}" tabindex="${k === TAB ? 0 : -1}">${l}${c ? `<span class="tc">${c}</span>` : ""}</button>`).join("");
+  document.querySelectorAll(".pane").forEach(p => {
+    p.hidden = p.dataset.pane !== TAB;
+    p.classList.toggle("on", !p.hidden);
+  });
+  if (focusedTab) $("tab-" + TAB).focus({preventScroll:true});
   if (TAB === "lineage") lineage(C);
   if (OPEN) openModal(OPEN);
 }
@@ -1548,16 +1556,39 @@ function limRowNum(x, n) {                                       // each candida
   if (kind === "lm" && c.kind === "lm" && !c.decided && !(c.main && c.main.vals.ppl)) return "측정 중";
   if (kind === "lm") return c.kind === "lm" && c.main && c.main.vals.ppl ? `검증 perplexity ${lmNum(c.main.vals.ppl.m)}` : "–";
   return c.keyShort || "–"; }
-const limOpen = ns => ns.filter(n => { const c = candState(n); return c.live || (!c.decided && !/넘김|멈춤|보류/.test(c.stage[0])); });   /* as the comment says: a candidate with live processes always counts, even after its verdict (its launcher still holds a process) */   /* 진행 중 on a limit tile: undecided and not closed (passed on, stopped, on hold); a candidate with live processes always counts */
-function topComparisonHighlights(top) {
-  const row=top?.rows?.[0];if(!Array.isArray(row)||row.length!==6)return "";
-  const title=row[0].replace(/^\d+위\s*·\s*/,"").split(/\s+·\s+/)[0];
+const limOpen = ns => ns.filter(n => { const c = candState(n); return c.live || (!c.decided && !/넘김|멈춤|보류|^끝남$/.test(c.stage[0])); });   /* as the comment says: a candidate with live processes always counts, even after its verdict (its launcher still holds a process) */   /* 진행 중 on a limit tile: undecided and not closed (passed on, stopped, on hold); a candidate with live processes always counts */
+function pairedRankMetrics(row) {
   const parts=[...String(row[3]).split(/\s+\/\s+/),...String(row[5]).split(/\s+\/\s+/)];
-  const parsed=parts.map(part=>{const [value,label="",reference=""]=part.trim().split(/\s+·\s+/);
+  return parts.map(part=>{const [value,label="",reference=""]=part.trim().split(/\s+·\s+/);
     const rel=label.match(/^(.*?)\s*\(([+−–-]\d+(?:[.]\d+)?%)\)$/);
     const ref=reference.match(/^(.+)\s+([+−–-]?\d[\d.,]*(?:%|×|점)?)$/);
     return rel&&ref&&!/^[—–-]$/.test(value)?{value,label:rel[1],delta:rel[2],ref:ref[1],base:ref[2]}:null;
   }).filter(Boolean);
+}
+
+function rankedResultFigure(selected) {
+  if (!selected) return "";
+  const row=(D.top_comparison?.rows||[]).find(r=>r[0].replace(/^\d+위\s*·\s*/,"").split(/\s+·\s+/)[0]===selected);
+  if (!row) return "";
+  const metrics=pairedRankMetrics(row).filter(r=>/^(?:HotpotQA|2Wiki|WikiText-2) /.test(r.label) && !/방해/.test(r.label));
+  if (!metrics.length) return "";
+  const pairs=metrics.map(r=>{
+    const num=s=>Number(s.replace(/[%×점,]/g,""));
+    const a=num(r.base), b=num(r.value);
+    if (!Number.isFinite(a) || !Number.isFinite(b) || Math.min(a,b)<0 || Math.max(a,b)===0) return "";
+    const lower=/PPL|bpb/i.test(r.label), delta=Number(r.delta.replace(/[−–]/,"-").replace("%",""));
+    const cls=delta===0?"":((lower?-delta:delta)>0?"up":"down");
+    const scale=Math.max(a,b);
+    const bar=(v,score,who,series)=>'<div class="paired-rank-bar"><span>'+esc(who)+'</span><i class="'+series+'" style="width:'+Math.min(100,100*v/scale).toFixed(3)+'%"></i><b>'+esc(score)+'</b></div>';
+    return '<div class="paired-rank-item"><strong>'+esc(r.label)+'</strong> <span class="'+cls+'">'+esc(r.delta)+'</span>'+bar(a,r.base,r.ref,"reference")+bar(b,r.value,selected,"candidate")+'</div>';
+  }).join("");
+  return pairs?'<figure class="msec l2 paired-rank-figure"><h4>같은 조건의 성능 비교</h4><div class="paired-rank-grid">'+pairs+'</div></figure>':"";
+}
+
+function topComparisonHighlights(top) {
+  const row=top?.rows?.[0];if(!Array.isArray(row)||row.length!==6)return "";
+  const title=row[0].replace(/^\d+위\s*·\s*/,"").split(/\s+·\s+/)[0];
+  const parsed = pairedRankMetrics(row);
   const groups=[[/^HotpotQA F1/i,"HotpotQA F1"],[/^2Wiki F1/i,"2Wiki F1"],[/^(?:WikiText|FineWeb).*PPL/i,"PPL"],[/^WikiText.*다음 토큰/i,"다음 토큰 정답률"]];
   const chosen=[];
   for(const [pattern,label] of groups){
@@ -1804,7 +1835,7 @@ function openModal(v, combination) {
   const vl = n.verdict_log, vlw = vl && String(n.verdict || "").split(/[(\s·]/)[0], vlog = c.decided && vl && vl.title && !String(n.result || "").includes(String(vl.time_kst).slice(11, 16)) && !(vlw && String(n.result || "").includes(vlw)) ? `<div class="md"><p><b>판정(연구 기록 ${esc(String(vl.time_kst).slice(11, 16))}).</b> ${esc(String(vl.title).replace(new RegExp("^" + v.replace(".", "\\.") + "\\s+"), ""))}. ${esc(vl.detail)}</p></div>` : "";   // the note's result section was written before the verdict (0.9_A: only the 17:16 interim text; main 21:0x): the verdict row of the research log, as written
   const MH = `<div class="mh"><span class="ver">${esc(v)}</span><span class="st ${sc}">${esc(sl)}</span>${c.verdictShow ? `<span class="st ${c.verdictCls}">${esc(c.verdict)}</span>` : ""}${c.hosts.length ? `<span class="host">${esc(c.hosts.join(" · "))}</span>` : ""}</div>
     <div class="mt">${esc(short(n))}</div>${par ? `<div class="mfrom">출발: ${esc(par)}</div>` : ""}
-    ${D.top_comparison && D.top_comparison.details && D.top_comparison.details[combination||v] ? sec(0,"상위 후보의 비교 조건",D.top_comparison.details[combination||v]) : ""}${n.companion_jobs?.length?`<div class="msec l1"><h4>후속 평가 실행</h4>${n.companion_jobs.map(r=>`<div class="md"><b>${esc(r.job)}</b> · ${esc(r.host)} · SHA ${esc(r.digest.slice(0,8))}</div>`).join("")}</div>`:""}${measurementPanel(n)}${formerRankRows(v)}${combination && D.top_comparison?.stages ? `<details class="msec"><summary>단계별 대조</summary><div class="md">${mdHtml(D.top_comparison.stages+(D.top_comparison.latest?"\n\n"+D.top_comparison.latest:""))}</div></details>` : ""}${pairedCurveFigure(v, combination)}${sec(0, "아이디어", n.idea)}${dg ? `<div class="msec l0"><h4>구조 그림</h4>${dg}</div>` : ""}${sec(1, "실험", n.exp)}${sftPanel(rowsOfTag(v))}${real || resultExtra || vlog ? `<div class="msec l2"><h4>결과</h4>${resultExtra}${vlog}${real ? `<div class="md">${mdHtml(n.result)}</div>` : ""}</div>` : ""}${sec(3, "결과 분석", n.analysis)}${sec(4, "개선점", n.next)}
+    ${rankedResultFigure(combination)}${D.top_comparison && D.top_comparison.details && D.top_comparison.details[combination||v] ? sec(0,"상위 후보의 비교 조건",D.top_comparison.details[combination||v]) : ""}${n.companion_jobs?.length?`<div class="msec l1"><h4>후속 평가 실행</h4>${n.companion_jobs.map(r=>`<div class="md"><b>${esc(r.job)}</b> · ${esc(r.host)} · SHA ${esc(r.digest.slice(0,8))}</div>`).join("")}</div>`:""}${measurementPanel(n)}${formerRankRows(v)}${combination && D.top_comparison?.stages ? `<details class="msec"><summary>단계별 대조</summary><div class="md">${mdHtml(D.top_comparison.stages+(D.top_comparison.latest?"\n\n"+D.top_comparison.latest:""))}</div></details>` : ""}${pairedCurveFigure(v, combination)}${sec(0, "아이디어", n.idea)}${dg ? `<div class="msec l0"><h4>구조 그림</h4>${dg}</div>` : ""}${sec(1, "실험", n.exp)}${sftPanel(rowsOfTag(v))}${real || resultExtra || vlog ? `<div class="msec l2"><h4>결과</h4>${resultExtra}${vlog}${real ? `<div class="md">${mdHtml(n.result)}</div>` : ""}</div>` : ""}${sec(3, "결과 분석", n.analysis)}${sec(4, "개선점", n.next)}
     ${n.adopt_s && !placeholderTxt(n.adopt_s) ? sec(4, "다음 버전에 가져갈 것", n.adopt_s) : ""}
     ${n.notebook ? `<div class="mnb">노트북: ${esc(n.notebook)}</div>` : ""}`;
   setModal(MH);
@@ -1818,7 +1849,25 @@ document.addEventListener("click", e => {
   const mv = e.target.closest("#modal tr[data-v]"); if (mv) { openModal(mv.dataset.v); return; }      // a candidate row inside a limit's detail view
   const c = e.target.closest("[data-v]"); if (c && !e.target.closest("#modal")) openModal(c.dataset.v,c.dataset.combination);
 });
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && OPEN) { closeModal(); return; }
+  const tab = e.target.closest?.('[role="tab"]');
+  if (!tab || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+  const tabs = [...$("tabs").querySelectorAll('[role="tab"]')], i = tabs.indexOf(tab);
+  const target = e.key === "Home" ? tabs[0] : e.key === "End" ? tabs[tabs.length - 1] : tabs[(i + (e.key === "ArrowLeft" ? -1 : 1) + tabs.length) % tabs.length];
+  e.preventDefault();
+  target.click();
+  $("tab-" + TAB).focus();
+});
+window.addEventListener("hashchange", () => {
+  const params = new URLSearchParams(location.hash.slice(1));
+  const tab = (params.get("tab") || "overview").replace(/^(\d+\.\d+)$/, "p$1");
+  const open = params.get("open"), combo = params.get("combination"), period = params.get("p");
+  if (TAB === tab && OPEN === open && OPEN_COMBINATION === combo && OVP === period) return;
+  TAB = tab; OPEN = open; OPEN_COMBINATION = combo; OVP = period;
+  if (!OPEN) $("modal").classList.remove("on");
+  if (D) render();
+});
 // markdown of the note sections -> HTML: pipe tables, bullet lists, paragraphs, `code`, **bold**, [[wiki links]] as plain text
 function mdInline(s) {
   const keep = [], hold = h => { keep.push(h); return `\u0000${keep.length - 1}\u0000`; };
