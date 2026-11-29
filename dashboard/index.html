@@ -1068,8 +1068,12 @@ function numTable(c) {                                    // the detail window's
   const tab = rows => `<div class="md"><div class="tw"><table class="wide"><thead><tr><th>설정</th>${c.bands.map(b => `<th>${esc(b.label)}</th>`).join("")}<th>끝난 seed</th></tr></thead><tbody>${rows.map(r => `<tr><td>${esc(r.name)}${r === c.main ? " <b>· 이 후보의 기준 설정</b>" : r === c.ref ? " · 비교 기준" : ""}</td>${c.bands.map(b => `<td${r.vals[b.key] && r.vals[b.key].s.length > 1 ? ` title="seed별 ${esc(r.vals[b.key].s.map(v => b.fmt(v)).join(", "))}"` : ""}>${r.vals[b.key] ? `<b>${b.fmt(r.vals[b.key].m)}</b>` : "–"}</td>`).join("")}<td>${r.planned || r.nAll}개 중 ${r.nFin}개</td></tr>`).join("")}</tbody></table></div></div>`;
   return tab(key.length ? key : all) + (key.length && rest.length ? `<details class="more2"><summary>나머지 설정 ${rest.length}개 펼치기</summary>${tab(rest)}</details>` : "");
 }
+// Candidate notes link to the same image from their notes/<period>/ directory.
+function noteFigureLinks(text) {
+  return String(text).replace(/(!\[[^\]\n]*\]\()\.\.\/\.\.\/dashboard\/(?=figs\/[\w.-]+\.(?:svg|png)\))/g, "$1");
+}
 function diagramHtml(n) {                                  // the hand-made structure diagram figs/<version>.svg; a visible one-line notice when there is none
-  const body = [n.idea, n.exp, n.result, n.analysis, n.next].join("\n"), emb = new RegExp(`!\\[[^\\]]*\\]\\(figs/${n.version.replace(".", "\\.")}\\.svg\\)`).test(body);   /* only an image link in a rendered section counts as the diagram being shown; a path mentioned in prose does not hide the automatic figure (0.9_Q, 0.9_R) */
+  const body = noteFigureLinks([n.idea, n.exp, n.result, n.analysis, n.next].join("\n")), emb = new RegExp(`!\\[[^\\]]*\\]\\(figs/${n.version.replace(".", "\\.")}\\.svg\\)`).test(body);   /* only an image link in a rendered section counts as the diagram being shown; a path mentioned in prose does not hide the automatic figure (0.9_Q, 0.9_R) */
   if (n.diagram === true) return emb ? "" : `<figure class="mdfig"><div class="mdfig-s"><img src="figs/${esc(n.version)}.svg" alt="구조 그림" onerror="this.closest('figure').outerHTML='<div class=&quot;nodiag&quot;>구조 그림 없음</div>'"></div><figcaption>구조 그림</figcaption></figure>`;
   if (n.diagram === false) return `<div class="nodiag">구조 그림 없음</div>`;
   return emb ? "" : `<figure class="mdfig"><div class="mdfig-s"><img src="figs/${esc(n.version)}.svg" alt="구조 그림" onerror="this.closest('figure').outerHTML='<div class=&quot;nodiag&quot;>구조 그림 없음</div>'"></div><figcaption>구조 그림</figcaption></figure>`;
@@ -1910,7 +1914,7 @@ function mdInline(s) {
   return s.replace(/\u0000(\d+)\u0000/g, (m, i) => keep[+i]);
 }
 function mdHtml(t) {
-  const lines = String(t).split("\n"), out = [];
+  const lines = noteFigureLinks(t).split("\n"), out = [];
   let i = 0;
   const cells = l => l.trim().replace(/^\|/, "").replace(/(?<!\\)\|$/, "").split(/(?<!\\)\|/).map(c => c.trim().replace(/\\\|/g, "|"));   // "\|" in a cell is a literal pipe (0.10_A: |cos|), never a column break
   const special = l => /^\s*!\[/.test(l) || /^\s*\|/.test(l) || /^\s*[-*] /.test(l) || /^\s*\d+[.)] /.test(l) || /^\s*#{1,4} /.test(l) || /^\s*```/.test(l) || /^\s*\$\$/.test(l);
