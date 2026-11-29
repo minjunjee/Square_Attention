@@ -1,0 +1,95 @@
+{
+ "task": "wikitext",
+ "left": [
+  "0.13_C",
+  "",
+  "shift_two"
+ ],
+ "right": [
+  "0.13_C",
+  "",
+  "sham_two"
+ ],
+ "sources": [
+  [
+   {
+    "train_sha": "a50d3513f1f2d391f2c8c93fcd28606d0641a110532a9ebf353bb0667327881e",
+    "eval_sha": "cd79cb8879ca8db282b3ba46e819026f0a79d9041caee8c3e51a86d72af31de3",
+    "arm": [
+     "0.13_C",
+     "",
+     "shift_two"
+    ],
+    "seed": 0
+   },
+   {
+    "train_sha": "0cb5f20e2adeddd80431fb255417c47dd7d2a038dac6c5debe6e40bbeebcc19d",
+    "eval_sha": "9c65d58ffdf34091cac01c74fdbeb7879f76e3a88afd67cf27b362ca8ff42ab9",
+    "arm": [
+     "0.13_C",
+     "",
+     "sham_two"
+    ],
+    "seed": 0
+   }
+  ],
+  [
+   {
+    "train_sha": "cec50625d43eb8f935f48b2e7f377cecf6e8e0a102b79206b3d8a74c71fa5381",
+    "eval_sha": "548b32201108deb6e35901a79c64a23b9cd2de91185a39d99cd55dd1621fd814",
+    "arm": [
+     "0.13_C",
+     "",
+     "shift_two"
+    ],
+    "seed": 1
+   },
+   {
+    "train_sha": "422d5e737fff5dc194477debbcf82315156c305c08a2145633fc5293d0a8c1a3",
+    "eval_sha": "20ca9bd206f646f7fb831b9e4a241bde75b2ecadd5763548de1d1e85c708266a",
+    "arm": [
+     "0.13_C",
+     "",
+     "sham_two"
+    ],
+    "seed": 1
+   }
+  ]
+ ],
+ "manifest": [
+  "610a0a5ec1e8b1a33cd89d312bdfb2f5b7cb85687005397791c17c66e234b7a1",
+  "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c"
+ ],
+ "metrics": {
+  "ppl": {
+   "left": 14.740921857244816,
+   "right": 14.7444527898295,
+   "delta": -0.0035309325846846207,
+   "relative_pct": -0.02394753223476931,
+   "ci95": [
+    -0.005704054299726691,
+    -0.0013480943211336082
+   ],
+   "each_seed": [
+    -0.002899737903769406,
+    -0.004162393256276431
+   ]
+  },
+  "token_accuracy": {
+   "left": 0.4672103867885191,
+   "right": 0.46699042496624066,
+   "delta": 0.00021996182227845829,
+   "relative_pct": 0.04710199835347151,
+   "ci95": [
+    5.355592194611208e-05,
+    0.00039103395441102704
+   ],
+   "each_seed": [
+    0.000298382993699553,
+    0.00014154065085747458
+   ]
+  }
+ },
+ "gate": true,
+ "unit": "fixed-seed paired 95% interval"
+}
