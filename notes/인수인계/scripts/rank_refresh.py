@@ -19,6 +19,8 @@ START = "<!-- rank-live "
 END = "<!-- /rank-live -->"
 QWEN_ROWS = ("zero_shot", "base_lora", "all_lora", "full_sft", "plain", "query_control", "square")
 PRIMARY_QWEN = "cs103/1f4ffc65340d3f65"  # Fixed notebook, weights, GPU and train/dev manifests of the ranked run.
+C_NOTEBOOK = "feb734fa5d4a4cd1e89fce8897d034cfa6348d52cbb2d1758c7d7e536878bc39"
+D_NOTEBOOK = "794f5f45118009e455db63e29a66ec0af79f4f8be600ebaca95991eb6ed91cd3"
 
 
 def signed(value):
@@ -43,12 +45,14 @@ def qwen_scores(mirror):
         original = next((r for r in records if r["row"] == "zero_shot" and r["seed"] == 0), None)
         if not original:
             continue
-        items = [(i["id"], i["answer"], i["answer_bytes"]) for i in original["items"]]
+        def questions(record):
+            return [(i["id"], i["answer"], i["answer_tokens"], i["answer_bytes"]) for i in record.get("items", [])]
+        items = questions(original)
         if len(items) != 128 or len({q[0] for q in items}) != 128:
             continue
         scores = {}
         for r in records:
-            if [(i["id"], i["answer"], i["answer_bytes"]) for i in r.get("items", [])] != items:
+            if questions(r) != items:
                 continue
             if r["row"] == "zero_shot" and r["seed"] != 0:
                 continue
@@ -62,6 +66,23 @@ def qwen_scores(mirror):
         if "zero_shot.0" not in scores:
             continue
         source, host, gpu, sha, *_ = frame
+        if sha == C_NOTEBOOK:
+            standard = {r["seed"]: r for r in records if r["row"] == "all_lora" and f"all_lora.{r['seed']}" in scores}
+            d_folder = mirror.parent / source / "results/sft_0.11_D"
+            for path in sorted(d_folder.glob("*_s[01]_*.json")):
+                r = json.loads(path.read_text())
+                seed, row = r.get("seed"), r.get("row")
+                if (r.get("mode") != "train" or r.get("tag") != "0.11_D" or r.get("notebook_sha") != D_NOTEBOOK
+                        or row not in ("plain", "square") or seed not in standard):
+                    continue
+                if any(r.get(k) != standard[seed].get(k) for k in (*identity[:2], *identity[3:], "order_sha", "total_train_tokens")):
+                    continue
+                if questions(r) != items or any(not math.isclose(mean(i[k] for i in r["items"]), r[k]) for k in ("em", "f1", "bpb")):
+                    continue
+                key, values = f"D_{row}.{seed}", tuple(r[k] for k in ("em", "f1", "bpb"))
+                if key in scores and values != scores[key]:
+                    raise ValueError(f"Conflicting Qwen D results for {source} {key}")
+                scores[key] = values
         digest = hashlib.sha256(json.dumps(frame).encode()).hexdigest()[:16]
         groups[f"{source}/{digest}"] = (f"{source} · {gpu} · {sha[:8]}", scores)
     return groups
@@ -69,7 +90,8 @@ def qwen_scores(mirror):
 
 def qwen_table(label, qwen):
     output = ["", f"| {label} · HotpotQA 128문항 | EM | F1 | 정답 bpb |", "|---|---:|---:|---:|"]
-    for row in QWEN_ROWS:
+    rows = (*QWEN_ROWS, "D_plain", "D_square") if any(k.startswith("D_") for k in qwen) else QWEN_ROWS
+    for row in rows:
         matched = sorted((k.split(".")[1], v) for k, v in qwen.items() if k.split(".")[0] == row)
         for seed, (em, f1, bpb) in matched:
             cells = [f"{100*em:.2f}%", f"{100*f1:.2f}%", f"{bpb:.5f}"]
@@ -152,7 +174,7 @@ def snapshot_cells(pair):
     return cells
 
 
-def update_qwen_row(cells, groups):
+def update_qwen_row(cells, groups, candidate):
     primary = groups.get(PRIMARY_QWEN)
     if primary is None:
         return
@@ -166,20 +188,36 @@ def update_qwen_row(cells, groups):
         (5, "plain", "한 번 읽기", 2, "정답 bpb", "정답 bpb", 2),
         (5, "plain", "한 번 읽기", 1, "한 번 읽기 대비 F1", "한 번 읽기 대비 F1", 2),
     )
+    if candidate == "D_square":
+        comparisons = (
+            (3, "all_lora", "표준 LoRA", 1, "HotpotQA F1", "HotpotQA F1(128문항·2시드)", 2),
+            (3, "all_lora", "표준 LoRA", 0, "HotpotQA EM", "HotpotQA EM", 2),
+            (4, "D_plain", "한 번 읽기", 1, "한 번 읽기 대비 F1", "한 번 읽기 대비 F1", 2),
+            (4, "full_sft", "전체 SFT", 1, "전체 SFT F1", "전체 SFT F1", 1),
+            (5, "all_lora", "표준 LoRA", 2, "정답 bpb", "정답 bpb", 2),
+            (5, "D_plain", "한 번 읽기", 2, "한 번 읽기 대비 bpb", "한 번 읽기 대비 bpb", 2),
+        )
     for col, row, ref_name, metric, marker, label, minimum in comparisons:
-        pairs = [(scores[f"square.{seed}"], scores[f"{row}.{seed}"]) for seed in (0, 1)
-                 if f"square.{seed}" in scores and f"{row}.{seed}" in scores]
+        parts = cells[col].split(" / ")
+        idx = next((i for i, part in enumerate(parts) if " · " + marker in part), len(parts))
+        if idx < len(parts):
+            observed = re.search(r"\((?:[^()]*·)?(\d+)시드\)", parts[idx])
+            if observed:
+                minimum = max(minimum, int(observed[1]))
+        pairs = [(scores[f"{candidate}.{seed}"], scores[f"{row}.{seed}"]) for seed in (0, 1)
+                 if f"{candidate}.{seed}" in scores and f"{row}.{seed}" in scores]
         if len(pairs) < minimum:
             continue
         trial = mean(a[metric] for a, _ in pairs)
         baseline = mean(b[metric] for _, b in pairs)
-        if row in ("full_sft", "all_lora"):
+        if row == "full_sft" or (row == "all_lora" and candidate == "square"):
             label += f"({len(pairs)}시드)"
         delta = f" ({signed(100*(trial/baseline-1))})" if baseline else ""
         display = (lambda v: f"{v:.5f}") if metric == 2 else (lambda v: f"{100*v:.2f}%")
+        if candidate == "D_square" and row == "all_lora" and metric == 1:
+            display = lambda v: f"{100*v:.3f}%"
+            delta = f" ({100*(trial/baseline-1):+.3f}%)".replace("-", "−") if baseline else ""
         replacement = f"{display(trial)} · {label}{delta} · {ref_name} {display(baseline)}"
-        parts = cells[col].split(" / ")
-        idx = next((i for i, part in enumerate(parts) if " · " + marker in part), len(parts))
         parts[idx:idx + 1] = [replacement]
         cells[col] = " / ".join(parts)
 
@@ -226,8 +264,8 @@ def updated_note(original, curves, choices, qwen, snapshot=None):
         if len(cells) != 6:
             continue
         candidate = cells[0].split(" · ")[1]
-        if candidate == "0.11_C square":
-            update_qwen_row(cells, qwen)
+        if candidate in ("0.11_C square", "0.11_D square"):
+            update_qwen_row(cells, qwen, "D_square" if candidate.startswith("0.11_D") else "square")
         if candidate in ("0.10_C stack_nowin_plain", "0.10_C stack_nowin"):
             c, direct, ref = (square, square_parent, "한 번 읽기") if candidate.endswith("_plain") else (stack, stack_parent, "값 잔차 GDN")
             cells[3] = replace_part(cells[3], "합성 사슬", score(c, "accuracy", "합성 사슬", "GDN"))
