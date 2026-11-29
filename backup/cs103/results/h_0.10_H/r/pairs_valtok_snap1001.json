@@ -1,0 +1,290 @@
+{
+ "kind": "r_pairs",
+ "version": "0.10_H",
+ "notebook": "code/0.10/0.10_H 구조를 가르는 지표.ipynb",
+ "code_hash": "e71888dddb",
+ "tokdir": "/data/daehan/Square_Attention/results/valtok_snap1001",
+ "spec": "0.10_B:square_pow_noaux:square_final_noaux,0.10_B:square_clean_noaux:square_final_noaux,0.10_B:square_clean_noaux:square_pow_noaux,0.10_C:stack_plain_hs2-4-8:stack,0.10_C:stack:stack_nowin,0.10_C:stack_nowin_plain_hs2-4-8:stack_nowin,0.10_C:stack_nowin:sg_vres,0.10_D:plain_k2_hs2-4-8:gdn_k2,0.10_E:sel_hop:sel,0.10_E:sel:rand_sel,0.10_F:dtt_hop:dtt,0.10_G:slow2_hop_hs2-4-8:fast2_hop_hs2-4-8,0.10_G:slow2_hop_clean_hs2-4-8:slow2_hop_hs2-4-8",
+ "masks": [
+  "all",
+  "other",
+  "ind",
+  "rare",
+  "rare_near",
+  "rare_mid",
+  "rare_far"
+ ],
+ "share": {
+  "all": 1.0,
+  "other": 0.80789,
+  "ind": 0.19211,
+  "rare": 0.01376,
+  "rare_near": 0.00663,
+  "rare_mid": 0.00508,
+  "rare_far": 0.00205
+ },
+ "n_chunks": 3906,
+ "threshold": 75,
+ "early_rule": {
+  "far": -0.03,
+  "stop_seeds": 2
+ },
+ "skipped": [],
+ "pairs": [
+  {
+   "tag": "0.10_B",
+   "treatment": "square_pow_noaux",
+   "control": "square_final_noaux",
+   "seeds": [],
+   "steps": [],
+   "word": "보류",
+   "why": "두 쪽이 모두 있는 seed가 없다",
+   "rows": null
+  },
+  {
+   "tag": "0.10_B",
+   "treatment": "square_clean_noaux",
+   "control": "square_final_noaux",
+   "seeds": [],
+   "steps": [],
+   "word": "보류",
+   "why": "두 쪽이 모두 있는 seed가 없다",
+   "rows": null
+  },
+  {
+   "tag": "0.10_B",
+   "treatment": "square_clean_noaux",
+   "control": "square_pow_noaux",
+   "seeds": [],
+   "steps": [],
+   "word": "보류",
+   "why": "두 쪽이 모두 있는 seed가 없다",
+   "rows": null
+  },
+  {
+   "tag": "0.10_C",
+   "treatment": "stack_plain_hs2-4-8",
+   "control": "stack",
+   "seeds": [],
+   "steps": [],
+   "word": "보류",
+   "why": "두 쪽이 모두 있는 seed가 없다",
+   "rows": null
+  },
+  {
+   "tag": "0.10_C",
+   "treatment": "stack",
+   "control": "stack_nowin",
+   "seeds": [
+    0
+   ],
+   "steps": [
+    1001
+   ],
+   "rows": {
+    "all": {
+     "point": 0.007264907084291212,
+     "lo": 0.006389143584165625,
+     "hi": 0.008127590429875129,
+     "seeds": 1,
+     "per_seed": {
+      "0": [
+       0.007265,
+       0.006389,
+       0.008128,
+       0.000443
+      ]
+     },
+     "snr": null,
+     "z": 16.409406895729152,
+     "same_gpu": true
+    },
+    "other": {
+     "point": 0.00730231903721094,
+     "lo": 0.006338050531246197,
+     "hi": 0.00826088326619505,
+     "seeds": 1,
+     "per_seed": {
+      "0": [
+       0.007302,
+       0.006338,
+       0.008261,
+       0.000488
+      ]
+     },
+     "snr": null,
+     "z": 14.971989961148703,
+     "same_gpu": true
+    },
+    "ind": {
+     "point": 0.007107577492874359,
+     "lo": 0.0051356828296826845,
+     "hi": 0.009120022497539076,
+     "seeds": 1,
+     "per_seed": {
+      "0": [
+       0.007108,
+       0.005136,
+       0.00912,
+       0.00102
+      ]
+     },
+     "snr": null,
+     "z": 6.965103031667474,
+     "same_gpu": true
+    },
+    "rare": {
+     "point": 0.055077747713526755,
+     "lo": 0.04319916295603162,
+     "hi": 0.06656722293166828,
+     "seeds": 1,
+     "per_seed": {
+      "0": [
+       0.055078,
+       0.043199,
+       0.066567,
+       0.006025
+      ]
+     },
+     "snr": null,
+     "z": 9.141711638544257,
+     "same_gpu": true
+    },
+    "rare_near": {
+     "point": -0.11592856899362482,
+     "lo": -0.12900263734974576,
+     "hi": -0.102500719789523,
+     "seeds": 1,
+     "per_seed": {
+      "0": [
+       -0.115929,
+       -0.129003,
+       -0.102501,
+       0.007043
+      ]
+     },
+     "snr": null,
+     "z": -16.460930311641818,
+     "same_gpu": true
+    },
+    "rare_mid": {
+     "point": 0.22639123913153292,
+     "lo": 0.207024635614759,
+     "hi": 0.24590720288843707,
+     "seeds": 1,
+     "per_seed": {
+      "0": [
+       0.226391,
+       0.207025,
+       0.245907,
+       0.009901
+      ]
+     },
+     "snr": null,
+     "z": 22.864509411795613,
+     "same_gpu": true
+    },
+    "rare_far": {
+     "point": 0.1834210451819109,
+     "lo": 0.14961588139755466,
+     "hi": 0.21620410643236476,
+     "seeds": 1,
+     "per_seed": {
+      "0": [
+       0.183421,
+       0.149616,
+       0.216204,
+       0.016944
+      ]
+     },
+     "snr": null,
+     "z": 10.82500396270112,
+     "same_gpu": true
+    }
+   },
+   "word": "보류",
+   "why": "seed 1개: 드문 짝 +0.0551, 모든 자리 +0.0073, 드문 짝 256~1,023 seed 평균 +0.1834"
+  },
+  {
+   "tag": "0.10_C",
+   "treatment": "stack_nowin_plain_hs2-4-8",
+   "control": "stack_nowin",
+   "seeds": [],
+   "steps": [],
+   "word": "보류",
+   "why": "두 쪽이 모두 있는 seed가 없다",
+   "rows": null
+  },
+  {
+   "tag": "0.10_C",
+   "treatment": "stack_nowin",
+   "control": "sg_vres",
+   "seeds": [],
+   "steps": [],
+   "word": "보류",
+   "why": "두 쪽이 모두 있는 seed가 없다",
+   "rows": null
+  },
+  {
+   "tag": "0.10_D",
+   "treatment": "plain_k2_hs2-4-8",
+   "control": "gdn_k2",
+   "seeds": [],
+   "steps": [],
+   "word": "보류",
+   "why": "두 쪽이 모두 있는 seed가 없다",
+   "rows": null
+  },
+  {
+   "tag": "0.10_E",
+   "treatment": "sel_hop",
+   "control": "sel",
+   "seeds": [],
+   "steps": [],
+   "word": "보류",
+   "why": "두 쪽이 모두 있는 seed가 없다",
+   "rows": null
+  },
+  {
+   "tag": "0.10_E",
+   "treatment": "sel",
+   "control": "rand_sel",
+   "seeds": [],
+   "steps": [],
+   "word": "보류",
+   "why": "두 쪽이 모두 있는 seed가 없다",
+   "rows": null
+  },
+  {
+   "tag": "0.10_F",
+   "treatment": "dtt_hop",
+   "control": "dtt",
+   "seeds": [],
+   "steps": [],
+   "word": "보류",
+   "why": "두 쪽이 모두 있는 seed가 없다",
+   "rows": null
+  },
+  {
+   "tag": "0.10_G",
+   "treatment": "slow2_hop_hs2-4-8",
+   "control": "fast2_hop_hs2-4-8",
+   "seeds": [],
+   "steps": [],
+   "word": "보류",
+   "why": "두 쪽이 모두 있는 seed가 없다",
+   "rows": null
+  },
+  {
+   "tag": "0.10_G",
+   "treatment": "slow2_hop_clean_hs2-4-8",
+   "control": "slow2_hop_hs2-4-8",
+   "seeds": [],
+   "steps": [],
+   "word": "보류",
+   "why": "두 쪽이 모두 있는 seed가 없다",
+   "rows": null
+  }
+ ],
+ "time": "2026-11-30T01:06:41+09:00"
+}

@@ -1,0 +1,28 @@
+{
+ "kind": "snapshot_valtok",
+ "version": "0.10_E",
+ "notebook": "code/0.10/0.10_E 기억이 못 담은 token만 정확히 적기.ipynb",
+ "code_hash": "9819b0539a",
+ "run": "rand_sel_s0",
+ "row": "rand_sel",
+ "seed": 0,
+ "step": 1001,
+ "snapshot": "/data/daehan/Square_Attention/ckpt/0.10/snap1001/0.10_E/rand_sel_s0.pt",
+ "snapshot_val_loss": 3.347782916431847,
+ "first_chunks": 1953,
+ "first_chunks_mean": 3.347783,
+ "diff": -0.0,
+ "tol": 0.002,
+ "val_loss_all": 3.335186,
+ "shape": [
+  3906,
+  1024
+ ],
+ "eval_bs": 8,
+ "cap_gb": 8.0,
+ "peak_reserved_gb": 3.717,
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "uuid": "GPU-446f0d79-347a-62cb-f394-be4a9f8b410e",
+ "check_ok": true,
+ "time": "2026-11-30T00:57:48+09:00"
+}

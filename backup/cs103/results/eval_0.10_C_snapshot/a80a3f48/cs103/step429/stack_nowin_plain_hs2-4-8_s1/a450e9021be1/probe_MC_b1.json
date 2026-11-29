@@ -26,8 +26,10 @@
   "reference_notebook": "15781509312e648e2d87f0a425bde4c6c56509ea1225946acc0141b845d03fbe"
  },
  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
- "peak_gib": 0.849609375,
+ "peak_gib": 0.8515625,
  "tasks": [
+  "arc_challenge",
+  "arc_easy",
   "piqa"
  ]
 }
