@@ -1,0 +1,8 @@
+{
+  "version": "0.16_E",
+  "notebook": "code/0.16/0.16_E 원래 단어 임베딩을 쓰는 두 번째 읽기.ipynb",
+  "notebook_sha256": "92e61ab0bdf70635376f9b772a8b7df0f80d969a2c84cfdc7348412fa5601c92",
+  "verdict": "PASS",
+  "how": "메모리 실측 probe와 단일 UUID 사전 점검. mechanism_0517 독립 점검: causal prefix 및 배치 1 캐시 연속성, 독립 고정값 투영·동일 LoRA 시작, 학습 빈도대·ID대 내 순열, 같은 예산 표준과 현재 토큰 대조 확인.",
+  "recorded": "2026-11-30 05:28:15 KST"
+}
