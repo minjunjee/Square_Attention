@@ -1,0 +1,38 @@
+{
+  "once": {
+    "questions": 56,
+    "accuracy": {
+      "oracle_add": 0,
+      "oracle_ridge": 0.45535714285714285,
+      "actual_two": 0,
+      "actual_ridge": 0
+    }
+  },
+  "repeated": {
+    "questions": 55,
+    "accuracy": {
+      "oracle_add": 0.17272727272727273,
+      "oracle_ridge": 0.4636363636363636,
+      "actual_two": 0.14545454545454545,
+      "actual_ridge": 0.1
+    }
+  },
+  "comparison": {
+    "questions": 10,
+    "accuracy": {
+      "oracle_add": 0,
+      "oracle_ridge": 0.35,
+      "actual_two": 0,
+      "actual_ridge": 0
+    }
+  },
+  "bridge": {
+    "questions": 101,
+    "accuracy": {
+      "oracle_add": 0.09405940594059406,
+      "oracle_ridge": 0.47029702970297027,
+      "actual_two": 0.07920792079207921,
+      "actual_ridge": 0.054455445544554455
+    }
+  }
+}
