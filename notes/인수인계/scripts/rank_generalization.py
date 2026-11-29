@@ -36,19 +36,20 @@ def checked_scores(record):
     return frame, values
 
 
-def pinned_results(mirror, source_versions):
-    evaluators = list(Path("code/0.12").glob("0.12_E*.ipynb"))
+def pinned_results(mirror, source_versions, family="0.12_E", notebook_prefix="0.12_E", host="aiclass",
+                   gpu="NVIDIA RTX PRO 6000 Blackwell Server Edition"):
+    evaluators = list((Path("code") / family.split("_")[0]).glob(notebook_prefix + "*.ipynb"))
     if len(evaluators) != 1:
         return {}
     evaluator = hashlib.sha256(evaluators[0].read_bytes()).hexdigest()
     groups = defaultdict(dict)
-    folder = mirror / "results/general_0.12_E"
+    folder = mirror / "results" / ("general_" + family)
     for path in folder.glob("*.json"):
         if not re.fullmatch(r"(?:twowiki|wikitext)_\w+_s[01]_[0-9a-f]{8}_[0-9a-f]{8}\.json", path.name):
             continue
         r = json.loads(path.read_text())
         if (r.get("phase") != "eval" or r.get("evaluator_sha") != evaluator or
-                r.get("host") != "aiclass" or r.get("gpu") != "NVIDIA RTX PRO 6000 Blackwell Server Edition"):
+                r.get("host") != host or r.get("gpu") != gpu):
             continue
         tag = source_versions.get(r.get("source_sha"))
         if not tag:

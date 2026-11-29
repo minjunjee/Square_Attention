@@ -14,7 +14,7 @@ from pathlib import Path
 from statistics import mean
 from rank_values import value_metrics
 from rank_sites import frozen_site_details, frozen_site_metrics, qwen_timing
-from rank_generalization import choice_details, direct_transfer_details, general_metrics, pinned_results, public_recall, update_general_cells
+from rank_generalization import choice_details, direct_transfer_details, general_metrics, matched_metrics, pinned_results, public_recall, update_general_cells
 
 
 NOTE = Path("notes/후보 상위 비교.md")
@@ -374,6 +374,12 @@ def refresh(curves, choices, mirror, note=NOTE):
         records = pinned_results(mirror, versions)
         cross_task = general_metrics(mirror, versions, records)
         cross_task["0.12_I early_two"] = value_metrics(mirror, C_NOTEBOOK, D_NOTEBOOK)
+        gb10 = pinned_results(mirror.parent / "penguin", versions, "0.11_C", "0.11_Cgeneral", "penguin", "NVIDIA GB10")
+        gb10_scores = matched_metrics(gb10, ("0.11_C", "square"), ("0.11_C", "all_lora"))
+        if gb10_scores:
+            archive = cross_task.setdefault("0.11_C square", {})
+            for (column, label), score in gb10_scores.items():
+                archive[column, "GB10 " + label] = (*score, "같은 GB10 표준 LoRA")
         frozen = frozen_site_metrics(mirror, D_NOTEBOOK)
         controls = cross_task.setdefault("0.11_D square", {})
         for label in ("HotpotQA F1", "2Wiki F1", "WikiText-2 PPL"):
