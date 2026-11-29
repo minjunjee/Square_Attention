@@ -1,0 +1,8 @@
+{
+  "version": "0.12_Kmean",
+  "notebook": "code/0.12/0.12_Kmean 같은 게이트에서 토큰별 변화만 지우기.ipynb",
+  "notebook_sha256": "0b1080b4972dde2310b653cfa0e23c39c11e2100a6013f6d7dbe218982c43d83",
+  "verdict": "PASS",
+  "how": "학습 프롬프트 전 토큰에서 헤드별 평균을 추정한 뒤에만 검증 분할 개방, 같은 어댑터·게이트 SHA 및 동적 원문 128개 재현. 최장 입력 양 경로 probe 후 실측 상한 적용.",
+  "recorded": "2026-11-30 05:41:16 KST"
+}
