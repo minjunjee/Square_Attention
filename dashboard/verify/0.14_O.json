@@ -1,0 +1,8 @@
+{
+ "version": "0.14_O",
+ "notebook": "code/0.14/0.14_O 두 선형층이 뒤쪽 KV에 정보를 써 주는가.ipynb",
+ "notebook_sha256": "fde46e4229b565c42a7f824855515e719abaa26e163931aa4861e325eb68f431",
+ "verdict": "PASS",
+ "how": "G 최종 두 시드 원본 9233c619·26문서 묶음·52질문·양방향, 문서만 α 켬/끔, 앞 KV 불변·원 G 재현. G 검정과 별도 동결 CPU 측정.",
+ "recorded": "2026-11-30 03:47 KST"
+}

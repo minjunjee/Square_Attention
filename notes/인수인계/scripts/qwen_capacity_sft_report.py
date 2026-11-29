@@ -31,6 +31,7 @@ def vector(items,size,hop):
     vals={k:np.array([[(x[k]) for x in a] for a in ordered],dtype=float) for k in ('closed_correct','open_correct','rank','nll')}
     return {k:v.mean(1) for k,v in vals.items()} | {'closed_pair':vals['closed_correct'].min(1),'open_pair':vals['open_correct'].min(1)}
 def paired(a,b,lower=False):
+    a,b=np.asarray(a,dtype=float),np.asarray(b,dtype=float)
     diff=a-b;orientation=-1 if lower else 1;d=orientation*diff
     draws=np.random.default_rng(130505).integers(0,d.shape[1],(10000,d.shape[1]))
     boot=d[:,draws].mean((0,2));lo,hi=np.quantile(boot,[.025,.975]);per=d.mean(1)

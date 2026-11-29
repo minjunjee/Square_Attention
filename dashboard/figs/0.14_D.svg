@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 648 180" role="img" aria-labelledby="title desc"><title id="title">두 근거에서 연도가 저장된 곳 찾기</title><desc id="desc">근거 연도 한 자리만 편집한 뒤 질문 직전의 기억을 원문과 교환한다. 두 시드에서 자유 생성과 숫자 로그확률을 따로 평가한다.</desc>
+<rect width="648" height="180" rx="10" fill="#f7f8fa"/><g font-family="sans-serif" fill="#202936">
+<rect x="15" y="19" width="156" height="62" rx="8" fill="#e5ecff"/><text x="28" y="43" font-size="13">원문 근거 두 문서</text><text x="28" y="67" font-size="17" font-weight="700">연도 끝자리 A</text>
+<rect x="15" y="100" width="156" height="62" rx="8" fill="#e5f5ed"/><text x="28" y="124" font-size="13">같은 자리만 편집</text><text x="28" y="148" font-size="17" font-weight="700">연도 끝자리 B</text>
+<path d="M171 50h16l15 28m-31 53h16l15-28m181-13h24" fill="none" stroke="#59718c" stroke-width="2"/>
+<rect x="202" y="39" width="180" height="102" rx="8" fill="#fff" stroke="#bcc8d9"/><text x="215" y="65" font-size="15" font-weight="700">질문 직전 기억 교환</text><text x="215" y="92" font-size="13">전체 어텐션 KV</text><text x="215" y="114" font-size="13">선형층 행렬 · 합성곱</text>
+<rect x="407" y="32" width="225" height="116" rx="8" fill="#fff" stroke="#bcc8d9"/><text x="420" y="60" font-size="15" font-weight="700">동일 질문 · 양방향</text><text x="420" y="85" font-size="13">자유 생성으로 두 연도 맞힘</text><text x="420" y="106" font-size="13">달라진 숫자의 로그확률</text><text x="420" y="129" font-size="12" fill="#50647a">64개 실제 질문 · 두 학습 시드</text></g></svg>

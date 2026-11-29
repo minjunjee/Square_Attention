@@ -82,7 +82,7 @@ def contrast(candidate,baseline):
 
 
 def build(bridge):
-    runs={};views={};rows=[];source={}
+    runs={};views={};source={}
     for family,names in [('G',ARMS),('E',('all_lora','plain','square'))]:
         for arm in names:
             for seed in (0,1):

@@ -1,0 +1,8 @@
+{
+ "version": "0.14_C",
+ "notebook": "code/0.14/0.14_C 중간 낱말과 끝점의 차이를 어휘 출력에 보내기.ipynb",
+ "notebook_sha256": "0e8b501a23ab503d4cf0986474ce6bcf4737197f0d40c049b6252a4572dd0690",
+ "verdict": "PASS",
+ "how": "원 SHA 0e8b501a, 끝점과 중간의 직접 차이·128개 공동 보기·같은 A 두 지시·같은 데이터 H. 최대 길이 4조건의 cs103 GPU probe 통과와 두 시드 총 8개 학습 결과 파일 확인.",
+ "recorded": "2026-11-30 03:23 KST"
+}

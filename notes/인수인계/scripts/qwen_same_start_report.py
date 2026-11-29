@@ -40,7 +40,7 @@ def graph_scores(one, original, size):
     ao, bo = both(a, 'open_guess'), both(b, 'open_guess')
     joint, open_joint = a128 & b128, ao & bo
     return {'joint128': joint.mean(1), 'joint_open': open_joint.mean(1),
-            'joint128_both_edits': joint.all(1), 'joint_open_both_edits': open_joint.all(1),
+            'joint128_both_edits': joint.all(1).astype(float), 'joint_open_both_edits': open_joint.all(1).astype(float),
             'one128': a128.mean(1), 'two128': b128.mean(1),
             'two_existing64': both(b, 'closed_guess').mean(1),
             'one_open': ao.mean(1), 'two_open': bo.mean(1),

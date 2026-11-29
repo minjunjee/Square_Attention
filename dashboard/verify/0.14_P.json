@@ -1,0 +1,8 @@
+{
+ "version": "0.14_P",
+ "notebook": "code/0.14/0.14_P 실제 문서를 학습한 두 선형층의 최소제곱 읽기.ipynb",
+ "notebook_sha256": "051aa43370e4ef5e319ced1d1a73590c6a21a6ada95d01d8d96af6b7276ea4fb",
+ "verdict": "PASS",
+ "how": "051aa433, 원래 0.11_C Hotpot 36,587토큰과 동일한 표준 LoRA 초기화·순서. cs103의 1회/2회 및 GB10 두 번 읽기 모두 실제 최장 훈련 2걸음·생성·cache 수치 검증을 통과했다.",
+ "recorded": "2026-11-30 03:43 KST"
+}

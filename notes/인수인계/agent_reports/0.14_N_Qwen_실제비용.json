@@ -1,0 +1,72 @@
+{
+ "sha": "d49f086556bb45e9839fe06aecf7617860676b694792001910a7e47fe7a30ecf",
+ "checkpoint": {
+  "standard": "86b63483d1def77ab7eece0672ded96b73f072f29539f3d99a9cafb508f236d1",
+  "ridge": "e5e75e677d478dc5508d551bc1e62b65c0ed372eb6d7fb34d0c42e4408b94f39"
+ },
+ "timings": {
+  "prefill": {
+   "standard": {
+    "full_ms": 86.23169708251953,
+    "selected_ms": 0.6371359974145889
+   },
+   "ridge": {
+    "full_ms": 104.49759674072266,
+    "selected_ms": 31.270463943481445
+   },
+   "ratio": {
+    "full_ms": 1.2118234973471942,
+    "selected_ms": 49.07973191025578
+   }
+  },
+  "decode": {
+   "standard": {
+    "full_ms": 52.722734451293945,
+    "selected_ms": 0.3718239963054657
+   },
+   "ridge": {
+    "full_ms": 67.87701034545898,
+    "selected_ms": 0.9227199852466583
+   },
+   "ratio": {
+    "full_ms": 1.2874334203618514,
+    "selected_ms": 2.4816041848160153
+   }
+  }
+ },
+ "prompt_lengths": [
+  74,
+  110,
+  128,
+  154,
+  278
+ ],
+ "quiet_checks": [
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false
+ ],
+ "flops": {
+  "prefill": {
+   "standard_whole": 796475772928,
+   "standard_selected": 36610920448,
+   "ridge_extra": 618187584.0,
+   "whole_ratio": 1.0007761536571633,
+   "selected_ratio": 1.0168853330218244
+  },
+  "decode": {
+   "standard_whole": 7756569088,
+   "standard_selected": 230935040,
+   "ridge_extra": 3787520,
+   "whole_ratio": 1.0004882983645256,
+   "selected_ratio": 1.0164008025806737
+  }
+ }
+}

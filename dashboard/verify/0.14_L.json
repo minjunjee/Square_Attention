@@ -1,0 +1,8 @@
+{
+ "version": "0.14_L",
+ "notebook": "code/0.14/0.14_L 두 번 읽은 낱말을 직접 배우고 질문에 따라 답 고르기.ipynb",
+ "notebook_sha256": "387de1bccbca41611b9ae3beda46e4a6a7d77f2ce8cffe2654098b01a91ee912",
+ "verdict": "PASS",
+ "how": "원 SHA 387de1bc의 두 기기 공식 최대 probe, 원 H/J/Hotpot 지문, α=0 등가성과 cache/cut 인과성, 출처 없는 정보 없는 전체어휘 지도 확인.",
+ "recorded": "2026-11-30 03:36 KST"
+}

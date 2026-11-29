@@ -1,0 +1,8 @@
+{
+ "version": "0.14_G",
+ "notebook": "code/0.14/0.14_G 같은 네 문서에서 질문을 바꾸면 답도 바뀌는가.ipynb",
+ "notebook_sha256": "01eff2af0fadd5dde06f065eb66c2c3f4d2451096af8d0d04dfcc448609493ab",
+ "verdict": "PASS",
+ "how": "코드 각 셀 AST와 자료·가중치 해시를 확인했다. 26개 문서묶음·두 시드·질문 2종·양방향 전체에서 캐시 전체 교환은 기증자의 토큰과 로그확률을 재현했다. 질문별 제목 대조 원자료 SHA256 6a8575bd14bcb198ad240420f4de89bd290f4a90f97ee87f9237cb68d258a201. 결과 results/qa_state_swap_0.14_G/paired.json.",
+ "recorded": "2026-11-30 03:56 KST"
+}

@@ -1,0 +1,8 @@
+{
+ "version": "0.14_Pgeneral",
+ "notebook": "code/0.14/0.14_Pgeneral 실제 질문 학습의 독립 언어 평가.ipynb",
+ "notebook_sha256": "be3942b3e20ae6b483664e92cf625c4db76ee91f5e978c95dad6b388348e3da7",
+ "verdict": "PASS",
+ "how": "0.14_P 051aa433과 0.11_C 강한 기준의 LoRA 클래스 및 모든 지점 부착 원 코드 AST 동일, CPU에서 one과 two의 두 고정 자료 지문 일치. GPU에서 첫 출력과 최장 캐시를 재검사한다.",
+ "recorded": "2026-11-30 03:47 KST"
+}

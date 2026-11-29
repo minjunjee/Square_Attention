@@ -7,6 +7,7 @@ import glob, json, os, re
 runs = []
 ERR = r"Traceback|Killed|out of memory|OutOfMemoryError|non-finite|\bexit(?: code)? [1-9][0-9]*\b|exited with code [1-9][0-9]*|gate failed"   # a log whose tail carries one of these after its last step line has failed
 import time as _t, getpass, subprocess
+process_sample_at=_t.time()
 try:
     PS = os.environ.get("DASH_PS_FIXTURE") or subprocess.run(["ps", "-u", getpass.getuser(), "-o", "pid=,ppid=,stat=,args="], capture_output=True, text=True, timeout=10).stdout   # DASH_PS_FIXTURE: a fake process list from the dashboard test (dashboard/test/checks.js); never set on the servers
 except Exception:
@@ -205,12 +206,20 @@ def sft_queue():
             for line in h:
                 w=line.split()
                 if len(w)<8 or w[1]!="CMD" or not re.fullmatch(r"[0-9a-f]{64}",w[2]):continue
-                if not re.fullmatch(r"\d+\.\d+_[A-Z]",w[3]) or not re.fullmatch(r"[A-Za-z0-9_-]+",w[4]):continue
+                family=re.fullmatch(r"(\d+\.\d+_[A-Z])([a-z][A-Za-z0-9_]*)?",w[3])
+                if not family or not re.fullmatch(r"[A-Za-z0-9_-]+",w[4]):continue
                 flags=dict(x.split("=",1) for x in w[7].split(",") if "=" in x)
+                if any(k.endswith("_TASK") for k in flags):continue   # independent benchmarks of frozen weights have a separate result and phase
                 row,seed,mode=flags.get("NB_ROW",""),flags.get("NB_SEED","0"),flags.get("NB_MODE","")
                 if not re.fullmatch(r"[a-z][a-z0-9_]*",row) or not seed.isdigit() or mode not in ("probe","train"):continue
-                if not (os.path.isdir("results/sft_"+w[3]) or ("qwen" in w[4].lower() and "sft" in w[4].lower())):continue
-                jobs.setdefault(w[3],{})[w[4]]=(row,int(seed),mode,w[2][:8],"CMD_"+w[4] not in launched)
+                if not (os.path.isdir("results/sft_"+family[1]) or ("qwen" in w[4].lower() and "sft" in w[4].lower())):continue
+                digest=w[2][:8]
+                if family[2]:
+                    # An alternate optimizer implementation keeps the original logical SFT ID and its checkpoint lock.
+                    logical=re.search(r"_sft_"+re.escape(row)+r"_(?:probe|train_s[0-9]+)_([0-9a-f]{8})$",w[4])
+                    if not logical:continue
+                    digest=logical[1]
+                jobs.setdefault(family[1],{})[w[4]]=(row,int(seed),mode,digest,"CMD_"+w[4] not in launched)
     except OSError:pass
     return jobs
 
@@ -229,7 +238,7 @@ def qwen_sft_runs(tag,jobs):
                            mtime=when)
         phases[key].update(extra)
     records = {}
-    for f in glob.glob("results/sft_"+tag+"/*.json"):
+    for f in glob.glob("results/sft_"+tag+"/*.json")+glob.glob("results/sft_offload_validation_"+tag+"/probe_*.json"):
         try:
             with open(f) as h:
                 a = json.load(h)
@@ -272,7 +281,8 @@ def qwen_sft_runs(tag,jobs):
         if not m:continue
         rows.add(m[1])
         st=os.stat(f); pid=held.get((os.major(st.st_dev),os.minor(st.st_dev),st.st_ino))
-        if pid and any(pid==p and not stat.startswith("T") for p,pp,stat,ptag in _procs if ptag==tag):
+        if pid and (any(pid==p and not stat.startswith("T") for p,pp,stat,ptag in _procs if ptag==tag)
+                    or re.search(r"nbrun/nb_"+re.escape(tag)+r"[a-z][A-Za-z0-9]*_[a-f0-9]+[.]py",_args.get(pid,""))):
             active.add((m[1],int(m[2]),m[4],m[3]))
     for key in set(paths)|active|set(records)|queued:
         row,seed,mode,sha=key
@@ -439,6 +449,35 @@ def measurement_evidence(root):
                 key="choices_"+stage
                 out[tag,key]=dict(tag=tag,part=key,label="객관식 32문항 예비평가" if stage=="poc32" else "객관식 공식 전체 평가",kind="measurement_artifact",source="results/"+os.path.relpath(f,root),evaluator_sha=report["evaluator_sha"],choices=counts,planned=len(report["task_sizes"])*len(report["rows"])*len(report["seeds"]),report_only=True)
         except (KeyError,ValueError,OSError,TypeError):continue
+    for f in glob.glob(root+"/sft_*/paired_*_*.json"):
+        tag=os.path.basename(os.path.dirname(f)).removeprefix("sft_")
+        if not re.fullmatch(r"\d+\.\d+_[A-Z]",tag):continue
+        try:
+            with open(f) as stream:r=json.load(stream)
+            ds=r["notebook_sha"]; task=os.path.basename(f)[len("paired_"):-len("_"+ds[:8]+".json")]
+            planned=("hotpot","twowiki","wikitext")
+            if task not in planned or not f.endswith("_"+ds[:8]+".json") or r["fixed_seeds"]!=[0,1]:continue
+            if set(r["raw"])!={"content","constant","on","off"} or not r["manifest"] or not r["contrasts"]:continue
+            metric="ppl" if task=="wikitext" else "f1"
+            rows=[]
+            for row,values in sorted(r["raw"].items()):
+                for seed in (0,1):
+                    src=r["sources"][f"{row}_s{seed}"]
+                    if not src["sha"] or not src["path"]: raise ValueError("missing measurement source")
+                    with open(os.path.join(os.path.dirname(root),src["path"]),"rb") as measured:payload=measured.read()
+                    import hashlib
+                    if hashlib.sha256(payload).hexdigest()!=src["sha"]:raise ValueError("stale measurement")
+                    original=json.loads(payload)
+                    if original.get("manifest",original.get("dev_manifest"))!=r["manifest"] or original["seed"]!=seed:raise ValueError("different measurement")
+                    if row in ("content","constant") and (original.get("row"),original.get("notebook_sha"))!=(row,ds):raise ValueError("different trained gate")
+                    if any(abs(original[key]-value)>1e-8 for key,value in values[str(seed)].items()):raise ValueError("different score")
+                    n=original["tokens"] if task=="wikitext" else len(original["items"])
+                    rows.append(dict(row=row,seed=seed,metric=metric,metrics=values[str(seed)],n=n,source=src["path"]))
+            name="paired_task_"+task
+            out[tag,name]=dict(tag=tag,part=name,label={"hotpot":"HotpotQA","twowiki":"2Wiki","wikitext":"WikiText"}[task]+" 두 시드 짝 비교",
+                kind="measurement_artifact",source="results/"+os.path.relpath(f,root),code_hash=ds,eval_rows=rows,terminal=True,
+                planned=len(rows),planned_tasks=list(planned),report_only=True)
+        except (TypeError,KeyError,OSError,ValueError):continue
     for folder in glob.glob(root+"/frozen_sites_*"):
         tag=os.path.basename(folder).removeprefix("frozen_sites_")
         if not re.fullmatch(r"\d+\.\d+_[A-Z]",tag):continue
@@ -525,7 +564,14 @@ def measurement_evidence(root):
             key="sites_s"+str(seed)
             out[version,key]=dict(tag=version,part=key,label="위치별 읽기 · 시드 "+str(seed),kind="measurement_artifact",code_hash=report["identity"][0],source="results/"+os.path.relpath(f,root),seeds=[dict(seed=seed,only8=f1["raw"]["only8"],only20=f1["raw"]["only20"])],interval=f1["late_minus_early"]["ci95"],report_only=True)
         except (KeyError,TypeError,ValueError,OSError):continue
-    return list(out.values())
+    import sys
+    sys.path.insert(0,"dashboard")
+    try:
+        from artifact_progress import raw_progress
+        progress=raw_progress(root)
+    except ImportError:
+        progress=[]
+    return list(out.values())+progress
 
 seen_aux=set()
 for cmd in PS.splitlines():
@@ -599,6 +645,7 @@ def tracked_allocations():
         items.append(dict(kind="dependency",tag="0.11_G",source="0.11_C square",job="Qwen 층별 평가",phase="watching",waiting=sorted(required-ready),ready=sorted(required&ready)))
     return items
 
+runs.append(dict(tag="",kind="process_snapshot",sampled_at=process_sample_at))
 runs.extend(tracked_allocations())
 runs.extend(measurement_evidence("results"))
 print(json.dumps(runs))
@@ -783,6 +830,35 @@ def measurement_evidence(root):
                 key="choices_"+stage
                 out[tag,key]=dict(tag=tag,part=key,label="객관식 32문항 예비평가" if stage=="poc32" else "객관식 공식 전체 평가",kind="measurement_artifact",source="results/"+os.path.relpath(f,root),evaluator_sha=report["evaluator_sha"],choices=counts,planned=len(report["task_sizes"])*len(report["rows"])*len(report["seeds"]),report_only=True)
         except (KeyError,ValueError,OSError,TypeError):continue
+    for f in glob.glob(root+"/sft_*/paired_*_*.json"):
+        tag=os.path.basename(os.path.dirname(f)).removeprefix("sft_")
+        if not re.fullmatch(r"\d+\.\d+_[A-Z]",tag):continue
+        try:
+            with open(f) as stream:r=json.load(stream)
+            ds=r["notebook_sha"]; task=os.path.basename(f)[len("paired_"):-len("_"+ds[:8]+".json")]
+            planned=("hotpot","twowiki","wikitext")
+            if task not in planned or not f.endswith("_"+ds[:8]+".json") or r["fixed_seeds"]!=[0,1]:continue
+            if set(r["raw"])!={"content","constant","on","off"} or not r["manifest"] or not r["contrasts"]:continue
+            metric="ppl" if task=="wikitext" else "f1"
+            rows=[]
+            for row,values in sorted(r["raw"].items()):
+                for seed in (0,1):
+                    src=r["sources"][f"{row}_s{seed}"]
+                    if not src["sha"] or not src["path"]: raise ValueError("missing measurement source")
+                    with open(os.path.join(os.path.dirname(root),src["path"]),"rb") as measured:payload=measured.read()
+                    import hashlib
+                    if hashlib.sha256(payload).hexdigest()!=src["sha"]:raise ValueError("stale measurement")
+                    original=json.loads(payload)
+                    if original.get("manifest",original.get("dev_manifest"))!=r["manifest"] or original["seed"]!=seed:raise ValueError("different measurement")
+                    if row in ("content","constant") and (original.get("row"),original.get("notebook_sha"))!=(row,ds):raise ValueError("different trained gate")
+                    if any(abs(original[key]-value)>1e-8 for key,value in values[str(seed)].items()):raise ValueError("different score")
+                    n=original["tokens"] if task=="wikitext" else len(original["items"])
+                    rows.append(dict(row=row,seed=seed,metric=metric,metrics=values[str(seed)],n=n,source=src["path"]))
+            name="paired_task_"+task
+            out[tag,name]=dict(tag=tag,part=name,label={"hotpot":"HotpotQA","twowiki":"2Wiki","wikitext":"WikiText"}[task]+" 두 시드 짝 비교",
+                kind="measurement_artifact",source="results/"+os.path.relpath(f,root),code_hash=ds,eval_rows=rows,terminal=True,
+                planned=len(rows),planned_tasks=list(planned),report_only=True)
+        except (TypeError,KeyError,OSError,ValueError):continue
     for folder in glob.glob(root+"/frozen_sites_*"):
         tag=os.path.basename(folder).removeprefix("frozen_sites_")
         if not re.fullmatch(r"\d+\.\d+_[A-Z]",tag):continue
@@ -869,8 +945,16 @@ def measurement_evidence(root):
             key="sites_s"+str(seed)
             out[version,key]=dict(tag=version,part=key,label="위치별 읽기 · 시드 "+str(seed),kind="measurement_artifact",code_hash=report["identity"][0],source="results/"+os.path.relpath(f,root),seeds=[dict(seed=seed,only8=f1["raw"]["only8"],only20=f1["raw"]["only20"])],interval=f1["late_minus_early"]["ci95"],report_only=True)
         except (KeyError,TypeError,ValueError,OSError):continue
-    return list(out.values())
+    import sys
+    sys.path.insert(0,"dashboard")
+    try:
+        from artifact_progress import raw_progress
+        progress=raw_progress(root)
+    except ImportError:
+        progress=[]
+    return list(out.values())+progress
 
+process_sample={r["host"]:r["sampled_at"] for r in runs if r.get("kind")=="process_snapshot"}
 companions=[r for r in runs if r.get("kind")=="companion_notebook"]
 allocations=[r for r in runs if r.get("kind") in ("allocation","measurement_progress","dependency")]
 metadata={}
@@ -880,7 +964,7 @@ for host in ("cs103","penguin"):
 for item in runs:
     if item.get("kind")=="measurement_artifact":
         metadata[item["tag"],item["part"],item["host"]]=item
-runs=[r for r in runs if r.get("kind") not in ("measurement_artifact","companion_notebook","allocation","measurement_progress","dependency")]
+runs=[r for r in runs if r.get("kind") not in ("process_snapshot","measurement_artifact","companion_notebook","allocation","measurement_progress","dependency")]
 try:                                                              # MLML Slurm jobs named sa_<candidate>_... that RUNNING in the latest fresh job list (dashboard/.mlml_squeue, under 200 s old): that candidate runs there (0.9_K on bengio, 2026-11-29 17:00); one notebook record per job
     _sq_at = float(open("dashboard/.mlml_squeue_at").read().split()[0])
     if time.time() - _sq_at < 200:
@@ -937,7 +1021,7 @@ for _h in ("cs103", "penguin"):                                   # last success
             _t = _os.path.getmtime(f"dashboard/.runs_{_h}.json")
         except Exception:
             _t = 0.0
-    HOSTS[_h] = dict(ok_ts=int(_t), ok_at=datetime.fromtimestamp(_t, timezone(timedelta(hours=9))).strftime("%H:%M") if _t else "", unreachable=bool(time.time() - _t > 120))
+    HOSTS[_h] = dict(process_sample_at=process_sample.get(_h),ok_ts=int(_t), ok_at=datetime.fromtimestamp(_t, timezone(timedelta(hours=9))).strftime("%H:%M") if _t else "", unreachable=bool(time.time() - _t > 120))
 for r in runs:                                                    # a run last seen running on a server that no longer answers is "lost", never "running"
     if HOSTS.get(r.get("host"), {}).get("unreachable") and r.get("status") == "running":
         r["orig_status"], r["status"] = "running", "lost"
@@ -1076,6 +1160,12 @@ for r in runs:                                                    # a run that f
         r["orig_status"], r["status"] = "error", "replaced"
 for nbp in sorted(glob.glob("code/*/*.ipynb")):
     v = nbp.split("/")[-1].split(" ")[0]
+    parent=re.fullmatch(r"(\d+\.\d+_[A-Z])[a-z][A-Za-z0-9_]*",v)
+    if parent:
+        parent_note=next((n for n in notes if n["version"]==parent[1] and n["type"]=="candidate"),None)
+        if parent_note:
+            parent_note.setdefault("evaluation_notebooks",[]).append({"version":v,"path":nbp})
+            continue
     if "_" in v and not any(n["version"] == v for n in notes) and not v.startswith("0.0"):
         problems.append(f"{nbp}: 같은 버전의 노트가 notes/에 없다")
         if re.fullmatch(r"\d+\.\d+_[A-Z]",v) and tuple(map(int,v.split("_")[0].split("."))) >= (0,9):
@@ -1118,7 +1208,7 @@ for n in notes:                                                   # stage from f
         st = n["status"] if n["status"] in ("planned", "building") else "planned"
     n["status_note"], n["status"] = n["status"], st
 import hashlib
-STAGE_CLS = {"실행 중": "run", "판정 끝 · 분석 파일 쓰는 중": "ana", "끝남": "ok", "중간에 멈춤": "stop", "문서만 있음 · 노트북 만드는 중": "idea", "독립 검증 중": "mid", "독립 검증 통과 · 실행 대기": "wait",
+STAGE_CLS = {"중간 측정":"ana","실측 완료 · 본실험 대기":"mid","실행 중": "run", "판정 끝 · 분석 파일 쓰는 중": "ana", "끝남": "ok", "중간에 멈춤": "stop", "문서만 있음 · 노트북 만드는 중": "idea", "독립 검증 중": "mid", "독립 검증 통과 · 실행 대기": "wait",
              "독립 검증에서 문제가 나와 고치는 중": "fix", "검증 뒤 노트북이 바뀌어 다시 검증하는 중": "mid", "일부 끝남 · 나머지 대기": "wait", "분석 중": "ana", "오류로 멈춤": "bad", "멈춤": "stop",
              "실행 대기": "wait", "측정 중 · 곧 실행": "run", "다음 단계 대기": "wait", "보류": "stop", "준비 중": "gray", "서버 응답 없음": "bad", "다음 기간으로 넘김": "gray", "모델 전체 측정으로 넘김": "gray"}
 for _p in "ABCDEFGH":                                             # an earlier part of a notebook in parts is over and nothing runs (0.10_A)
@@ -1385,6 +1475,15 @@ for n in notes:                                                   # the note's o
             record=next(r for r in supplied if r.get("part")=="public_recall")
             if record["terminal"]:st,why="측정 완료","계획한 모든 가중치와 시드의 문맥 회상 평가가 끝났다."
             else:st,why=("실행 중" if live else "일부 끝남 · 나머지 대기"),f'64개 사실의 두 번 건너기에서 {len(record["eval_rows"])}/{record["planned"]}개 가중치·시드의 평가가 끝났다.'
+        elif not decided and any(r["part"].startswith("paired_task_") for r in supplied):
+            paired=[r for r in supplied if r["part"].startswith("paired_task_")]
+            expected=set(paired[0]["planned_tasks"])
+            done={r["part"].removeprefix("paired_task_") for r in paired}
+            if expected<=done:st,why="측정 완료","모든 과제의 같은 장비·두 시드 짝지은 비교가 끝났다."
+            else:
+                names={"hotpot":"HotpotQA","twowiki":"2Wiki","wikitext":"WikiText"}
+                have="·".join(names[t] for t in sorted(done));wait="·".join(names[t] for t in sorted(expected-done))
+                st,why=("실행 중" if live else "일부 끝남 · 나머지 대기"),f"{have} 두 시드 짝 비교 완료. {wait} 평가를 기다린다."
         elif frozen and not decided:
             ready=sum(len(r["eval_rows"]) for r in frozen)
             stages={r["part"] for r in frozen if r.get("terminal")}
@@ -1402,9 +1501,25 @@ for n in notes:                                                   # the note's o
         elif sites and not decided:
             labels=[f'{r["host"]} {r["job"]} {len(r["rows"])}/{r["planned"]}개 조건 완료' for r in sites]
             st,why=("실행 중" if any(r.get("active") for r in sites) else "일부 끝남 · 나머지 대기")," · ".join(labels)+" 상태이다."
+        raw=[r for r in supplied if "completed_outputs" in r]
+        outputs=sum(r["completed_outputs"] for r in raw)
+        probes=sum(r["completed_probes"] for r in raw)
+        n["completed_outputs"]=outputs
+        n["completed_probes"]=probes
+        n["analysis_complete"]=bool(decided)
+        if not decided and (outputs or probes) and st in ("실행 대기","독립 검증 중","독립 검증 통과 · 실행 대기","준비 중","부모 결과 대기","측정 완료"):
+            if outputs:
+                st,why="중간 측정",f"현재 판의 실행 결과 {outputs}건을 수집했다. 전체 판정은 아직 진행 중이다."
+            else:
+                st,why="실측 완료 · 본실험 대기",f"최대 입력 측정 {probes}건을 마치고 본실험을 기다린다."
+        if not decided and st=="실행 대기" and sft:
+            completed=sum(r.get("sft_phase")=="evaluated" for r in sft)
+            measured=sum(r.get("sft_phase")=="probe_done" for r in sft)
+            if completed:st,why="일부 끝남 · 나머지 대기",f"생성 평가 {completed}행 완료. "+why
+            elif measured:st,why="일부 끝남 · 나머지 대기",f"최대 입력 실측 {measured}행 완료. "+why
         n.update(stage=st, stage_cls=STAGE_CLS.get(st, "gray"), stage_why=why, stage_between=bool(between), nb_sha256=sha, stop_mid=bool(_istop(v)))
         if not decided and tuple(map(int,v.split("_")[0].split("."))) >= (0,9):
-            source_status={"평가 중":"evaluating","부모 결과 대기":"waiting_parent","후속 평가 중":"evaluating","측정 완료":"measured","일부 끝남 · 나머지 대기":"queued","다음 기간으로 넘김":"carried","모델 전체 측정으로 넘김":"carried","독립 검증 통과 · 실행 대기":"queued","측정 중 · 곧 실행":"queued","보류":"hold","실행 대기":"queued","다음 단계 대기":"queued","준비 중":"building","분석 중":"analyzing","멈춤":"stopped","오류로 멈춤":"error"}
+            source_status={"중간 측정":"collecting","실측 완료 · 본실험 대기":"measured_probe","평가 중":"evaluating","부모 결과 대기":"waiting_parent","후속 평가 중":"evaluating","측정 완료":"measured","일부 끝남 · 나머지 대기":"queued","다음 기간으로 넘김":"carried","모델 전체 측정으로 넘김":"carried","독립 검증 통과 · 실행 대기":"queued","측정 중 · 곧 실행":"queued","보류":"hold","실행 대기":"queued","다음 단계 대기":"queued","준비 중":"building","분석 중":"analyzing","멈춤":"stopped","오류로 멈춤":"error"}
             if st in source_status:
                 n["status"]=source_status[st]
             elif st=="실행 중":

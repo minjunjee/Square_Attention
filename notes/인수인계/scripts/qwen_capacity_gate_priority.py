@@ -9,7 +9,7 @@ def tick():
         fcntl.flock(f,fcntl.LOCK_EX);state=(SPOOL/'sched_state.txt').read_text();orig=f.readlines();updated=[];changes=[]
         for line in orig:
             a=line.split()
-            if len(a)==8 and a[1]=='CMD' and int(a[0])>=0 and ('CMD_'+a[4]+' ') not in state:
+            if len(a)==8 and a[1]=='CMD' and a[0].lstrip('-').isdigit() and int(a[0])>=0 and ('CMD_'+a[4]+' ') not in state:
                 gate=a[2]==K and a[4].startswith('tokengate_twowiki_')
                 language=a[2]==E and a[4].startswith('capacitygeneral_')
                 if gate or language:
