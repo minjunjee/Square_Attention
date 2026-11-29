@@ -5,7 +5,7 @@ import numpy as np
 from qwen_capacity_sft_report import atomic,paired,sha
 
 VERSION='0.15_E'
-SHA='b36c888e1affc81bd790340b37843985d7cc7547a8e9ed9aeef6730e7bce9f77'
+SHA='9381ff4488f2877ee5f7bc394a7334899d8cfefcb8438ded90bd0ba987d11f5a'
 NO_WINDOW='ac14f091a51c812ccf6e4f1683cedfd151a00bb7975dbbf74a8700606f5ec7c1'
 BASE='39e11ea54bcb997fe92a252ed39242839d8e1b3f09f771bf2b852926dc7f0e4e'
 SPOOL=Path('/data/daehan/tmp/l09')
