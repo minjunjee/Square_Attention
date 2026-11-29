@@ -79,6 +79,8 @@ def paired_hotpot(note,mirror,reports):
 
 # These are the registered arms. Sorting candidate scores never selects a row here.
 QWEN_COMPARISONS = {
+    '0.16_J': ('twice', 'standard', 'same_weight_once', '같은 가중치·한 번 읽기'),
+    '0.16_I': ('rare', 'standard', 'items_off', '같은 가중치·포인터 끔'),
     '0.16_G': ('aligned_two', 'standard', 'rotated_two', '회전한 질문 주소·2회'),
     '0.16_F': ('split_two', 'standard', 'split_one', '분리 쓰기·독립 1회'),
     '0.16_A': ('selected_two', 'none', 'selected_one', '같은 층 1회'),
@@ -102,10 +104,11 @@ def public_qwen_cells(note, root):
     if tag not in QWEN_COMPARISONS or not digest:
         return {}
     candidate, standard, alternate, alt_label = QWEN_COMPARISONS[tag]
-    base_label = 'Qwen3.5 2단계 SFT' if tag in ('0.15_C','0.16_F','0.16_G') else 'Qwen3 표준 SFT'
+    base_label = 'Qwen3.5 2단계 SFT' if tag in ('0.15_C','0.16_F','0.16_G','0.16_I') else 'Qwen3 표준 SFT'
     questions = 256 if tag == '0.16_G' else 128
     mirrors = [root / 'backup/cs103', root]
-    reports = [m / 'results' / ('sft_' + tag) / 'paired.json' for m in mirrors]
+    report_name = f'paired_{digest[:8]}.json' if tag == '0.16_I' else 'paired.json'
+    reports = [m / 'results' / ('sft_' + tag) / report_name for m in mirrors]
     for path in sorted((p for p in reports if p.is_file()),key=lambda p:p.stat().st_mtime_ns,reverse=True):
         try:
             report = json.loads(path.read_bytes())
@@ -131,9 +134,14 @@ def public_qwen_cells(note, root):
             sources = report['sources']
             rows = {}
             for arm in (candidate,standard,alternate):
+                if arm in ('same_weight_once','items_off'):
+                    if candidate in rows and all(arm in r for r in rows[candidate]):
+                        rows[arm] = [dict(r, items=r[arm]) for r in rows[candidate]]
+                    continue
                 result = []
                 for seed in (0,1):
-                    src = sources.get(f'{arm}/{seed}',{})
+                    source_key = f'{arm}_{seed}' if tag == '0.16_I' else f'{arm}/{seed}'
+                    src = sources.get(source_key,{})
                     relative = Path(src.get('path',''))
                     if relative.is_absolute() or '..' in relative.parts or relative.parts[:1] != ('results',):
                         break
@@ -142,7 +150,7 @@ def public_qwen_cells(note, root):
                         if not raw.is_file():
                             continue
                         contents = raw.read_bytes()
-                        if hashlib.sha256(contents).hexdigest() != src.get('sha256'):
+                        if hashlib.sha256(contents).hexdigest() != (src.get('sha256') or src.get('sha')):
                             continue
                         data = json.loads(contents)
                         if data.get('seed') != seed or (arm == candidate and data.get('notebook_sha') != digest):
@@ -174,7 +182,7 @@ def public_qwen_cells(note, root):
             if all(r.get('step_time_s',0)>0 for arm in (candidate,standard) for r in aligned[arm]):
                 own,base=[mean(r['step_time_s'] for r in aligned[arm]) for arm in (candidate,standard)]
                 ratio=own/base
-                if tag in ('0.16_F','0.16_G'):
+                if tag in ('0.16_F','0.16_G','0.16_I','0.16_J'):
                     output['cost']=cell(f'{own:.3f}초','공유 SFT 걸음',f'{base_label} {base:.3f}초 · 서로 다른 시각·동시 작업. 속도 우위 미판정 · {path}',base=base_label)
                     return output
                 output['cost']=cell(f'{ratio:.3f}×','SFT 걸음',f'공유 GPU 전체 SFT 걸음 · {base_label} {base:.3f}초 → {own:.3f}초 · {path}',100*(ratio-1),True,base_label)
