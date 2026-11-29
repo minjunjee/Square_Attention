@@ -154,7 +154,7 @@ cands = [n for n in d["notes"] if n.get("type") == "candidate"]
 byv = {n["version"]: n for n in cands}
 real = set().union(*seen.values()) if seen else set()
 live = real | {r["tag"] for r in d["runs"] if r.get("status") == "running"}
-decided = lambda n: bool(n.get("verdict") and not re.search("진행 중|다시 실행|검증 중|준비 중|실행 중|대기|판정 전|^중간", n["verdict"]))
+decided = lambda n: bool(n.get("verdict") and not re.search("진행 중|다시 실행|검증 중|준비 중|실행 중|평가 중|측정 중|분석 중|대기|판정 전|^중간", n["verdict"]))
 for n in cands:                                                   # (a) the stage could not be derived from the records: the page falls back to the note's status field
     if not n.get("stage"):
         print(f"DOC {n['version']}: 단계를 기록에서 계산하지 못해 노트의 status 값({n.get('status')})을 쓰고 있다. dashboard/problems.txt를 본다.")

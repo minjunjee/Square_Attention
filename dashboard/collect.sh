@@ -1060,6 +1060,11 @@ for f in sorted(note_files):
     result_heading = re.search(r"^## 결과(?:와 판정)?(?:[ \t]*\([^\n]*\))?[ \t]*$\n(.*?)(?=^## |\Z)", body, re.M | re.S)
     if result_heading and not sec["결과"]:
         sec["결과"] = result_heading.group(1).strip()
+    if not sec["결과"] and fm.get("status") in ("rejected","partial","adopted","done"):
+        final_result=re.search(r"^\*\*(?:두 시드 공식 생성 판정|최종 판정|최종 결과)\.\*\*[ \t]+([^\n]+)",body,re.M)
+        if final_result:
+            sec["결과"]=final_result[1].strip()
+
     if not fm.get("verdict") and sec["결과"]:
         final_word = re.match(r"\*\*판정[:：]\s*(채택|일부 채택|기각|보류)[.]?\*\*", sec["결과"])
         if final_word:
@@ -1273,7 +1278,7 @@ for n in notes:                                                   # the note's o
         tr = [r for r in rs if r.get("kind") != "nb"]
         live = any(r.get("status") == "running" for r in rs)
         verdict, note_st = n.get("verdict") or "", n.get("status_note", n["status"])
-        decided = bool(verdict and not re.search("진행 중|다시 실행|검증 중|준비 중|실행 중|대기|판정 전|^중간", verdict)) or (not verdict and note_st in FINAL)
+        decided = bool(verdict and not re.search("진행 중|다시 실행|검증 중|준비 중|실행 중|평가 중|측정 중|분석 중|대기|판정 전|^중간", verdict)) or (not verdict and note_st in FINAL)
         if decided and live and re.search(r"\d\d:\d[\dx]x? 다시 띄움", str(n.get("result") or "")):   # judged, then deliberately launched again (the note's result section says "22:2x 다시 띄움: …"; 0.9_H, main 22:3x): running, not 판정 끝
             decided, n["relaunch"] = False, True
         between = False                                           # "실행 중" needs a live process; a notebook between two phases is waiting

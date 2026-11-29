@@ -458,7 +458,7 @@ const vRowKey = r => r ? (String(r.metric || "").match(/판정 행[\s(]+([A-Za-z
 const heroName = c => { let rk = vRowKey(c.recFinal); if (rk && rowLabel(rk, c.n) === "이름 없는 설정") rk = /_[a-z]+$/.test(rk) && rowLabel(rk.replace(/_[a-z]+$/, ""), c.n) !== "이름 없는 설정" ? rk.replace(/_[a-z]+$/, "") : null;   /* a verdict row the note's table lacks (e.g. final_many_wide_lr): its base row, else the shown row */   // the left box: the verdict row the record names, else the shown row; its first clause only
   const ps = (rk ? rowLabel(rk, c.n) : c.main.k === "__all" ? short(c.n) : String(c.main.name)).split(/,\s|;\s/), two = ps.length > 1 ? `${ps[0]} · ${ps[ps.length - 1]}` : ps[0];
   return rk && two.length <= 34 ? two : ps[0]; };   /* a verdict row: its first and last clause (what sets it apart, e.g. 다리 쓰기) when short enough */
-const isDecided = n => !n.relaunch && !!(n.verdict && !/진행 중|다시 실행|검증 중|준비 중|실행 중|대기|판정 전|^중간/.test(n.verdict)) || (!n.verdict && FINALS.has(n.status));
+const isDecided = n => !n.relaunch && !!(n.verdict && !/진행 중|다시 실행|검증 중|준비 중|실행 중|평가 중|측정 중|분석 중|대기|판정 전|^중간/.test(n.verdict)) || (!n.verdict && FINALS.has(n.status));
 const statOf = xs => { const s = xs.filter(x => typeof x === "number" && isFinite(x)); return s.length ? { m: mean(s), s } : null; };
 const placeholderTxt = s => !s || /^\s*(아직|준비 중|판정 뒤|결과가 나오면)/.test(s);
 function chainBy(lr) { if (!lr) return null;                          // accuracy by depth on questions built from names seen in training (train-half names)
@@ -625,7 +625,7 @@ function buildState(n) {
   const decided = isDecided(n);
   const stage = stg(n);
   const isCost = kind === "cost", steps = n.steps || 30000;
-  const st = { n, v, kind, kindLab: KIND_LAB[kind] || "", stage, decided, verdict, verdictCls: verdictCls(VSENT[String(verdictFull).trim()] ? "기각" : verdict), verdictShow: !!verdict && !n.relaunch && !/진행 중|다시 실행|검증 중|준비 중|실행 중|대기|판정 전|^중간/.test(verdict),   /* launched again after its verdict: the old verdict stays in the note, not as a chip */ running: stage[0] === "실행 중", between: stage[0] === "실행 중" && !live,
+  const st = { n, v, kind, kindLab: KIND_LAB[kind] || "", stage, decided, verdict, verdictCls: verdictCls(VSENT[String(verdictFull).trim()] ? "기각" : verdict), verdictShow: !!verdict && !n.relaunch && !/진행 중|다시 실행|검증 중|준비 중|실행 중|평가 중|측정 중|분석 중|대기|판정 전|^중간/.test(verdict),   /* launched again after its verdict: the old verdict stays in the note, not as a chip */ running: stage[0] === "실행 중", between: stage[0] === "실행 중" && !live,
     live, liveTrain: liveTr.length, liveNb: liveNb.length,
     hosts: [...new Set(all.map(r => r.host).filter(Boolean))], bands: [], rows: [], main: null, ref: null, chance: null, cond: "", cost: null };
   if (isCost) st.cost = costState(n);
