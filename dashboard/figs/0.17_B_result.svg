@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" role="img" aria-labelledby="title"><title id="title">질의 교환 뒤 상대 근거 선택과 두 답의 실제 F1</title><rect width="800" height="300" fill="white"/><g font-family="sans-serif" fill="#193449">
+<text x="18" y="31" font-size="21" font-weight="bold">같은 두 근거에서 어느 질문에 답했나</text>
+<text x="18" y="60" font-size="14">문서 40쌍 × 양방향 × 두 시드 · 상대 근거 선택은 개입 층의 근거 안 조건부 비율</text>
+<text x="18" y="98" font-weight="bold" font-size="16">실제 투입한 질의</text>
+<text x="267" y="98" font-weight="bold" font-size="16">상대 근거 선택</text>
+<text x="448" y="98" font-weight="bold" font-size="16">원답 F1</text>
+<text x="622" y="98" font-weight="bold" font-size="16">상대 답 F1</text>
+<text x="18" y="134" font-size="16">자기 질문 · 전체 6곳</text>
+<text x="267" y="134" font-size="16">24.26%</text>
+<text x="448" y="134" font-size="16">73.19%</text>
+<text x="622" y="134" font-size="16">0.23%</text>
+<text x="18" y="169" font-size="16">상대 질문 · 11·23번</text>
+<text x="267" y="169" font-size="16">78.17%</text>
+<text x="448" y="169" font-size="16">72.14%</text>
+<text x="622" y="169" font-size="16">0.23%</text>
+<rect x="12" y="182" width="768" height="32" rx="4" fill="#e6f3ef"/>
+<text x="18" y="204" font-size="16">상대 질문 · 전체 6곳</text>
+<text x="267" y="204" font-size="16">75.86%</text>
+<text x="448" y="204" font-size="16">26.51%</text>
+<text x="622" y="204" font-size="16">37.04%</text>
+<text x="18" y="239" font-size="16">무관한 질문 · 전체 6곳</text>
+<text x="267" y="239" font-size="16">56.87%</text>
+<text x="448" y="239" font-size="16">36.12%</text>
+<text x="622" y="239" font-size="16">3.01%</text>
+<text x="18" y="279" font-size="14">상대 질문의 질의를 의도적으로 제공한 동결 모델 검사다. 정상 질문의 성능 개선과는 별도다.</text></g></svg>
