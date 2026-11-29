@@ -79,6 +79,7 @@ def paired_hotpot(note,mirror,reports):
 
 # These are the registered arms. Sorting candidate scores never selects a row here.
 QWEN_COMPARISONS = {
+    '0.16_F': ('split_two', 'standard', 'split_one', '분리 쓰기·독립 1회'),
     '0.16_A': ('selected_two', 'none', 'selected_one', '같은 층 1회'),
     '0.15_A': ('spread7', 'none', 'once7', '같은 7층 1회'),
     '0.15_C': ('two', 'standard', 'independent_one', '독립 1회'),
@@ -100,7 +101,7 @@ def public_qwen_cells(note, root):
     if tag not in QWEN_COMPARISONS or not digest:
         return {}
     candidate, standard, alternate, alt_label = QWEN_COMPARISONS[tag]
-    base_label = 'Qwen3.5 2단계 SFT' if tag == '0.15_C' else 'Qwen3 표준 SFT'
+    base_label = 'Qwen3.5 2단계 SFT' if tag in ('0.15_C','0.16_F') else 'Qwen3 표준 SFT'
     mirrors = [root / 'backup/cs103', root]
     reports = [m / 'results' / ('sft_' + tag) / 'paired.json' for m in mirrors]
     for path in sorted((p for p in reports if p.is_file()),key=lambda p:p.stat().st_mtime_ns,reverse=True):
@@ -171,6 +172,9 @@ def public_qwen_cells(note, root):
             if all(r.get('step_time_s',0)>0 for arm in (candidate,standard) for r in aligned[arm]):
                 own,base=[mean(r['step_time_s'] for r in aligned[arm]) for arm in (candidate,standard)]
                 ratio=own/base
+                if tag == '0.16_F':
+                    output['cost']=cell(f'{own:.3f}초','공유 SFT 걸음',f'{base_label} {base:.3f}초 · 서로 다른 시각·동시 작업. 속도 우위 미판정 · {path}',base=base_label)
+                    return output
                 output['cost']=cell(f'{ratio:.3f}×','SFT 걸음',f'공유 GPU 전체 SFT 걸음 · {base_label} {base:.3f}초 → {own:.3f}초 · {path}',100*(ratio-1),True,base_label)
             return output
         except (KeyError,ValueError,TypeError,OSError):
