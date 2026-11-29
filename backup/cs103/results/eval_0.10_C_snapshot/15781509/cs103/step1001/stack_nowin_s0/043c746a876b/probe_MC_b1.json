@@ -25,6 +25,7 @@
  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
  "peak_gib": 0.849609375,
  "tasks": [
+  "arc_easy",
   "piqa"
  ]
 }
