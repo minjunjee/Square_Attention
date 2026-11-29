@@ -1,0 +1,30 @@
+{
+ "identity": {
+  "family": "0.10_C",
+  "row": "stack_nowin_plain",
+  "run": "stack_nowin_plain_hs2-4-8_s1",
+  "step": 429,
+  "seed": 1,
+  "best_loss": 3.7155996699609086,
+  "weights_sha": "a450e9021be1e797df1f97b74cdfb1f25aae295b8a7a1fc03a233683beb25099",
+  "args_sha": "9fbe7b67c7ecac4a88ca8a8b088fa0f674d7cf9604320123b13b35807fb3a560",
+  "best_sha": "12bb76abade7ab263ed47275d58a2d76c9560001d88d49e6820e37a07d73f7b5",
+  "notebook": "15781509312e648e2d87f0a425bde4c6c56509ea1225946acc0141b845d03fbe",
+  "training": {
+   "preset": "125M",
+   "seq_len": 1024,
+   "tokenizer": "fla-hub/transformer-1.3B-100B",
+   "data_tokens": 612000000,
+   "fw_subset": "sample/10BT/",
+   "val_eval_tokens": 2000000,
+   "train_tokens": 600000000.0,
+   "tokens_per_step": 262144,
+   "mix_hop": 0.05
+  }
+ },
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "peak_gib": 0.8515625,
+ "tasks": [
+  "piqa"
+ ]
+}
