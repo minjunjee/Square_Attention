@@ -245,9 +245,12 @@ def preserve_detail_tables(previous, measured):
             match = re.search(r"(\d+)시드", row)
             return int(match[1]) if match else 0
 
-        retained = {parts(row)[0]: row for row in tables.get(key, [])[2:]}
+        def score_name(row):
+            return re.sub(r" · [\d,]+문항(?:·\d+시드)?$", "", parts(row)[0])
+
+        retained = {score_name(row): row for row in tables.get(key, [])[2:]}
         for row in rows[2:]:
-            label = parts(row)[0]
+            label = score_name(row)
             if label not in retained or seeds(retained[label]) < seeds(row):
                 retained[label] = row
             elif seeds(retained[label]) == seeds(row):

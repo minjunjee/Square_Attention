@@ -133,7 +133,8 @@ def general_metrics(mirror, source_versions, records=None):
     distractor = distractor_metrics(mirror, source_versions)
     if distractor:
         complete.setdefault("0.11_D square", {}).update(distractor)
-    choices = {**pilot_qwen_metrics(mirror, source_versions), **official_qwen_metrics(mirror, source_versions)}
+    choices = {**pilot_qwen_metrics(mirror, source_versions), **finished_task_metrics(mirror, source_versions),
+               **official_qwen_metrics(mirror, source_versions)}
     if choices:
         complete.setdefault("0.11_D square", {}).update(choices)
     return complete
@@ -186,6 +187,55 @@ def distractor_metrics(mirror, source_versions):
                 return {}
         metrics[(col, label)] = (2, key, mean(i["square"] for i in raw), mean(i["reference"] for i in raw), 128, "문항")
     return metrics
+
+
+def finished_task_metrics(mirror, source_versions, both=False):
+    """Read each completed full task from the server's per-document-verified compact receipt."""
+    folder = mirror / "results/qwen_mc_0.11_D/aiclass"
+    path = folder / "progress.json"
+    notebooks = list(Path("code/0.11").glob("0.11_Dmc*.ipynb"))
+    if not path.is_file() or len(notebooks) != 1:
+        return {}
+    sha = hashlib.sha256(notebooks[0].read_bytes()).hexdigest()
+    r = json.loads(path.read_bytes())
+    if r.get("evaluator_sha") != sha or r.get("host") != "aiclass" or r.get("seeds") != [0, 1]:
+        return {}
+    result = {}
+    for task, label, size in (("piqa", "PIQA", 1838), ("arc_easy", "ARC-Easy", 2376), ("arc_challenge", "ARC-Challenge", 1172),
+                              ("hellaswag", "HellaSwag", 10042)):
+        selected = {(d["row"], d["seed"]): d for d in r.get("stages", {}).get("full", []) if d["task"] == task}
+        pairs = []
+        corpus = None
+        for seed in (0, 1):
+            arms = []
+            for row in ("square", "all_lora"):
+                entry = selected.get((row, seed))
+                if not entry or entry["n"] != size or entry.get("gpu") != "NVIDIA RTX PRO 6000 Blackwell Server Edition":
+                    break
+                if source_versions.get(entry["source_notebook_sha"]) != ("0.11_D" if row == "square" else "0.11_C"):
+                    break
+                if entry["source"] != f"results/qwen_mc_0.11_D/aiclass/full/{row}_s{seed}__{task}.json":
+                    break
+                pin = folder / "poc32" / f"{row}_s{seed}__{task}.json"
+                if not pin.is_file():
+                    break
+                known = json.loads(pin.read_bytes())
+                if any(entry[k] != known[k] for k in ("gpu", "weight_sha", "order_sha", "source_notebook_sha", "checkpoint_sha256", "installed_task_files")):
+                    break
+                if not re.fullmatch("[0-9a-f]{64}", entry.get("items_sha256", "")):
+                    break
+                frame = (entry["items_sha256"], entry["installed_task_files"])
+                arms.append((frame, entry["order_sha"], entry["metrics"]))
+            if len(arms) == 2 and arms[0][:2] == arms[1][:2] and (corpus is None or corpus == arms[0][0]):
+                corpus = arms[0][0]
+                pairs.append((arms[0][2], arms[1][2]))
+        if not pairs:
+            continue
+        representative = "acc" if task in ("piqa", "arc_easy") else "acc_norm"
+        for m in (("acc", "acc_norm") if both else (representative,)):
+            a, b = (mean(v[m] for v in arm) for arm in zip(*pairs))
+            result[3, label + " " + m] = (len(pairs), m, a, b, size, "문항")
+    return result
 
 
 def official_qwen_metrics(mirror, source_versions, both=False):
@@ -278,14 +328,15 @@ def pilot_qwen_metrics(mirror, source_versions, both=False):
 
 def choice_details(mirror, source_versions):
     lines = []
-    for title, scores in (("공식 객관식", official_qwen_metrics(mirror, source_versions, both=True)),
+    completed = {**finished_task_metrics(mirror, source_versions, both=True), **official_qwen_metrics(mirror, source_versions, both=True)}
+    for title, scores in (("공식 객관식", completed),
                           ("객관식 예비 32문항", pilot_qwen_metrics(mirror, source_versions, both=True))):
         if not scores:
             continue
-        lines.extend(["", f"| 0.11_D {title} · 2시드 | 표준 LoRA | Square | 상대 차이 |", "|---|---:|---:|---:|"])
-        for (_, name), (_, _, a, b, count, _) in scores.items():
+        lines.extend(["", f"| 0.11_D {title} | 표준 LoRA | Square | 상대 차이 |", "|---|---:|---:|---:|"])
+        for (_, name), (n, _, a, b, count, _) in scores.items():
             delta = f"{100*(a/b-1):+.2f}%".replace("-", "−") if b else "—"
-            lines.append(f"| {name} · {count:,}문항 | {100*b:.2f}% | {100*a:.2f}% | {delta} |")
+            lines.append(f"| {name} · {count:,}문항·{n}시드 | {100*b:.2f}% | {100*a:.2f}% | {delta} |")
     return lines
 
 
@@ -312,13 +363,69 @@ def update_general_cells(cells, metrics):
         cells[col] = " / ".join(parts)
 
 
+def interim_public_recall(mirror, source_versions, evaluator):
+    folder = mirror / "results/public_recall_0.12_J"
+    results = {}
+    for row in ("all_lora", "plain", "square"):
+        for seed in (0, 1):
+            filename = f"{row}_s{seed}_e00f3ace_{evaluator[:8]}.json"
+            path = folder / filename
+            if not path.is_file():
+                continue
+            d = json.loads(path.read_bytes())
+            source = d.get("source_sha", "")
+            tag = source_versions.get(source)
+            if tag != ("0.11_C" if row == "all_lora" else "0.11_D"):
+                continue
+            training = mirror / "results" / f"sft_{tag}" / f"{row}_s{seed}_e00f3ace_{source[:8]}.json"
+            if not training.is_file():
+                continue
+            raw = training.read_bytes()
+            fit = json.loads(raw)
+            if (d.get("phase"), d.get("evaluator_sha"), d.get("row"), d.get("seed"), d.get("host"), d.get("gpu"),
+                d.get("source_file_sha"), d.get("count"), d.get("weight_sha")) != (
+                "eval", evaluator, row, seed, "aiclass", "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+                hashlib.sha256(raw).hexdigest(), 512, fit.get("weight_sha")):
+                continue
+            if len(set(d.get("bank", []))) != 64 or len(d.get("items", [])) != 512 or not re.fullmatch("[0-9a-f]{64}", d.get("adapter_sha", "")):
+                continue
+            rows = sorted((v for v in d["items"] if v["size"] == 64 and v["hops"] == 2), key=lambda v: (v["graph"], v["variant"]))
+            if [(v["graph"], v["variant"]) for v in rows] != [(g, i) for g in range(64) for i in (0, 1)]:
+                continue
+            if any(a["target"] == b["target"] for a, b in zip(rows[::2], rows[1::2])) or any(
+                    v["target"] not in d["bank"] or v["closed_correct"] != (v["closed_guess"] == v["target"]) for v in rows):
+                continue
+            frame = (d["manifest"], d["bank"], [(v["id"], v["target"]) for v in d["items"]], fit["order_sha"],
+                     fit["train_manifest"], fit["dev_manifest"], fit["total_train_tokens"], fit["weight_sha"])
+            results[row, seed] = (frame, {"64선택 정답률": mean(v["closed_correct"] for v in rows),
+                  "원문·교환문 모두 정답률": mean(a["closed_correct"] and b["closed_correct"] for a, b in zip(rows[::2], rows[1::2]))})
+    metrics = {}
+    for row, reference in (("all_lora", "표준 LoRA"), ("plain", "별도 학습 1회")):
+        pairs = []
+        for seed in (0, 1):
+            a, b = results.get(("square", seed)), results.get((row, seed))
+            if a and b and a[0] == b[0]:
+                pairs.append((a[1], b[1]))
+        if not pairs:
+            continue
+        for name in ("64선택 정답률", "원문·교환문 모두 정답률"):
+            if row == "plain" and name != "64선택 정답률":
+                continue
+            a, b = (mean(v[name] for v in arm) for arm in zip(*pairs))
+            label = "두 단계 문맥 회상 " + name + (" 1회 대비" if row == "plain" else "")
+            metrics[2, label] = (len(pairs), "acc", a, b, 64, "그래프", reference)
+    return metrics
+
+
 def public_recall(mirror, source_versions):
     folder = mirror / "results/public_recall_0.12_J"
     path = folder / "paired.json"
     notebooks = list(Path("code/0.12").glob("0.12_J*.ipynb"))
-    if not path.is_file() or len(notebooks) != 1:
+    if len(notebooks) != 1:
         return {}, []
     sha = hashlib.sha256(notebooks[0].read_bytes()).hexdigest()
+    if not path.is_file():
+        return interim_public_recall(mirror, source_versions, sha), []
     report = json.loads(path.read_bytes())
     sources = report.get("sources", {})
     if report.get("evaluator_sha") != sha or report.get("seeds") != [0, 1] or len(sources) != 6:
