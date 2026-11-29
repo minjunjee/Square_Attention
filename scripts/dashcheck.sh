@@ -152,9 +152,15 @@ except Exception:
 import re
 cands = [n for n in d["notes"] if n.get("type") == "candidate"]
 byv = {n["version"]: n for n in cands}
-diagnostics = {n["version"] for n in d["notes"] if n.get("type") == "diagnostic" and
-               os.path.basename(n.get("notebook") or "").startswith(n["version"] + " ") and
-               os.path.isfile(n.get("file") or "") and os.path.isfile(n.get("notebook") or "")}
+diagnostics = set()
+for n in d["notes"]:
+    if n.get("type") != "diagnostic" or not os.path.isfile(n.get("file") or ""):
+        continue
+    # The collector omits the notebook field for diagnostics. Verify the canonical note/notebook pair.
+    stem = os.path.splitext(os.path.basename(n["file"]))[0]
+    period = n["version"].split("_")[0]
+    if stem.startswith(n["version"] + " ") and os.path.isfile(os.path.join("code", period, stem + ".ipynb")):
+        diagnostics.add(n["version"])
 real = set().union(*seen.values()) if seen else set()
 live = real | {r["tag"] for r in d["runs"] if r.get("status") == "running"}
 decided = lambda n: bool(n.get("verdict") and not re.search("진행 중|다시 실행|검증 중|준비 중|실행 중|평가 중|측정 중|분석 중|대기|판정 전|^중간", n["verdict"]))
