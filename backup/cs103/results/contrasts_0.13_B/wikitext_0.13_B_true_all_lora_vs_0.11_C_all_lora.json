@@ -1,0 +1,95 @@
+{
+ "task": "wikitext",
+ "left": [
+  "0.13_B",
+  "true",
+  "all_lora"
+ ],
+ "right": [
+  "0.11_C",
+  "",
+  "all_lora"
+ ],
+ "sources": [
+  [
+   {
+    "train_sha": "dacbadf759391062f0e077aca8b74ef61202fd9501046dba860f178836e4eb7e",
+    "eval_sha": "90ef3b4fd17a74c1771b2a1409af71a99623f02800cab4d00256afecd4d44bb3",
+    "arm": [
+     "0.13_B",
+     "true",
+     "all_lora"
+    ],
+    "seed": 0
+   },
+   {
+    "train_sha": "15a7a0c64724e4b6a2504ae6f3c1fdad67adc372ad62f851670a2686daafe112",
+    "eval_sha": "e7eb0e82825833419b101b85219ddaef34d48fa8e117e2847ee3c49edeb79f0b",
+    "arm": [
+     "0.11_C",
+     "",
+     "all_lora"
+    ],
+    "seed": 0
+   }
+  ],
+  [
+   {
+    "train_sha": "c5dc6796427f9b20d8e315a7178835db45eab71fad96c6259d0816ac0bf4b629",
+    "eval_sha": "11ce9cce9969fb39e76c035b9a20b863b995ff39d2139e6a6e5c4406a8ba53f1",
+    "arm": [
+     "0.13_B",
+     "true",
+     "all_lora"
+    ],
+    "seed": 1
+   },
+   {
+    "train_sha": "ec35090aba8cb70704544c372f1b920b2726776c3458efd224485770f348985a",
+    "eval_sha": "6db04fa65bfc5025ab90d7d36a9105057b95b8e3aae7e52184d8326566ee9dc4",
+    "arm": [
+     "0.11_C",
+     "",
+     "all_lora"
+    ],
+    "seed": 1
+   }
+  ]
+ ],
+ "manifest": [
+  "610a0a5ec1e8b1a33cd89d312bdfb2f5b7cb85687005397791c17c66e234b7a1",
+  "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c"
+ ],
+ "metrics": {
+  "ppl": {
+   "left": 14.728016746681602,
+   "right": 14.726765574153692,
+   "delta": 0.0012511725279100716,
+   "relative_pct": 0.008495908498096227,
+   "ci95": [
+    -8.488648451314686e-05,
+    0.002706135405781085
+   ],
+   "each_seed": [
+    0.0006773469210887839,
+    0.001824909385087281
+   ]
+  },
+  "token_accuracy": {
+   "left": 0.46746286470626486,
+   "right": 0.4675298096086975,
+   "delta": -6.694490243264184e-05,
+   "relative_pct": -0.014318852200823073,
+   "ci95": [
+    -0.0002539656644529403,
+    0.00011324767411095172
+   ],
+   "each_seed": [
+    -8.415930591526566e-05,
+    -4.973049894996251e-05
+   ]
+  }
+ },
+ "gate": false,
+ "unit": "fixed-seed paired 95% interval"
+}

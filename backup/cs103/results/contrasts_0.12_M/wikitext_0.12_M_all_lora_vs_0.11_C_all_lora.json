@@ -1,0 +1,95 @@
+{
+ "task": "wikitext",
+ "left": [
+  "0.12_M",
+  "",
+  "all_lora"
+ ],
+ "right": [
+  "0.11_C",
+  "",
+  "all_lora"
+ ],
+ "sources": [
+  [
+   {
+    "train_sha": "44a0d9e0715c86ceb239ab0af5058b18cb93168d52c43004a547c1a7ae40b844",
+    "eval_sha": "0194c739bb243c5e60b42ab8398056609f5b53d46c47fb7391bfda0196d2569c",
+    "arm": [
+     "0.12_M",
+     "",
+     "all_lora"
+    ],
+    "seed": 0
+   },
+   {
+    "train_sha": "15a7a0c64724e4b6a2504ae6f3c1fdad67adc372ad62f851670a2686daafe112",
+    "eval_sha": "e7eb0e82825833419b101b85219ddaef34d48fa8e117e2847ee3c49edeb79f0b",
+    "arm": [
+     "0.11_C",
+     "",
+     "all_lora"
+    ],
+    "seed": 0
+   }
+  ],
+  [
+   {
+    "train_sha": "c433fade230d23b0b1819cc33b813a077a5d934ce34eb54875d0a86084476ce6",
+    "eval_sha": "983baaf3629047b866b83b6e056260e31eb1c178fb586b33af55880f9a32563a",
+    "arm": [
+     "0.12_M",
+     "",
+     "all_lora"
+    ],
+    "seed": 1
+   },
+   {
+    "train_sha": "ec35090aba8cb70704544c372f1b920b2726776c3458efd224485770f348985a",
+    "eval_sha": "6db04fa65bfc5025ab90d7d36a9105057b95b8e3aae7e52184d8326566ee9dc4",
+    "arm": [
+     "0.11_C",
+     "",
+     "all_lora"
+    ],
+    "seed": 1
+   }
+  ]
+ ],
+ "manifest": [
+  "610a0a5ec1e8b1a33cd89d312bdfb2f5b7cb85687005397791c17c66e234b7a1",
+  "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c"
+ ],
+ "metrics": {
+  "ppl": {
+   "left": 14.727835607621872,
+   "right": 14.726765574153692,
+   "delta": 0.0010700334681796875,
+   "relative_pct": 0.007265909563036743,
+   "ci95": [
+    -0.00033920196462973164,
+    0.0025292391847081767
+   ],
+   "each_seed": [
+    0.0008821691347922211,
+    0.001257863817292204
+   ]
+  },
+  "token_accuracy": {
+   "left": 0.4675393731661879,
+   "right": 0.4675298096086975,
+   "delta": 9.563557490377406e-06,
+   "relative_pct": 0.002045550314400124,
+   "ci95": [
+    -0.00017893621195741864,
+    0.00019568073514970183
+   ],
+   "each_seed": [
+    -2.2952537976905774e-05,
+    4.2079652957605074e-05
+   ]
+  }
+ },
+ "gate": false,
+ "unit": "fixed-seed paired 95% interval"
+}

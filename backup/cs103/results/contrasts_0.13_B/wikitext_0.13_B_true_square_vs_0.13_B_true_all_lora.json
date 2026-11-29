@@ -1,0 +1,95 @@
+{
+ "task": "wikitext",
+ "left": [
+  "0.13_B",
+  "true",
+  "square"
+ ],
+ "right": [
+  "0.13_B",
+  "true",
+  "all_lora"
+ ],
+ "sources": [
+  [
+   {
+    "train_sha": "099d6c78285b32db463c8b2f86074f0b1136eb0b1515fde4bf811e74c4cbd9a5",
+    "eval_sha": "7952d797284a987ff98591d70d914e66aaa874413ff64df5e7a2eafeeabd2b81",
+    "arm": [
+     "0.13_B",
+     "true",
+     "square"
+    ],
+    "seed": 0
+   },
+   {
+    "train_sha": "dacbadf759391062f0e077aca8b74ef61202fd9501046dba860f178836e4eb7e",
+    "eval_sha": "90ef3b4fd17a74c1771b2a1409af71a99623f02800cab4d00256afecd4d44bb3",
+    "arm": [
+     "0.13_B",
+     "true",
+     "all_lora"
+    ],
+    "seed": 0
+   }
+  ],
+  [
+   {
+    "train_sha": "6b13f83577ec1d048d52220ba123dee935ecc3eea6ecc1fd5a19fdac8fbf6d33",
+    "eval_sha": "63de7142e29b73d32213a0d3ba1902cf4535ce12f3063c16fa231cc8768323e7",
+    "arm": [
+     "0.13_B",
+     "true",
+     "square"
+    ],
+    "seed": 1
+   },
+   {
+    "train_sha": "c5dc6796427f9b20d8e315a7178835db45eab71fad96c6259d0816ac0bf4b629",
+    "eval_sha": "11ce9cce9969fb39e76c035b9a20b863b995ff39d2139e6a6e5c4406a8ba53f1",
+    "arm": [
+     "0.13_B",
+     "true",
+     "all_lora"
+    ],
+    "seed": 1
+   }
+  ]
+ ],
+ "manifest": [
+  "610a0a5ec1e8b1a33cd89d312bdfb2f5b7cb85687005397791c17c66e234b7a1",
+  "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c"
+ ],
+ "metrics": {
+  "ppl": {
+   "left": 14.74092238276289,
+   "right": 14.728016746681602,
+   "delta": 0.012905636081287142,
+   "relative_pct": 0.08762643540716208,
+   "ci95": [
+    0.009217036844290361,
+    0.016933514598815425
+   ],
+   "each_seed": [
+    0.01139881183963709,
+    0.0144124401261152
+   ]
+  },
+  "token_accuracy": {
+   "left": 0.46721421221151527,
+   "right": 0.46746286470626486,
+   "delta": -0.0002486524947495905,
+   "relative_pct": -0.05319192464749989,
+   "ci95": [
+    -0.00048775492745858353,
+    -1.150781866839645e-05
+   ],
+   "each_seed": [
+    -0.00023335080276498665,
+    -0.00026395418673419435
+   ]
+  }
+ },
+ "gate": false,
+ "unit": "fixed-seed paired 95% interval"
+}

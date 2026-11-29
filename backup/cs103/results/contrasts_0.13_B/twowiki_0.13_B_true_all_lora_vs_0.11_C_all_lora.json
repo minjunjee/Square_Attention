@@ -1,0 +1,109 @@
+{
+ "task": "twowiki",
+ "left": [
+  "0.13_B",
+  "true",
+  "all_lora"
+ ],
+ "right": [
+  "0.11_C",
+  "",
+  "all_lora"
+ ],
+ "sources": [
+  [
+   {
+    "train_sha": "dacbadf759391062f0e077aca8b74ef61202fd9501046dba860f178836e4eb7e",
+    "eval_sha": "16be2dd1750d8a34e63e41607f24493e588f18a105fc7c61dbe964c03d578d12",
+    "arm": [
+     "0.13_B",
+     "true",
+     "all_lora"
+    ],
+    "seed": 0
+   },
+   {
+    "train_sha": "15a7a0c64724e4b6a2504ae6f3c1fdad67adc372ad62f851670a2686daafe112",
+    "eval_sha": "0fc4ac60c36afcbc1742faa751acf7fd7365575df8c03ee501002c44ca815665",
+    "arm": [
+     "0.11_C",
+     "",
+     "all_lora"
+    ],
+    "seed": 0
+   }
+  ],
+  [
+   {
+    "train_sha": "c5dc6796427f9b20d8e315a7178835db45eab71fad96c6259d0816ac0bf4b629",
+    "eval_sha": "fad31239f93613dbd6cbb907982bfe7de9de4209594c99d6e2cbfca042cf7e31",
+    "arm": [
+     "0.13_B",
+     "true",
+     "all_lora"
+    ],
+    "seed": 1
+   },
+   {
+    "train_sha": "ec35090aba8cb70704544c372f1b920b2726776c3458efd224485770f348985a",
+    "eval_sha": "a0b0d9ae84259c6d5a9fe85d154667a036d8f6fe2a5dd0ea462f2a6c983e7fa0",
+    "arm": [
+     "0.11_C",
+     "",
+     "all_lora"
+    ],
+    "seed": 1
+   }
+  ]
+ ],
+ "manifest": [
+  "8b67fe158424ecfc2865678d127636ac6de4f1f6d05213b55f8e6dcb6e46e8ef",
+  "c0d8b60b9026b728fb07ad74c5252a0f188f6942e8ba5c02df4dfa369502ea8d"
+ ],
+ "metrics": {
+  "f1": {
+   "left": 0.6327686202686202,
+   "right": 0.6193734217171718,
+   "delta": 0.01339519855144844,
+   "relative_pct": 2.162701543490697,
+   "ci95": [
+    -0.002229801448551341,
+    0.031250058535214786
+   ],
+   "each_seed": [
+    0.006696428571428492,
+    0.020093968531468498
+   ]
+  },
+  "em": {
+   "left": 0.5546875,
+   "right": 0.54296875,
+   "delta": 0.01171875,
+   "relative_pct": 2.158273381294973,
+   "ci95": [
+    -0.00390625,
+    0.03125
+   ],
+   "each_seed": [
+    0.0,
+    0.0234375
+   ]
+  },
+  "bpb": {
+   "left": 0.2470670997828647,
+   "right": 0.24810494376109185,
+   "delta": -0.0010378439782271487,
+   "relative_pct": -0.4183084635453804,
+   "ci95": [
+    -0.00215533734712959,
+    0.00010978025373646296
+   ],
+   "each_seed": [
+    -0.0005156728749048933,
+    -0.001560015081549404
+   ]
+  }
+ },
+ "gate": false,
+ "unit": "fixed-seed paired 95% interval"
+}
