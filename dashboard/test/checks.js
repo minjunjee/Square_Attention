@@ -59,6 +59,7 @@
        if (c.hasData && !c.aside && !c.unpaired && !/data-(val|ref)="[^"]+"/.test(f)) fail("PERF shows no number for a candidate that has results", c.v);
        // main-screen table cells are short labels, not sentences
        for (const m of b.matchAll(/<td data-l="([^"]+)">([\s\S]*?)<\/td>/g)) { const t = strip(m[2]);
+         if (m[1] === "아이디어와 실험") { for(const field of ["idea_s","exp_s"]) if(c.n[field] && !m[2].includes(esc(c.n[field])))fail("BOARD authored summary missing", c.v,field); continue; }
          if (/다\.|다$/.test(t) || t.length > 45 || /\(\d+\.\d+_[A-Z]/.test(t)) fail("MAIN cell is a sentence, too long or refers to a candidate", c.v, m[1], "|", t); }
        for (const m of f.matchAll(/<td[^>]*data-col="(\w+)"[^>]*>([\s\S]*?)<\/td>/g)) { const t = strip(m[2]); if (/다\.|다$/.test(t) || t.length > 70) fail("PERF cell is a sentence or too long", c.v, m[1], "|", t);
          if ((m[2].match(/<small>/g) || []).length > 2) fail("PERF cell lists more than one comparison", c.v, m[1], "|", t); }
@@ -246,6 +247,12 @@
  for (const n of C) { const c = candState(n), h = cards[n.version]; if (!h) { fail("CARD missing", n.version); continue; }
    if (chip(h) !== c.stage[0]) fail("CARD stage differs", n.version, chip(h), c.stage[0]);
    if (genBad(h)) fail("CARD undefined/NaN", n.version);
+   if(n.note_markdown){
+     for(const key of ["idea_s","exp_s"]){
+       if(n[key] && !h.includes(esc(n[key]))) fail("CARD authored idea or experiment missing",n.version,key);
+     }
+     if(/>작성 ?중</.test(h))fail("CARD placeholder hides authored text",n.version);
+   }
    if (hasResult(c) && !c.aside && !/class="chart rfig"[\s\S]*?<svg/.test(h)) fail("CARD without a results figure", n.version); }   // judged by a record of another evaluation: no run-log figure on purpose
  if (/아이디어<\/span><span class="txt empty">결과가 나오면/.test(H("periodPanes"))) fail("CARD results placeholder on an idea line");
  // ---- a record's numbers in their own unit, and one record behind a tile and its candidate's line (main 21:0x: 0.10_A "0% · 비교 200%"; 0.9_B tile −1.2% against card 3.7%)
@@ -298,7 +305,7 @@
    next = D2; await tick(); const hr2 = H("hr"), lim2 = H("limits");
    if (m && hr2 === hr1) fail("REFRESH: a changed GPU value did not re-render the header chip");
    if (m && !strip(hr2).includes(`${(+m[1] + 7) % 100}%`)) fail("REFRESH: the header does not show the new GPU value");
-   if (lim2===lim1 || (lim2.match(/<td>/g)||[]).length!==15 || (lim2.match(/scope="row"/g)||[]).length!==3 || (lim2.match(/scope="col"/g)||[]).length!==6 || !lim2.includes("후보 3") || lim2.includes('class="lim"')) fail("REFRESH: top three candidate rows or six columns not synced");
+   if (lim2===lim1 || (lim2.match(/<td>/g)||[]).length!==18 || (lim2.match(/scope="row"/g)||[]).length!==3 || (lim2.match(/scope="col"/g)||[]).length!==7 || !lim2.includes("같은 가중치 제거 대조") || !lim2.includes("후보 3") || lim2.includes('class="lim"')) fail("REFRESH: top three candidate rows or seven columns not synced");
    if (location.reloads) fail("REFRESH: the data refresh reloaded the page");
    const D3 = cp(D2); D3.page_stamp = String(D2.page_stamp || "x") + "-new"; next = D3; await tick(); await tick(); await tick();
    if (D2.page_stamp && location.reloads !== 1) fail("RELOAD: a new page stamp should reload the tab exactly once, it reloaded", location.reloads, "times");

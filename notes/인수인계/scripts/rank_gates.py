@@ -4,7 +4,53 @@ import hashlib
 import json
 import math
 from pathlib import Path
-from statistics import mean
+from statistics import mean, median
+
+
+def gate_cost_scores(mirror):
+    """Pair the eight prompts across all three randomized-start rotations on the same GB10."""
+    notebook = next(Path("code/0.12").glob("0.12_Kcost *.ipynb"), None)
+    parent = next(Path("code/0.12").glob("0.12_Kheld *.ipynb"), None)
+    if not notebook or not parent:
+        return {}
+    digest = hashlib.sha256(notebook.read_bytes()).hexdigest()
+    path = mirror.parent / "penguin" / "results/cost_0.12_Kcost" / f"gb10_s0_{digest[:8]}.json"
+    if not path.is_file():
+        return {}
+    run = json.loads(path.read_bytes())
+    if (run.get("sha"), run.get("source_sha"), run.get("seed"), run.get("gpu"), run.get("architecture")) != (
+        digest, hashlib.sha256(parent.read_bytes()).hexdigest(), 0,
+        "GPU-19c4fd37-eca1-02a0-67ab-4d6951ec50dc", "Qwen3.5-0.8B",
+    ):
+        return {}
+    arms = ("standard", "constant", "content")
+    blocks = run.get("results", [])
+    expected = [(rep, arms[(rep + i) % 3]) for rep in range(3) for i in range(3)]
+    if [(b["repeat"], b["arm"]) for b in blocks] != expected:
+        return {}
+    prompts = [(r["id"], r["tokens"]) for r in blocks[0]["rows"]]
+    if len(prompts) != 8 or len({p[0] for p in prompts}) != 8:
+        return {}
+    times = {}
+    for block in blocks:
+        if [(r["id"], r["tokens"]) for r in block["rows"]] != prompts:
+            return {}
+        for row in block["rows"]:
+            for phase in ("prefill", "decode"):
+                values = row["times_ms"][phase]
+                if any(not math.isfinite(values[s]) or values[s] <= 0 for s in ("model", "layer8", "layer20")):
+                    return {}
+                times[block["arm"], block["repeat"], row["id"], phase] = values
+    metrics = {}
+    for ref, reference in (("standard", "표준 LoRA"), ("constant", "학습 상수")):
+        for scope, unit in (("model", "전체"), ("layer8", "8번 층"), ("layer20", "20번 층")):
+            for phase, action in (("prefill", "입력"), ("decode", "캐시 1토큰 생성")):
+                ratios = [times["content", rep, q, phase][scope] / times[ref, rep, q, phase][scope]
+                          for rep in range(3) for q, _ in prompts]
+                label = f"{unit} {action} 시간 · {reference} 대비".replace("시간 · ", "시간, ")
+                label += "(공유 GB10·8문항·3회)"
+                metrics[1, label] = (1, "time_ratio", median(ratios), 1.0, 8, "문항", reference)
+    return metrics
 
 
 def gate_scores(mirror, d_sha):

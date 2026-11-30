@@ -14,6 +14,8 @@ _orig_poc_fair.py
 .obsidian/
 dashboard/status.json
 dashboard/status.json.tmp
+dashboard/research_clock.json
+dashboard/research_clock.tmp
 .venv_dash/
 dashboard/.pids
 dashboard/collect.log

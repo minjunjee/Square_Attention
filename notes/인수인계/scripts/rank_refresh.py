@@ -13,7 +13,7 @@ import time
 from pathlib import Path
 from statistics import mean
 from rank_capacity import capacity_scores
-from rank_gates import gate_scores
+from rank_gates import gate_cost_scores, gate_scores
 from rank_limits import cache_detail, trained_cache_evidence
 from rank_residual import residual_scores
 from rank_ridge import ridge_scores
@@ -435,6 +435,7 @@ def refresh(curves, choices, mirror, note=NOTE):
         cross_task = general_metrics(mirror, versions, records)
         cross_task["0.12_I early_two"] = value_metrics(mirror, C_NOTEBOOK, D_NOTEBOOK)
         cross_task["0.12_K content"], gate_details = gate_scores(mirror, D_NOTEBOOK)
+        cross_task["0.12_K content"].update(gate_cost_scores(mirror))
         cross_task["0.13_E answer_square"] = capacity_scores(mirror)
         cross_task["0.14_F aligned_two"] = ridge_scores(mirror)
         cross_task["0.14_K predicted_write"] = cleanup_scores(mirror)

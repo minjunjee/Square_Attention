@@ -150,6 +150,12 @@ def paired_curves():
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["--refresh-note"]:
+        # The existing single collector invokes this entry point every poll, including between agent sessions.
+        from research_clock import tick
+        try:
+            tick()
+        except (OSError, ValueError, KeyError, TypeError) as err:
+            print(f"Research clock source unavailable: {err}", file=sys.stderr)
         from rank_limits import updated_limits
         from rank_refresh import NOTE, edit_note, refresh
         mirror = Path("backup/cs103")

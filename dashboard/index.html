@@ -269,7 +269,7 @@ details.more2 { margin-top:8px; } details.more2 summary { cursor:pointer; font-s
     <div class="hr" id="hr"></div>
   </header>
   <nav class="tabs" id="tabs" role="tablist" aria-label="연구 대시보드"></nav>
-  <div class="pane" data-pane="priority" id="pane-priority" role="tabpanel" aria-labelledby="tab-priority"><section class="card perf" id="limitsCard" style="display:none"><div class="lin-h"><h2>후속 연구 우선순위 상위 3개</h2></div><div class="lim-conc" id="limConc"></div><div class="md" id="limits"></div><details id="allRankMetrics"><summary>상위 후보 전체 지표</summary><div id="rankFocus"></div><div class="comp-scroll" id="allRank"></div><div id="adoptedComponents"></div></details></section></div>
+  <div class="pane" data-pane="priority" id="pane-priority" role="tabpanel" aria-labelledby="tab-priority"><section class="card perf" id="limitsCard" style="display:none"><div class="lin-h"><h2>후속 연구 우선순위 상위 3개</h2></div><div class="lim-conc" id="limConc"></div><p class="psub" id="researchClock"></p><div class="md" id="limits"></div><details id="allRankMetrics"><summary>상위 후보 전체 지표</summary><div id="rankFocus"></div><div class="comp-scroll" id="allRank"></div><div id="adoptedComponents"></div></details></section></div>
   <div class="pane" data-pane="overview" id="pane-overview" role="tabpanel" aria-labelledby="tab-overview"><div class="ovp" id="ovp"></div><div class="grid-top">
     <div class="card hero" id="hero"></div>
     <div class="card board" id="board"></div>
@@ -1120,25 +1120,35 @@ function render() {
   $("hero").innerHTML = heroHtml(cur, P);
   const top=D.top_comparison;
   $("limitsCard").style.display="";
-  $("limConc").textContent=top && top.asof ? "강한 표준 대비 다섯 지표의 종합 우위 미확인 · 후속 연구 우선순위 · "+top.asof : "";
+  $("limConc").textContent=top && top.asof ?  "원 GDN 대비 검증된 언어 성능 우위 없음 · 후속 연구 순위 · "+top.asof : "";
   $("limConc").style.display=top && top.asof ? "" : "none";
   $("limits").className="comp-scroll";
+  const clock=D.research_clock;
+  const hm=t=>t ? t.slice(11,16) : "기록 없음";
+  const late=t=>t && Date.now()>=Date.parse(t.replace(" KST","+09:00").replace(" ","T"));
+  $("researchClock").textContent=clock?.paused
+    ? `장비 확인 ${hm(clock.observed)} · 다음 ${hm(clock.next_sample)}　연구 중단 · 마지막 동료 판단 ${hm(clock.peer_review.last)}`
+    : clock ? [`장비 확인 ${hm(clock.observed)} · 다음 ${hm(clock.next_sample)}${late(clock.next_sample)?" (지연)":""}`,
+       `자동 근거 확인 ${hm(clock.auto_audit.observed)} · 다음 ${hm(clock.auto_audit.next)}`,
+       `동료 판단 ${hm(clock.peer_review.last)} · 기한 ${hm(clock.peer_review.next)}${late(clock.peer_review.next)?" (지연)":""}`,
+       `동료 교대 ${hm(clock.shift.due)}${late(clock.shift.due)?" (지연)":""}`].join("　")
+    : "";
   $("rankFocus").innerHTML=topComparisonHighlights(top);
   $("limits").innerHTML=topComparisonTable(top,false,true);
   $("allRank").innerHTML=topComparisonTable(top);
   const components=(D.notes||[]).filter(n=>["0.7_S","0.8_K"].includes(n.version) && /^채택/.test(n.verdict||""));
   $("adoptedComponents").innerHTML=components.length?`<h3>합성 64쌍 기억 · 채택한 구성</h3>${components.map(n=>`<div class="md"><button class="rank-candidate" data-v="${esc(n.version)}">${esc(n.version)}</button> ${esc(n.gain_s||n.headline)}</div>`).join("")}`:"";
   $("board").innerHTML = `<h2>${esc(cur)} 기간 전체 후보</h2>
-    <div class="md"><table class="vt"><thead><tr><th style="width:16%">후보</th><th style="width:13%">진행</th><th style="width:20%">달라진 것</th><th style="width:43%">실측</th><th style="width:8%">판정</th></tr></thead><tbody>
-    ${[...newer, cur].map(p => (newer.length ? `<tr class="vg"><td colspan="5" style="background:var(--soft);font-weight:800;font-size:12px">${p} 기간${p === cur ? "" : " · 지금 진행"}</td></tr>` : "") + mineOf(p).map(({ n }) => { const c = candState(n); return `<tr data-v="${esc(n.version)}" style="cursor:pointer"><td class="vn"><b style="color:var(--accent)">${esc(n.version)}</b> ${esc(short(n))}</td><td data-l="진행"><span class="st ${c.stage[1]}" title="${esc(n.stage_why||"")}" style="white-space:nowrap">${esc(c.stage[0])}</span>${n.completed_measurements?.length ? `<div class="psub">측정 ${n.completed_measurements.length}건 완료</div>` : ""}${c.progShort ? `<div class="psub">${esc(c.progShort)}</div>` : ""}</td><td data-l="달라진 것">${c.linePos ? `<span class="up">${esc(c.line)}</span>` : esc(c.line)}</td><td class="board-evidence">${overviewMetrics(c)}</td><td data-l="판정" data-decision="${c.decided && !c.running ? "final" : "pending"}">${c.verdictShow ? `<span class="st ${c.verdictCls}" style="white-space:nowrap">${esc(c.verdict)}</span>` : ""}</td></tr>`; }).join("")).join("")}
+    <div class="md"><table class="vt"><thead><tr><th style="width:16%">후보</th><th style="width:13%">진행</th><th style="width:20%">아이디어와 실험</th><th style="width:43%">실측</th><th style="width:8%">판정</th></tr></thead><tbody>
+    ${[...newer, cur].map(p => (newer.length ? `<tr class="vg"><td colspan="5" style="background:var(--soft);font-weight:800;font-size:12px">${p} 기간${p === cur ? "" : " · 지금 진행"}</td></tr>` : "") + mineOf(p).map(({ n }) => { const c = candState(n); return `<tr data-v="${esc(n.version)}" style="cursor:pointer"><td class="vn"><b style="color:var(--accent)">${esc(n.version)}</b> ${esc(short(n))}</td><td data-l="진행"><span class="st ${c.stage[1]}" title="${esc(n.stage_why||"")}" style="white-space:nowrap">${esc(c.stage[0])}</span>${n.completed_measurements?.length ? `<div class="psub">측정 ${n.completed_measurements.length}건 완료</div>` : ""}${c.progShort ? `<div class="psub">${esc(c.progShort)}</div>` : ""}</td><td data-l="아이디어와 실험"><b>${esc(n.idea_s || n.idea || short(n))}</b>${n.exp_s || n.exp ? `<div class="psub">${esc(n.exp_s || n.exp)}</div>` : ""}</td><td class="board-evidence">${overviewMetrics(c)}${c.line ? `<div class="psub">${esc(c.line)}</div>` : ""}</td><td data-l="판정" data-decision="${c.decided && !c.running ? "final" : "pending"}">${c.verdictShow ? `<span class="st ${c.verdictCls}" style="white-space:nowrap">${esc(c.verdict)}</span>` : ""}</td></tr>`; }).join("")).join("")}
     </tbody></table></div>`;
   // candidate cards
-  const line = (label, k, text) => `<div class="st-row"><span class="lab l${k}">${label}</span><span class="txt${text ? "" : " empty"}">${text ? esc(text) : (k <= 1 ? "작성 중" : "결과가 나오면 적는다")}</span></div>`;
+  const line = (label, k, text) => `<div class="st-row"><span class="lab l${k}">${label}</span><span class="txt${text ? "" : " empty"}">${text ? esc(text) : (k <= 1 ? "노트에 설명 없음" : "후속 기록 없음")}</span></div>`;
   const cardHtml = n => { const c = candState(n), [sl, sc] = c.stage, f = figResults(c, true);
     return `<article class="card cc" data-v="${esc(n.version)}"><div class="cc-h"><span class="ver">${esc(n.version)}</span><span class="st ${sc}">${esc(sl)}</span>${c.verdictShow ? `<span class="st ${c.verdictCls}">${esc(c.verdict)}</span>` : ""}<span class="host">${esc(c.hosts.join(" · "))}${c.err ? ` · <b class="down">오류 ${c.err}</b>` : ""}</span></div>
       <div class="cc-t">${esc(short(n))}</div>
       ${c.planned ? `<div class="pr"><span class="t"><i style="width:${100 * c.prog}%"></i></span>${esc(c.progShort)}</div>` : ""}
-      <div class="flow">${line("아이디어", 0, n.idea_s)}${line("실험", 1, n.exp_s)}<div class="st-row"><span class="lab l2">결과</span><span class="txt${c.linePos ? " up" : ""}">${esc(c.line)}</span></div>
+      <div class="flow">${line("아이디어", 0, n.idea_s || n.idea)}${line("실험", 1, n.exp_s || n.exp)}<div class="st-row"><span class="lab l2">결과</span><span class="txt${c.linePos ? " up" : ""}">${esc(n.gain_s && !placeholderTxt(n.gain_s) ? n.gain_s : c.line || n.stage_why || c.stage[0])}</span></div>
         ${n.analysis_s || n.next_s ? line("분석", 3, n.analysis_s) + line("개선점", 4, n.next_s) : `<div class="st-row"><span class="lab l3">분석 · 개선점</span><span class="txt empty">${c.decided ? "아직 적지 않았다" : "결과가 나오면 적는다"}</span></div>`}</div>
       ${f ? `<div class="cfig">${f}</div>` : ""}<div class="more">자세히 보기 →</div></article>`; };
   const cardsOf = (p, past) => { const pn = D.notes.find(n => n.type === "period" && n.version === p), mineP = mineOf(p); return `<div class="sec-h"><span class="tag">${p}</span><h2>${esc(pn ? pn.title.replace(p + " ", "") : "")}</h2><span class="c">${past ? "끝난 기간 · " : ""}후보 ${mineP.length}개</span></div>
@@ -1170,11 +1180,11 @@ function overviewMetrics(c) {
   if(c.kind==="lm")fallback("language","ppl","검증 PPL",x=>x.toFixed(2),true);
   if(c.kind==="synth" || c.kind==="chain")fallback("accuracy","trained","합성 정답",x=>(100*x).toFixed(1)+"%");
   if(c.kind==="cost")fallback("cost","layer","층 시간",x=>x.toFixed(3)+"×",true);
-  return '<div class="board-metrics" aria-label="후보 실측">'+[["language","언어"],["accuracy","정답"],["structure","구조"],["capacity","용량"],["cost","비용"]].map(([k,name])=>{
+  return '<div class="board-metrics" aria-label="후보 실측">'+[["language","언어"],["accuracy","정답"],["structure","구조"],["capacity","용량"],["cost","비용"],["ablation","제거 대조"]].map(([k,name])=>{
     const m=metrics[k];if(!m)return `<span class="board-metric empty" data-axis="${k}" title="${name} · 등록된 측정값 없음"><span>${name}</span><b>—</b></span>`;
     const change=m.change,hasDelta=Number.isFinite(change),good=hasDelta && change!==0 ? ((m.lower ? change<0 : change>0)?"up":"down") : "";
     const number=hasDelta && k!=="cost" ? (change>0?"+":"")+change.toFixed(Math.abs(change)>0 && Math.abs(change)<.01?3:2).replace("-","−")+"%" : m.value;
-    return `<span class="board-metric" data-axis="${k}" data-source="${esc(m.detail)}" title="${esc(name+" · "+m.detail)}"><span>${esc(name)}</span><b class="${good}">${esc(number)}</b><small>${esc(m.label)}</small>${m.base?`<small>${esc(m.base)}</small>`:""}</span>`;
+    return `<span class="board-metric" data-axis="${k}" data-source="${esc(m.detail)}" title="${esc(name+" · "+m.detail)}"><span>${esc(name)}</span><b class="${good}">${esc(number)}</b><small>${esc(m.label)}${m.interim?" · 중간":""}</small>${m.base?`<small>${esc(m.base)}</small>`:""}</span>`;
   }).join("")+'</div>';
 }
 function heroHtml(cur, P) {                              // the period at a glance: one best result only when every candidate with numbers is of the same accuracy kind, else counts; no sentences
@@ -1614,7 +1624,7 @@ function rankedResultFigure(selected) {
 
 function topComparisonHighlights(top) {
   const rows=[...(top?.rows||[]),...(top?.archive||[])];
-  const row=rows.find(r=>/·\s*0\.11_D square\s*·/.test(r[0]))||rows[0];
+  const row=rows[0];
   if(!Array.isArray(row)||row.length!==6)return "";
   const title=row[0].replace(/^(?:\d+위|이전 후보|대조군)\s*·\s*/,"").split(/\s+·\s+/)[0];
   const parsed = pairedRankMetrics(row);
@@ -1645,8 +1655,14 @@ function topComparisonTable(top, interim=false,compact=false) {
     const groups=ix===1?parts:[...parts.filter(p=>!/^\s*[—–-]\s*(?:·|$)/.test(p)),...parts.filter(p=>/^\s*[—–-]\s*(?:·|$)/.test(p))];
     const front=compact && ix===1 && groups.some(p=>p.includes("전체 문서 입력 시간")) ? [...groups.filter(p=>/전체 (문서 입력|캐시 생성) 시간/.test(p)),...groups.filter(p=>p.includes("전체 문서 입력 FLOPs")),...groups.filter(p=>!/전체 (문서 입력|캐시 생성) (시간|FLOPs)/.test(p))] : groups;
     const direct=compact && ix===4 ? [...front.filter(p=>/별도 학습 1회|독립 한 번/.test(p)),...front.filter(p=>!/별도 학습 1회|독립 한 번/.test(p))] : front;
-    const languageQA=compact && ix===3 && ["0.12_K content","0.11_D square"].includes(candidate) ? [...direct.filter(p=>p.includes("2Wiki F1")),...direct.filter(p=>!p.includes("2Wiki F1"))] : direct;
-    const visible=compact ? languageQA.slice(0,ix===1?3:1) : groups;
+    const languageQA=compact && ix===3 && candidate==="0.12_K content" ? [...direct.filter(p=>p.includes("2Wiki F1")),...direct.filter(p=>!p.includes("2Wiki F1"))] : direct;
+    let compactRows=languageQA;
+    if(compact && ix===1){
+      const measured=groups.filter(p=>/^\d[\d.]*×/.test(p));
+      const whole=measured.filter(p=>/전체 (?:CUDA 업데이트|문서 입력|캐시 생성|입력 시간|캐시 1토큰 생성) 시간|전체 입력 시간,/.test(p) && !/FLOPs/.test(p));
+      if(whole.length)compactRows=[...whole,...measured.filter(p=>!whole.includes(p))];
+    }
+    const visible=compact ? compactRows.slice(0,ix===1?2:1) : groups;
     return visible.map((part,index)=>{
       const [rawValue, label="", ...ref]=part.trim().split(/\s+·\s+/), value=rawValue.trim(), baseline=ref.join(" · ");
       const empty=/^[—–-]$/.test(value), ratio=value.match(/^([+−-]?\d+(?:[.,]\d+)?)×$/);
@@ -1678,13 +1694,22 @@ function topComparisonTable(top, interim=false,compact=false) {
     const combination=[id,(match[2]||'').trim()].filter(Boolean).join(' ');
     return '<button class="rank-candidate" data-combination="'+esc(combination)+'" data-v="'+esc(id)+'"><small>'+(interim?'측정':(rowIndex+1)+'위')+'</small> <span class="ver">'+esc(id)+'</span>'+(stage?' <span class="st '+esc(stage[1])+'">'+esc(stage[0])+'</span>':'')+'<strong>'+esc((match[3]||match[2]||"").trim())+'</strong></button>';
   };
-  const columns=[0,3,5,4,2,1];
+  const columns=[0,3,5,4,6,2,1];
   const header=columns.map(i=>{
+    if(i===6)return '<th scope="col">같은 가중치 제거 대조</th>';
     const v=top.headers[i];
     const ix=limits.findIndex(x=>(String(x.metric).match(/^\w+/)||[])[0]===metric[i]);
     return '<th scope="col">'+(i && ix>=0 ? '<button class="rank-link" data-v="lim'+ix+'">'+esc(v)+'</button>' : esc(v))+'</th>';
   }).join("");
-  const rows=top.rows.map((row,ix)=>'<tr>'+columns.map(i=>i ? '<td>'+valueCell(row[i],i,row[0].replace(/^\d+위\s*·\s*/,"").split(/\s+·\s+/)[0])+'</td>' : '<th scope="row">'+candidateCell(row[i],ix)+'</th>').join("")+'</tr>').join("");
+  const rows=top.rows.map((row,ix)=>{
+    const name=row[0].replace(/^\d+위\s*·\s*/,"").split(/\s+·\s+/)[0];
+    const removal=row[4].split(" / ").filter(s=>/같은 가중치|동결.*(?:1회|제거|끄기|끔)/.test(s));
+    return '<tr>'+columns.map(i=>{
+      if(i===0)return '<th scope="row">'+candidateCell(row[i],ix)+'</th>';
+      if(i===6)return '<td>'+valueCell(removal.join(" / ")||"— · 미측정",i,name)+'</td>';
+      return '<td>'+valueCell(row[i],i,name)+'</td>';
+    }).join("")+'</tr>';
+  }).join("");
   return '<table class="rank-comparison"><thead><tr>'+header+'</tr></thead><tbody>'+rows+'</tbody></table>';
 }
 function formerRankRows(v) {
@@ -1871,8 +1896,12 @@ function openModal(v, combination) {
   const vl = n.verdict_log, vlw = vl && String(n.verdict || "").split(/[(\s·]/)[0], vlog = c.decided && vl && vl.title && !String(n.result || "").includes(String(vl.time_kst).slice(11, 16)) && !(vlw && String(n.result || "").includes(vlw)) ? `<div class="md"><p><b>판정(연구 기록 ${esc(String(vl.time_kst).slice(11, 16))}).</b> ${esc(String(vl.title).replace(new RegExp("^" + v.replace(".", "\\.") + "\\s+"), ""))}. ${esc(vl.detail)}</p></div>` : "";   // the note's result section was written before the verdict (0.9_A: only the 17:16 interim text; main 21:0x): the verdict row of the research log, as written
   const MH = `<div class="mh"><span class="ver">${esc(v)}</span><span class="st ${sc}">${esc(sl)}</span>${c.verdictShow ? `<span class="st ${c.verdictCls}">${esc(c.verdict)}</span>` : ""}${c.hosts.length ? `<span class="host">${esc(c.hosts.join(" · "))}</span>` : ""}</div>
     <div class="mt">${esc(short(n))}</div>${par ? `<div class="mfrom">출발: ${esc(par)}</div>` : ""}
-    ${rankedResultFigure(combination)}${D.top_comparison && D.top_comparison.details && D.top_comparison.details[combination||v] ? sec(0,"상위 후보의 비교 조건",D.top_comparison.details[combination||v]) : ""}${n.companion_jobs?.length?`<div class="msec l1"><h4>후속 평가 실행</h4>${n.companion_jobs.map(r=>`<div class="md"><b>${esc(r.job)}</b> · ${esc(r.host)} · SHA ${esc(r.digest.slice(0,8))}</div>`).join("")}</div>`:""}${measurementPanel(n)}${formerRankRows(v)}${combination && D.top_comparison?.stages ? `<details class="msec"><summary>단계별 대조</summary><div class="md">${mdHtml(D.top_comparison.stages+(D.top_comparison.latest?"\n\n"+D.top_comparison.latest:""))}</div></details>` : ""}${pairedCurveFigure(v, combination)}${sec(0, "아이디어", n.idea)}${dg ? `<div class="msec l0"><h4>구조 그림</h4>${dg}</div>` : ""}${sec(1, "실험", n.exp)}${sftPanel(rowsOfTag(v))}${(c.decided || c.liveTrain || n.completed_outputs > 0 || n.stage === "측정 완료") && (real || resultExtra || vlog) ? `<div class="msec l2"><h4>${c.decided ? "분석 결과" : c.liveTrain ? "학습 진행" : "중간 측정"}</h4>${resultExtra}${vlog}${real ? `<div class="md">${mdHtml(n.result)}</div>` : ""}</div>` : ""}${c.decided ? sec(3, "결과 분석", n.analysis) : ""}${!c.decided && (n.analysis || (!(c.liveTrain || n.completed_outputs > 0 || n.stage === "측정 완료") && (n.result || resultExtra))) ? `<details class="msec"><summary>기존 실험 기록</summary>${!(c.liveTrain || n.completed_outputs > 0 || n.stage === "측정 완료") ? sec(2,"기록한 결과",n.result,resultExtra) : ""}${sec(3,"기록한 분석",n.analysis)}</details>` : ""}${sec(4, "개선점", n.next)}
+    ${sec(0, "아이디어", n.idea || n.idea_s)}${sec(1, "실험", n.exp || n.exp_s)}
+    ${n.gain_s && !placeholderTxt(n.gain_s) ? sec(2, c.decided ? "결과 요약" : "중간 기록", n.gain_s) : ""}
+    ${D.board_metrics?.[v] && Object.keys(D.board_metrics[v]).length ? sec(2,"지표와 제거 대조","",overviewMetrics(c)) : ""}
+    ${rankedResultFigure(combination)}${D.top_comparison && D.top_comparison.details && D.top_comparison.details[combination||v] ? sec(0,"상위 후보의 비교 조건",D.top_comparison.details[combination||v]) : ""}${n.companion_jobs?.length?`<div class="msec l1"><h4>후속 평가 실행</h4>${n.companion_jobs.map(r=>`<div class="md"><b>${esc(r.job)}</b> · ${esc(r.host)} · SHA ${esc(r.digest.slice(0,8))}</div>`).join("")}</div>`:""}${measurementPanel(n)}${formerRankRows(v)}${combination && D.top_comparison?.stages ? `<details class="msec"><summary>단계별 대조</summary><div class="md">${mdHtml(D.top_comparison.stages+(D.top_comparison.latest?"\n\n"+D.top_comparison.latest:""))}</div></details>` : ""}${pairedCurveFigure(v, combination)}${dg ? `<div class="msec l0"><h4>구조 그림</h4>${dg}</div>` : ""}${sftPanel(rowsOfTag(v))}${(c.decided || c.liveTrain || n.completed_outputs > 0 || n.stage === "측정 완료") && (real || resultExtra || vlog) ? `<div class="msec l2"><h4>${c.decided ? "분석 결과" : c.liveTrain ? "학습 진행" : "중간 측정"}</h4>${resultExtra}${vlog}${real ? `<div class="md">${mdHtml(n.result)}</div>` : ""}</div>` : ""}${c.decided ? sec(3, "결과 분석", n.analysis) : ""}${!c.decided && (n.analysis || (!(c.liveTrain || n.completed_outputs > 0 || n.stage === "측정 완료") && (n.result || resultExtra))) ? `<details class="msec"><summary>기존 실험 기록</summary>${!(c.liveTrain || n.completed_outputs > 0 || n.stage === "측정 완료") ? sec(2,"기록한 결과",n.result,resultExtra) : ""}${sec(3,"기록한 분석",n.analysis)}</details>` : ""}${sec(4, "개선점", n.next)}
     ${n.adopt_s && !placeholderTxt(n.adopt_s) ? sec(4, "다음 버전에 가져갈 것", n.adopt_s) : ""}
+    ${n.note_markdown ? `<details class="msec note-source"><summary>${n.notebook_only ? "노트북 설명 원문" : "후보 노트 원문"}</summary><div class="md">${mdHtml(n.note_markdown)}</div></details>` : ""}
     ${n.notebook ? `<div class="mnb">노트북: ${esc(n.notebook)}</div>` : ""}`;
   setModal(MH);
 }
@@ -1951,6 +1980,7 @@ function mdHtml(t) {
     if (!l.trim()) { i++; continue; }
     const para = [];
     while (i < lines.length && lines[i].trim() && !special(lines[i])) { para.push(lines[i]); i++; }
+    if(!para.length)para.push(lines[i++]); // A standalone pipe row or another unmatched marker is ordinary text.
     out.push(`<p>${mdInline(para.join(" "))}</p>`);
   }
   return out.join("");
@@ -1977,6 +2007,10 @@ async function tick() {
   let d;
   try { d = await (await fetch("status.json?" + Date.now(), { cache: "no-store" })).json(); }
   catch (e) { $("hr").innerHTML = '<span class="upd">데이터를 읽는 중</span>'; return; }
+  try {
+    const response=await fetch("research_clock.json?"+Date.now(),{cache:"no-store"});
+    if(response.ok)d.research_clock=await response.json();
+  } catch(e) { /* The independently sampled research clock can be absent at startup. */ }
   D = d;
   if (d.page_stamp) { if (PAGE_V == null) PAGE_V = d.page_stamp; else if (d.page_stamp !== PAGE_V) { reloadOnce(d.page_stamp); return; } }
   try {

@@ -18,6 +18,7 @@ def from_rank(record, origin):
         ('language',(3,5),(r'HotpotQA F1',r'WikiText.*PPL',r'PPL',r'bpb')),
         ('accuracy',(3,),(r'HotpotQA EM',r'2Wiki F1',r'정답률',r'F1',r'EM')),
         ('structure',(4,),(r'외부|Transformer|객관식',r'독립 한 번|별도 학습 1회',r'대비|PPL|F1|정답')),
+        ('ablation',(4,),(r'같은 가중치.*(?:F1|동시 정답|PPL)',r'동결.*(?:1회|제거|끄기|끔)')),
         ('capacity',(2,),(r'두 단계.*정답|MQAR',r'정답|회상')),
         ('cost',(1,),(r'전체 문서 입력 시간',r'전체 CUDA 업데이트|전체 학습 걸음 시간|전체 업데이트 시간',r'전체.*시간',r'전체.*FLOPs',r'걸음 시간',r'층.*시간'))):
         choices=[raw for i in columns for raw in fields[i] if re.match(r'^[+−–-]?\d',raw.strip())]
@@ -48,7 +49,10 @@ def from_standard(record):
     if isinstance(ref,(float,int)) and ref>0:delta=100*(x/ref-1)
     detail=metric+' · '+str(record.get('part',''))+' · '+str(record.get('host',''))+' · '+str(record.get('seeds',''))+'시드';
     if ref is not None:detail+=f' · 기준 {ref*scale:.3f}{unit} → 후보 {x*scale:.3f}{unit}'
-    return axis,cell(f'{x*scale:.2f}{unit}',label,detail,delta,lower)
+    result=cell(f'{x*scale:.2f}{unit}',label,detail,delta,lower)
+    if record.get('interim'):
+        result['interim']=True
+    return axis,result
 
 
 def paired_hotpot(note,mirror,reports):
@@ -336,6 +340,8 @@ def recent_language_cells(note, root):
 
 
 def overview_cells(notes,top,standards,costs,root=Path('.')):
+    from candidate_notes import enrich_notes
+    enrich_notes(notes, root)
     output={n['version']:{} for n in notes if n['type']=='candidate'}
     for row in sorted(standards,key=lambda t:(not bool(t.get('interim')),str(t.get('time','')))):
         parsed=from_standard(row)
@@ -388,4 +394,8 @@ def overview_cells(notes,top,standards,costs,root=Path('.')):
                 if tag in output and comp in pairs:output[tag]['structure']=external('f1','Transformer++ 대조',comp,True)
     from role_metrics import role_metrics
     output.update(role_metrics(root, notes))
+    from paired_language import paired_language_cells
+    for n in notes:
+        if n['version'] in output:
+            output[n['version']].update(paired_language_cells(n,root,cell))
     return output
