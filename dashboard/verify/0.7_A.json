@@ -1,0 +1,8 @@
+{
+ "version": "0.7_A",
+ "notebook": "code/0.7/0.7_A Square인 head만 제자리에서 반복하기.ipynb",
+ "notebook_sha256": "b14f511933ca16a8fd11b762443fe0b78dfe47de8daf55454cc0372232a73a4f",
+ "verdict": "PASS",
+ "how": "v3 (b14f5119), two scopes. Kernel scope (separate verifier): PASS on cell 13 (sha 1da2b500), cell 13 byte-identical since. Non-kernel scope, 3 rounds: v1 FAIL (check_half faked o0-only loss, QH_OK not tied to base LEVEL_OK, silent missing sliced comparison, multi-number cells, no period result record, IDENTITY mismatch) -> v2 FAIL (result record interim/no-bench branch) -> v3 PASS: cells 3,5-11,14-17,24 identical to 0.6_Q v4 (K-copied cells identical to K); check_half both losses vs float64 and sliced, fp32 d=128 excluded and printed, check_half_summary nb_sha; timing 4/8 and 2/8 heads in place + K3 sliced + all-heads rows; verdict per 2026-11-29 rule (1.5/2.0, ieee check_half, needs_fix); kind=result per period schema incl. not-judged and nothing-timed; one number per cell; cap before first GPU tensor; figure >=13px; 한계 현황 lists 0.7_A; json/ast ok, pyflakes same as K",
+ "recorded": "2026-11-29 01:09 KST"
+}

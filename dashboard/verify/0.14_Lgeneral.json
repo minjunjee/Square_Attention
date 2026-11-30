@@ -1,0 +1,8 @@
+{
+ "version": "0.14_Lgeneral",
+ "notebook": "code/0.14/0.14_Lgeneral 중간과 끝 답을 배운 가중치의 새 질문과 일반 글.ipynb",
+ "notebook_sha256": "c741dad279f5f0712a0bca62d1bdf2923a73ae4f12ddcde4889453d9ecb2ad3d",
+ "verdict": "PASS",
+ "how": "cs103 CPU에서 원 분절·종료 선택기 구조와 learned/one 두 행, 2Wiki 128개와 WikiText 표적 261409개 자료 지문을 검증했다. GPU 단계에서 원래 Hotpot 자유 답과 손실, 고정 어휘표·가중치·최장 캐시를 행별로 다시 검사한다.",
+ "recorded": "2026-11-30 03:34 KST"
+}

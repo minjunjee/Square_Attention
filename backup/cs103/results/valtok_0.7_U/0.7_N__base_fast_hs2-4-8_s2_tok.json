@@ -1,0 +1,31 @@
+{
+ "key": "0.7_N/base_fast_hs2-4-8_s2",
+ "fam": "0.7_N",
+ "row": "base_fast",
+ "seed": 2,
+ "name": "base_fast_hs2-4-8_s2",
+ "model": "/data/daehan/Square_Attention/ckpt/0.7/0.7_N_tok1.5e8/base_fast_hs2-4-8_s2.pt",
+ "val_loss": 3.84466,
+ "record_val_loss": 3.8447,
+ "chunk_mean_abs_diff": 0.00040338642429560423,
+ "record_found": true,
+ "shape": [
+  3906,
+  1024
+ ],
+ "eval_bs": 16,
+ "peak_reserved_gb": 6.29,
+ "cap_gb": 8.0,
+ "seconds": 21.5,
+ "host": "cs103",
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "code_hash": "3713f14900",
+ "notebook": "code/0.7/0.7_U 0.7_N 모델의 자리별 손실.ipynb",
+ "took": [
+  [
+   "slow",
+   "loop"
+  ]
+ ],
+ "time": "2026-11-29T08:31:00+09:00"
+}

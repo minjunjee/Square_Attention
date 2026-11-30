@@ -1,0 +1,2 @@
+ROW_NAMES = list(ROWS)                                          # table order: gdn, plain (0.8_J), gdn_noattn, plain_noattn, clean_noattn, plain_noattn_all
+PARAM_PAIRS = ((BASE, HYB), ("plain_noattn", BASE), ("clean_noattn", BASE), (STRESS, BASE), ("plain", HYB))   # parameter counts in the probe table

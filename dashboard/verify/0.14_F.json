@@ -1,0 +1,8 @@
+{
+ "version": "0.14_F",
+ "notebook": "code/0.14/0.14_F 겹치는 열쇠를 분리해 앞 사실 보존하기.ipynb",
+ "notebook_sha256": "0a1860fc1b5c212ba5457b38d652f1d371aede617cc00f3f2f10ccbb94de29c3",
+ "verdict": "PASS",
+ "how": "0.1 고정, 모든 prefix의 직접 이중 정밀도 풀이·chunk와 단일토큰·역전파를 비교. 승인 일곱 UUID, 전용 peak probe, 가중치/원 실험 대조.",
+ "recorded": "2026-11-30 03:12 KST"
+}

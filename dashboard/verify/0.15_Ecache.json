@@ -1,0 +1,8 @@
+{
+ "version": "0.15_Ecache",
+ "notebook": "code/0.15/0.15_Ecache 창 경계의 캐시 오차와 생성 대조.ipynb",
+ "notebook_sha256": "05840d3c1f3a9a7c3d0aa6c930dd2bbca57e1e9970dfae0e0f8ab1af7dd9d1d0",
+ "verdict": "PASS",
+ "how": "작성자 자가 점검. SHA·정의 이름·동일 문항·최장 24토큰의 캐시와 무캐시 메모리 상한 확인. 초기와 시드별 종료 가중치 구분, 28층 위치와 RoPE 일치 검사, 비교용 원본·창만 FP32 재연산. 128문항 평가는 진행 중.",
+ "recorded": "2026-11-30 04:33 KST"
+}

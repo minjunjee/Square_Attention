@@ -1,0 +1,8 @@
+{
+ "version": "0.12_M",
+ "notebook": "code/0.12/0.12_M 근거 속 다른 이름을 가르는 답 학습.ipynb",
+ "notebook_sha256": "691e8132df3a3e4425b98b4b018ec1861c79febc7ee7234950fcdc98cff93490",
+ "verdict": "PASS",
+ "how": "cs103 실제 훈련 데이터의 이름·수치 토큰과 정답을 구분하고 CPU에서 원 손실·대안 logit·정답 logit 기울기 방향을 확인했다. 모델별 최장 입력 probe 후에만 본학습한다.",
+ "recorded": "2026-11-30 01:56 KST"
+}

@@ -1,0 +1,4003 @@
+{
+  "scope": "Same pretrained Qwen3.5 weights, one Hotpot SFT stage, same inputs and order. Fixed named architectures. Post hoc oracle uses gold answers.",
+  "sources": {
+    "backup/cs103/results/sft_0.11_C/all_lora_s0_e00f3ace_feb734fa.json": "15a7a0c64724e4b6a2504ae6f3c1fdad67adc372ad62f851670a2686daafe112",
+    "backup/cs103/results/sft_0.11_D/square_s0_e00f3ace_794f5f45.json": "1ff95919d0c32f535d9b256d52b136742540eecddf3a011afae937400e2eab16",
+    "backup/cs103/results/sft_0.12_I/early_two_s0_e00f3ace_0b4f3961.json": "ea442c5175f8634cbd3de1e33c72247ae5f16703a474f3523f6a71f38fd6cda7",
+    "backup/cs103/results/sft_0.14_P/two_s0_e00f3ace_051aa433.json": "bfcd9aac62162ba089464839826d90c9de045d70e363ae6fc4eafb71471510fd",
+    "backup/cs103/results/sft_0.14_Q/context/two_s0_e00f3ace_d395d169.json": "8289940e49dc9530c298f9dca16cc22132d73901920c3f1a2921379f879ac633",
+    "backup/cs103/results/sft_0.14_T/value/two_s0_e00f3ace_b456d442.json": "eff1ec8c96b259be06a0f68cac509ac42b52badaf6f02a0f488be1bdf7b8d17d",
+    "backup/cs103/results/sft_0.14_U/kda_mix_s0_e00f3ace_5a7a1a4c.json": "67825c27f1ecd036f86dacd23cb2b244eb2e5137b3baa1f9b61bca5053b2b4ba",
+    "backup/cs103/results/sft_0.11_C/all_lora_s1_e00f3ace_feb734fa.json": "ec35090aba8cb70704544c372f1b920b2726776c3458efd224485770f348985a",
+    "backup/cs103/results/sft_0.11_D/square_s1_e00f3ace_794f5f45.json": "8e6ead736940aec02e0e217ec6c29359746bce5b55cedee9c79b8ddc220f9bdd",
+    "backup/cs103/results/sft_0.12_I/early_two_s1_e00f3ace_0b4f3961.json": "b2304a614a384f43c86c2af04c9aab48bf9844ec15a04f293862020394a39cc4",
+    "backup/cs103/results/sft_0.14_P/two_s1_e00f3ace_051aa433.json": "d6d7d69f9726f06d3e982b0ae16765e36686b07a6c1f0e4f7d10d8d9fa3a14ab",
+    "backup/cs103/results/sft_0.14_Q/context/two_s1_e00f3ace_d395d169.json": "daeb51539be9380d86be7b91bc5e3ada0e0c2327e66d3a415e549a7634c74fc5",
+    "backup/cs103/results/sft_0.14_T/value/two_s1_e00f3ace_b456d442.json": "42c7f823057831a46643331e2c84cfd10c43ff18a01e16a5023218396f3bca46",
+    "backup/cs103/results/sft_0.14_U/kda_mix_s1_e00f3ace_5a7a1a4c.json": "b41ef3493fa3c429617c197cdf698721f3eb27148ff17a68994ff12c949a6e59"
+  },
+  "seeds": {
+    "0": {
+      "all": {
+        "count": 128,
+        "standard_em": 75.0,
+        "any_model_em": 78.0,
+        "no_model_partial_credit": 24,
+        "standard_f1": 0.7149925595238095,
+        "answer_key_oracle_f1": 0.7353050595238095,
+        "corrected": {
+          "early_value": 2,
+          "ridge": 2,
+          "context_key": 1,
+          "native_value": 1,
+          "kda_mix": 1,
+          "same_state_twice": 1
+        },
+        "lost": {
+          "standard": 0,
+          "same_state_twice": 2,
+          "early_value": 4,
+          "ridge": 1,
+          "context_key": 2,
+          "native_value": 0,
+          "kda_mix": 1
+        }
+      },
+      "bridge": {
+        "count": 104,
+        "standard_em": 62.0,
+        "any_model_em": 65.0,
+        "no_model_partial_credit": 18,
+        "standard_f1": 0.7278388278388278,
+        "answer_key_oracle_f1": 0.748992673992674,
+        "corrected": {
+          "early_value": 2,
+          "ridge": 2,
+          "context_key": 1,
+          "native_value": 1,
+          "kda_mix": 1,
+          "same_state_twice": 1
+        },
+        "lost": {
+          "standard": 0,
+          "same_state_twice": 1,
+          "early_value": 3,
+          "ridge": 1,
+          "context_key": 1,
+          "native_value": 0,
+          "kda_mix": 1
+        }
+      },
+      "comparison": {
+        "count": 24,
+        "standard_em": 13.0,
+        "any_model_em": 13.0,
+        "no_model_partial_credit": 6,
+        "standard_f1": 0.6593253968253968,
+        "answer_key_oracle_f1": 0.6759920634920635,
+        "corrected": {},
+        "lost": {
+          "standard": 0,
+          "same_state_twice": 1,
+          "early_value": 1,
+          "ridge": 0,
+          "context_key": 1,
+          "native_value": 0,
+          "kda_mix": 0
+        }
+      }
+    },
+    "1": {
+      "all": {
+        "count": 128,
+        "standard_em": 76.0,
+        "any_model_em": 82.0,
+        "no_model_partial_credit": 24,
+        "standard_f1": 0.7139136904761905,
+        "answer_key_oracle_f1": 0.7431919642857143,
+        "corrected": {
+          "kda_mix": 2,
+          "same_state_twice": 3,
+          "ridge": 1,
+          "context_key": 1,
+          "early_value": 1
+        },
+        "lost": {
+          "standard": 0,
+          "same_state_twice": 1,
+          "early_value": 4,
+          "ridge": 1,
+          "context_key": 2,
+          "native_value": 1,
+          "kda_mix": 2
+        }
+      },
+      "bridge": {
+        "count": 104,
+        "standard_em": 64.0,
+        "any_model_em": 69.0,
+        "no_model_partial_credit": 18,
+        "standard_f1": 0.7361263736263737,
+        "answer_key_oracle_f1": 0.7586996336996337,
+        "corrected": {
+          "kda_mix": 1,
+          "same_state_twice": 3,
+          "ridge": 1,
+          "context_key": 1,
+          "early_value": 1
+        },
+        "lost": {
+          "standard": 0,
+          "same_state_twice": 1,
+          "early_value": 4,
+          "ridge": 1,
+          "context_key": 2,
+          "native_value": 1,
+          "kda_mix": 2
+        }
+      },
+      "comparison": {
+        "count": 24,
+        "standard_em": 12.0,
+        "any_model_em": 13.0,
+        "no_model_partial_credit": 6,
+        "standard_f1": 0.6176587301587302,
+        "answer_key_oracle_f1": 0.6759920634920635,
+        "corrected": {
+          "kda_mix": 1
+        },
+        "lost": {
+          "standard": 0,
+          "same_state_twice": 0,
+          "early_value": 0,
+          "ridge": 0,
+          "context_key": 0,
+          "native_value": 0,
+          "kda_mix": 0
+        }
+      }
+    }
+  },
+  "items": [
+    {
+      "seed": 0,
+      "id": "5a8b57f25542995d1e6f1371",
+      "type": "comparison",
+      "answer": "yes",
+      "predictions": {
+        "standard": "no",
+        "same_state_twice": "no",
+        "early_value": "no",
+        "ridge": "no",
+        "context_key": "no",
+        "native_value": "no",
+        "kda_mix": "no"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a8c7595554299585d9e36b6",
+      "type": "bridge",
+      "answer": "Chief of Protocol",
+      "predictions": {
+        "standard": "United States ambassador to Ghana and to Czechoslovakia",
+        "same_state_twice": "United States ambassador to Ghana and to Czechoslovakia",
+        "early_value": "United States ambassador to Ghana and to Czechoslovakia",
+        "ridge": "United States ambassador to Ghana and to Czechoslovakia",
+        "context_key": "United States ambassador to Ghana and to Czechoslovakia",
+        "native_value": "United States ambassador to Ghana and to Czechoslovakia",
+        "kda_mix": "United States ambassador to Ghana and to Czechoslovakia"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a85ea095542994775f606a8",
+      "type": "bridge",
+      "answer": "Animorphs",
+      "predictions": {
+        "standard": "Animorphs",
+        "same_state_twice": "Animorphs",
+        "early_value": "Animorphs",
+        "ridge": "Animorphs",
+        "context_key": "Animorphs",
+        "native_value": "Animorphs",
+        "kda_mix": "Animorphs"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5adbf0a255429947ff17385a",
+      "type": "comparison",
+      "answer": "no",
+      "predictions": {
+        "standard": "yes",
+        "same_state_twice": "yes",
+        "early_value": "yes",
+        "ridge": "yes",
+        "context_key": "yes",
+        "native_value": "yes",
+        "kda_mix": "yes"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a8e3ea95542995a26add48d",
+      "type": "bridge",
+      "answer": "Greenwich Village, New York City",
+      "predictions": {
+        "standard": "New York City",
+        "same_state_twice": "New York City",
+        "early_value": "New York City",
+        "ridge": "New York City",
+        "context_key": "Greenwich Village",
+        "native_value": "New York City",
+        "kda_mix": "New York City"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5abd94525542992ac4f382d2",
+      "type": "bridge",
+      "answer": "YG Entertainment",
+      "predictions": {
+        "standard": "YG Entertainment",
+        "same_state_twice": "YG Entertainment",
+        "early_value": "YG Entertainment",
+        "ridge": "YG Entertainment",
+        "context_key": "YG Entertainment",
+        "native_value": "YG Entertainment",
+        "kda_mix": "YG Entertainment"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a85b2d95542997b5ce40028",
+      "type": "bridge",
+      "answer": "Eenasul Fateh",
+      "predictions": {
+        "standard": "Eenasul Fateh",
+        "same_state_twice": "Eenasul Fateh",
+        "early_value": "Eenasul Fateh",
+        "ridge": "Eenasul Fateh",
+        "context_key": "Eenasul Fateh",
+        "native_value": "Eenasul Fateh",
+        "kda_mix": "Eenasul Fateh"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a87ab905542996e4f3088c1",
+      "type": "bridge",
+      "answer": "3,677 seated",
+      "predictions": {
+        "standard": "3,677",
+        "same_state_twice": "3,677",
+        "early_value": "3,677",
+        "ridge": "3,677",
+        "context_key": "3,677",
+        "native_value": "3,677",
+        "kda_mix": "3,677"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a7bbb64554299042af8f7cc",
+      "type": "bridge",
+      "answer": "Terry Richardson",
+      "predictions": {
+        "standard": "Terry Richardson",
+        "same_state_twice": "Terry Richardson",
+        "early_value": "Terry Richardson",
+        "ridge": "Terry Richardson",
+        "context_key": "Terry Richardson",
+        "native_value": "Terry Richardson",
+        "kda_mix": "Terry Richardson"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a8db19d5542994ba4e3dd00",
+      "type": "comparison",
+      "answer": "yes",
+      "predictions": {
+        "standard": "Yes",
+        "same_state_twice": "Yes",
+        "early_value": "Yes",
+        "ridge": "Yes",
+        "context_key": "Yes",
+        "native_value": "Yes",
+        "kda_mix": "Yes"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a7166395542994082a3e814",
+      "type": "bridge",
+      "answer": "Kansas Song",
+      "predictions": {
+        "standard": "Kansas Song",
+        "same_state_twice": "Kansas Song",
+        "early_value": "Kansas Song",
+        "ridge": "Kansas Song",
+        "context_key": "Kansas Song",
+        "native_value": "Kansas Song",
+        "kda_mix": "Kansas Song"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a877e5d5542993e715abf7d",
+      "type": "bridge",
+      "answer": "David Weissman",
+      "predictions": {
+        "standard": "David Weissman",
+        "same_state_twice": "David Weissman",
+        "early_value": "David Weissman",
+        "ridge": "David Weissman",
+        "context_key": "David Weissman",
+        "native_value": "David Weissman",
+        "kda_mix": "David Weissman"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5ab3b0bf5542992ade7c6e39",
+      "type": "bridge",
+      "answer": "1999",
+      "predictions": {
+        "standard": "1999",
+        "same_state_twice": "1999",
+        "early_value": "1999",
+        "ridge": "1999",
+        "context_key": "1999",
+        "native_value": "1999",
+        "kda_mix": "1999"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5ab56e32554299637185c594",
+      "type": "comparison",
+      "answer": "no",
+      "predictions": {
+        "standard": "yes",
+        "same_state_twice": "yes",
+        "early_value": "yes",
+        "ridge": "yes",
+        "context_key": "yes",
+        "native_value": "yes",
+        "kda_mix": "yes"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5ab6d09255429954757d337d",
+      "type": "bridge",
+      "answer": "from 1986 to 2013",
+      "predictions": {
+        "standard": "1986–2013",
+        "same_state_twice": "1986-2013",
+        "early_value": "1986-2013",
+        "ridge": "1986-2013",
+        "context_key": "1986-2013",
+        "native_value": "1986–2013",
+        "kda_mix": "1986–2013"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a75e05c55429976ec32bc5f",
+      "type": "bridge",
+      "answer": "9,984",
+      "predictions": {
+        "standard": "9,984",
+        "same_state_twice": "9,984",
+        "early_value": "9,984",
+        "ridge": "9,984",
+        "context_key": "9,984",
+        "native_value": "9,984",
+        "kda_mix": "9,984"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5ab3e45655429976abd1bcd4",
+      "type": "bridge",
+      "answer": "the North Atlantic Conference",
+      "predictions": {
+        "standard": "North Atlantic Conference",
+        "same_state_twice": "North Atlantic Conference",
+        "early_value": "North Atlantic Conference",
+        "ridge": "North Atlantic Conference",
+        "context_key": "North Atlantic Conference",
+        "native_value": "North Atlantic Conference",
+        "kda_mix": "North Atlantic Conference"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5ab29c24554299449642c932",
+      "type": "comparison",
+      "answer": "yes",
+      "predictions": {
+        "standard": "yes",
+        "same_state_twice": "yes",
+        "early_value": "yes",
+        "ridge": "yes",
+        "context_key": "yes",
+        "native_value": "yes",
+        "kda_mix": "yes"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5ae0d4c9554299603e418468",
+      "type": "bridge",
+      "answer": "1969 until 1974",
+      "predictions": {
+        "standard": "1969-1974",
+        "same_state_twice": "1969-1974",
+        "early_value": "1969-1974",
+        "ridge": "1969-1974",
+        "context_key": "1969-1974",
+        "native_value": "1969-1974",
+        "kda_mix": "1969-1974"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a8133725542995ce29dcbdb",
+      "type": "comparison",
+      "answer": "Robert Erskine Childers DSC",
+      "predictions": {
+        "standard": "Robert Erskine Childers",
+        "same_state_twice": "Robert Erskine Childers",
+        "early_value": "Robert Erskine Childers",
+        "ridge": "Robert Erskine Childers",
+        "context_key": "Robert Erskine Childers",
+        "native_value": "Robert Erskine Childers",
+        "kda_mix": "Robert Erskine Childers"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5ae7a8175542993210983ed8",
+      "type": "bridge",
+      "answer": "Pedro Rodríguez",
+      "predictions": {
+        "standard": "Pedro Rodríguez",
+        "same_state_twice": "Pedro Rodríguez",
+        "early_value": "Pedro Rodríguez",
+        "ridge": "Pedro Rodríguez",
+        "context_key": "Pedro Rodríguez",
+        "native_value": "Pedro Rodríguez",
+        "kda_mix": "Pedro Rodríguez"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5ae6050f55429929b0807a5e",
+      "type": "bridge",
+      "answer": "Sonic",
+      "predictions": {
+        "standard": "Sonic the Hedgehog",
+        "same_state_twice": "Sonic the Hedgehog",
+        "early_value": "Sonic the Hedgehog",
+        "ridge": "Sonic the Hedgehog",
+        "context_key": "Sonic the Hedgehog",
+        "native_value": "Sonic the Hedgehog",
+        "kda_mix": "Sonic the Hedgehog"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5adddccd5542997dc7907069",
+      "type": "bridge",
+      "answer": "keyboard function keys",
+      "predictions": {
+        "standard": "Front Row",
+        "same_state_twice": "Front Row",
+        "early_value": "Front Row",
+        "ridge": "Front Row",
+        "context_key": "Front Row",
+        "native_value": "Front Row",
+        "kda_mix": "Front Row"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5ae2070a5542994d89d5b313",
+      "type": "comparison",
+      "answer": "Badly Drawn Boy",
+      "predictions": {
+        "standard": "Badly Drawn Boy",
+        "same_state_twice": "Badly Drawn Boy",
+        "early_value": "Badly Drawn Boy",
+        "ridge": "Badly Drawn Boy",
+        "context_key": "Badly Drawn Boy",
+        "native_value": "Badly Drawn Boy",
+        "kda_mix": "Badly Drawn Boy"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5ae22b8d554299234fd0440f",
+      "type": "bridge",
+      "answer": "World's Best Goalkeeper",
+      "predictions": {
+        "standard": "Peter Schmeichel",
+        "same_state_twice": "Peter Schmeichel",
+        "early_value": "Peter Schmeichel",
+        "ridge": "Peter Schmeichel",
+        "context_key": "Peter Schmeichel",
+        "native_value": "Peter Schmeichel",
+        "kda_mix": "Peter Schmeichel"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a722b8655429971e9dc9329",
+      "type": "bridge",
+      "answer": "Barton Lee Hazlewood",
+      "predictions": {
+        "standard": "Nancy Sinatra, Barton Lee Hazlewood",
+        "same_state_twice": "Nancy Sinatra, Barton Lee Hazlewood",
+        "early_value": "Nancy Sinatra, Barton Lee Hazlewood",
+        "ridge": "Nancy Sinatra, Barton Lee Hazlewood",
+        "context_key": "Nancy Sinatra, Barton Lee Hazlewood",
+        "native_value": "Nancy Sinatra, Barton Lee Hazlewood",
+        "kda_mix": "Nancy Sinatra, Barton Lee Hazlewood"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5adf37a95542995ec70e8f97",
+      "type": "bridge",
+      "answer": "1838",
+      "predictions": {
+        "standard": "1838",
+        "same_state_twice": "1838",
+        "early_value": "1838",
+        "ridge": "1838",
+        "context_key": "1838",
+        "native_value": "1838",
+        "kda_mix": "1838"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5abd259d55429924427fcf1a",
+      "type": "comparison",
+      "answer": "yes",
+      "predictions": {
+        "standard": "yes",
+        "same_state_twice": "yes",
+        "early_value": "yes",
+        "ridge": "yes",
+        "context_key": "yes",
+        "native_value": "yes",
+        "kda_mix": "yes"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a828c8355429966c78a6a50",
+      "type": "bridge",
+      "answer": "Henry J. Kaiser",
+      "predictions": {
+        "standard": "Henry J. Kaiser",
+        "same_state_twice": "Henry J. Kaiser",
+        "early_value": "Henry J. Kaiser",
+        "ridge": "Henry J. Kaiser",
+        "context_key": "Henry J. Kaiser",
+        "native_value": "Henry J. Kaiser",
+        "kda_mix": "Henry J. Kaiser"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a8a3e745542996c9b8d5e70",
+      "type": "bridge",
+      "answer": "Arena of Khazan",
+      "predictions": {
+        "standard": "Arena of Khazan",
+        "same_state_twice": "Arena of Khazan",
+        "early_value": "Arena of Khazan",
+        "ridge": "Arena of Khazan",
+        "context_key": "Arena of Khazan",
+        "native_value": "Arena of Khazan",
+        "kda_mix": "Arena of Khazan"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5ac23ff0554299636651994d",
+      "type": "bridge",
+      "answer": "2000",
+      "predictions": {
+        "standard": "2000",
+        "same_state_twice": "2000",
+        "early_value": "2000",
+        "ridge": "2000",
+        "context_key": "2000",
+        "native_value": "2000",
+        "kda_mix": "2000"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5ae4a3265542995ad6573de5",
+      "type": "comparison",
+      "answer": "Fujioka, Gunma",
+      "predictions": {
+        "standard": "Gunma",
+        "same_state_twice": "Gunma",
+        "early_value": "Gunma",
+        "ridge": "Gunma",
+        "context_key": "Gunma",
+        "native_value": "Gunma",
+        "kda_mix": "Gunma"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5ae0361155429925eb1afc2c",
+      "type": "bridge",
+      "answer": "Charles Eugène",
+      "predictions": {
+        "standard": "Charles Nungesser",
+        "same_state_twice": "Charles Nungesser",
+        "early_value": "Charles Nungesser",
+        "ridge": "Charles Nungesser",
+        "context_key": "Charles Nungesser",
+        "native_value": "Charles Nungesser",
+        "kda_mix": "Charles Nungesser"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5abc0a5d5542993f40c73c64",
+      "type": "comparison",
+      "answer": "no",
+      "predictions": {
+        "standard": "no",
+        "same_state_twice": "no",
+        "early_value": "no",
+        "ridge": "no",
+        "context_key": "no",
+        "native_value": "no",
+        "kda_mix": "no"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a7cc50e554299452d57ba3e",
+      "type": "comparison",
+      "answer": "Letters to Cleo",
+      "predictions": {
+        "standard": "Screaming Trees",
+        "same_state_twice": "Screaming Trees",
+        "early_value": "Screaming Trees",
+        "ridge": "Screaming Trees",
+        "context_key": "Screaming Trees",
+        "native_value": "Screaming Trees",
+        "kda_mix": "Screaming Trees"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5abf63f15542997ec76fd3ea",
+      "type": "bridge",
+      "answer": "October 1922",
+      "predictions": {
+        "standard": "Russian Civil War",
+        "same_state_twice": "Russian Civil War",
+        "early_value": "Russian Civil War",
+        "ridge": "Russian Civil War",
+        "context_key": "Russian Civil War",
+        "native_value": "Russian Civil War",
+        "kda_mix": "Russian Civil War"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a8ef2a75542995a26add583",
+      "type": "bridge",
+      "answer": "2000",
+      "predictions": {
+        "standard": "2000",
+        "same_state_twice": "2000",
+        "early_value": "2000",
+        "ridge": "2000",
+        "context_key": "2000",
+        "native_value": "2000",
+        "kda_mix": "2000"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a80721b554299485f5985ef",
+      "type": "bridge",
+      "answer": "World War II",
+      "predictions": {
+        "standard": "World War II",
+        "same_state_twice": "World War II",
+        "early_value": "World War II",
+        "ridge": "World War II",
+        "context_key": "World War II",
+        "native_value": "World War II",
+        "kda_mix": "World War II"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5ab51dae5542991779162d82",
+      "type": "comparison",
+      "answer": "no",
+      "predictions": {
+        "standard": "no",
+        "same_state_twice": "no",
+        "early_value": "no",
+        "ridge": "no",
+        "context_key": "no",
+        "native_value": "no",
+        "kda_mix": "no"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a7571135542992d0ec05f98",
+      "type": "bridge",
+      "answer": "New York City",
+      "predictions": {
+        "standard": "New York",
+        "same_state_twice": "New York",
+        "early_value": "New York",
+        "ridge": "New York",
+        "context_key": "New York",
+        "native_value": "New York",
+        "kda_mix": "New York"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a7a0e1e5542990783324e1a",
+      "type": "comparison",
+      "answer": "Scotch Collie",
+      "predictions": {
+        "standard": "Scotch Collie",
+        "same_state_twice": "Scotch Collie",
+        "early_value": "Scotch Collie",
+        "ridge": "Scotch Collie",
+        "context_key": "Scotch Collie",
+        "native_value": "Scotch Collie",
+        "kda_mix": "Scotch Collie"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a74106b55429979e288289e",
+      "type": "bridge",
+      "answer": "Mumbai",
+      "predictions": {
+        "standard": "Mumbai",
+        "same_state_twice": "Mumbai",
+        "early_value": "Mumbai",
+        "ridge": "Mumbai",
+        "context_key": "Mumbai",
+        "native_value": "Mumbai",
+        "kda_mix": "Mumbai"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a79311755429970f5fffe67",
+      "type": "bridge",
+      "answer": "1962",
+      "predictions": {
+        "standard": "1962",
+        "same_state_twice": "1962",
+        "early_value": "1962",
+        "ridge": "1962",
+        "context_key": "1962",
+        "native_value": "1962",
+        "kda_mix": "1962"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5ab2d3df554299194fa9352c",
+      "type": "bridge",
+      "answer": "sovereignty",
+      "predictions": {
+        "standard": "sovereignty",
+        "same_state_twice": "sovereignty",
+        "early_value": "sovereignty",
+        "ridge": "sovereignty",
+        "context_key": "sovereignty",
+        "native_value": "sovereignty",
+        "kda_mix": "sovereignty"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a760ab65542994ccc918697",
+      "type": "bridge",
+      "answer": "Nelson Rockefeller",
+      "predictions": {
+        "standard": "Nelson Rockefeller",
+        "same_state_twice": "Nelson Rockefeller",
+        "early_value": "Nelson Rockefeller",
+        "ridge": "Nelson Rockefeller",
+        "context_key": "Nelson Rockefeller",
+        "native_value": "Nelson Rockefeller",
+        "kda_mix": "Nelson Rockefeller"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a7d54165542995f4f402256",
+      "type": "bridge",
+      "answer": "Yellowcraig",
+      "predictions": {
+        "standard": "Firth of Forth",
+        "same_state_twice": "Firth of Forth",
+        "early_value": "Firth of Forth",
+        "ridge": "Firth of Forth",
+        "context_key": "Firth of Forth",
+        "native_value": "Firth of Forth",
+        "kda_mix": "Firth of Forth"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5ab859a955429934fafe6d7b",
+      "type": "bridge",
+      "answer": "Phil Spector",
+      "predictions": {
+        "standard": "Phil Spector",
+        "same_state_twice": "Phil Spector",
+        "early_value": "Phil Spector",
+        "ridge": "Phil Spector",
+        "context_key": "Phil Spector",
+        "native_value": "Phil Spector",
+        "kda_mix": "Phil Spector"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5add61d65542995b365fab21",
+      "type": "bridge",
+      "answer": "Organizations could come together to address global issues",
+      "predictions": {
+        "standard": "World Summit of Nobel Peace Laureates",
+        "same_state_twice": "World Summit of Nobel Peace Laureates",
+        "early_value": "World Summit of Nobel Peace Laureates",
+        "ridge": "World Summit of Nobel Peace Laureates",
+        "context_key": "World Summit of Nobel Peace Laureates",
+        "native_value": "World Summit of Nobel Peace Laureates",
+        "kda_mix": "World Summit of Nobel Peace Laureates"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a8e068b5542995085b37384",
+      "type": "comparison",
+      "answer": "yes",
+      "predictions": {
+        "standard": "yes",
+        "same_state_twice": "yes",
+        "early_value": "yes",
+        "ridge": "yes",
+        "context_key": "yes",
+        "native_value": "yes",
+        "kda_mix": "yes"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5abbf698554299114383a0b5",
+      "type": "bridge",
+      "answer": "English Electric Canberra",
+      "predictions": {
+        "standard": "English Electric Canberra",
+        "same_state_twice": "English Electric Canberra",
+        "early_value": "English Electric Canberra",
+        "ridge": "English Electric Canberra",
+        "context_key": "English Electric Canberra",
+        "native_value": "English Electric Canberra",
+        "kda_mix": "English Electric Canberra"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a8e1027554299653c1aa15f",
+      "type": "bridge",
+      "answer": "2009 Big 12 Conference",
+      "predictions": {
+        "standard": "2009, Big 12",
+        "same_state_twice": "2009, Big 12",
+        "early_value": "2009, Big 12",
+        "ridge": "2009, Big 12",
+        "context_key": "2009, Big 12",
+        "native_value": "2009, Big 12",
+        "kda_mix": "2009, Big 12"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5ab84bf555429916710eb01f",
+      "type": "bridge",
+      "answer": "1,462",
+      "predictions": {
+        "standard": "Carrefour",
+        "same_state_twice": "Carrefour",
+        "early_value": "Carrefour",
+        "ridge": "Carrefour",
+        "context_key": "Carrefour",
+        "native_value": "Carrefour",
+        "kda_mix": "Carrefour"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a77724455429972597f153e",
+      "type": "bridge",
+      "answer": "Indianapolis Motor Speedway",
+      "predictions": {
+        "standard": "Indianapolis Motor Speedway",
+        "same_state_twice": "Indianapolis Motor Speedway",
+        "early_value": "Indianapolis Motor Speedway",
+        "ridge": "Indianapolis Motor Speedway",
+        "context_key": "Indianapolis Motor Speedway",
+        "native_value": "Indianapolis Motor Speedway",
+        "kda_mix": "Indianapolis Motor Speedway"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a87c13f5542996e4f30890c",
+      "type": "bridge",
+      "answer": "Rome",
+      "predictions": {
+        "standard": "Rome",
+        "same_state_twice": "Rome",
+        "early_value": "Rome",
+        "ridge": "Rome",
+        "context_key": "Rome",
+        "native_value": "Rome",
+        "kda_mix": "Rome"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5ab96ab755429970cfb8eacd",
+      "type": "bridge",
+      "answer": "Max Martin, Savan Kotecha and Ilya Salmanzadeh",
+      "predictions": {
+        "standard": "Max Martin, Savan Kotecha and Ilya Salmanzadeh",
+        "same_state_twice": "Max Martin, Savan Kotecha and Ilya Salmanzadeh",
+        "early_value": "Max Martin, Savan Kotecha and Ilya Salmanzadeh",
+        "ridge": "Max Martin",
+        "context_key": "Max Martin, Savan Kotecha and Ilya Salmanzadeh",
+        "native_value": "Max Martin, Savan Kotecha and Ilya Salmanzadeh",
+        "kda_mix": "Max Martin, Savan Kotecha and Ilya Salmanzadeh"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a8a43eb5542996c9b8d5e82",
+      "type": "bridge",
+      "answer": "Marion, South Australia",
+      "predictions": {
+        "standard": "Marion",
+        "same_state_twice": "Marion",
+        "early_value": "Marion",
+        "ridge": "Marion",
+        "context_key": "Marion",
+        "native_value": "Marion",
+        "kda_mix": "Marion"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5ae73acb5542991e8301cc07",
+      "type": "bridge",
+      "answer": "Drifting",
+      "predictions": {
+        "standard": "drifting",
+        "same_state_twice": "drifting",
+        "early_value": "drifting",
+        "ridge": "drifting",
+        "context_key": "drifting",
+        "native_value": "drifting",
+        "kda_mix": "drifting"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a7320565542991f9a20c61d",
+      "type": "bridge",
+      "answer": "Keith Bostic",
+      "predictions": {
+        "standard": "Jerry Glanville",
+        "same_state_twice": "Jerry Glanville",
+        "early_value": "Jerry Glanville",
+        "ridge": "Jerry Glanville",
+        "context_key": "Jerry Glanville",
+        "native_value": "Jerry Glanville",
+        "kda_mix": "Jerry Glanville"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5ae32e125542991a06ce9946",
+      "type": "bridge",
+      "answer": "35,124",
+      "predictions": {
+        "standard": "35,124",
+        "same_state_twice": "35,124",
+        "early_value": "35,124",
+        "ridge": "35,124",
+        "context_key": "35,124",
+        "native_value": "35,124",
+        "kda_mix": "35,124"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5adc53f75542996e6852530a",
+      "type": "comparison",
+      "answer": "no",
+      "predictions": {
+        "standard": "yes",
+        "same_state_twice": "yes",
+        "early_value": "yes",
+        "ridge": "yes",
+        "context_key": "yes",
+        "native_value": "yes",
+        "kda_mix": "yes"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a8b20335542996c9b8d5fb3",
+      "type": "bridge",
+      "answer": "shortest player ever to play in the National Basketball Association",
+      "predictions": {
+        "standard": "shortest player ever to play in the national basketball association",
+        "same_state_twice": "the shortest player ever to play in the national basketball association",
+        "early_value": "the shortest player ever to play in the National Basketball Association",
+        "ridge": "the shortest player ever to play in the national basketball association",
+        "context_key": "the shortest player ever to play in the national basketball association",
+        "native_value": "shortest player ever to play in the national basketball association",
+        "kda_mix": "shortest player ever to play in the national basketball association"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a85fb085542994775f606de",
+      "type": "bridge",
+      "answer": "Ronald Shusett",
+      "predictions": {
+        "standard": "Ronald Shusett",
+        "same_state_twice": "Ronald Shusett",
+        "early_value": "Ronald Shusett",
+        "ridge": "Ronald Shusett",
+        "context_key": "Ronald Shusett",
+        "native_value": "Ronald Shusett",
+        "kda_mix": "Ronald Shusett"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a7be2595542997c3ec972ac",
+      "type": "comparison",
+      "answer": "Adeline Virginia Woolf",
+      "predictions": {
+        "standard": "Virginia Woolf",
+        "same_state_twice": "Virginia Woolf",
+        "early_value": "Virginia Woolf",
+        "ridge": "Virginia Woolf",
+        "context_key": "Virginia Woolf",
+        "native_value": "Virginia Woolf",
+        "kda_mix": "Virginia Woolf"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a77152355429966f1a36c2e",
+      "type": "bridge",
+      "answer": "821",
+      "predictions": {
+        "standard": "4",
+        "same_state_twice": "4",
+        "early_value": "821",
+        "ridge": "4",
+        "context_key": "4",
+        "native_value": "4",
+        "kda_mix": "4"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a8f4c8d554299458435d5a3",
+      "type": "bridge",
+      "answer": "more than 70 countries",
+      "predictions": {
+        "standard": "70",
+        "same_state_twice": "70",
+        "early_value": "70",
+        "ridge": "70",
+        "context_key": "70",
+        "native_value": "70",
+        "kda_mix": "70"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a80840f554299485f59863b",
+      "type": "bridge",
+      "answer": "Charmed",
+      "predictions": {
+        "standard": "Charmed",
+        "same_state_twice": "Charmed",
+        "early_value": "Charmed",
+        "ridge": "Charmed",
+        "context_key": "Charmed",
+        "native_value": "Charmed",
+        "kda_mix": "Charmed"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a8361b65542992ef85e22a0",
+      "type": "bridge",
+      "answer": "International Boxing Hall of Fame",
+      "predictions": {
+        "standard": "IBHOF",
+        "same_state_twice": "IBHOF",
+        "early_value": "IBHOF",
+        "ridge": "IBHOF",
+        "context_key": "IBHOF",
+        "native_value": "IBHOF",
+        "kda_mix": "IBHOF"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5ae7ba7a5542993210983f12",
+      "type": "bridge",
+      "answer": "Usher",
+      "predictions": {
+        "standard": "Usher",
+        "same_state_twice": "Usher",
+        "early_value": "Usher",
+        "ridge": "Usher",
+        "context_key": "Usher",
+        "native_value": "Usher",
+        "kda_mix": "Usher"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5ac2acff55429921a00ab02b",
+      "type": "bridge",
+      "answer": "Bill Murray",
+      "predictions": {
+        "standard": "Bill Murray",
+        "same_state_twice": "Bill Murray",
+        "early_value": "Bill Murray",
+        "ridge": "Bill Murray",
+        "context_key": "Brian Doyle-Murray",
+        "native_value": "Bill Murray",
+        "kda_mix": "Brian Doyle-Murray"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5aba7cfe554299232ef4a2fd",
+      "type": "bridge",
+      "answer": "Carabao Cup",
+      "predictions": {
+        "standard": "Carabao Cup",
+        "same_state_twice": "Carabao Cup",
+        "early_value": "Carabao Cup",
+        "ridge": "Carabao Cup",
+        "context_key": "Carabao Cup",
+        "native_value": "Carabao Cup",
+        "kda_mix": "Carabao Cup"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5ae5aba0554299546bf82f17",
+      "type": "bridge",
+      "answer": "Teen Titans Go!",
+      "predictions": {
+        "standard": "Teen Titans Go!",
+        "same_state_twice": "Teen Titans Go!",
+        "early_value": "Teen Titans Go!",
+        "ridge": "Teen Titans Go!",
+        "context_key": "Teen Titans Go!",
+        "native_value": "Teen Titans Go!",
+        "kda_mix": "Teen Titans Go!"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5ae1f4cb554299234fd0436d",
+      "type": "bridge",
+      "answer": "276,170 inhabitants",
+      "predictions": {
+        "standard": "276,170",
+        "same_state_twice": "276,170",
+        "early_value": "276,170",
+        "ridge": "276,170",
+        "context_key": "276,170",
+        "native_value": "276,170",
+        "kda_mix": "276,170"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5ae7e1fc55429952e35ea9cc",
+      "type": "bridge",
+      "answer": "orange",
+      "predictions": {
+        "standard": "orange",
+        "same_state_twice": "orange",
+        "early_value": "orange",
+        "ridge": "orange",
+        "context_key": "orange",
+        "native_value": "orange",
+        "kda_mix": "orange"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5ae37c765542992f92d822d4",
+      "type": "bridge",
+      "answer": "Tromeo and Juliet",
+      "predictions": {
+        "standard": "Tromeo and Juliet",
+        "same_state_twice": "Tromeo and Juliet",
+        "early_value": "Tromeo and Juliet",
+        "ridge": "Tromeo and Juliet",
+        "context_key": "Tromeo and Juliet",
+        "native_value": "Tromeo and Juliet",
+        "kda_mix": "Tromeo and Juliet"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5ae33c4d5542992f92d82262",
+      "type": "bridge",
+      "answer": "William Jefferson Clinton",
+      "predictions": {
+        "standard": "Bill Clinton",
+        "same_state_twice": "Bill Clinton",
+        "early_value": "Bill Clinton",
+        "ridge": "Bill Clinton",
+        "context_key": "Bill Clinton",
+        "native_value": "Bill Clinton",
+        "kda_mix": "Bill Clinton"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a77cb335542997042120b3a",
+      "type": "bridge",
+      "answer": "John John Florence",
+      "predictions": {
+        "standard": "John John Florence",
+        "same_state_twice": "John John Florence",
+        "early_value": "John John Florence",
+        "ridge": "John John Florence",
+        "context_key": "John John Florence",
+        "native_value": "John John Florence",
+        "kda_mix": "John John Florence"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a8979f4554299669944a52e",
+      "type": "bridge",
+      "answer": "Ann",
+      "predictions": {
+        "standard": "Ann",
+        "same_state_twice": "Ann",
+        "early_value": "Sela",
+        "ridge": "Ann",
+        "context_key": "Ann",
+        "native_value": "Ann",
+        "kda_mix": "Ann"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a713ea95542994082a3e6e4",
+      "type": "bridge",
+      "answer": "Apalachees",
+      "predictions": {
+        "standard": "Apalachees",
+        "same_state_twice": "Apalachees",
+        "early_value": "Apalachees",
+        "ridge": "Apalachees",
+        "context_key": "Apalachees",
+        "native_value": "Apalachees",
+        "kda_mix": "Apalachees"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a78bd9b554299078472774a",
+      "type": "bridge",
+      "answer": "British",
+      "predictions": {
+        "standard": "British",
+        "same_state_twice": "British",
+        "early_value": "British",
+        "ridge": "British",
+        "context_key": "British",
+        "native_value": "British",
+        "kda_mix": "British"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a7625e8554299109176e66a",
+      "type": "bridge",
+      "answer": "1865",
+      "predictions": {
+        "standard": "1865",
+        "same_state_twice": "1865",
+        "early_value": "1865",
+        "ridge": "1865",
+        "context_key": "1865",
+        "native_value": "1865",
+        "kda_mix": "1865"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5ae2dd2055429928c423950d",
+      "type": "bridge",
+      "answer": "Newport",
+      "predictions": {
+        "standard": "Newport",
+        "same_state_twice": "Newport",
+        "early_value": "Newport",
+        "ridge": "Newport",
+        "context_key": "Newport",
+        "native_value": "Newport",
+        "kda_mix": "Newport"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5abdf12255429976d4830a2f",
+      "type": "bridge",
+      "answer": "Bob Seger",
+      "predictions": {
+        "standard": "Robert Clark Seger",
+        "same_state_twice": "Robert Clark Seger",
+        "early_value": "Robert Clark Seger",
+        "ridge": "Robert Clark Seger",
+        "context_key": "Robert Clark Seger",
+        "native_value": "Robert Clark Seger",
+        "kda_mix": "Robert Clark Seger"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a88658955429938390d3f47",
+      "type": "bridge",
+      "answer": "Conscription",
+      "predictions": {
+        "standard": "men",
+        "same_state_twice": "men",
+        "early_value": "men",
+        "ridge": "men",
+        "context_key": "men",
+        "native_value": "men",
+        "kda_mix": "men"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a86ebac55429960ec39b6d6",
+      "type": "bridge",
+      "answer": "Mondelez International, Inc.",
+      "predictions": {
+        "standard": "Mondelez International",
+        "same_state_twice": "Mondelez International",
+        "early_value": "Mondelez International",
+        "ridge": "Mondelez International",
+        "context_key": "Mondelez International",
+        "native_value": "Mondelez International",
+        "kda_mix": "Mondelez International"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5aba5d2e55429901930fa799",
+      "type": "bridge",
+      "answer": "Monica Lewinsky",
+      "predictions": {
+        "standard": "Monica Lewinsky",
+        "same_state_twice": "Monica Lewinsky",
+        "early_value": "Monica Lewinsky",
+        "ridge": "Monica Lewinsky",
+        "context_key": "Monica Lewinsky",
+        "native_value": "Monica Lewinsky",
+        "kda_mix": "Monica Lewinsky"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5ae5736e5542990ba0bbb2b3",
+      "type": "bridge",
+      "answer": "April 1, 1949",
+      "predictions": {
+        "standard": "April 1",
+        "same_state_twice": "April 1",
+        "early_value": "April 1",
+        "ridge": "April 1, 1949",
+        "context_key": "April 1, 1949",
+        "native_value": "April 1, 1949",
+        "kda_mix": "April 1, 1949"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5ae005b555429942ec259bec",
+      "type": "bridge",
+      "answer": "1866",
+      "predictions": {
+        "standard": "1866",
+        "same_state_twice": "1866",
+        "early_value": "1866",
+        "ridge": "1866",
+        "context_key": "1866",
+        "native_value": "1866",
+        "kda_mix": "1866"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a7759fc5542993569682d60",
+      "type": "comparison",
+      "answer": "Canary Islands, Spain",
+      "predictions": {
+        "standard": "center and north of the island of La Gomera",
+        "same_state_twice": "center and north of the island of La Gomera",
+        "early_value": "center and north of the island of La Gomera",
+        "ridge": "center and north of the island of La Gomera",
+        "context_key": "center and north of the island of La Gomera",
+        "native_value": "center and north of the island of La Gomera",
+        "kda_mix": "center and north of the island of La Gomera"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a835478554299123d8c20ed",
+      "type": "bridge",
+      "answer": "250 million",
+      "predictions": {
+        "standard": "250 million",
+        "same_state_twice": "250 million",
+        "early_value": "250 million",
+        "ridge": "250 million",
+        "context_key": "250 million",
+        "native_value": "250 million",
+        "kda_mix": "250 million"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5aba749055429901930fa7d8",
+      "type": "comparison",
+      "answer": "director",
+      "predictions": {
+        "standard": "film editor",
+        "same_state_twice": "film editor",
+        "early_value": "film editor and director",
+        "ridge": "film editor",
+        "context_key": "film editor",
+        "native_value": "film editor",
+        "kda_mix": "film editor"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5abfb3425542990832d3a1c0",
+      "type": "bridge",
+      "answer": "The Conversation",
+      "predictions": {
+        "standard": "The Conversation",
+        "same_state_twice": "The Conversation",
+        "early_value": "The Conversation",
+        "ridge": "The Conversation",
+        "context_key": "The Conversation",
+        "native_value": "The Conversation",
+        "kda_mix": "The Conversation"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5ac3165c5542995ef918c10a",
+      "type": "bridge",
+      "answer": "John Waters",
+      "predictions": {
+        "standard": "John Waters",
+        "same_state_twice": "John Waters",
+        "early_value": "John Waters",
+        "ridge": "John Waters",
+        "context_key": "John Waters",
+        "native_value": "John Waters",
+        "kda_mix": "John Waters"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5ae53b545542990ba0bbb23c",
+      "type": "bridge",
+      "answer": "Las Vegas Strip in Paradise",
+      "predictions": {
+        "standard": "Las Vegas",
+        "same_state_twice": "Las Vegas",
+        "early_value": "Las Vegas",
+        "ridge": "Flamingo Las Vegas",
+        "context_key": "Las Vegas",
+        "native_value": "Las Vegas",
+        "kda_mix": "Las Vegas"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5ae224da554299234fd043ee",
+      "type": "comparison",
+      "answer": "no",
+      "predictions": {
+        "standard": "no",
+        "same_state_twice": "no",
+        "early_value": "no",
+        "ridge": "no",
+        "context_key": "no",
+        "native_value": "no",
+        "kda_mix": "no"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5ae2b770554299495565db0f",
+      "type": "bridge",
+      "answer": "March and April",
+      "predictions": {
+        "standard": "March",
+        "same_state_twice": "March",
+        "early_value": "March",
+        "ridge": "March",
+        "context_key": "March",
+        "native_value": "March",
+        "kda_mix": "March"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a80b3a9554299485f5986cc",
+      "type": "bridge",
+      "answer": "Fairfax County",
+      "predictions": {
+        "standard": "Fairfax",
+        "same_state_twice": "Fairfax",
+        "early_value": "Fairfax",
+        "ridge": "Fairfax",
+        "context_key": "Fairfax",
+        "native_value": "Fairfax",
+        "kda_mix": "Fairfax"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a8e0a005542995085b373a1",
+      "type": "bridge",
+      "answer": "IT products and services",
+      "predictions": {
+        "standard": "IT products and services",
+        "same_state_twice": "IT products and services",
+        "early_value": "IT products and services",
+        "ridge": "IT products and services",
+        "context_key": "IT products and services",
+        "native_value": "IT products and services",
+        "kda_mix": "IT products and services"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5ac1b8ee5542994d76dccedc",
+      "type": "comparison",
+      "answer": "Levni Yilmaz",
+      "predictions": {
+        "standard": "Lev Yilmaz",
+        "same_state_twice": "Lev Yilmaz",
+        "early_value": "Lev Yilmaz",
+        "ridge": "Lev Yilmaz",
+        "context_key": "Lev Yilmaz",
+        "native_value": "Lev Yilmaz",
+        "kda_mix": "Lev Yilmaz"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5adccd795542990d50227d2c",
+      "type": "bridge",
+      "answer": "Beijing",
+      "predictions": {
+        "standard": "Rabat",
+        "same_state_twice": "Rabat",
+        "early_value": "Rabat",
+        "ridge": "Rabat",
+        "context_key": "Rabat",
+        "native_value": "Rabat",
+        "kda_mix": "Rabat"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a84c4135542994c784dda31",
+      "type": "comparison",
+      "answer": "no",
+      "predictions": {
+        "standard": "no",
+        "same_state_twice": "no",
+        "early_value": "no",
+        "ridge": "no",
+        "context_key": "no",
+        "native_value": "no",
+        "kda_mix": "no"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a85eed75542996432c5713b",
+      "type": "bridge",
+      "answer": "Coahuila, Mexico",
+      "predictions": {
+        "standard": "Florida and Oklahoma",
+        "same_state_twice": "Florida and Oklahoma",
+        "early_value": "Florida and Oklahoma",
+        "ridge": "Florida and Oklahoma",
+        "context_key": "Florida and Oklahoma",
+        "native_value": "Florida and Oklahoma",
+        "kda_mix": "Florida and Oklahoma"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a774e9c55429972597f14f3",
+      "type": "bridge",
+      "answer": "Larnelle Harris",
+      "predictions": {
+        "standard": "Larnelle Harris",
+        "same_state_twice": "Larnelle Steward Harris",
+        "early_value": "Larnelle Steward Harris",
+        "ridge": "Larnelle Harris",
+        "context_key": "Larnelle Harris",
+        "native_value": "Larnelle Harris",
+        "kda_mix": "Larnelle Harris"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5ae738f75542991bbc9761c4",
+      "type": "bridge",
+      "answer": "2003",
+      "predictions": {
+        "standard": "1999",
+        "same_state_twice": "1999",
+        "early_value": "1999",
+        "ridge": "1999",
+        "context_key": "1999",
+        "native_value": "1999",
+        "kda_mix": "1999"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5ac32b565542995ef918c154",
+      "type": "bridge",
+      "answer": "North Avenue at Techwood Drive",
+      "predictions": {
+        "standard": "Historic Grant Field",
+        "same_state_twice": "Historic Grant Field",
+        "early_value": "Historic Grant Field",
+        "ridge": "Historic Grant Field",
+        "context_key": "Historic Grant Field",
+        "native_value": "Historic Grant Field",
+        "kda_mix": "Historic Grant Field"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5abc8d75554299700f9d7900",
+      "type": "bridge",
+      "answer": "Leo Varadkar",
+      "predictions": {
+        "standard": "Leo Varadkar",
+        "same_state_twice": "Leo Varadkar",
+        "early_value": "Leo Varadkar",
+        "ridge": "Leo Varadkar",
+        "context_key": "Leo Varadkar",
+        "native_value": "Leo Varadkar",
+        "kda_mix": "Leo Varadkar"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a8bb29b554299240d9c2089",
+      "type": "bridge",
+      "answer": "George Raft",
+      "predictions": {
+        "standard": "George Raft",
+        "same_state_twice": "George Raft",
+        "early_value": "George Raft",
+        "ridge": "George Raft",
+        "context_key": "George Raft",
+        "native_value": "George Raft",
+        "kda_mix": "George Raft"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5ab659e355429954757d324e",
+      "type": "bridge",
+      "answer": "1887",
+      "predictions": {
+        "standard": "1887",
+        "same_state_twice": "1887",
+        "early_value": "1887",
+        "ridge": "1887",
+        "context_key": "1887",
+        "native_value": "1887",
+        "kda_mix": "1887"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a8b8b3155429949d91db5d7",
+      "type": "bridge",
+      "answer": "business",
+      "predictions": {
+        "standard": "business magnate",
+        "same_state_twice": "business magnate",
+        "early_value": "business magnate",
+        "ridge": "business magnate",
+        "context_key": "business magnate",
+        "native_value": "business magnate",
+        "kda_mix": "business magnate"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5ae7eaf65542994a481bbe1d",
+      "type": "bridge",
+      "answer": "7 October 1978",
+      "predictions": {
+        "standard": "7 October 1978",
+        "same_state_twice": "7 October 1978",
+        "early_value": "7 October 1978",
+        "ridge": "7 October 1978",
+        "context_key": "7 October 1978",
+        "native_value": "7 October 1978",
+        "kda_mix": "7 October 1978"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a8c4c625542995e66a475a1",
+      "type": "bridge",
+      "answer": "B-17 Flying Fortress bomber",
+      "predictions": {
+        "standard": "B-17 Flying Fortress bomber",
+        "same_state_twice": "B-17 Flying Fortress bomber",
+        "early_value": "B-17 Flying Fortress bomber",
+        "ridge": "B-17 Flying Fortress bomber",
+        "context_key": "B-17 Flying Fortress bomber",
+        "native_value": "B-17 Flying Fortress bomber",
+        "kda_mix": "B-17 Flying Fortress bomber"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a818387554299260e20a291",
+      "type": "bridge",
+      "answer": "Blake Shelton",
+      "predictions": {
+        "standard": "Blake Shelton",
+        "same_state_twice": "Blake Shelton",
+        "early_value": "Blake Shelton",
+        "ridge": "Blake Shelton",
+        "context_key": "Blake Shelton",
+        "native_value": "Blake Shelton",
+        "kda_mix": "Blake Shelton"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5ab978855542996be2020512",
+      "type": "bridge",
+      "answer": "three centuries",
+      "predictions": {
+        "standard": "three",
+        "same_state_twice": "3",
+        "early_value": "3",
+        "ridge": "three",
+        "context_key": "three",
+        "native_value": "three",
+        "kda_mix": "three"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5ae63dad55429929b0807afe",
+      "type": "bridge",
+      "answer": "7 January 1936",
+      "predictions": {
+        "standard": "1936",
+        "same_state_twice": "1936",
+        "early_value": "1936",
+        "ridge": "1936",
+        "context_key": "1936",
+        "native_value": "1936",
+        "kda_mix": "1936"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a7a455c5542994f819ef1a7",
+      "type": "comparison",
+      "answer": "George Archainbaud",
+      "predictions": {
+        "standard": "George Archainbaud",
+        "same_state_twice": "Ralph Murphy",
+        "early_value": "Ralph Murphy",
+        "ridge": "George Archainbaud",
+        "context_key": "Ralph Murphy",
+        "native_value": "George Archainbaud",
+        "kda_mix": "George Archainbaud"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a7dcc775542990b8f503ab5",
+      "type": "bridge",
+      "answer": "picric acid",
+      "predictions": {
+        "standard": "Picric acid",
+        "same_state_twice": "Picric acid",
+        "early_value": "Picric acid",
+        "ridge": "Picric acid",
+        "context_key": "Picric acid",
+        "native_value": "Picric acid",
+        "kda_mix": "Picric acid"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a887bc0554299206df2b2b6",
+      "type": "bridge",
+      "answer": "230",
+      "predictions": {
+        "standard": "more than 230",
+        "same_state_twice": "more than 230",
+        "early_value": "more than 230",
+        "ridge": "more than 230",
+        "context_key": "more than 230",
+        "native_value": "more than 230",
+        "kda_mix": "more than 230"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a83880e554299123d8c214e",
+      "type": "bridge",
+      "answer": "Marvel",
+      "predictions": {
+        "standard": "Ghost Rider",
+        "same_state_twice": "Ghost Rider",
+        "early_value": "Ghost Rider",
+        "ridge": "Ghost Rider",
+        "context_key": "Ghost Rider",
+        "native_value": "Ghost Rider",
+        "kda_mix": "Ghost Rider"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a879adb5542996e4f30887f",
+      "type": "bridge",
+      "answer": "United States Senator",
+      "predictions": {
+        "standard": "United States Senator",
+        "same_state_twice": "United States Senator",
+        "early_value": "United States Senator",
+        "ridge": "United States Senator",
+        "context_key": "United States Senator",
+        "native_value": "United States Senator",
+        "kda_mix": "United States Senator"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5add11935542994734353827",
+      "type": "comparison",
+      "answer": "no",
+      "predictions": {
+        "standard": "no",
+        "same_state_twice": "no",
+        "early_value": "no",
+        "ridge": "no",
+        "context_key": "no",
+        "native_value": "no",
+        "kda_mix": "no"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a8c5569554299240d9c2126",
+      "type": "comparison",
+      "answer": "yes",
+      "predictions": {
+        "standard": "yes",
+        "same_state_twice": "yes",
+        "early_value": "yes",
+        "ridge": "yes",
+        "context_key": "yes",
+        "native_value": "yes",
+        "kda_mix": "yes"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a75f0ea5542994ccc91866c",
+      "type": "bridge",
+      "answer": "The A41",
+      "predictions": {
+        "standard": "A41",
+        "same_state_twice": "A41",
+        "early_value": "A41",
+        "ridge": "A41",
+        "context_key": "A41",
+        "native_value": "A41",
+        "kda_mix": "A41"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a89f5815542993b751ca9c5",
+      "type": "bridge",
+      "answer": "Princess Jessica",
+      "predictions": {
+        "standard": "Princess Jessica",
+        "same_state_twice": "Princess Jessica",
+        "early_value": "The Magical Legend of the Leprechauns",
+        "ridge": "Princess Jessica",
+        "context_key": "Princess Jessica",
+        "native_value": "Princess Jessica",
+        "kda_mix": "Princess Jessica"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a8d5fc6554299585d9e37c6",
+      "type": "bridge",
+      "answer": "The Spiderwick Chronicles",
+      "predictions": {
+        "standard": "Spiderwick Chronicles",
+        "same_state_twice": "Spiderwick Chronicles",
+        "early_value": "Spiderwick Chronicles",
+        "ridge": "Spiderwick Chronicles",
+        "context_key": "Spiderwick Chronicles",
+        "native_value": "Spiderwick Chronicles",
+        "kda_mix": "Spiderwick Chronicles"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5ac120c55542992a796dedfc",
+      "type": "bridge",
+      "answer": "KKR & Co",
+      "predictions": {
+        "standard": "Kohlberg Kravis Roberts",
+        "same_state_twice": "Kohlberg Kravis Roberts",
+        "early_value": "Kohlberg Kravis Roberts",
+        "ridge": "Kohlberg Kravis Roberts",
+        "context_key": "Kohlberg Kravis Roberts",
+        "native_value": "Kohlberg Kravis Roberts",
+        "kda_mix": "Kohlberg Kravis Roberts"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5ab7c1a955429928e1fe38c8",
+      "type": "bridge",
+      "answer": "The Bye Bye Man",
+      "predictions": {
+        "standard": "The Bye Bye Man",
+        "same_state_twice": "The Bye Bye Man",
+        "early_value": "The Bye Bye Man",
+        "ridge": "The Bye Bye Man",
+        "context_key": "The Bye Bye Man",
+        "native_value": "The Bye Bye Man",
+        "kda_mix": "The Bye Bye Man"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5abd01205542992ac4f3819b",
+      "type": "bridge",
+      "answer": "Richmond",
+      "predictions": {
+        "standard": "Richmond River",
+        "same_state_twice": "Richmond River",
+        "early_value": "Richmond River",
+        "ridge": "Richmond River",
+        "context_key": "Richmond River",
+        "native_value": "Richmond River",
+        "kda_mix": "Richmond River"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5ab69c25554299110f219a39",
+      "type": "bridge",
+      "answer": "Owsley Stanley",
+      "predictions": {
+        "standard": "Owsley Stanley",
+        "same_state_twice": "Owsley Stanley",
+        "early_value": "Owsley Stanley",
+        "ridge": "Owsley Stanley",
+        "context_key": "Owsley Stanley",
+        "native_value": "Owsley Stanley",
+        "kda_mix": "Owsley Stanley"
+      }
+    },
+    {
+      "seed": 0,
+      "id": "5a7b12a355429927d897bf2a",
+      "type": "bridge",
+      "answer": "the late 12th Century",
+      "predictions": {
+        "standard": "sometime before 7 November 1435",
+        "same_state_twice": "late 12th Century",
+        "early_value": "late 12th Century",
+        "ridge": "late 12th Century",
+        "context_key": "sometime before 7 November 1435",
+        "native_value": "sometime before 7 November 1435",
+        "kda_mix": "sometime before 7 November 1435"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a8b57f25542995d1e6f1371",
+      "type": "comparison",
+      "answer": "yes",
+      "predictions": {
+        "standard": "no",
+        "same_state_twice": "no",
+        "early_value": "no",
+        "ridge": "no",
+        "context_key": "no",
+        "native_value": "no",
+        "kda_mix": "no"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a8c7595554299585d9e36b6",
+      "type": "bridge",
+      "answer": "Chief of Protocol",
+      "predictions": {
+        "standard": "United States ambassador to Ghana and to Czechoslovakia",
+        "same_state_twice": "United States ambassador to Ghana and to Czechoslovakia",
+        "early_value": "United States ambassador to Ghana and to Czechoslovakia",
+        "ridge": "United States ambassador to Ghana and to Czechoslovakia",
+        "context_key": "United States ambassador to Ghana and to Czechoslovakia",
+        "native_value": "United States ambassador to Ghana and to Czechoslovakia",
+        "kda_mix": "United States ambassador to Ghana and to Czechoslovakia"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a85ea095542994775f606a8",
+      "type": "bridge",
+      "answer": "Animorphs",
+      "predictions": {
+        "standard": "Animorphs",
+        "same_state_twice": "Animorphs",
+        "early_value": "Animorphs",
+        "ridge": "Animorphs",
+        "context_key": "Animorphs",
+        "native_value": "Animorphs",
+        "kda_mix": "Animorphs"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5adbf0a255429947ff17385a",
+      "type": "comparison",
+      "answer": "no",
+      "predictions": {
+        "standard": "yes",
+        "same_state_twice": "yes",
+        "early_value": "yes",
+        "ridge": "yes",
+        "context_key": "yes",
+        "native_value": "yes",
+        "kda_mix": "yes"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a8e3ea95542995a26add48d",
+      "type": "bridge",
+      "answer": "Greenwich Village, New York City",
+      "predictions": {
+        "standard": "New York City",
+        "same_state_twice": "New York City",
+        "early_value": "New York City",
+        "ridge": "New York City",
+        "context_key": "Greenwich Village",
+        "native_value": "New York City",
+        "kda_mix": "New York City"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5abd94525542992ac4f382d2",
+      "type": "bridge",
+      "answer": "YG Entertainment",
+      "predictions": {
+        "standard": "YG Entertainment",
+        "same_state_twice": "YG Entertainment",
+        "early_value": "YG Entertainment",
+        "ridge": "YG Entertainment",
+        "context_key": "YG Entertainment",
+        "native_value": "YG Entertainment",
+        "kda_mix": "YG Entertainment"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a85b2d95542997b5ce40028",
+      "type": "bridge",
+      "answer": "Eenasul Fateh",
+      "predictions": {
+        "standard": "Eenasul Fateh",
+        "same_state_twice": "Eenasul Fateh",
+        "early_value": "Eenasul Fateh",
+        "ridge": "Eenasul Fateh",
+        "context_key": "Eenasul Fateh",
+        "native_value": "Eenasul Fateh",
+        "kda_mix": "Eenasul Fateh"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a87ab905542996e4f3088c1",
+      "type": "bridge",
+      "answer": "3,677 seated",
+      "predictions": {
+        "standard": "3,677",
+        "same_state_twice": "3,677",
+        "early_value": "3,677",
+        "ridge": "3,677",
+        "context_key": "3,677",
+        "native_value": "3,677",
+        "kda_mix": "3,677"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a7bbb64554299042af8f7cc",
+      "type": "bridge",
+      "answer": "Terry Richardson",
+      "predictions": {
+        "standard": "Terry Richardson",
+        "same_state_twice": "Terry Richardson",
+        "early_value": "Terry Richardson",
+        "ridge": "Terry Richardson",
+        "context_key": "Terry Richardson",
+        "native_value": "Terry Richardson",
+        "kda_mix": "Terry Richardson"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a8db19d5542994ba4e3dd00",
+      "type": "comparison",
+      "answer": "yes",
+      "predictions": {
+        "standard": "Yes",
+        "same_state_twice": "Yes",
+        "early_value": "Yes",
+        "ridge": "Yes",
+        "context_key": "Yes",
+        "native_value": "Yes",
+        "kda_mix": "Yes"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a7166395542994082a3e814",
+      "type": "bridge",
+      "answer": "Kansas Song",
+      "predictions": {
+        "standard": "Kansas Song",
+        "same_state_twice": "Kansas Song",
+        "early_value": "Kansas Song",
+        "ridge": "Kansas Song",
+        "context_key": "Kansas Song",
+        "native_value": "Kansas Song",
+        "kda_mix": "Kansas Song"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a877e5d5542993e715abf7d",
+      "type": "bridge",
+      "answer": "David Weissman",
+      "predictions": {
+        "standard": "David Weissman",
+        "same_state_twice": "David Weissman",
+        "early_value": "David Weissman",
+        "ridge": "David Weissman",
+        "context_key": "David Weissman",
+        "native_value": "David Weissman",
+        "kda_mix": "David Weissman"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5ab3b0bf5542992ade7c6e39",
+      "type": "bridge",
+      "answer": "1999",
+      "predictions": {
+        "standard": "1999",
+        "same_state_twice": "1999",
+        "early_value": "1999",
+        "ridge": "1999",
+        "context_key": "1999",
+        "native_value": "1999",
+        "kda_mix": "1999"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5ab56e32554299637185c594",
+      "type": "comparison",
+      "answer": "no",
+      "predictions": {
+        "standard": "yes",
+        "same_state_twice": "yes",
+        "early_value": "yes",
+        "ridge": "yes",
+        "context_key": "yes",
+        "native_value": "yes",
+        "kda_mix": "yes"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5ab6d09255429954757d337d",
+      "type": "bridge",
+      "answer": "from 1986 to 2013",
+      "predictions": {
+        "standard": "1986–2013",
+        "same_state_twice": "1986–2013",
+        "early_value": "1986–2013",
+        "ridge": "1986–2013",
+        "context_key": "1986–2013",
+        "native_value": "1986–2013",
+        "kda_mix": "1986–2013"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a75e05c55429976ec32bc5f",
+      "type": "bridge",
+      "answer": "9,984",
+      "predictions": {
+        "standard": "9,984",
+        "same_state_twice": "9,984",
+        "early_value": "9,984",
+        "ridge": "9,984",
+        "context_key": "9,984",
+        "native_value": "9,984",
+        "kda_mix": "9,984"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5ab3e45655429976abd1bcd4",
+      "type": "bridge",
+      "answer": "the North Atlantic Conference",
+      "predictions": {
+        "standard": "North Atlantic Conference",
+        "same_state_twice": "North Atlantic Conference",
+        "early_value": "North Atlantic Conference",
+        "ridge": "North Atlantic Conference",
+        "context_key": "North Atlantic Conference",
+        "native_value": "North Atlantic Conference",
+        "kda_mix": "North Atlantic Conference"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5ab29c24554299449642c932",
+      "type": "comparison",
+      "answer": "yes",
+      "predictions": {
+        "standard": "yes",
+        "same_state_twice": "yes",
+        "early_value": "yes",
+        "ridge": "yes",
+        "context_key": "yes",
+        "native_value": "yes",
+        "kda_mix": "yes"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5ae0d4c9554299603e418468",
+      "type": "bridge",
+      "answer": "1969 until 1974",
+      "predictions": {
+        "standard": "1969-1974",
+        "same_state_twice": "1969-1974",
+        "early_value": "1969-1974",
+        "ridge": "1969-1974",
+        "context_key": "1969-1974",
+        "native_value": "1969-1974",
+        "kda_mix": "1969-1974"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a8133725542995ce29dcbdb",
+      "type": "comparison",
+      "answer": "Robert Erskine Childers DSC",
+      "predictions": {
+        "standard": "Robert Erskine Childers",
+        "same_state_twice": "Robert Erskine Childers",
+        "early_value": "Robert Erskine Childers",
+        "ridge": "Robert Erskine Childers",
+        "context_key": "Robert Erskine Childers",
+        "native_value": "Robert Erskine Childers",
+        "kda_mix": "Robert Erskine Childers"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5ae7a8175542993210983ed8",
+      "type": "bridge",
+      "answer": "Pedro Rodríguez",
+      "predictions": {
+        "standard": "Pedro Rodríguez",
+        "same_state_twice": "Pedro Rodríguez",
+        "early_value": "Pedro Rodríguez",
+        "ridge": "Pedro Rodríguez",
+        "context_key": "Pedro Rodríguez",
+        "native_value": "Pedro Rodríguez",
+        "kda_mix": "Pedro Rodríguez"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5ae6050f55429929b0807a5e",
+      "type": "bridge",
+      "answer": "Sonic",
+      "predictions": {
+        "standard": "Sonic the Hedgehog",
+        "same_state_twice": "Sonic the Hedgehog",
+        "early_value": "Sonic the Hedgehog",
+        "ridge": "Sonic the Hedgehog",
+        "context_key": "Sonic the Hedgehog",
+        "native_value": "Sonic the Hedgehog",
+        "kda_mix": "Sonic the Hedgehog"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5adddccd5542997dc7907069",
+      "type": "bridge",
+      "answer": "keyboard function keys",
+      "predictions": {
+        "standard": "Front Row",
+        "same_state_twice": "Front Row",
+        "early_value": "Front Row",
+        "ridge": "Front Row",
+        "context_key": "Front Row",
+        "native_value": "Front Row",
+        "kda_mix": "Front Row"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5ae2070a5542994d89d5b313",
+      "type": "comparison",
+      "answer": "Badly Drawn Boy",
+      "predictions": {
+        "standard": "Badly Drawn Boy",
+        "same_state_twice": "Badly Drawn Boy",
+        "early_value": "Badly Drawn Boy",
+        "ridge": "Badly Drawn Boy",
+        "context_key": "Badly Drawn Boy",
+        "native_value": "Badly Drawn Boy",
+        "kda_mix": "Badly Drawn Boy"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5ae22b8d554299234fd0440f",
+      "type": "bridge",
+      "answer": "World's Best Goalkeeper",
+      "predictions": {
+        "standard": "Peter Schmeichel",
+        "same_state_twice": "Peter Schmeichel",
+        "early_value": "Peter Schmeichel",
+        "ridge": "Peter Schmeichel",
+        "context_key": "Peter Schmeichel",
+        "native_value": "Peter Schmeichel",
+        "kda_mix": "Peter Schmeichel"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a722b8655429971e9dc9329",
+      "type": "bridge",
+      "answer": "Barton Lee Hazlewood",
+      "predictions": {
+        "standard": "Nancy Sinatra, Barton Lee Hazlewood",
+        "same_state_twice": "Nancy Sinatra, Barton Lee Hazlewood",
+        "early_value": "Nancy Sinatra, Barton Lee Hazlewood",
+        "ridge": "Nancy Sinatra, Barton Lee Hazlewood",
+        "context_key": "Nancy Sinatra, Barton Lee Hazlewood",
+        "native_value": "Nancy Sinatra, Barton Lee Hazlewood",
+        "kda_mix": "Nancy Sinatra, Barton Lee Hazlewood"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5adf37a95542995ec70e8f97",
+      "type": "bridge",
+      "answer": "1838",
+      "predictions": {
+        "standard": "1838",
+        "same_state_twice": "1838",
+        "early_value": "1838",
+        "ridge": "1838",
+        "context_key": "1838",
+        "native_value": "1838",
+        "kda_mix": "1838"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5abd259d55429924427fcf1a",
+      "type": "comparison",
+      "answer": "yes",
+      "predictions": {
+        "standard": "yes",
+        "same_state_twice": "yes",
+        "early_value": "yes",
+        "ridge": "yes",
+        "context_key": "yes",
+        "native_value": "yes",
+        "kda_mix": "yes"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a828c8355429966c78a6a50",
+      "type": "bridge",
+      "answer": "Henry J. Kaiser",
+      "predictions": {
+        "standard": "Henry J. Kaiser",
+        "same_state_twice": "Henry J. Kaiser",
+        "early_value": "Henry J. Kaiser",
+        "ridge": "Henry J. Kaiser",
+        "context_key": "Henry J. Kaiser",
+        "native_value": "Henry J. Kaiser",
+        "kda_mix": "Henry J. Kaiser"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a8a3e745542996c9b8d5e70",
+      "type": "bridge",
+      "answer": "Arena of Khazan",
+      "predictions": {
+        "standard": "Arena of Khazan",
+        "same_state_twice": "Arena of Khazan",
+        "early_value": "Arena of Khazan",
+        "ridge": "Arena of Khazan",
+        "context_key": "Arena of Khazan",
+        "native_value": "Arena of Khazan",
+        "kda_mix": "Arena of Khazan"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5ac23ff0554299636651994d",
+      "type": "bridge",
+      "answer": "2000",
+      "predictions": {
+        "standard": "2000",
+        "same_state_twice": "2000",
+        "early_value": "2000",
+        "ridge": "2000",
+        "context_key": "2000",
+        "native_value": "2000",
+        "kda_mix": "2000"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5ae4a3265542995ad6573de5",
+      "type": "comparison",
+      "answer": "Fujioka, Gunma",
+      "predictions": {
+        "standard": "Gunma",
+        "same_state_twice": "Gunma",
+        "early_value": "Gunma",
+        "ridge": "Gunma",
+        "context_key": "Gunma",
+        "native_value": "Gunma",
+        "kda_mix": "Gunma"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5ae0361155429925eb1afc2c",
+      "type": "bridge",
+      "answer": "Charles Eugène",
+      "predictions": {
+        "standard": "Charles Nungesser",
+        "same_state_twice": "Charles Nungesser",
+        "early_value": "Charles Nungesser",
+        "ridge": "Charles Nungesser",
+        "context_key": "Charles Nungesser",
+        "native_value": "Charles Nungesser",
+        "kda_mix": "Charles Nungesser"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5abc0a5d5542993f40c73c64",
+      "type": "comparison",
+      "answer": "no",
+      "predictions": {
+        "standard": "no",
+        "same_state_twice": "no",
+        "early_value": "no",
+        "ridge": "no",
+        "context_key": "no",
+        "native_value": "no",
+        "kda_mix": "no"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a7cc50e554299452d57ba3e",
+      "type": "comparison",
+      "answer": "Letters to Cleo",
+      "predictions": {
+        "standard": "Screaming Trees",
+        "same_state_twice": "Screaming Trees",
+        "early_value": "Screaming Trees",
+        "ridge": "Screaming Trees",
+        "context_key": "Screaming Trees",
+        "native_value": "Screaming Trees",
+        "kda_mix": "Screaming Trees"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5abf63f15542997ec76fd3ea",
+      "type": "bridge",
+      "answer": "October 1922",
+      "predictions": {
+        "standard": "Russian Civil War",
+        "same_state_twice": "Russian Civil War",
+        "early_value": "Russian Civil War",
+        "ridge": "Russian Civil War",
+        "context_key": "Russian Civil War",
+        "native_value": "Russian Civil War",
+        "kda_mix": "Russian Civil War"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a8ef2a75542995a26add583",
+      "type": "bridge",
+      "answer": "2000",
+      "predictions": {
+        "standard": "2000",
+        "same_state_twice": "2000",
+        "early_value": "2000",
+        "ridge": "2000",
+        "context_key": "2000",
+        "native_value": "2000",
+        "kda_mix": "2000"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a80721b554299485f5985ef",
+      "type": "bridge",
+      "answer": "World War II",
+      "predictions": {
+        "standard": "World War II",
+        "same_state_twice": "World War II",
+        "early_value": "World War II",
+        "ridge": "World War II",
+        "context_key": "World War II",
+        "native_value": "World War II",
+        "kda_mix": "World War II"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5ab51dae5542991779162d82",
+      "type": "comparison",
+      "answer": "no",
+      "predictions": {
+        "standard": "no",
+        "same_state_twice": "no",
+        "early_value": "no",
+        "ridge": "no",
+        "context_key": "no",
+        "native_value": "no",
+        "kda_mix": "no"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a7571135542992d0ec05f98",
+      "type": "bridge",
+      "answer": "New York City",
+      "predictions": {
+        "standard": "New York",
+        "same_state_twice": "New York",
+        "early_value": "New York",
+        "ridge": "New York",
+        "context_key": "New York",
+        "native_value": "New York",
+        "kda_mix": "New York City"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a7a0e1e5542990783324e1a",
+      "type": "comparison",
+      "answer": "Scotch Collie",
+      "predictions": {
+        "standard": "Scotch Collie",
+        "same_state_twice": "Scotch Collie",
+        "early_value": "Scotch Collie",
+        "ridge": "Scotch Collie",
+        "context_key": "Scotch Collie",
+        "native_value": "Scotch Collie",
+        "kda_mix": "Scotch Collie"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a74106b55429979e288289e",
+      "type": "bridge",
+      "answer": "Mumbai",
+      "predictions": {
+        "standard": "Mumbai",
+        "same_state_twice": "Mumbai",
+        "early_value": "Mumbai",
+        "ridge": "Mumbai",
+        "context_key": "Mumbai",
+        "native_value": "Mumbai",
+        "kda_mix": "Mumbai"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a79311755429970f5fffe67",
+      "type": "bridge",
+      "answer": "1962",
+      "predictions": {
+        "standard": "1962",
+        "same_state_twice": "1962",
+        "early_value": "1962",
+        "ridge": "1962",
+        "context_key": "1962",
+        "native_value": "1962",
+        "kda_mix": "1962"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5ab2d3df554299194fa9352c",
+      "type": "bridge",
+      "answer": "sovereignty",
+      "predictions": {
+        "standard": "sovereignty",
+        "same_state_twice": "sovereignty",
+        "early_value": "sovereignty",
+        "ridge": "sovereignty",
+        "context_key": "sovereignty",
+        "native_value": "sovereignty",
+        "kda_mix": "sovereignty"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a760ab65542994ccc918697",
+      "type": "bridge",
+      "answer": "Nelson Rockefeller",
+      "predictions": {
+        "standard": "Nelson Rockefeller",
+        "same_state_twice": "Nelson Rockefeller",
+        "early_value": "Nelson Rockefeller",
+        "ridge": "Nelson Rockefeller",
+        "context_key": "Nelson Rockefeller",
+        "native_value": "Nelson Rockefeller",
+        "kda_mix": "Nelson Rockefeller"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a7d54165542995f4f402256",
+      "type": "bridge",
+      "answer": "Yellowcraig",
+      "predictions": {
+        "standard": "Firth of Forth",
+        "same_state_twice": "Firth of Forth",
+        "early_value": "Firth of Forth",
+        "ridge": "Firth of Forth",
+        "context_key": "Firth of Forth",
+        "native_value": "Firth of Forth",
+        "kda_mix": "Firth of Forth"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5ab859a955429934fafe6d7b",
+      "type": "bridge",
+      "answer": "Phil Spector",
+      "predictions": {
+        "standard": "Phil Spector",
+        "same_state_twice": "Phil Spector",
+        "early_value": "Phil Spector",
+        "ridge": "Phil Spector",
+        "context_key": "Phil Spector",
+        "native_value": "Phil Spector",
+        "kda_mix": "Phil Spector"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5add61d65542995b365fab21",
+      "type": "bridge",
+      "answer": "Organizations could come together to address global issues",
+      "predictions": {
+        "standard": "World Summit of Nobel Peace Laureates",
+        "same_state_twice": "World Summit of Nobel Peace Laureates",
+        "early_value": "World Summit of Nobel Peace Laureates",
+        "ridge": "World Summit of Nobel Peace Laureates",
+        "context_key": "World Summit of Nobel Peace Laureates",
+        "native_value": "World Summit of Nobel Peace Laureates",
+        "kda_mix": "World Summit of Nobel Peace Laureates"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a8e068b5542995085b37384",
+      "type": "comparison",
+      "answer": "yes",
+      "predictions": {
+        "standard": "yes",
+        "same_state_twice": "yes",
+        "early_value": "yes",
+        "ridge": "yes",
+        "context_key": "yes",
+        "native_value": "yes",
+        "kda_mix": "yes"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5abbf698554299114383a0b5",
+      "type": "bridge",
+      "answer": "English Electric Canberra",
+      "predictions": {
+        "standard": "English Electric Canberra",
+        "same_state_twice": "English Electric Canberra",
+        "early_value": "English Electric Canberra",
+        "ridge": "English Electric Canberra",
+        "context_key": "English Electric Canberra",
+        "native_value": "English Electric Canberra",
+        "kda_mix": "English Electric Canberra"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a8e1027554299653c1aa15f",
+      "type": "bridge",
+      "answer": "2009 Big 12 Conference",
+      "predictions": {
+        "standard": "2009, Big 12",
+        "same_state_twice": "2009 Big 12 Conference",
+        "early_value": "2009, Big 12",
+        "ridge": "2009, Big 12",
+        "context_key": "2009, Big 12",
+        "native_value": "2009, Big 12",
+        "kda_mix": "2009, Big 12"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5ab84bf555429916710eb01f",
+      "type": "bridge",
+      "answer": "1,462",
+      "predictions": {
+        "standard": "Carrefour",
+        "same_state_twice": "Carrefour",
+        "early_value": "Carrefour",
+        "ridge": "Carrefour",
+        "context_key": "Carrefour",
+        "native_value": "Carrefour",
+        "kda_mix": "Carrefour"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a77724455429972597f153e",
+      "type": "bridge",
+      "answer": "Indianapolis Motor Speedway",
+      "predictions": {
+        "standard": "Indianapolis Motor Speedway",
+        "same_state_twice": "Indianapolis Motor Speedway",
+        "early_value": "Indianapolis Motor Speedway",
+        "ridge": "Indianapolis Motor Speedway",
+        "context_key": "Indianapolis Motor Speedway",
+        "native_value": "Indianapolis Motor Speedway",
+        "kda_mix": "Indianapolis Motor Speedway"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a87c13f5542996e4f30890c",
+      "type": "bridge",
+      "answer": "Rome",
+      "predictions": {
+        "standard": "Rome",
+        "same_state_twice": "Rome",
+        "early_value": "Rome",
+        "ridge": "Rome",
+        "context_key": "Rome",
+        "native_value": "Rome",
+        "kda_mix": "Rome"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5ab96ab755429970cfb8eacd",
+      "type": "bridge",
+      "answer": "Max Martin, Savan Kotecha and Ilya Salmanzadeh",
+      "predictions": {
+        "standard": "Max Martin, Savan Kotecha and Ilya Salmanzadeh",
+        "same_state_twice": "Max Martin, Savan Kotecha and Ilya Salmanzadeh",
+        "early_value": "Max Martin, Savan Kotecha and Ilya Salmanzadeh",
+        "ridge": "Max Martin, Savan Kotecha and Ilya Salmanzadeh",
+        "context_key": "Max Martin, Savan Kotecha and Ilya Salmanzadeh",
+        "native_value": "Max Martin, Savan Kotecha and Ilya Salmanzadeh",
+        "kda_mix": "Max Martin, Savan Kotecha and Ilya Salmanzadeh"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a8a43eb5542996c9b8d5e82",
+      "type": "bridge",
+      "answer": "Marion, South Australia",
+      "predictions": {
+        "standard": "Marion",
+        "same_state_twice": "Marion",
+        "early_value": "Marion",
+        "ridge": "Marion",
+        "context_key": "Marion",
+        "native_value": "Marion",
+        "kda_mix": "Marion"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5ae73acb5542991e8301cc07",
+      "type": "bridge",
+      "answer": "Drifting",
+      "predictions": {
+        "standard": "drifting",
+        "same_state_twice": "drifting",
+        "early_value": "drifting",
+        "ridge": "drifting",
+        "context_key": "drifting",
+        "native_value": "drifting",
+        "kda_mix": "Drifting"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a7320565542991f9a20c61d",
+      "type": "bridge",
+      "answer": "Keith Bostic",
+      "predictions": {
+        "standard": "Jerry Glanville",
+        "same_state_twice": "Jerry Glanville",
+        "early_value": "Jerry Glanville",
+        "ridge": "Jerry Glanville",
+        "context_key": "Jerry Glanville",
+        "native_value": "Jerry Glanville",
+        "kda_mix": "Jerry Glanville"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5ae32e125542991a06ce9946",
+      "type": "bridge",
+      "answer": "35,124",
+      "predictions": {
+        "standard": "35,124",
+        "same_state_twice": "35,124",
+        "early_value": "35,124",
+        "ridge": "35,124",
+        "context_key": "35,124",
+        "native_value": "35,124",
+        "kda_mix": "35,124"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5adc53f75542996e6852530a",
+      "type": "comparison",
+      "answer": "no",
+      "predictions": {
+        "standard": "yes",
+        "same_state_twice": "yes",
+        "early_value": "yes",
+        "ridge": "yes",
+        "context_key": "yes",
+        "native_value": "yes",
+        "kda_mix": "yes"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a8b20335542996c9b8d5fb3",
+      "type": "bridge",
+      "answer": "shortest player ever to play in the National Basketball Association",
+      "predictions": {
+        "standard": "shortest player ever to play in the national basketball association",
+        "same_state_twice": "shortest player ever to play in the national basketball association",
+        "early_value": "shortest player ever to play in the national basketball association",
+        "ridge": "shortest player ever to play in the national basketball association",
+        "context_key": "shortest player ever to play in the national basketball association",
+        "native_value": "shortest player ever to play in the national basketball association",
+        "kda_mix": "shortest player ever to play in the national basketball association"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a85fb085542994775f606de",
+      "type": "bridge",
+      "answer": "Ronald Shusett",
+      "predictions": {
+        "standard": "Ronald Shusett",
+        "same_state_twice": "Ronald Shusett",
+        "early_value": "Ronald Shusett",
+        "ridge": "Ronald Shusett",
+        "context_key": "Ronald Shusett",
+        "native_value": "Ronald Shusett",
+        "kda_mix": "Ronald Shusett"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a7be2595542997c3ec972ac",
+      "type": "comparison",
+      "answer": "Adeline Virginia Woolf",
+      "predictions": {
+        "standard": "Virginia Woolf",
+        "same_state_twice": "Virginia Woolf",
+        "early_value": "Virginia Woolf",
+        "ridge": "Virginia Woolf",
+        "context_key": "Virginia Woolf",
+        "native_value": "Virginia Woolf",
+        "kda_mix": "Virginia Woolf"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a77152355429966f1a36c2e",
+      "type": "bridge",
+      "answer": "821",
+      "predictions": {
+        "standard": "4",
+        "same_state_twice": "4",
+        "early_value": "4",
+        "ridge": "4",
+        "context_key": "4",
+        "native_value": "4",
+        "kda_mix": "4"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a8f4c8d554299458435d5a3",
+      "type": "bridge",
+      "answer": "more than 70 countries",
+      "predictions": {
+        "standard": "70",
+        "same_state_twice": "70",
+        "early_value": "70",
+        "ridge": "70",
+        "context_key": "70",
+        "native_value": "70",
+        "kda_mix": "70"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a80840f554299485f59863b",
+      "type": "bridge",
+      "answer": "Charmed",
+      "predictions": {
+        "standard": "Charmed",
+        "same_state_twice": "Charmed",
+        "early_value": "Charmed",
+        "ridge": "Charmed",
+        "context_key": "Charmed",
+        "native_value": "Charmed",
+        "kda_mix": "Charmed"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a8361b65542992ef85e22a0",
+      "type": "bridge",
+      "answer": "International Boxing Hall of Fame",
+      "predictions": {
+        "standard": "International Boxing Hall of Fame",
+        "same_state_twice": "International Boxing Hall of Fame",
+        "early_value": "International Boxing Hall of Fame",
+        "ridge": "International Boxing Hall of Fame",
+        "context_key": "IBHOF",
+        "native_value": "International Boxing Hall of Fame",
+        "kda_mix": "IBHOF"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5ae7ba7a5542993210983f12",
+      "type": "bridge",
+      "answer": "Usher",
+      "predictions": {
+        "standard": "Usher",
+        "same_state_twice": "Usher",
+        "early_value": "Usher",
+        "ridge": "Usher",
+        "context_key": "Usher",
+        "native_value": "Usher",
+        "kda_mix": "Usher"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5ac2acff55429921a00ab02b",
+      "type": "bridge",
+      "answer": "Bill Murray",
+      "predictions": {
+        "standard": "Bill Murray",
+        "same_state_twice": "Bill Murray",
+        "early_value": "Bill Murray",
+        "ridge": "Bill Murray",
+        "context_key": "Bill Murray",
+        "native_value": "Bill Murray",
+        "kda_mix": "Brian Doyle-Murray"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5aba7cfe554299232ef4a2fd",
+      "type": "bridge",
+      "answer": "Carabao Cup",
+      "predictions": {
+        "standard": "Carabao Cup",
+        "same_state_twice": "Carabao Cup",
+        "early_value": "Carabao Cup",
+        "ridge": "Carabao Cup",
+        "context_key": "Carabao Cup",
+        "native_value": "Carabao Cup",
+        "kda_mix": "Carabao Cup"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5ae5aba0554299546bf82f17",
+      "type": "bridge",
+      "answer": "Teen Titans Go!",
+      "predictions": {
+        "standard": "Teen Titans Go!",
+        "same_state_twice": "Teen Titans Go!",
+        "early_value": "Teen Titans Go!",
+        "ridge": "Teen Titans Go!",
+        "context_key": "Teen Titans Go!",
+        "native_value": "Teen Titans Go!",
+        "kda_mix": "Teen Titans Go!"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5ae1f4cb554299234fd0436d",
+      "type": "bridge",
+      "answer": "276,170 inhabitants",
+      "predictions": {
+        "standard": "276,170",
+        "same_state_twice": "276,170",
+        "early_value": "276,170",
+        "ridge": "276,170",
+        "context_key": "276,170",
+        "native_value": "276,170",
+        "kda_mix": "276,170"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5ae7e1fc55429952e35ea9cc",
+      "type": "bridge",
+      "answer": "orange",
+      "predictions": {
+        "standard": "orange",
+        "same_state_twice": "orange",
+        "early_value": "orange",
+        "ridge": "orange",
+        "context_key": "orange",
+        "native_value": "orange",
+        "kda_mix": "orange"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5ae37c765542992f92d822d4",
+      "type": "bridge",
+      "answer": "Tromeo and Juliet",
+      "predictions": {
+        "standard": "Tromeo and Juliet",
+        "same_state_twice": "Tromeo and Juliet",
+        "early_value": "Tromeo and Juliet",
+        "ridge": "Tromeo and Juliet",
+        "context_key": "Tromeo and Juliet",
+        "native_value": "Tromeo and Juliet",
+        "kda_mix": "Tromeo and Juliet"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5ae33c4d5542992f92d82262",
+      "type": "bridge",
+      "answer": "William Jefferson Clinton",
+      "predictions": {
+        "standard": "Bill Clinton",
+        "same_state_twice": "Bill Clinton",
+        "early_value": "Bill Clinton",
+        "ridge": "Bill Clinton",
+        "context_key": "Bill Clinton",
+        "native_value": "Bill Clinton",
+        "kda_mix": "Bill Clinton"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a77cb335542997042120b3a",
+      "type": "bridge",
+      "answer": "John John Florence",
+      "predictions": {
+        "standard": "John John Florence",
+        "same_state_twice": "John John Florence",
+        "early_value": "John John Florence",
+        "ridge": "John John Florence",
+        "context_key": "John John Florence",
+        "native_value": "John John Florence",
+        "kda_mix": "John John Florence"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a8979f4554299669944a52e",
+      "type": "bridge",
+      "answer": "Ann",
+      "predictions": {
+        "standard": "Ann",
+        "same_state_twice": "Ann",
+        "early_value": "Sela",
+        "ridge": "Ann",
+        "context_key": "Ann",
+        "native_value": "Ann",
+        "kda_mix": "Ann"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a713ea95542994082a3e6e4",
+      "type": "bridge",
+      "answer": "Apalachees",
+      "predictions": {
+        "standard": "Apalachees",
+        "same_state_twice": "Apalachees",
+        "early_value": "Apalachees",
+        "ridge": "Apalachees",
+        "context_key": "Apalachees",
+        "native_value": "Apalachees",
+        "kda_mix": "Apalachees"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a78bd9b554299078472774a",
+      "type": "bridge",
+      "answer": "British",
+      "predictions": {
+        "standard": "British",
+        "same_state_twice": "British",
+        "early_value": "British",
+        "ridge": "British",
+        "context_key": "British",
+        "native_value": "British",
+        "kda_mix": "British"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a7625e8554299109176e66a",
+      "type": "bridge",
+      "answer": "1865",
+      "predictions": {
+        "standard": "1865",
+        "same_state_twice": "1865",
+        "early_value": "1865",
+        "ridge": "1865",
+        "context_key": "1865",
+        "native_value": "1865",
+        "kda_mix": "1865"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5ae2dd2055429928c423950d",
+      "type": "bridge",
+      "answer": "Newport",
+      "predictions": {
+        "standard": "Newport",
+        "same_state_twice": "Newport",
+        "early_value": "Newport",
+        "ridge": "Newport",
+        "context_key": "Newport",
+        "native_value": "Newport",
+        "kda_mix": "Newport"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5abdf12255429976d4830a2f",
+      "type": "bridge",
+      "answer": "Bob Seger",
+      "predictions": {
+        "standard": "Robert Clark Seger",
+        "same_state_twice": "Robert Clark Seger",
+        "early_value": "Robert Clark Seger",
+        "ridge": "Robert Clark Seger",
+        "context_key": "Robert Clark Seger",
+        "native_value": "Robert Clark Seger",
+        "kda_mix": "Robert Clark Seger"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a88658955429938390d3f47",
+      "type": "bridge",
+      "answer": "Conscription",
+      "predictions": {
+        "standard": "men",
+        "same_state_twice": "men",
+        "early_value": "men",
+        "ridge": "men",
+        "context_key": "men",
+        "native_value": "men",
+        "kda_mix": "men"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a86ebac55429960ec39b6d6",
+      "type": "bridge",
+      "answer": "Mondelez International, Inc.",
+      "predictions": {
+        "standard": "Mondelez International",
+        "same_state_twice": "Mondelez International",
+        "early_value": "Mondelez International",
+        "ridge": "Mondelez International",
+        "context_key": "Mondelez International",
+        "native_value": "Mondelez International",
+        "kda_mix": "Mondelez International"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5aba5d2e55429901930fa799",
+      "type": "bridge",
+      "answer": "Monica Lewinsky",
+      "predictions": {
+        "standard": "Monica Lewinsky",
+        "same_state_twice": "Monica Lewinsky",
+        "early_value": "Monica Lewinsky",
+        "ridge": "Monica Lewinsky",
+        "context_key": "Monica Lewinsky",
+        "native_value": "Monica Lewinsky",
+        "kda_mix": "Monica Lewinsky"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5ae5736e5542990ba0bbb2b3",
+      "type": "bridge",
+      "answer": "April 1, 1949",
+      "predictions": {
+        "standard": "April 1, 1949",
+        "same_state_twice": "April 1, 1949",
+        "early_value": "April 1",
+        "ridge": "April 1, 1949",
+        "context_key": "April 1, 1949",
+        "native_value": "April 1, 1949",
+        "kda_mix": "April 1, 1949"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5ae005b555429942ec259bec",
+      "type": "bridge",
+      "answer": "1866",
+      "predictions": {
+        "standard": "1866",
+        "same_state_twice": "1866",
+        "early_value": "1866",
+        "ridge": "1866",
+        "context_key": "1866",
+        "native_value": "1866",
+        "kda_mix": "1866"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a7759fc5542993569682d60",
+      "type": "comparison",
+      "answer": "Canary Islands, Spain",
+      "predictions": {
+        "standard": "center and north of the island of La Gomera",
+        "same_state_twice": "center and north of the island of La Gomera",
+        "early_value": "center and north of the island of La Gomera",
+        "ridge": "center and north of the island of La Gomera",
+        "context_key": "center and north of the island of La Gomera",
+        "native_value": "center and north of the island of La Gomera",
+        "kda_mix": "center and north of the island of La Gomera"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a835478554299123d8c20ed",
+      "type": "bridge",
+      "answer": "250 million",
+      "predictions": {
+        "standard": "250 million",
+        "same_state_twice": "250 million",
+        "early_value": "250 million",
+        "ridge": "250 million",
+        "context_key": "250 million",
+        "native_value": "250 million",
+        "kda_mix": "250 million"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5aba749055429901930fa7d8",
+      "type": "comparison",
+      "answer": "director",
+      "predictions": {
+        "standard": "film editor",
+        "same_state_twice": "film editor",
+        "early_value": "film editor and director",
+        "ridge": "film editor",
+        "context_key": "film editor",
+        "native_value": "film editor",
+        "kda_mix": "film editor"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5abfb3425542990832d3a1c0",
+      "type": "bridge",
+      "answer": "The Conversation",
+      "predictions": {
+        "standard": "The Conversation",
+        "same_state_twice": "The Conversation",
+        "early_value": "The Conversation",
+        "ridge": "The Conversation",
+        "context_key": "The Conversation",
+        "native_value": "The Conversation",
+        "kda_mix": "The Conversation"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5ac3165c5542995ef918c10a",
+      "type": "bridge",
+      "answer": "John Waters",
+      "predictions": {
+        "standard": "John Waters",
+        "same_state_twice": "John Waters",
+        "early_value": "John Waters",
+        "ridge": "John Waters",
+        "context_key": "John Waters",
+        "native_value": "John Waters",
+        "kda_mix": "John Waters"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5ae53b545542990ba0bbb23c",
+      "type": "bridge",
+      "answer": "Las Vegas Strip in Paradise",
+      "predictions": {
+        "standard": "Flamingo Las Vegas",
+        "same_state_twice": "Las Vegas, Nevada",
+        "early_value": "Las Vegas",
+        "ridge": "Las Vegas, Nevada",
+        "context_key": "Flamingo Las Vegas",
+        "native_value": "Flamingo Las Vegas",
+        "kda_mix": "Flamingo Las Vegas"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5ae224da554299234fd043ee",
+      "type": "comparison",
+      "answer": "no",
+      "predictions": {
+        "standard": "no",
+        "same_state_twice": "no",
+        "early_value": "no",
+        "ridge": "no",
+        "context_key": "no",
+        "native_value": "no",
+        "kda_mix": "no"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5ae2b770554299495565db0f",
+      "type": "bridge",
+      "answer": "March and April",
+      "predictions": {
+        "standard": "March",
+        "same_state_twice": "March",
+        "early_value": "March",
+        "ridge": "March",
+        "context_key": "March",
+        "native_value": "March",
+        "kda_mix": "March"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a80b3a9554299485f5986cc",
+      "type": "bridge",
+      "answer": "Fairfax County",
+      "predictions": {
+        "standard": "Fairfax County",
+        "same_state_twice": "Fairfax County",
+        "early_value": "Fairfax County",
+        "ridge": "Fairfax County",
+        "context_key": "Fairfax County",
+        "native_value": "Fairfax County",
+        "kda_mix": "Fairfax County"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a8e0a005542995085b373a1",
+      "type": "bridge",
+      "answer": "IT products and services",
+      "predictions": {
+        "standard": "IT products and services",
+        "same_state_twice": "IT products and services",
+        "early_value": "IT products and services",
+        "ridge": "IT products and services",
+        "context_key": "IT products and services",
+        "native_value": "IT products and services",
+        "kda_mix": "IT products and services"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5ac1b8ee5542994d76dccedc",
+      "type": "comparison",
+      "answer": "Levni Yilmaz",
+      "predictions": {
+        "standard": "Lev Yilmaz",
+        "same_state_twice": "Lev Yilmaz",
+        "early_value": "Lev Yilmaz",
+        "ridge": "Lev Yilmaz",
+        "context_key": "Lev Yilmaz",
+        "native_value": "Lev Yilmaz",
+        "kda_mix": "Lev Yilmaz"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5adccd795542990d50227d2c",
+      "type": "bridge",
+      "answer": "Beijing",
+      "predictions": {
+        "standard": "Rabat",
+        "same_state_twice": "Rabat",
+        "early_value": "Rabat",
+        "ridge": "Rabat",
+        "context_key": "Rabat",
+        "native_value": "Rabat",
+        "kda_mix": "Rabat"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a84c4135542994c784dda31",
+      "type": "comparison",
+      "answer": "no",
+      "predictions": {
+        "standard": "no",
+        "same_state_twice": "no",
+        "early_value": "no",
+        "ridge": "no",
+        "context_key": "no",
+        "native_value": "no",
+        "kda_mix": "no"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a85eed75542996432c5713b",
+      "type": "bridge",
+      "answer": "Coahuila, Mexico",
+      "predictions": {
+        "standard": "Florida and Oklahoma",
+        "same_state_twice": "Florida and Oklahoma",
+        "early_value": "Florida and Oklahoma",
+        "ridge": "Florida and Oklahoma",
+        "context_key": "Florida and Oklahoma",
+        "native_value": "Florida and Oklahoma",
+        "kda_mix": "Florida and Oklahoma"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a774e9c55429972597f14f3",
+      "type": "bridge",
+      "answer": "Larnelle Harris",
+      "predictions": {
+        "standard": "Larnelle Harris",
+        "same_state_twice": "Larnelle Steward Harris",
+        "early_value": "Larnelle Steward Harris",
+        "ridge": "Larnelle Steward Harris",
+        "context_key": "Larnelle Steward Harris",
+        "native_value": "Larnelle Steward Harris",
+        "kda_mix": "Larnelle Harris"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5ae738f75542991bbc9761c4",
+      "type": "bridge",
+      "answer": "2003",
+      "predictions": {
+        "standard": "1999",
+        "same_state_twice": "1999",
+        "early_value": "1999",
+        "ridge": "1999",
+        "context_key": "1999",
+        "native_value": "1999",
+        "kda_mix": "1999"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5ac32b565542995ef918c154",
+      "type": "bridge",
+      "answer": "North Avenue at Techwood Drive",
+      "predictions": {
+        "standard": "Historic Grant Field",
+        "same_state_twice": "Historic Grant Field",
+        "early_value": "Atlanta, Georgia",
+        "ridge": "Historic Grant Field",
+        "context_key": "Historic Grant Field",
+        "native_value": "Historic Grant Field",
+        "kda_mix": "Historic Grant Field"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5abc8d75554299700f9d7900",
+      "type": "bridge",
+      "answer": "Leo Varadkar",
+      "predictions": {
+        "standard": "Leo Varadkar",
+        "same_state_twice": "Leo Varadkar",
+        "early_value": "Leo Varadkar",
+        "ridge": "Leo Varadkar",
+        "context_key": "Leo Varadkar",
+        "native_value": "Leo Varadkar",
+        "kda_mix": "Leo Varadkar"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a8bb29b554299240d9c2089",
+      "type": "bridge",
+      "answer": "George Raft",
+      "predictions": {
+        "standard": "George Raft",
+        "same_state_twice": "George Raft",
+        "early_value": "George Raft",
+        "ridge": "George Raft",
+        "context_key": "George Raft",
+        "native_value": "George Raft",
+        "kda_mix": "George Raft"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5ab659e355429954757d324e",
+      "type": "bridge",
+      "answer": "1887",
+      "predictions": {
+        "standard": "1887",
+        "same_state_twice": "1887",
+        "early_value": "1887",
+        "ridge": "1887",
+        "context_key": "1887",
+        "native_value": "1887",
+        "kda_mix": "1887"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a8b8b3155429949d91db5d7",
+      "type": "bridge",
+      "answer": "business",
+      "predictions": {
+        "standard": "business magnate",
+        "same_state_twice": "investment",
+        "early_value": "business magnate",
+        "ridge": "business magnate",
+        "context_key": "business magnate",
+        "native_value": "business magnate",
+        "kda_mix": "business magnate"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5ae7eaf65542994a481bbe1d",
+      "type": "bridge",
+      "answer": "7 October 1978",
+      "predictions": {
+        "standard": "7 October 1978",
+        "same_state_twice": "7 October 1978",
+        "early_value": "7 October 1978",
+        "ridge": "7 October 1978",
+        "context_key": "7 October 1978",
+        "native_value": "7 October 1978",
+        "kda_mix": "7 October 1978"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a8c4c625542995e66a475a1",
+      "type": "bridge",
+      "answer": "B-17 Flying Fortress bomber",
+      "predictions": {
+        "standard": "B-17 Flying Fortress bomber",
+        "same_state_twice": "B-17 Flying Fortress bomber",
+        "early_value": "B-17 Flying Fortress bomber",
+        "ridge": "B-17 Flying Fortress bomber",
+        "context_key": "B-17 Flying Fortress bomber",
+        "native_value": "B-17 Flying Fortress bomber",
+        "kda_mix": "B-17 Flying Fortress bomber"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a818387554299260e20a291",
+      "type": "bridge",
+      "answer": "Blake Shelton",
+      "predictions": {
+        "standard": "Blake Shelton",
+        "same_state_twice": "Blake Shelton",
+        "early_value": "Blake Shelton",
+        "ridge": "Blake Shelton",
+        "context_key": "Blake Shelton",
+        "native_value": "Blake Shelton",
+        "kda_mix": "Blake Shelton"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5ab978855542996be2020512",
+      "type": "bridge",
+      "answer": "three centuries",
+      "predictions": {
+        "standard": "three",
+        "same_state_twice": "three",
+        "early_value": "3",
+        "ridge": "three centuries",
+        "context_key": "three centuries",
+        "native_value": "three",
+        "kda_mix": "three"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5ae63dad55429929b0807afe",
+      "type": "bridge",
+      "answer": "7 January 1936",
+      "predictions": {
+        "standard": "1936",
+        "same_state_twice": "1936",
+        "early_value": "1936",
+        "ridge": "1936",
+        "context_key": "1936",
+        "native_value": "1936",
+        "kda_mix": "1936"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a7a455c5542994f819ef1a7",
+      "type": "comparison",
+      "answer": "George Archainbaud",
+      "predictions": {
+        "standard": "Ralph Murphy",
+        "same_state_twice": "Ralph Murphy",
+        "early_value": "Ralph Murphy",
+        "ridge": "Ralph Murphy",
+        "context_key": "Ralph Murphy",
+        "native_value": "Ralph Murphy",
+        "kda_mix": "George Archainbaud"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a7dcc775542990b8f503ab5",
+      "type": "bridge",
+      "answer": "picric acid",
+      "predictions": {
+        "standard": "Picric acid",
+        "same_state_twice": "Picric acid",
+        "early_value": "Picric acid",
+        "ridge": "Picric acid",
+        "context_key": "Picric acid",
+        "native_value": "Picric acid",
+        "kda_mix": "Picric acid"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a887bc0554299206df2b2b6",
+      "type": "bridge",
+      "answer": "230",
+      "predictions": {
+        "standard": "more than 230",
+        "same_state_twice": "more than 230",
+        "early_value": "more than 230",
+        "ridge": "more than 230",
+        "context_key": "more than 230",
+        "native_value": "more than 230",
+        "kda_mix": "more than 230"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a83880e554299123d8c214e",
+      "type": "bridge",
+      "answer": "Marvel",
+      "predictions": {
+        "standard": "Ghost Rider",
+        "same_state_twice": "Ghost Rider",
+        "early_value": "Ghost Rider",
+        "ridge": "Ghost Rider",
+        "context_key": "Ghost Rider",
+        "native_value": "Ghost Rider",
+        "kda_mix": "Ghost Rider"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a879adb5542996e4f30887f",
+      "type": "bridge",
+      "answer": "United States Senator",
+      "predictions": {
+        "standard": "U.S. Senator",
+        "same_state_twice": "United States Senator",
+        "early_value": "U.S. Representative",
+        "ridge": "U.S. Senator",
+        "context_key": "U.S. Senator",
+        "native_value": "U.S. Senator",
+        "kda_mix": "U.S. Senator"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5add11935542994734353827",
+      "type": "comparison",
+      "answer": "no",
+      "predictions": {
+        "standard": "no",
+        "same_state_twice": "no",
+        "early_value": "no",
+        "ridge": "no",
+        "context_key": "no",
+        "native_value": "no",
+        "kda_mix": "no"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a8c5569554299240d9c2126",
+      "type": "comparison",
+      "answer": "yes",
+      "predictions": {
+        "standard": "yes",
+        "same_state_twice": "yes",
+        "early_value": "yes",
+        "ridge": "yes",
+        "context_key": "yes",
+        "native_value": "yes",
+        "kda_mix": "yes"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a75f0ea5542994ccc91866c",
+      "type": "bridge",
+      "answer": "The A41",
+      "predictions": {
+        "standard": "A41",
+        "same_state_twice": "A41",
+        "early_value": "A41",
+        "ridge": "A41",
+        "context_key": "A41",
+        "native_value": "A41",
+        "kda_mix": "A41"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a89f5815542993b751ca9c5",
+      "type": "bridge",
+      "answer": "Princess Jessica",
+      "predictions": {
+        "standard": "Princess Jessica",
+        "same_state_twice": "Princess Jessica",
+        "early_value": "The Magical Legend of the Leprechauns",
+        "ridge": "Princess Jessica",
+        "context_key": "Princess Jessica",
+        "native_value": "Princess Jessica",
+        "kda_mix": "Princess Jessica"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a8d5fc6554299585d9e37c6",
+      "type": "bridge",
+      "answer": "The Spiderwick Chronicles",
+      "predictions": {
+        "standard": "Spiderwick Chronicles",
+        "same_state_twice": "Spiderwick Chronicles",
+        "early_value": "Spiderwick Chronicles",
+        "ridge": "Spiderwick Chronicles",
+        "context_key": "Spiderwick Chronicles",
+        "native_value": "Spiderwick Chronicles",
+        "kda_mix": "The Spiderwick Chronicles"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5ac120c55542992a796dedfc",
+      "type": "bridge",
+      "answer": "KKR & Co",
+      "predictions": {
+        "standard": "Kohlberg Kravis Roberts",
+        "same_state_twice": "Kohlberg Kravis Roberts",
+        "early_value": "Kohlberg Kravis Roberts",
+        "ridge": "Kohlberg Kravis Roberts",
+        "context_key": "Kohlberg Kravis Roberts",
+        "native_value": "Kohlberg Kravis Roberts",
+        "kda_mix": "Kohlberg Kravis Roberts"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5ab7c1a955429928e1fe38c8",
+      "type": "bridge",
+      "answer": "The Bye Bye Man",
+      "predictions": {
+        "standard": "The Bye Bye Man",
+        "same_state_twice": "The Bye Bye Man",
+        "early_value": "The Bye Bye Man",
+        "ridge": "The Bye Bye Man",
+        "context_key": "The Bye Bye Man",
+        "native_value": "The Bye Bye Man",
+        "kda_mix": "The Bye Bye Man"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5abd01205542992ac4f3819b",
+      "type": "bridge",
+      "answer": "Richmond",
+      "predictions": {
+        "standard": "Richmond River",
+        "same_state_twice": "Richmond River",
+        "early_value": "Richmond River",
+        "ridge": "Richmond River",
+        "context_key": "Richmond River",
+        "native_value": "Richmond River",
+        "kda_mix": "Richmond River"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5ab69c25554299110f219a39",
+      "type": "bridge",
+      "answer": "Owsley Stanley",
+      "predictions": {
+        "standard": "Owsley Stanley",
+        "same_state_twice": "Owsley Stanley",
+        "early_value": "Owsley Stanley",
+        "ridge": "Owsley Stanley",
+        "context_key": "Owsley Stanley",
+        "native_value": "Owsley Stanley",
+        "kda_mix": "Owsley Stanley"
+      }
+    },
+    {
+      "seed": 1,
+      "id": "5a7b12a355429927d897bf2a",
+      "type": "bridge",
+      "answer": "the late 12th Century",
+      "predictions": {
+        "standard": "sometime before 7 November 1435",
+        "same_state_twice": "late 12th Century",
+        "early_value": "late 12th Century",
+        "ridge": "sometime before 7 November 1435",
+        "context_key": "sometime before 7 November 1435",
+        "native_value": "sometime before 7 November 1435",
+        "kda_mix": "sometime before 7 November 1435"
+      }
+    }
+  ]
+}

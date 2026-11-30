@@ -1,0 +1,8 @@
+{
+ "version": "0.15_Ncost",
+ "notebook": "code/0.15/0.15_Ncost 앵커 학습의 실제 경로별 비용.ipynb",
+ "notebook_sha256": "53c2706b8cfaf0921c4b3ad1b680780edea59ee992f175a433c46997cf97769c",
+ "verdict": "PASS",
+ "how": "작성자 자가 점검. 격리 pyflakes/AST, 고정 4회 순환·동일 24개 토큰 역전파, 원본·희소 1회·실제 2회·연산 맞춤 2회 대조. 마지막 위치 전체 logits 검사.",
+ "recorded": "2026-11-30 05:12 KST"
+}

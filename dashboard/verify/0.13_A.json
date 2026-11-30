@@ -1,0 +1,8 @@
+{
+ "version": "0.13_A",
+ "notebook": "code/0.13/0.13_A 원래 잔차에 첫 읽기를 더해 다시 묻기.ipynb",
+ "notebook_sha256": "45545e88cf7be0de835101c1335967673f0f6ad4b54f8a2891370ef1b13d16fa",
+ "verdict": "PASS",
+ "how": "cs103 CPU 실제 Qwen에서 초기 출력 일치·비영 추가읽기 변화·뒤 토큰 교체 시 앞 logits 보존·캐시/전체 비교·8/20 계수 역전파를 두 조건 모두 확인했다. 장치별 최장 GPU 자기점검을 별도로 수행한다.",
+ "recorded": "2026-11-30 02:03 KST"
+}

@@ -1,0 +1,8 @@
+{
+ "version": "0.8_K",
+ "notebook": "code/0.8/0.8_K 기존 층에 여러 번 읽기만 더한 층의 표현 용량.ipynb",
+ "notebook_sha256": "7a736e60a7017d8109a0ee3e20cead8b571833bababd3239eaf073fbd7a448e0",
+ "verdict": "PASS",
+ "how": "독립 검증 1회(정적). sha 7a736e60 확인. 0.7_S(7c8385e6)와 칸별 비교: 바뀐 칸은 0·2·14·16뿐, 메타데이터 동일, 바뀐 줄은 노트에 적힌 것(VERSION/NOTEBOOK, _PL·ARMS·P2_ARMS·예시 경로, NEW, report_only/solves_limit, 재현 행 base만, 짝 비교 두 줄, 색 하나, 그림 제목)뿐. plain 행: --variant square --tie_kv 0 --sq_heads 0이면 LM else 가지에서 GDNMix(square=True, tie_kv=False)로 q/k/v 투영과 짧은 합성곱 전 head, o = o0 + sigmoid(gate)|o0| y(identity, 8번, hops_sample 2,4,8), 매개변수 맞춤 차이 8개(ffn 그대로, 1% 안), LM 공유 코드 검사 통과, hop_gates·val_reads/test_reads(2,3,4,6,16)·read_choice(2,3,4,6,8, read_missing 없음)·probe 행(--hops_sample 8)·needs_from 모두 tie_kv/sq_heads 가정 없음. gdn 기준: 0.7_P TASK_FLAGS와 reads_test 말고 같고 gdn 코드 경로는 0.7_P와 동일, cs103 기록에서 0.7_P gdn 9개 확인(84.8%, base 93.9%, 0.7_S 98.1% 재계산 일치). 파일 이름 모두 0.8_K, cs103에 남은 0.8_K 파일 없음. 용량 규칙과 report_only 노트와 일치, 시험은 P2_TEST_SEED 463, 고르기는 VAL_SEED 459. nvidia-smi는 _smi의 --id만, NB_GPU_LIMIT_GB 90 이하 강제, 메모리는 probe에서만. pyflakes: 정의되지 않은 이름 없음(경고는 0.7_S와 같음).",
+ "recorded": "2026-11-29 13:41 KST"
+}

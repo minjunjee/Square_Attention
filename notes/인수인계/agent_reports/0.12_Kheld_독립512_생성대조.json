@@ -1,0 +1,149 @@
+{
+  "notebook_sha256": "ba5daf01c0599d8f4120cfa1daf1d71c66f026d95ef338a85afde20f78f09682",
+  "manifest": "d79f6a35079478f85148b3b458d3464d550e251feb0fd78cedcb17c333fe4392",
+  "sources_sha256": {
+    "content_s0_ba5daf01.json": "a45a587db2041908b93fd306b5fb6abc272ea253c0e80065e02d87e2f7e9db9a",
+    "content_s1_ba5daf01.json": "db5c1ba20c3446f588c2c7f3b908578e92ffb25c6d9540b9d7684ab57e91d5e9",
+    "constant_s0_ba5daf01.json": "04fa9d3cf8543c6193a7183f40cab23d9e927e517531d7bad8d1ce2bd0389730",
+    "constant_s1_ba5daf01.json": "3e1ea038b7593bcac924a72dcde18567f4f7889410610295f3048133fa3da635",
+    "standard_s0_ba5daf01.json": "d19b49e2959d07cc6135ae4562c7a798b65211d055c645fb81f46809b83aad81",
+    "standard_s1_ba5daf01.json": "3b72e9a2d96b95e951e787b7f03528ae2ad7954d2be3d45626d6c620128dee23",
+    "frozen.json": "f1d47ff9f8e52415df88980e7e6ffa353d251149c692ce40da732124a6d4dec1",
+    "paired.json": "033432cd74625a9e766319b5ca23048c7b78beff07f2d2d2b0d7db7411304f42"
+  },
+  "arms": {
+    "content": {
+      "by_seed": [
+        {
+          "f1": 0.6161956966644466,
+          "em": 0.53125,
+          "bpb": 0.22152554735246816,
+          "replay_exact_of_128": 126,
+          "seconds_for_512": 288.69608028404764,
+          "reserved_gib": 1.720703125
+        },
+        {
+          "f1": 0.6017162199779388,
+          "em": 0.515625,
+          "bpb": 0.23071361316745637,
+          "replay_exact_of_128": 123,
+          "seconds_for_512": 290.28551089795656,
+          "reserved_gib": 1.720703125
+        }
+      ],
+      "mean": {
+        "f1": 0.6089559583211928,
+        "em": 0.5234375,
+        "bpb": 0.22611958025996226
+      }
+    },
+    "constant": {
+      "by_seed": [
+        {
+          "f1": 0.6115919020215895,
+          "em": 0.52734375,
+          "bpb": 0.2213740651293305,
+          "replay_exact_of_128": 125,
+          "seconds_for_512": 285.00120322502335,
+          "reserved_gib": 1.720703125
+        },
+        {
+          "f1": 0.6033438241446054,
+          "em": 0.515625,
+          "bpb": 0.2306421167431304,
+          "replay_exact_of_128": 123,
+          "seconds_for_512": 286.52911054300785,
+          "reserved_gib": 1.720703125
+        }
+      ],
+      "mean": {
+        "f1": 0.6074678630830974,
+        "em": 0.521484375,
+        "bpb": 0.22600809093623045
+      }
+    },
+    "standard": {
+      "by_seed": [
+        {
+          "f1": 0.61554465499778,
+          "em": 0.529296875,
+          "bpb": 0.22157340500683392,
+          "replay_exact_of_128": 126,
+          "seconds_for_512": 280.6909548200056,
+          "reserved_gib": 1.720703125
+        },
+        {
+          "f1": 0.5958940473588911,
+          "em": 0.505859375,
+          "bpb": 0.23033115524459893,
+          "replay_exact_of_128": 127,
+          "seconds_for_512": 282.86851790403307,
+          "reserved_gib": 1.720703125
+        }
+      ],
+      "mean": {
+        "f1": 0.6057193511783355,
+        "em": 0.517578125,
+        "bpb": 0.22595228012571644
+      }
+    }
+  },
+  "contrasts": {
+    "constant": {
+      "f1_difference_by_seed": [
+        0.004603794642857143,
+        -0.0016276041666666665
+      ],
+      "f1_paired_ci95": [
+        -0.004557291666666666,
+        0.008231026785714286
+      ],
+      "passed": false,
+      "relative_percent": {
+        "f1": 0.24496690747437544,
+        "em": 0.3745318352059934,
+        "bpb": 0.049329793137031785
+      },
+      "answer_changes_by_seed": [
+        {
+          "fixed": 3,
+          "lost": 1,
+          "identical_answer_text": 503
+        },
+        {
+          "fixed": 4,
+          "lost": 4,
+          "identical_answer_text": 499
+        }
+      ]
+    },
+    "standard": {
+      "f1_difference_by_seed": [
+        0.0006510416666666667,
+        0.005822172619047619
+      ],
+      "f1_paired_ci95": [
+        -0.006133858816964285,
+        0.012518949962797614
+      ],
+      "passed": false,
+      "relative_percent": {
+        "f1": 0.5343410502835821,
+        "em": 1.132075471698113,
+        "bpb": 0.07404224208436005
+      },
+      "answer_changes_by_seed": [
+        {
+          "fixed": 6,
+          "lost": 5,
+          "identical_answer_text": 495
+        },
+        {
+          "fixed": 8,
+          "lost": 3,
+          "identical_answer_text": 492
+        }
+      ]
+    }
+  }
+}

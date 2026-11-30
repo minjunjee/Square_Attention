@@ -1,0 +1,8 @@
+{
+ "version": "0.14_M",
+ "notebook": "code/0.14/0.14_M 공개 Transformer++ 13억 모델의 같은 질문 성능.ipynb",
+ "notebook_sha256": "f408db5b79444a43915efe288a7c7a6df27bbf8dd5bb12146b520b05aae0da94",
+ "verdict": "PASS",
+ "how": "자가 점검. 공개 가중치 해시, 동일 질문·정답 바이트, 전체 어텐션 마스크와 캐시의 실행 시 대조, 두 행의 별도 최대 길이 메모리 측정.",
+ "recorded": "2026-11-30 03:35 KST"
+}

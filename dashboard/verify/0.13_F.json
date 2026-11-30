@@ -1,0 +1,8 @@
+{
+ "version": "0.13_F",
+ "notebook": "code/0.13/0.13_F 두 단계 회상의 답이 어느 층 기억에 있는가.ipynb",
+ "notebook_sha256": "14a845fac8b28308b046ceb5a795caf5ccf97dc67985edf5bab1152d8eeddc87",
+ "verdict": "PASS",
+ "how": "자가 점검: 원자료 해시, 두 최종 시드·간선 짝·양방향과 전체 교환 양성 대조, CPU 2스레드 조건.",
+ "recorded": "2026-11-30 02:36 KST"
+}

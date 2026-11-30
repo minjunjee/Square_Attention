@@ -1,0 +1,163 @@
+{
+  "tag": "0.11_I",
+  "sha": "39e11ea54bcb997fe92a252ed39242839d8e1b3f09f771bf2b852926dc7f0e4e",
+  "host": "aiclass",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "rows": 3,
+  "comparisons": {
+    "0.11_I zero_shot → all_lora": {
+      "comparison": "0.11_I zero_shot → all_lora",
+      "seeds": [
+        0,
+        1
+      ],
+      "question_answer_sha": "a1bd4d7b13cce0ea27472689516ef1dfd2930d3a64cd856a0710f770ca63feaa",
+      "n": 128,
+      "metrics": {
+        "em": {
+          "reference": 0.1640625,
+          "candidate": 0.5625,
+          "change_pp": 39.84375,
+          "relative_pct": 242.85714285714283,
+          "per_seed_change_pp": [
+            40.625,
+            39.0625
+          ],
+          "ci95_pp": [
+            31.640625,
+            48.4375
+          ]
+        },
+        "f1": {
+          "reference": 0.29788326129606923,
+          "candidate": 0.6737413194444444,
+          "change_pp": 37.585805814837514,
+          "relative_pct": 126.17629352956695,
+          "per_seed_change_pp": [
+            38.34535442594863,
+            36.826257203726406
+          ],
+          "ci95_pp": [
+            29.887919188407892,
+            45.20047573016336
+          ]
+        }
+      }
+    },
+    "0.11_C zero_shot → all_lora": {
+      "comparison": "0.11_C zero_shot → all_lora",
+      "seeds": [
+        0,
+        1
+      ],
+      "question_answer_sha": "a1bd4d7b13cce0ea27472689516ef1dfd2930d3a64cd856a0710f770ca63feaa",
+      "n": 128,
+      "metrics": {
+        "em": {
+          "reference": 0.1484375,
+          "candidate": 0.58984375,
+          "change_pp": 44.140625,
+          "relative_pct": 297.3684210526316,
+          "per_seed_change_pp": [
+            43.75,
+            44.53125
+          ],
+          "ci95_pp": [
+            35.546875,
+            53.125
+          ]
+        },
+        "f1": {
+          "reference": 0.21789434523809523,
+          "candidate": 0.7144531249999999,
+          "change_pp": 49.65587797619047,
+          "relative_pct": 227.8897046269421,
+          "per_seed_change_pp": [
+            49.70982142857142,
+            49.601934523809526
+          ],
+          "ci95_pp": [
+            41.41271391369048,
+            57.57882254464286
+          ]
+        }
+      }
+    },
+    "0.11_C → 0.11_I zero_shot": {
+      "comparison": "0.11_C → 0.11_I zero_shot",
+      "seeds": [
+        0
+      ],
+      "question_answer_sha": "a1bd4d7b13cce0ea27472689516ef1dfd2930d3a64cd856a0710f770ca63feaa",
+      "n": 128,
+      "metrics": {
+        "em": {
+          "reference": 0.1484375,
+          "candidate": 0.1640625,
+          "change_pp": 1.5625,
+          "relative_pct": 10.526315789473696,
+          "per_seed_change_pp": [
+            1.5625
+          ],
+          "ci95_pp": [
+            -6.25,
+            9.375
+          ]
+        },
+        "f1": {
+          "reference": 0.21789434523809523,
+          "candidate": 0.29788326129606923,
+          "change_pp": 7.998891605797401,
+          "relative_pct": 36.709954987849436,
+          "per_seed_change_pp": [
+            7.998891605797397
+          ],
+          "ci95_pp": [
+            -0.6313255029519658,
+            16.768738500784888
+          ]
+        }
+      }
+    },
+    "0.11_C → 0.11_I all_lora": {
+      "comparison": "0.11_C → 0.11_I all_lora",
+      "seeds": [
+        0,
+        1
+      ],
+      "question_answer_sha": "a1bd4d7b13cce0ea27472689516ef1dfd2930d3a64cd856a0710f770ca63feaa",
+      "n": 128,
+      "metrics": {
+        "em": {
+          "reference": 0.58984375,
+          "candidate": 0.5625,
+          "change_pp": -2.734375,
+          "relative_pct": -4.635761589403975,
+          "per_seed_change_pp": [
+            -1.5625,
+            -3.90625
+          ],
+          "ci95_pp": [
+            -10.546875,
+            5.4785156250000355
+          ]
+        },
+        "f1": {
+          "reference": 0.7144531249999999,
+          "candidate": 0.6737413194444444,
+          "change_pp": -4.071180555555554,
+          "relative_pct": -5.698317234675898,
+          "per_seed_change_pp": [
+            -3.3655753968253967,
+            -4.7767857142857135
+          ],
+          "ci95_pp": [
+            -10.97412884424603,
+            2.9669363839285743
+          ]
+        }
+      }
+    }
+  },
+  "verdict": "원본 대비 생성 F1 이득 확인"
+}

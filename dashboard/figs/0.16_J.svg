@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200" role="img" aria-labelledby="t d">
+<title id="t">7개 층에서 원거리 근거를 두 번 읽기</title><desc id="d">첫 토큰과 최근 32개의 원래 확률을 보존한다. 창 밖의 확률 절반만 현재 질의가 선택한 네 중간 위치의 질의로 다시 나눈다.</desc>
+<rect width="800" height="200" rx="9" fill="#f8fafb"/>
+<g font-family="sans-serif" fill="#152b3a">
+<text x="24" y="32" font-size="21" font-weight="bold">28층 중 7층의 원거리 확률을 다시 배분</text>
+<rect x="24" y="58" width="140" height="110" rx="8" fill="#e8edf3"/><text x="45" y="115" font-size="18">현재 토큰 질의</text>
+<path d="M164 111H195V78H218 M195 111V145H218" stroke="#5d7280" stroke-width="2" fill="none"/>
+<rect x="218" y="53" width="243" height="50" rx="7" fill="#def1ed"/><text x="232" y="84" font-size="16">첫 토큰과 최근 32개 확률 유지</text>
+<rect x="218" y="120" width="243" height="50" rx="7" fill="#e2e9fa"/><text x="232" y="151" font-size="16">창 밖의 총확률 유지</text>
+<path d="M461 145H483V82H506 M483 145H506" stroke="#5d7280" stroke-width="2" fill="none"/>
+<rect x="506" y="55" width="271" height="50" rx="7" fill="#e8edf3"/><text x="518" y="86" font-size="16">½ 현재 질의 → 먼 근거</text>
+<rect x="506" y="120" width="271" height="50" rx="7" fill="#d8e6fa"/><text x="518" y="142" font-size="16">½ 최근 네 위치 → 먼 근거</text><text x="518" y="161" font-size="13">1·4·8·16토큰 전 질의를 사용</text>
+</g></svg>

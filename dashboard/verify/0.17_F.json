@@ -1,0 +1,8 @@
+{
+ "version": "0.17_F",
+ "notebook": "code/0.17/0.17_F 같은 GDN 기억을 읽어 다음 전체 어텐션의 질의만 학습.ipynb",
+ "notebook_sha256": "4b5c105fac4528cabf96ffbdf4cd81e8318d8b9f54731b5527b9a9adf4876b45",
+ "verdict": "PASS",
+ "how": "6개 지정 GDN에서 원 커널 출력과 저장 상태를 그대로 반환하고 같은 write stream의 별도 두 번째 결과만 동결 투영을 통해 다음 full Q의 앞쪽 성분으로 넘긴다. Q-gate/K/V 직접 변경이 없고 후보 간 shared gain 및 64걸음과 자료가 같다. 0초기 identity, 양수 계수 캐시 비교·부모 SHA와 NLL 복원을 확인했다. 1회 행은 두 번째 커널을 건너뛰어 연산량이 다르므로 시간·FLOPs는 별도로 해석한다.",
+ "recorded": "2026-11-30 06:17 KST"
+}

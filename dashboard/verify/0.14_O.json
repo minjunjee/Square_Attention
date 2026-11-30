@@ -1,0 +1,8 @@
+{
+ "version": "0.14_O",
+ "notebook": "code/0.14/0.14_O 두 선형층이 뒤쪽 KV에 정보를 써 주는가.ipynb",
+ "notebook_sha256": "fde46e4229b565c42a7f824855515e719abaa26e163931aa4861e325eb68f431",
+ "verdict": "PASS",
+ "how": "두 시드 26묶음의 앞 3·7번 KV 비트 동일, 켠 수신·기증 조건의 기존 G 자유답과 숫자 로그확률 재현을 모두 통과했다. results/qa_prefill_path_0.14_O/paired.json",
+ "recorded": "2026-11-30 04:11 KST"
+}

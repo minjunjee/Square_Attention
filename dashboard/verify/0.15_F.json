@@ -1,0 +1,8 @@
+{
+ "version": "0.15_F",
+ "notebook": "code/0.15/0.15_F 읽은 값을 사전학습한 질의 좌표로 되돌리기.ipynb",
+ "notebook_sha256": "e8f49a613cf1616059d5587042495c80ee2d0d5df2d57dd82797dde2256b4bac",
+ "verdict": "PASS",
+ "how": "자가 점검. 동결 Q/V와 16:8 head 짝, 현재 위치 RoPE, 고정 예산, 동일 연산 교란을 확인. 각 조건의 최장 GPU probe 후 학습.",
+ "recorded": "2026-11-30 04:27 KST"
+}

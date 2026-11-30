@@ -1,0 +1,26 @@
+{
+  "prompt_lengths": [
+    74,
+    110,
+    128,
+    154,
+    278
+  ],
+  "timing_input_sha": "d49f086556bb45e9839fe06aecf7617860676b694792001910a7e47fe7a30ecf",
+  "phases": {
+    "prefill": {
+      "standard": 796475772928,
+      "ridge": 618187584.0,
+      "frozen_first_block": 34596798464,
+      "p_over_standard": 1.0007761536571633,
+      "q_over_standard": 1.044213505601737
+    },
+    "decode": {
+      "standard": 7756569088,
+      "ridge": 3787520,
+      "frozen_first_block": 224952320,
+      "p_over_standard": 1.0004882983645256,
+      "q_over_standard": 1.0294898217762125
+    }
+  }
+}

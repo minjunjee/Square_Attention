@@ -1,0 +1,1467 @@
+2026-11-29 02:15:00 used 4.59 avail 117.04 torch_reserved 0.00
+2026-11-29 02:15:00 outside used 4.59 avail 117.04
+2026-11-29 02:15:02 outside used 4.83 avail 116.80
+2026-11-29 02:15:02 used 4.83 avail 116.80 torch_reserved 0.00
+2026-11-29 02:15:04 outside used 4.86 avail 116.76
+2026-11-29 02:15:04 used 4.86 avail 116.76 torch_reserved 0.00
+2026-11-29 02:15:06 outside used 4.85 avail 116.78
+2026-11-29 02:15:06 used 4.85 avail 116.78 torch_reserved 0.00
+2026-11-29 02:15:08 outside used 4.95 avail 116.68
+2026-11-29 02:15:08 used 4.95 avail 116.68 torch_reserved 0.00
+2026-11-29 02:15:10 outside used 5.22 avail 116.41
+2026-11-29 02:15:10 used 5.22 avail 116.41 torch_reserved 0.26
+2026-11-29 02:15:12 outside used 5.24 avail 116.39
+2026-11-29 02:15:12 used 5.24 avail 116.39 torch_reserved 0.26
+2026-11-29 02:15:14 used 5.31 avail 116.32 torch_reserved 0.26
+2026-11-29 02:15:14 outside used 5.31 avail 116.32
+2026-11-29 02:15:16 outside used 5.33 avail 116.30
+2026-11-29 02:15:16 used 5.33 avail 116.30 torch_reserved 0.26
+2026-11-29 02:15:18 used 5.35 avail 116.28 torch_reserved 0.26
+2026-11-29 02:15:18 outside used 5.35 avail 116.28
+2026-11-29 02:15:20 outside used 5.38 avail 116.25
+2026-11-29 02:15:20 used 5.38 avail 116.25 torch_reserved 0.26
+2026-11-29 02:15:22 outside used 5.36 avail 116.26
+2026-11-29 02:15:22 used 5.36 avail 116.26 torch_reserved 0.26
+2026-11-29 02:15:24 outside used 5.37 avail 116.25
+2026-11-29 02:15:24 used 5.37 avail 116.25 torch_reserved 0.26
+2026-11-29 02:15:26 outside used 5.38 avail 116.25
+2026-11-29 02:15:26 used 5.38 avail 116.25 torch_reserved 0.26
+2026-11-29 02:15:28 outside used 5.45 avail 116.18
+2026-11-29 02:15:28 used 5.45 avail 116.18 torch_reserved 0.26
+2026-11-29 02:15:30 outside used 5.66 avail 115.97
+2026-11-29 02:15:30 used 5.66 avail 115.97 torch_reserved 0.26
+2026-11-29 02:15:32 outside used 5.65 avail 115.98
+2026-11-29 02:15:32 used 5.65 avail 115.98 torch_reserved 0.26
+2026-11-29 02:15:34 outside used 5.65 avail 115.97
+2026-11-29 02:15:34 used 5.65 avail 115.97 torch_reserved 0.26
+2026-11-29 02:15:36 outside used 5.77 avail 115.86
+2026-11-29 02:15:36 used 5.77 avail 115.86 torch_reserved 0.26
+2026-11-29 02:15:38 outside used 5.78 avail 115.84
+2026-11-29 02:15:38 used 5.78 avail 115.84 torch_reserved 0.26
+2026-11-29 02:15:40 outside used 5.79 avail 115.84
+2026-11-29 02:15:40 used 5.79 avail 115.84 torch_reserved 0.26
+2026-11-29 02:15:42 outside used 5.82 avail 115.81
+2026-11-29 02:15:42 used 5.82 avail 115.81 torch_reserved 0.26
+2026-11-29 02:15:44 outside used 5.89 avail 115.74
+2026-11-29 02:15:44 used 5.89 avail 115.74 torch_reserved 0.26
+2026-11-29 02:15:46 outside used 5.88 avail 115.75
+2026-11-29 02:15:46 used 5.88 avail 115.75 torch_reserved 0.26
+2026-11-29 02:15:48 outside used 5.89 avail 115.74
+2026-11-29 02:15:48 used 5.89 avail 115.74 torch_reserved 0.26
+2026-11-29 02:15:50 used 5.88 avail 115.75 torch_reserved 0.26
+2026-11-29 02:15:50 outside used 5.87 avail 115.76
+2026-11-29 02:15:52 outside used 5.84 avail 115.79
+2026-11-29 02:15:52 used 5.84 avail 115.79 torch_reserved 0.26
+2026-11-29 02:15:54 outside used 5.82 avail 115.81
+2026-11-29 02:15:54 used 5.82 avail 115.81 torch_reserved 0.26
+2026-11-29 02:15:56 outside used 5.80 avail 115.83
+2026-11-29 02:15:56 used 5.80 avail 115.83 torch_reserved 0.26
+2026-11-29 02:15:58 outside used 5.90 avail 115.73
+2026-11-29 02:15:58 used 5.90 avail 115.73 torch_reserved 0.26
+2026-11-29 02:16:00 outside used 5.91 avail 115.72
+2026-11-29 02:16:00 used 5.91 avail 115.72 torch_reserved 0.26
+2026-11-29 02:16:02 outside used 5.88 avail 115.75
+2026-11-29 02:16:02 used 5.88 avail 115.75 torch_reserved 0.26
+2026-11-29 02:16:04 outside used 5.83 avail 115.80
+2026-11-29 02:16:04 used 5.83 avail 115.79 torch_reserved 0.26
+2026-11-29 02:16:06 outside used 5.81 avail 115.82
+2026-11-29 02:16:06 used 5.81 avail 115.82 torch_reserved 0.26
+2026-11-29 02:16:08 outside used 5.81 avail 115.82
+2026-11-29 02:16:08 used 5.81 avail 115.82 torch_reserved 0.26
+2026-11-29 02:16:10 used 5.80 avail 115.82 torch_reserved 0.26
+2026-11-29 02:16:10 outside used 5.80 avail 115.82
+2026-11-29 02:16:12 used 5.82 avail 115.81 torch_reserved 0.26
+2026-11-29 02:16:12 outside used 5.81 avail 115.81
+2026-11-29 02:16:14 outside used 5.79 avail 115.84
+2026-11-29 02:16:14 used 5.79 avail 115.83 torch_reserved 0.26
+2026-11-29 02:16:16 outside used 5.79 avail 115.83
+2026-11-29 02:16:16 used 5.80 avail 115.83 torch_reserved 0.26
+2026-11-29 02:16:18 outside used 5.83 avail 115.79
+2026-11-29 02:16:18 used 5.83 avail 115.79 torch_reserved 0.26
+2026-11-29 02:16:20 outside used 5.87 avail 115.76
+2026-11-29 02:16:20 used 5.87 avail 115.76 torch_reserved 0.26
+2026-11-29 02:16:22 outside used 5.89 avail 115.74
+2026-11-29 02:16:22 used 5.89 avail 115.74 torch_reserved 0.26
+2026-11-29 02:16:24 outside used 5.94 avail 115.68
+2026-11-29 02:16:24 used 5.94 avail 115.68 torch_reserved 0.26
+2026-11-29 02:16:26 outside used 5.90 avail 115.73
+2026-11-29 02:16:26 used 5.89 avail 115.73 torch_reserved 0.26
+2026-11-29 02:16:28 outside used 5.90 avail 115.72
+2026-11-29 02:16:28 used 5.90 avail 115.72 torch_reserved 0.26
+2026-11-29 02:16:30 outside used 5.95 avail 115.67
+2026-11-29 02:16:30 used 5.95 avail 115.67 torch_reserved 0.26
+2026-11-29 02:16:32 outside used 5.98 avail 115.65
+2026-11-29 02:16:32 used 5.98 avail 115.65 torch_reserved 0.26
+2026-11-29 02:16:34 outside used 5.97 avail 115.66
+2026-11-29 02:16:34 used 5.97 avail 115.66 torch_reserved 0.26
+2026-11-29 02:16:36 outside used 5.98 avail 115.65
+2026-11-29 02:16:36 used 5.98 avail 115.65 torch_reserved 0.26
+2026-11-29 02:16:38 outside used 5.96 avail 115.67
+2026-11-29 02:16:38 used 5.96 avail 115.67 torch_reserved 0.26
+2026-11-29 02:16:40 outside used 5.95 avail 115.68
+2026-11-29 02:16:40 used 5.95 avail 115.68 torch_reserved 0.26
+2026-11-29 02:16:42 used 6.03 avail 115.60 torch_reserved 0.26
+2026-11-29 02:16:42 outside used 6.03 avail 115.60
+2026-11-29 02:16:44 outside used 6.05 avail 115.57
+2026-11-29 02:16:44 used 6.05 avail 115.57 torch_reserved 0.26
+2026-11-29 02:16:46 used 6.09 avail 115.54 torch_reserved 0.26
+2026-11-29 02:16:46 outside used 6.09 avail 115.54
+2026-11-29 02:16:48 used 6.04 avail 115.58 torch_reserved 0.26
+2026-11-29 02:16:48 outside used 6.04 avail 115.58
+2026-11-29 02:16:50 used 6.07 avail 115.55 torch_reserved 0.26
+2026-11-29 02:16:50 outside used 6.07 avail 115.55
+2026-11-29 02:16:52 outside used 6.05 avail 115.58
+2026-11-29 02:16:52 used 6.06 avail 115.57 torch_reserved 0.26
+2026-11-29 02:16:54 outside used 6.20 avail 115.43
+2026-11-29 02:16:54 used 6.20 avail 115.43 torch_reserved 0.30
+2026-11-29 02:16:56 outside used 6.17 avail 115.45
+2026-11-29 02:16:56 used 6.17 avail 115.45 torch_reserved 0.30
+2026-11-29 02:16:58 outside used 6.21 avail 115.42
+2026-11-29 02:16:58 used 6.21 avail 115.42 torch_reserved 0.30
+2026-11-29 02:17:00 outside used 6.23 avail 115.39
+2026-11-29 02:17:00 used 6.23 avail 115.40 torch_reserved 0.30
+2026-11-29 02:17:03 outside used 6.21 avail 115.41
+2026-11-29 02:17:03 used 6.21 avail 115.41 torch_reserved 0.30
+2026-11-29 02:17:05 outside used 6.23 avail 115.40
+2026-11-29 02:17:05 used 6.21 avail 115.41 torch_reserved 0.30
+2026-11-29 02:17:07 outside used 6.25 avail 115.38
+2026-11-29 02:17:07 used 6.25 avail 115.38 torch_reserved 0.30
+2026-11-29 02:17:09 outside used 6.22 avail 115.41
+2026-11-29 02:17:09 used 6.22 avail 115.41 torch_reserved 0.30
+2026-11-29 02:17:11 outside used 6.21 avail 115.41
+2026-11-29 02:17:11 used 6.21 avail 115.41 torch_reserved 0.30
+2026-11-29 02:17:13 used 6.21 avail 115.42 torch_reserved 0.30
+2026-11-29 02:17:13 outside used 6.21 avail 115.42
+2026-11-29 02:17:15 used 6.22 avail 115.40 torch_reserved 0.30
+2026-11-29 02:17:15 outside used 6.22 avail 115.40
+2026-11-29 02:17:17 outside used 6.21 avail 115.42
+2026-11-29 02:17:17 used 6.21 avail 115.42 torch_reserved 0.30
+2026-11-29 02:17:19 used 6.22 avail 115.41 torch_reserved 0.30
+2026-11-29 02:17:19 outside used 6.22 avail 115.41
+2026-11-29 02:17:21 outside used 6.21 avail 115.41
+2026-11-29 02:17:21 used 6.21 avail 115.41 torch_reserved 0.30
+2026-11-29 02:17:23 used 6.24 avail 115.39 torch_reserved 0.30
+2026-11-29 02:17:23 outside used 6.24 avail 115.39
+2026-11-29 02:17:25 used 6.71 avail 114.91 torch_reserved 0.43
+2026-11-29 02:17:25 outside used 6.71 avail 114.91
+2026-11-29 02:17:27 used 6.74 avail 114.89 torch_reserved 0.43
+2026-11-29 02:17:27 outside used 6.74 avail 114.89
+2026-11-29 02:17:29 outside used 6.80 avail 114.83
+2026-11-29 02:17:29 used 6.80 avail 114.83 torch_reserved 0.43
+2026-11-29 02:17:31 outside used 6.85 avail 114.78
+2026-11-29 02:17:31 used 6.85 avail 114.78 torch_reserved 0.43
+2026-11-29 02:17:33 outside used 6.90 avail 114.73
+2026-11-29 02:17:33 used 6.92 avail 114.71 torch_reserved 0.43
+2026-11-29 02:17:35 outside used 6.92 avail 114.71
+2026-11-29 02:17:35 used 6.91 avail 114.72 torch_reserved 0.43
+2026-11-29 02:17:37 outside used 6.89 avail 114.74
+2026-11-29 02:17:37 used 6.89 avail 114.74 torch_reserved 0.43
+2026-11-29 02:17:39 outside used 6.93 avail 114.70
+2026-11-29 02:17:39 used 6.94 avail 114.69 torch_reserved 0.43
+2026-11-29 02:17:41 outside used 6.94 avail 114.68
+2026-11-29 02:17:41 used 6.94 avail 114.68 torch_reserved 0.43
+2026-11-29 02:17:43 outside used 6.92 avail 114.70
+2026-11-29 02:17:43 used 6.92 avail 114.70 torch_reserved 0.43
+2026-11-29 02:17:45 outside used 6.90 avail 114.73
+2026-11-29 02:17:45 used 6.90 avail 114.73 torch_reserved 0.43
+2026-11-29 02:17:47 outside used 6.91 avail 114.72
+2026-11-29 02:17:47 used 6.91 avail 114.72 torch_reserved 0.43
+2026-11-29 02:17:49 outside used 6.93 avail 114.70
+2026-11-29 02:17:49 used 6.93 avail 114.70 torch_reserved 0.43
+2026-11-29 02:17:51 outside used 6.91 avail 114.71
+2026-11-29 02:17:51 used 6.91 avail 114.71 torch_reserved 0.43
+2026-11-29 02:17:53 outside used 6.91 avail 114.72
+2026-11-29 02:17:53 used 6.91 avail 114.72 torch_reserved 0.43
+2026-11-29 02:17:55 outside used 6.93 avail 114.70
+2026-11-29 02:17:55 used 6.93 avail 114.70 torch_reserved 0.43
+2026-11-29 02:17:57 outside used 6.93 avail 114.69
+2026-11-29 02:17:57 used 6.93 avail 114.69 torch_reserved 0.43
+2026-11-29 02:17:59 outside used 6.93 avail 114.70
+2026-11-29 02:17:59 used 6.93 avail 114.70 torch_reserved 0.43
+2026-11-29 02:18:01 outside used 6.97 avail 114.66
+2026-11-29 02:18:01 used 6.96 avail 114.67 torch_reserved 0.46
+2026-11-29 02:18:03 outside used 6.94 avail 114.69
+2026-11-29 02:18:03 used 6.94 avail 114.69 torch_reserved 0.46
+2026-11-29 02:18:05 outside used 6.90 avail 114.72
+2026-11-29 02:18:05 used 6.90 avail 114.72 torch_reserved 0.46
+2026-11-29 02:18:07 outside used 6.91 avail 114.71
+2026-11-29 02:18:07 used 6.91 avail 114.71 torch_reserved 0.46
+2026-11-29 02:18:09 outside used 6.93 avail 114.70
+2026-11-29 02:18:09 used 6.96 avail 114.67 torch_reserved 0.46
+2026-11-29 02:18:11 outside used 6.97 avail 114.66
+2026-11-29 02:18:11 used 6.97 avail 114.66 torch_reserved 0.46
+2026-11-29 02:18:13 outside used 6.94 avail 114.69
+2026-11-29 02:18:13 used 6.94 avail 114.69 torch_reserved 0.46
+2026-11-29 02:18:15 outside used 6.99 avail 114.64
+2026-11-29 02:18:15 used 7.01 avail 114.62 torch_reserved 0.46
+2026-11-29 02:18:17 outside used 7.01 avail 114.61
+2026-11-29 02:18:17 used 7.00 avail 114.63 torch_reserved 0.46
+2026-11-29 02:18:19 outside used 6.96 avail 114.67
+2026-11-29 02:18:19 used 6.96 avail 114.67 torch_reserved 0.46
+2026-11-29 02:18:21 outside used 7.00 avail 114.63
+2026-11-29 02:18:21 used 7.00 avail 114.63 torch_reserved 0.46
+2026-11-29 02:18:23 outside used 7.03 avail 114.60
+2026-11-29 02:18:23 used 7.03 avail 114.60 torch_reserved 0.46
+2026-11-29 02:18:25 outside used 7.08 avail 114.54
+2026-11-29 02:18:25 used 7.08 avail 114.55 torch_reserved 0.46
+2026-11-29 02:18:27 outside used 7.05 avail 114.57
+2026-11-29 02:18:27 used 7.05 avail 114.57 torch_reserved 0.46
+2026-11-29 02:18:29 outside used 7.04 avail 114.58
+2026-11-29 02:18:29 used 7.05 avail 114.58 torch_reserved 0.46
+2026-11-29 02:18:31 outside used 7.02 avail 114.60
+2026-11-29 02:18:31 used 7.02 avail 114.61 torch_reserved 0.46
+2026-11-29 02:18:33 outside used 7.07 avail 114.56
+2026-11-29 02:18:33 used 7.05 avail 114.58 torch_reserved 0.46
+2026-11-29 02:18:35 outside used 7.04 avail 114.58
+2026-11-29 02:18:35 used 7.04 avail 114.59 torch_reserved 0.46
+2026-11-29 02:18:37 outside used 7.05 avail 114.57
+2026-11-29 02:18:37 used 7.06 avail 114.57 torch_reserved 0.46
+2026-11-29 02:18:39 outside used 7.08 avail 114.54
+2026-11-29 02:18:39 used 7.08 avail 114.54 torch_reserved 0.46
+2026-11-29 02:18:41 outside used 7.08 avail 114.54
+2026-11-29 02:18:41 used 7.12 avail 114.51 torch_reserved 0.46
+2026-11-29 02:18:43 outside used 7.08 avail 114.54
+2026-11-29 02:18:43 used 7.11 avail 114.52 torch_reserved 0.46
+2026-11-29 02:18:45 outside used 7.11 avail 114.51
+2026-11-29 02:18:45 used 7.12 avail 114.51 torch_reserved 0.46
+2026-11-29 02:18:47 outside used 7.12 avail 114.51
+2026-11-29 02:18:47 used 7.14 avail 114.49 torch_reserved 0.46
+2026-11-29 02:18:49 outside used 7.13 avail 114.49
+2026-11-29 02:18:49 used 7.16 avail 114.47 torch_reserved 0.46
+2026-11-29 02:18:51 outside used 7.19 avail 114.44
+2026-11-29 02:18:51 used 7.19 avail 114.44 torch_reserved 0.46
+2026-11-29 02:18:53 outside used 7.17 avail 114.46
+2026-11-29 02:18:53 used 7.17 avail 114.46 torch_reserved 0.46
+2026-11-29 02:18:55 outside used 7.21 avail 114.42
+2026-11-29 02:18:55 used 7.23 avail 114.40 torch_reserved 0.46
+2026-11-29 02:18:57 outside used 7.21 avail 114.42
+2026-11-29 02:18:57 used 7.21 avail 114.42 torch_reserved 0.46
+2026-11-29 02:18:59 outside used 7.17 avail 114.45
+2026-11-29 02:18:59 used 7.17 avail 114.45 torch_reserved 0.46
+2026-11-29 02:19:01 outside used 7.17 avail 114.45
+2026-11-29 02:19:01 used 7.18 avail 114.45 torch_reserved 0.46
+2026-11-29 02:19:03 outside used 7.19 avail 114.44
+2026-11-29 02:19:03 used 7.19 avail 114.44 torch_reserved 0.46
+2026-11-29 02:19:05 outside used 7.21 avail 114.42
+2026-11-29 02:19:05 used 7.22 avail 114.41 torch_reserved 0.46
+2026-11-29 02:19:07 outside used 7.23 avail 114.40
+2026-11-29 02:19:07 used 7.23 avail 114.40 torch_reserved 0.46
+2026-11-29 02:19:09 outside used 7.23 avail 114.39
+2026-11-29 02:19:09 used 7.23 avail 114.39 torch_reserved 0.46
+2026-11-29 02:19:11 outside used 7.21 avail 114.42
+2026-11-29 02:19:11 used 7.21 avail 114.42 torch_reserved 0.46
+2026-11-29 02:19:13 outside used 7.22 avail 114.41
+2026-11-29 02:19:13 used 7.22 avail 114.41 torch_reserved 0.46
+2026-11-29 02:19:15 outside used 7.23 avail 114.39
+2026-11-29 02:19:15 used 7.24 avail 114.39 torch_reserved 0.46
+2026-11-29 02:19:17 outside used 7.19 avail 114.44
+2026-11-29 02:19:17 used 7.19 avail 114.44 torch_reserved 0.46
+2026-11-29 02:19:19 outside used 7.21 avail 114.42
+2026-11-29 02:19:19 used 7.21 avail 114.42 torch_reserved 0.46
+2026-11-29 02:19:21 outside used 7.23 avail 114.40
+2026-11-29 02:19:21 used 7.24 avail 114.39 torch_reserved 0.46
+2026-11-29 02:19:23 outside used 7.22 avail 114.41
+2026-11-29 02:19:23 used 7.23 avail 114.40 torch_reserved 0.46
+2026-11-29 02:19:25 outside used 7.28 avail 114.34
+2026-11-29 02:19:25 used 7.28 avail 114.35 torch_reserved 0.46
+2026-11-29 02:19:27 outside used 7.27 avail 114.36
+2026-11-29 02:19:27 used 7.29 avail 114.34 torch_reserved 0.46
+2026-11-29 02:19:29 outside used 7.27 avail 114.36
+2026-11-29 02:19:29 used 7.29 avail 114.34 torch_reserved 0.46
+2026-11-29 02:19:31 outside used 7.32 avail 114.31
+2026-11-29 02:19:31 used 7.30 avail 114.32 torch_reserved 0.46
+2026-11-29 02:19:33 outside used 7.32 avail 114.31
+2026-11-29 02:19:33 used 7.33 avail 114.30 torch_reserved 0.46
+2026-11-29 02:19:35 outside used 7.31 avail 114.32
+2026-11-29 02:19:35 used 7.29 avail 114.34 torch_reserved 0.46
+2026-11-29 02:19:37 outside used 7.28 avail 114.35
+2026-11-29 02:19:37 used 7.27 avail 114.35 torch_reserved 0.46
+2026-11-29 02:19:39 outside used 7.31 avail 114.32
+2026-11-29 02:19:39 used 7.31 avail 114.31 torch_reserved 0.46
+2026-11-29 02:19:41 outside used 7.29 avail 114.34
+2026-11-29 02:19:41 used 7.29 avail 114.34 torch_reserved 0.46
+2026-11-29 02:19:43 outside used 7.37 avail 114.26
+2026-11-29 02:19:43 used 7.35 avail 114.28 torch_reserved 0.46
+2026-11-29 02:19:45 outside used 7.37 avail 114.26
+2026-11-29 02:19:45 used 7.37 avail 114.26 torch_reserved 0.46
+2026-11-29 02:19:47 outside used 7.38 avail 114.25
+2026-11-29 02:19:47 used 7.35 avail 114.28 torch_reserved 0.46
+2026-11-29 02:19:49 outside used 7.36 avail 114.27
+2026-11-29 02:19:49 used 7.36 avail 114.27 torch_reserved 0.46
+2026-11-29 02:19:51 outside used 7.38 avail 114.25
+2026-11-29 02:19:51 used 7.37 avail 114.25 torch_reserved 0.46
+2026-11-29 02:19:53 outside used 7.37 avail 114.26
+2026-11-29 02:19:53 used 7.38 avail 114.25 torch_reserved 0.46
+2026-11-29 02:19:55 outside used 7.42 avail 114.21
+2026-11-29 02:19:55 used 7.41 avail 114.21 torch_reserved 0.46
+2026-11-29 02:19:57 outside used 7.45 avail 114.17
+2026-11-29 02:19:57 used 7.43 avail 114.19 torch_reserved 0.46
+2026-11-29 02:19:59 outside used 7.39 avail 114.24
+2026-11-29 02:19:59 used 7.39 avail 114.24 torch_reserved 0.46
+2026-11-29 02:20:01 outside used 7.37 avail 114.26
+2026-11-29 02:20:01 used 7.36 avail 114.26 torch_reserved 0.46
+2026-11-29 02:20:03 outside used 7.36 avail 114.27
+2026-11-29 02:20:03 used 7.36 avail 114.27 torch_reserved 0.46
+2026-11-29 02:20:05 outside used 7.35 avail 114.28
+2026-11-29 02:20:05 used 7.35 avail 114.28 torch_reserved 0.46
+2026-11-29 02:20:07 outside used 7.37 avail 114.26
+2026-11-29 02:20:07 used 7.36 avail 114.26 torch_reserved 0.46
+2026-11-29 02:20:09 outside used 7.38 avail 114.25
+2026-11-29 02:20:09 used 7.37 avail 114.25 torch_reserved 0.46
+2026-11-29 02:20:11 outside used 7.41 avail 114.21
+2026-11-29 02:20:11 used 7.40 avail 114.23 torch_reserved 0.46
+2026-11-29 02:20:13 outside used 7.38 avail 114.24
+2026-11-29 02:20:13 used 7.41 avail 114.22 torch_reserved 0.46
+2026-11-29 02:20:15 outside used 7.41 avail 114.21
+2026-11-29 02:20:15 used 7.41 avail 114.21 torch_reserved 0.46
+2026-11-29 02:20:17 outside used 7.40 avail 114.23
+2026-11-29 02:20:17 used 7.40 avail 114.23 torch_reserved 0.46
+2026-11-29 02:20:19 outside used 7.41 avail 114.22
+2026-11-29 02:20:19 used 7.39 avail 114.24 torch_reserved 0.46
+2026-11-29 02:20:21 outside used 7.43 avail 114.19
+2026-11-29 02:20:21 used 7.46 avail 114.16 torch_reserved 0.46
+2026-11-29 02:20:23 outside used 7.46 avail 114.17
+2026-11-29 02:20:23 used 7.47 avail 114.16 torch_reserved 0.46
+2026-11-29 02:20:25 outside used 7.45 avail 114.18
+2026-11-29 02:20:25 used 7.45 avail 114.18 torch_reserved 0.46
+2026-11-29 02:20:27 outside used 7.47 avail 114.16
+2026-11-29 02:20:27 used 7.47 avail 114.16 torch_reserved 0.46
+2026-11-29 02:20:29 outside used 7.52 avail 114.11
+2026-11-29 02:20:29 used 7.50 avail 114.12 torch_reserved 0.46
+2026-11-29 02:20:31 outside used 7.48 avail 114.14
+2026-11-29 02:20:31 used 7.48 avail 114.14 torch_reserved 0.46
+2026-11-29 02:20:33 outside used 7.97 avail 113.66
+2026-11-29 02:20:33 used 7.99 avail 113.64 torch_reserved 0.91
+2026-11-29 02:20:35 outside used 7.94 avail 113.69
+2026-11-29 02:20:35 used 7.94 avail 113.69 torch_reserved 0.91
+2026-11-29 02:20:37 outside used 7.90 avail 113.73
+2026-11-29 02:20:37 used 7.93 avail 113.70 torch_reserved 0.91
+2026-11-29 02:20:39 outside used 7.93 avail 113.70
+2026-11-29 02:20:39 used 7.93 avail 113.70 torch_reserved 0.91
+2026-11-29 02:20:41 outside used 7.94 avail 113.69
+2026-11-29 02:20:41 used 7.95 avail 113.67 torch_reserved 0.91
+2026-11-29 02:20:43 outside used 7.95 avail 113.68
+2026-11-29 02:20:43 used 7.95 avail 113.68 torch_reserved 0.91
+2026-11-29 02:20:45 outside used 7.96 avail 113.67
+2026-11-29 02:20:45 used 7.97 avail 113.66 torch_reserved 0.91
+2026-11-29 02:20:47 outside used 7.97 avail 113.65
+2026-11-29 02:20:47 used 7.99 avail 113.64 torch_reserved 0.91
+2026-11-29 02:20:49 outside used 7.94 avail 113.69
+2026-11-29 02:20:49 used 7.92 avail 113.70 torch_reserved 0.91
+2026-11-29 02:20:51 outside used 7.91 avail 113.71
+2026-11-29 02:20:51 used 7.92 avail 113.71 torch_reserved 0.91
+2026-11-29 02:20:53 outside used 7.96 avail 113.67
+2026-11-29 02:20:53 used 7.96 avail 113.67 torch_reserved 0.91
+2026-11-29 02:20:55 outside used 7.92 avail 113.71
+2026-11-29 02:20:55 used 7.92 avail 113.70 torch_reserved 0.91
+2026-11-29 02:20:57 outside used 7.95 avail 113.68
+2026-11-29 02:20:57 used 7.96 avail 113.67 torch_reserved 0.91
+2026-11-29 02:20:59 outside used 7.96 avail 113.67
+2026-11-29 02:20:59 used 7.94 avail 113.69 torch_reserved 0.91
+2026-11-29 02:21:01 outside used 7.95 avail 113.68
+2026-11-29 02:21:01 used 7.94 avail 113.69 torch_reserved 0.91
+2026-11-29 02:21:03 outside used 7.95 avail 113.68
+2026-11-29 02:21:03 used 7.95 avail 113.68 torch_reserved 0.91
+2026-11-29 02:21:05 outside used 8.01 avail 113.62
+2026-11-29 02:21:05 used 8.01 avail 113.62 torch_reserved 0.91
+2026-11-29 02:21:07 outside used 8.00 avail 113.63
+2026-11-29 02:21:07 used 8.00 avail 113.63 torch_reserved 0.91
+2026-11-29 02:21:09 outside used 8.02 avail 113.60
+2026-11-29 02:21:09 used 8.04 avail 113.59 torch_reserved 0.93
+2026-11-29 02:21:11 outside used 8.04 avail 113.59
+2026-11-29 02:21:11 used 8.06 avail 113.57 torch_reserved 0.93
+2026-11-29 02:21:13 outside used 8.09 avail 113.53
+2026-11-29 02:21:13 used 8.10 avail 113.53 torch_reserved 0.93
+2026-11-29 02:21:15 outside used 8.05 avail 113.58
+2026-11-29 02:21:15 used 8.07 avail 113.56 torch_reserved 0.93
+2026-11-29 02:21:17 outside used 8.13 avail 113.50
+2026-11-29 02:21:17 used 8.11 avail 113.52 torch_reserved 0.93
+2026-11-29 02:21:19 outside used 8.12 avail 113.51
+2026-11-29 02:21:19 used 8.11 avail 113.51 torch_reserved 0.93
+2026-11-29 02:21:21 outside used 8.12 avail 113.50
+2026-11-29 02:21:21 used 8.12 avail 113.51 torch_reserved 0.93
+2026-11-29 02:21:23 outside used 8.12 avail 113.50
+2026-11-29 02:21:23 used 8.12 avail 113.51 torch_reserved 0.93
+2026-11-29 02:21:25 outside used 8.13 avail 113.49
+2026-11-29 02:21:25 used 8.13 avail 113.49 torch_reserved 0.93
+2026-11-29 02:21:27 outside used 8.16 avail 113.47
+2026-11-29 02:21:27 used 8.15 avail 113.48 torch_reserved 0.93
+2026-11-29 02:21:29 outside used 8.11 avail 113.52
+2026-11-29 02:21:29 used 8.12 avail 113.51 torch_reserved 0.93
+2026-11-29 02:21:31 outside used 8.16 avail 113.47
+2026-11-29 02:21:31 used 8.16 avail 113.47 torch_reserved 0.93
+2026-11-29 02:21:33 outside used 8.19 avail 113.44
+2026-11-29 02:21:33 used 8.20 avail 113.43 torch_reserved 0.93
+2026-11-29 02:21:35 outside used 8.16 avail 113.46
+2026-11-29 02:21:35 used 8.17 avail 113.46 torch_reserved 0.93
+2026-11-29 02:21:37 outside used 8.24 avail 113.39
+2026-11-29 02:21:37 used 8.24 avail 113.39 torch_reserved 0.93
+2026-11-29 02:21:39 outside used 8.26 avail 113.36
+2026-11-29 02:21:39 used 8.26 avail 113.36 torch_reserved 0.93
+2026-11-29 02:21:41 outside used 8.29 avail 113.34
+2026-11-29 02:21:41 used 8.29 avail 113.34 torch_reserved 0.94
+2026-11-29 02:21:43 outside used 8.25 avail 113.37
+2026-11-29 02:21:43 used 8.26 avail 113.36 torch_reserved 0.94
+2026-11-29 02:21:45 outside used 8.24 avail 113.39
+2026-11-29 02:21:45 used 8.24 avail 113.38 torch_reserved 0.94
+2026-11-29 02:21:47 outside used 8.28 avail 113.35
+2026-11-29 02:21:47 used 8.28 avail 113.35 torch_reserved 0.94
+2026-11-29 02:21:49 outside used 8.26 avail 113.37
+2026-11-29 02:21:49 used 8.25 avail 113.38 torch_reserved 0.94
+2026-11-29 02:21:51 outside used 8.22 avail 113.40
+2026-11-29 02:21:52 used 8.22 avail 113.40 torch_reserved 0.94
+2026-11-29 02:21:53 outside used 8.22 avail 113.41
+2026-11-29 02:21:54 used 8.23 avail 113.40 torch_reserved 0.94
+2026-11-29 02:21:55 outside used 8.20 avail 113.42
+2026-11-29 02:21:56 used 8.26 avail 113.36 torch_reserved 0.94
+2026-11-29 02:21:57 outside used 8.26 avail 113.37
+2026-11-29 02:21:58 used 8.26 avail 113.37 torch_reserved 0.94
+2026-11-29 02:21:59 outside used 8.27 avail 113.36
+2026-11-29 02:22:00 used 8.27 avail 113.36 torch_reserved 0.94
+2026-11-29 02:22:01 outside used 8.31 avail 113.32
+2026-11-29 02:22:02 used 8.30 avail 113.32 torch_reserved 0.94
+2026-11-29 02:22:03 outside used 8.35 avail 113.28
+2026-11-29 02:22:04 used 8.34 avail 113.29 torch_reserved 0.94
+2026-11-29 02:22:05 outside used 8.32 avail 113.31
+2026-11-29 02:22:06 used 8.31 avail 113.31 torch_reserved 0.94
+2026-11-29 02:22:07 outside used 8.29 avail 113.34
+2026-11-29 02:22:08 used 8.30 avail 113.32 torch_reserved 0.94
+2026-11-29 02:22:09 outside used 8.30 avail 113.32
+2026-11-29 02:22:10 used 8.29 avail 113.33 torch_reserved 0.94
+2026-11-29 02:22:11 outside used 8.31 avail 113.32
+2026-11-29 02:22:12 used 8.30 avail 113.32 torch_reserved 0.94
+2026-11-29 02:22:13 outside used 8.30 avail 113.33
+2026-11-29 02:22:14 used 8.28 avail 113.35 torch_reserved 0.94
+2026-11-29 02:22:15 outside used 8.29 avail 113.33
+2026-11-29 02:22:16 used 8.30 avail 113.33 torch_reserved 0.94
+2026-11-29 02:22:17 outside used 8.33 avail 113.29
+2026-11-29 02:22:18 used 8.31 avail 113.31 torch_reserved 0.94
+2026-11-29 02:22:19 outside used 8.30 avail 113.33
+2026-11-29 02:22:20 used 8.27 avail 113.35 torch_reserved 0.94
+2026-11-29 02:22:21 outside used 8.28 avail 113.35
+2026-11-29 02:22:22 used 8.27 avail 113.36 torch_reserved 0.94
+2026-11-29 02:22:23 outside used 8.28 avail 113.35
+2026-11-29 02:22:24 used 8.24 avail 113.38 torch_reserved 0.94
+2026-11-29 02:22:25 outside used 8.24 avail 113.38
+2026-11-29 02:22:26 used 8.25 avail 113.38 torch_reserved 0.94
+2026-11-29 02:22:27 outside used 8.25 avail 113.37
+2026-11-29 02:22:28 used 8.31 avail 113.31 torch_reserved 0.94
+2026-11-29 02:22:29 outside used 8.34 avail 113.29
+2026-11-29 02:22:30 used 8.33 avail 113.30 torch_reserved 0.94
+2026-11-29 02:22:31 outside used 8.32 avail 113.30
+2026-11-29 02:22:32 used 8.30 avail 113.33 torch_reserved 0.94
+2026-11-29 02:22:33 outside used 8.34 avail 113.29
+2026-11-29 02:22:34 used 8.32 avail 113.31 torch_reserved 0.94
+2026-11-29 02:22:35 outside used 8.34 avail 113.28
+2026-11-29 02:22:36 used 8.33 avail 113.30 torch_reserved 0.94
+2026-11-29 02:22:37 outside used 8.37 avail 113.25
+2026-11-29 02:22:38 used 8.39 avail 113.23 torch_reserved 0.94
+2026-11-29 02:22:39 outside used 8.38 avail 113.25
+2026-11-29 02:22:40 used 8.37 avail 113.26 torch_reserved 0.94
+2026-11-29 02:22:41 outside used 8.35 avail 113.27
+2026-11-29 02:22:42 used 8.38 avail 113.25 torch_reserved 0.94
+2026-11-29 02:22:43 outside used 8.37 avail 113.26
+2026-11-29 02:22:44 used 8.39 avail 113.24 torch_reserved 0.94
+2026-11-29 02:22:45 outside used 8.36 avail 113.27
+2026-11-29 02:22:46 used 8.35 avail 113.27 torch_reserved 0.94
+2026-11-29 02:22:47 outside used 8.33 avail 113.30
+2026-11-29 02:22:48 used 8.33 avail 113.30 torch_reserved 0.94
+2026-11-29 02:22:49 outside used 8.35 avail 113.28
+2026-11-29 02:22:50 used 8.36 avail 113.27 torch_reserved 0.94
+2026-11-29 02:22:51 outside used 8.33 avail 113.29
+2026-11-29 02:22:52 used 8.35 avail 113.28 torch_reserved 0.94
+2026-11-29 02:22:53 outside used 8.38 avail 113.25
+2026-11-29 02:22:54 used 8.38 avail 113.24 torch_reserved 0.94
+2026-11-29 02:22:55 outside used 8.41 avail 113.22
+2026-11-29 02:22:56 used 8.41 avail 113.22 torch_reserved 0.94
+2026-11-29 02:22:57 outside used 8.37 avail 113.26
+2026-11-29 02:22:58 used 8.37 avail 113.26 torch_reserved 0.94
+2026-11-29 02:22:59 outside used 8.41 avail 113.22
+2026-11-29 02:23:00 used 8.40 avail 113.23 torch_reserved 0.94
+2026-11-29 02:23:01 outside used 8.38 avail 113.25
+2026-11-29 02:23:02 used 8.37 avail 113.25 torch_reserved 0.94
+2026-11-29 02:23:03 outside used 8.36 avail 113.26
+2026-11-29 02:23:04 used 8.36 avail 113.27 torch_reserved 0.94
+2026-11-29 02:23:05 outside used 8.46 avail 113.17
+2026-11-29 02:23:06 used 8.45 avail 113.18 torch_reserved 0.94
+2026-11-29 02:23:07 outside used 8.45 avail 113.18
+2026-11-29 02:23:08 used 8.46 avail 113.17 torch_reserved 0.94
+2026-11-29 02:23:09 outside used 8.45 avail 113.18
+2026-11-29 02:23:10 used 8.44 avail 113.19 torch_reserved 0.94
+2026-11-29 02:23:11 outside used 8.42 avail 113.21
+2026-11-29 02:23:12 used 8.41 avail 113.22 torch_reserved 0.94
+2026-11-29 02:23:13 outside used 8.51 avail 113.12
+2026-11-29 02:23:14 used 8.50 avail 113.13 torch_reserved 0.94
+2026-11-29 02:23:15 outside used 8.52 avail 113.10
+2026-11-29 02:23:16 used 8.52 avail 113.11 torch_reserved 0.94
+2026-11-29 02:23:17 outside used 8.50 avail 113.12
+2026-11-29 02:23:18 used 8.50 avail 113.13 torch_reserved 0.94
+2026-11-29 02:23:19 outside used 8.49 avail 113.14
+2026-11-29 02:23:20 used 8.48 avail 113.14 torch_reserved 0.94
+2026-11-29 02:23:21 outside used 8.45 avail 113.18
+2026-11-29 02:23:22 used 8.45 avail 113.17 torch_reserved 0.94
+2026-11-29 02:23:23 outside used 8.47 avail 113.16
+2026-11-29 02:23:24 used 8.47 avail 113.16 torch_reserved 0.94
+2026-11-29 02:23:25 outside used 8.52 avail 113.11
+2026-11-29 02:23:26 used 8.52 avail 113.11 torch_reserved 0.94
+2026-11-29 02:23:27 outside used 8.53 avail 113.10
+2026-11-29 02:23:28 used 8.53 avail 113.10 torch_reserved 0.94
+2026-11-29 02:23:29 outside used 8.52 avail 113.11
+2026-11-29 02:23:30 used 8.51 avail 113.12 torch_reserved 0.94
+2026-11-29 02:23:31 outside used 8.49 avail 113.14
+2026-11-29 02:23:32 used 8.49 avail 113.14 torch_reserved 0.94
+2026-11-29 02:23:33 outside used 8.51 avail 113.12
+2026-11-29 02:23:34 used 8.51 avail 113.12 torch_reserved 0.94
+2026-11-29 02:23:35 outside used 8.51 avail 113.11
+2026-11-29 02:23:36 used 8.51 avail 113.12 torch_reserved 0.94
+2026-11-29 02:23:37 outside used 8.52 avail 113.10
+2026-11-29 02:23:38 used 8.51 avail 113.11 torch_reserved 0.94
+2026-11-29 02:23:39 outside used 8.50 avail 113.13
+2026-11-29 02:23:40 used 8.50 avail 113.13 torch_reserved 0.94
+2026-11-29 02:23:41 outside used 8.50 avail 113.13
+2026-11-29 02:23:42 used 8.50 avail 113.12 torch_reserved 0.94
+2026-11-29 02:23:43 outside used 8.54 avail 113.09
+2026-11-29 02:23:44 used 8.53 avail 113.10 torch_reserved 0.94
+2026-11-29 02:23:45 outside used 8.54 avail 113.09
+2026-11-29 02:23:46 used 8.54 avail 113.09 torch_reserved 0.94
+2026-11-29 02:23:47 outside used 8.58 avail 113.05
+2026-11-29 02:23:48 used 8.58 avail 113.05 torch_reserved 0.94
+2026-11-29 02:23:49 outside used 8.55 avail 113.07
+2026-11-29 02:23:50 used 8.55 avail 113.07 torch_reserved 0.94
+2026-11-29 02:23:51 outside used 8.55 avail 113.08
+2026-11-29 02:23:52 used 8.55 avail 113.08 torch_reserved 0.94
+2026-11-29 02:23:53 outside used 8.53 avail 113.10
+2026-11-29 02:23:54 used 8.52 avail 113.11 torch_reserved 0.94
+2026-11-29 02:23:55 outside used 8.52 avail 113.11
+2026-11-29 02:23:56 used 8.52 avail 113.11 torch_reserved 0.94
+2026-11-29 02:23:57 outside used 8.50 avail 113.12
+2026-11-29 02:23:58 used 8.50 avail 113.12 torch_reserved 0.94
+2026-11-29 02:23:59 outside used 8.49 avail 113.14
+2026-11-29 02:24:00 used 8.48 avail 113.14 torch_reserved 0.94
+2026-11-29 02:24:02 outside used 8.47 avail 113.15
+2026-11-29 02:24:02 used 8.47 avail 113.15 torch_reserved 0.94
+2026-11-29 02:24:04 outside used 8.47 avail 113.16
+2026-11-29 02:24:04 used 8.47 avail 113.16 torch_reserved 0.94
+2026-11-29 02:24:06 outside used 8.46 avail 113.17
+2026-11-29 02:24:06 used 8.46 avail 113.17 torch_reserved 0.94
+2026-11-29 02:24:08 outside used 8.44 avail 113.19
+2026-11-29 02:24:08 used 8.44 avail 113.19 torch_reserved 0.94
+2026-11-29 02:24:10 outside used 8.43 avail 113.19
+2026-11-29 02:24:10 used 8.43 avail 113.19 torch_reserved 0.94
+2026-11-29 02:24:12 outside used 8.47 avail 113.15
+2026-11-29 02:24:12 used 8.47 avail 113.15 torch_reserved 0.94
+2026-11-29 02:24:14 outside used 8.53 avail 113.09
+2026-11-29 02:24:14 used 8.53 avail 113.10 torch_reserved 0.94
+2026-11-29 02:24:16 outside used 8.60 avail 113.03
+2026-11-29 02:24:16 used 8.58 avail 113.05 torch_reserved 0.94
+2026-11-29 02:24:18 outside used 8.56 avail 113.07
+2026-11-29 02:24:18 used 8.57 avail 113.06 torch_reserved 0.94
+2026-11-29 02:24:20 outside used 8.56 avail 113.07
+2026-11-29 02:24:20 used 8.57 avail 113.06 torch_reserved 0.94
+2026-11-29 02:24:22 outside used 8.53 avail 113.09
+2026-11-29 02:24:22 used 8.55 avail 113.08 torch_reserved 0.94
+2026-11-29 02:24:24 outside used 8.66 avail 112.97
+2026-11-29 02:24:24 used 8.66 avail 112.97 torch_reserved 0.94
+2026-11-29 02:24:26 outside used 8.68 avail 112.95
+2026-11-29 02:24:26 used 8.68 avail 112.95 torch_reserved 0.94
+2026-11-29 02:24:28 outside used 8.65 avail 112.98
+2026-11-29 02:24:28 used 8.65 avail 112.98 torch_reserved 0.94
+2026-11-29 02:24:30 outside used 8.67 avail 112.96
+2026-11-29 02:24:30 used 8.66 avail 112.97 torch_reserved 0.94
+2026-11-29 02:24:32 outside used 8.65 avail 112.97
+2026-11-29 02:24:32 used 8.63 avail 113.00 torch_reserved 0.94
+2026-11-29 02:24:34 outside used 8.62 avail 113.01
+2026-11-29 02:24:34 used 8.61 avail 113.02 torch_reserved 0.94
+2026-11-29 02:24:36 outside used 8.60 avail 113.03
+2026-11-29 02:24:36 used 8.63 avail 113.00 torch_reserved 0.94
+2026-11-29 02:24:38 outside used 8.61 avail 113.02
+2026-11-29 02:24:38 used 8.63 avail 112.99 torch_reserved 0.94
+2026-11-29 02:24:40 outside used 8.66 avail 112.97
+2026-11-29 02:24:40 used 8.64 avail 112.99 torch_reserved 0.94
+2026-11-29 02:24:42 outside used 8.63 avail 113.00
+2026-11-29 02:24:42 used 8.63 avail 113.00 torch_reserved 0.94
+2026-11-29 02:24:44 outside used 8.68 avail 112.94
+2026-11-29 02:24:44 used 8.67 avail 112.96 torch_reserved 0.94
+2026-11-29 02:24:46 outside used 8.67 avail 112.96
+2026-11-29 02:24:46 used 8.64 avail 112.98 torch_reserved 0.94
+2026-11-29 02:24:48 outside used 8.65 avail 112.97
+2026-11-29 02:24:48 used 8.64 avail 112.99 torch_reserved 0.94
+2026-11-29 02:24:50 outside used 8.65 avail 112.98
+2026-11-29 02:24:50 used 8.64 avail 112.98 torch_reserved 0.94
+2026-11-29 02:24:52 outside used 8.61 avail 113.01
+2026-11-29 02:24:52 used 8.61 avail 113.01 torch_reserved 0.94
+2026-11-29 02:24:54 outside used 8.63 avail 113.00
+2026-11-29 02:24:54 used 8.62 avail 113.01 torch_reserved 0.94
+2026-11-29 02:24:56 outside used 8.59 avail 113.03
+2026-11-29 02:24:56 used 8.62 avail 113.01 torch_reserved 0.94
+2026-11-29 02:24:58 outside used 8.65 avail 112.98
+2026-11-29 02:24:58 used 8.66 avail 112.97 torch_reserved 0.94
+2026-11-29 02:25:00 outside used 8.64 avail 112.98
+2026-11-29 02:25:00 used 8.64 avail 112.98 torch_reserved 0.94
+2026-11-29 02:25:02 outside used 8.67 avail 112.96
+2026-11-29 02:25:02 used 8.67 avail 112.96 torch_reserved 0.94
+2026-11-29 02:25:04 outside used 8.67 avail 112.96
+2026-11-29 02:25:04 used 8.73 avail 112.90 torch_reserved 0.94
+2026-11-29 02:25:06 outside used 8.72 avail 112.91
+2026-11-29 02:25:06 used 8.73 avail 112.89 torch_reserved 0.94
+2026-11-29 02:25:08 outside used 8.71 avail 112.92
+2026-11-29 02:25:08 used 8.70 avail 112.93 torch_reserved 0.94
+2026-11-29 02:25:10 outside used 8.71 avail 112.91
+2026-11-29 02:25:10 used 8.70 avail 112.92 torch_reserved 0.94
+2026-11-29 02:25:12 outside used 8.73 avail 112.90
+2026-11-29 02:25:12 used 8.71 avail 112.92 torch_reserved 0.94
+2026-11-29 02:25:14 outside used 8.72 avail 112.90
+2026-11-29 02:25:14 used 8.72 avail 112.90 torch_reserved 0.94
+2026-11-29 02:25:16 outside used 8.77 avail 112.86
+2026-11-29 02:25:16 used 8.77 avail 112.86 torch_reserved 0.94
+2026-11-29 02:25:18 outside used 8.76 avail 112.87
+2026-11-29 02:25:18 used 8.77 avail 112.85 torch_reserved 0.94
+2026-11-29 02:25:20 outside used 8.76 avail 112.87
+2026-11-29 02:25:20 used 8.75 avail 112.88 torch_reserved 0.94
+2026-11-29 02:25:22 outside used 8.75 avail 112.87
+2026-11-29 02:25:22 used 8.75 avail 112.87 torch_reserved 0.94
+2026-11-29 02:25:24 outside used 8.74 avail 112.89
+2026-11-29 02:25:24 used 8.74 avail 112.89 torch_reserved 0.94
+2026-11-29 02:25:26 outside used 8.72 avail 112.90
+2026-11-29 02:25:26 used 8.73 avail 112.90 torch_reserved 0.94
+2026-11-29 02:25:28 outside used 8.72 avail 112.91
+2026-11-29 02:25:28 used 8.72 avail 112.90 torch_reserved 0.94
+2026-11-29 02:25:30 outside used 8.79 avail 112.84
+2026-11-29 02:25:30 used 8.81 avail 112.81 torch_reserved 0.94
+2026-11-29 02:25:32 outside used 8.78 avail 112.85
+2026-11-29 02:25:32 used 8.78 avail 112.85 torch_reserved 0.94
+2026-11-29 02:25:34 outside used 8.77 avail 112.86
+2026-11-29 02:25:34 used 8.76 avail 112.87 torch_reserved 0.94
+2026-11-29 02:25:36 outside used 8.77 avail 112.86
+2026-11-29 02:25:36 used 8.75 avail 112.88 torch_reserved 0.94
+2026-11-29 02:25:38 outside used 8.76 avail 112.87
+2026-11-29 02:25:38 used 8.76 avail 112.86 torch_reserved 0.94
+2026-11-29 02:25:40 outside used 8.76 avail 112.87
+2026-11-29 02:25:40 used 8.76 avail 112.87 torch_reserved 0.94
+2026-11-29 02:25:42 outside used 8.81 avail 112.81
+2026-11-29 02:25:42 used 8.80 avail 112.83 torch_reserved 0.94
+2026-11-29 02:25:44 outside used 8.78 avail 112.84
+2026-11-29 02:25:44 used 8.78 avail 112.85 torch_reserved 0.94
+2026-11-29 02:25:46 outside used 8.82 avail 112.81
+2026-11-29 02:25:46 used 8.82 avail 112.81 torch_reserved 0.94
+2026-11-29 02:25:48 outside used 8.80 avail 112.83
+2026-11-29 02:25:48 used 8.81 avail 112.82 torch_reserved 0.94
+2026-11-29 02:25:50 outside used 8.78 avail 112.85
+2026-11-29 02:25:50 used 8.77 avail 112.85 torch_reserved 0.94
+2026-11-29 02:25:52 outside used 8.84 avail 112.79
+2026-11-29 02:25:52 used 8.84 avail 112.79 torch_reserved 0.94
+2026-11-29 02:25:54 outside used 8.84 avail 112.79
+2026-11-29 02:25:54 used 8.85 avail 112.77 torch_reserved 0.94
+2026-11-29 02:25:56 outside used 8.84 avail 112.79
+2026-11-29 02:25:56 used 8.84 avail 112.79 torch_reserved 0.94
+2026-11-29 02:25:58 outside used 8.87 avail 112.76
+2026-11-29 02:25:58 used 8.87 avail 112.76 torch_reserved 0.94
+2026-11-29 02:26:00 outside used 8.86 avail 112.77
+2026-11-29 02:26:00 used 8.86 avail 112.77 torch_reserved 0.94
+2026-11-29 02:26:02 outside used 8.95 avail 112.67
+2026-11-29 02:26:02 used 8.96 avail 112.67 torch_reserved 0.94
+2026-11-29 02:26:04 outside used 9.12 avail 112.51
+2026-11-29 02:26:04 used 9.15 avail 112.48 torch_reserved 0.94
+2026-11-29 02:26:06 outside used 9.10 avail 112.52
+2026-11-29 02:26:06 used 9.10 avail 112.53 torch_reserved 0.94
+2026-11-29 02:26:08 outside used 9.08 avail 112.54
+2026-11-29 02:26:08 used 9.07 avail 112.56 torch_reserved 0.94
+2026-11-29 02:26:10 outside used 9.08 avail 112.55
+2026-11-29 02:26:10 used 9.08 avail 112.55 torch_reserved 0.94
+2026-11-29 02:26:12 outside used 9.06 avail 112.56
+2026-11-29 02:26:12 used 9.09 avail 112.54 torch_reserved 0.94
+2026-11-29 02:26:14 outside used 9.07 avail 112.56
+2026-11-29 02:26:14 used 9.05 avail 112.58 torch_reserved 0.94
+2026-11-29 02:26:16 outside used 9.03 avail 112.60
+2026-11-29 02:26:16 used 9.03 avail 112.60 torch_reserved 0.94
+2026-11-29 02:26:18 outside used 9.02 avail 112.60
+2026-11-29 02:26:18 used 9.02 avail 112.60 torch_reserved 0.94
+2026-11-29 02:26:20 outside used 9.06 avail 112.57
+2026-11-29 02:26:20 used 9.11 avail 112.52 torch_reserved 0.94
+2026-11-29 02:26:22 outside used 9.12 avail 112.51
+2026-11-29 02:26:22 used 9.09 avail 112.53 torch_reserved 0.94
+2026-11-29 02:26:24 outside used 9.11 avail 112.52
+2026-11-29 02:26:24 used 9.11 avail 112.52 torch_reserved 0.94
+2026-11-29 02:26:26 outside used 9.11 avail 112.52
+2026-11-29 02:26:26 used 9.09 avail 112.53 torch_reserved 0.94
+2026-11-29 02:26:28 outside used 9.09 avail 112.54
+2026-11-29 02:26:28 used 9.03 avail 112.59 torch_reserved 0.94
+2026-11-29 02:26:30 outside used 9.03 avail 112.60
+2026-11-29 02:26:30 used 9.03 avail 112.60 torch_reserved 0.94
+2026-11-29 02:26:32 outside used 9.04 avail 112.59
+2026-11-29 02:26:32 used 9.04 avail 112.59 torch_reserved 0.94
+2026-11-29 02:26:34 outside used 9.00 avail 112.63
+2026-11-29 02:26:34 used 9.00 avail 112.63 torch_reserved 0.94
+2026-11-29 02:26:36 outside used 9.04 avail 112.59
+2026-11-29 02:26:36 used 9.06 avail 112.57 torch_reserved 0.94
+2026-11-29 02:26:38 outside used 9.04 avail 112.59
+2026-11-29 02:26:38 used 9.04 avail 112.59 torch_reserved 0.94
+2026-11-29 02:26:40 outside used 9.06 avail 112.57
+2026-11-29 02:26:40 used 9.06 avail 112.57 torch_reserved 0.94
+2026-11-29 02:26:42 outside used 9.08 avail 112.55
+2026-11-29 02:26:42 used 9.07 avail 112.55 torch_reserved 0.94
+2026-11-29 02:26:44 outside used 9.04 avail 112.58
+2026-11-29 02:26:44 used 9.05 avail 112.57 torch_reserved 0.94
+2026-11-29 02:26:46 outside used 9.08 avail 112.54
+2026-11-29 02:26:46 used 9.10 avail 112.53 torch_reserved 0.94
+2026-11-29 02:26:48 outside used 9.11 avail 112.52
+2026-11-29 02:26:48 used 9.10 avail 112.53 torch_reserved 0.94
+2026-11-29 02:26:50 outside used 9.11 avail 112.52
+2026-11-29 02:26:50 used 9.10 avail 112.53 torch_reserved 0.94
+2026-11-29 02:26:52 outside used 9.08 avail 112.54
+2026-11-29 02:26:52 used 9.08 avail 112.55 torch_reserved 0.94
+2026-11-29 02:26:54 outside used 9.07 avail 112.56
+2026-11-29 02:26:54 used 9.07 avail 112.55 torch_reserved 0.94
+2026-11-29 02:26:56 outside used 9.07 avail 112.55
+2026-11-29 02:26:56 used 9.07 avail 112.55 torch_reserved 0.94
+2026-11-29 02:26:58 outside used 9.13 avail 112.50
+2026-11-29 02:26:58 used 9.11 avail 112.51 torch_reserved 0.94
+2026-11-29 02:27:00 outside used 9.13 avail 112.50
+2026-11-29 02:27:00 used 9.15 avail 112.48 torch_reserved 0.94
+2026-11-29 02:27:02 outside used 9.10 avail 112.53
+2026-11-29 02:27:02 used 9.08 avail 112.54 torch_reserved 0.94
+2026-11-29 02:27:04 outside used 9.06 avail 112.56
+2026-11-29 02:27:04 used 9.07 avail 112.56 torch_reserved 0.94
+2026-11-29 02:27:06 outside used 9.07 avail 112.56
+2026-11-29 02:27:06 used 9.06 avail 112.57 torch_reserved 0.94
+2026-11-29 02:27:08 outside used 9.06 avail 112.57
+2026-11-29 02:27:08 used 9.04 avail 112.58 torch_reserved 0.94
+2026-11-29 02:27:10 outside used 9.06 avail 112.56
+2026-11-29 02:27:10 used 9.04 avail 112.58 torch_reserved 0.94
+2026-11-29 02:27:12 outside used 9.05 avail 112.58
+2026-11-29 02:27:12 used 9.06 avail 112.57 torch_reserved 0.94
+2026-11-29 02:27:14 outside used 9.06 avail 112.57
+2026-11-29 02:27:14 used 9.09 avail 112.54 torch_reserved 0.94
+2026-11-29 02:27:16 outside used 9.09 avail 112.54
+2026-11-29 02:27:16 used 9.11 avail 112.52 torch_reserved 0.94
+2026-11-29 02:27:18 outside used 9.13 avail 112.49
+2026-11-29 02:27:18 used 9.16 avail 112.47 torch_reserved 0.94
+2026-11-29 02:27:20 outside used 9.13 avail 112.50
+2026-11-29 02:27:20 used 9.10 avail 112.52 torch_reserved 0.94
+2026-11-29 02:27:22 outside used 9.14 avail 112.49
+2026-11-29 02:27:22 used 9.12 avail 112.51 torch_reserved 0.94
+2026-11-29 02:27:24 outside used 9.11 avail 112.51
+2026-11-29 02:27:24 used 9.11 avail 112.52 torch_reserved 0.94
+2026-11-29 02:27:26 outside used 9.14 avail 112.48
+2026-11-29 02:27:26 used 9.17 avail 112.46 torch_reserved 0.94
+2026-11-29 02:27:28 outside used 9.17 avail 112.46
+2026-11-29 02:27:28 used 9.18 avail 112.45 torch_reserved 0.94
+2026-11-29 02:27:30 outside used 9.20 avail 112.43
+2026-11-29 02:27:30 used 9.22 avail 112.41 torch_reserved 0.94
+2026-11-29 02:27:32 outside used 9.20 avail 112.42
+2026-11-29 02:27:32 used 9.20 avail 112.43 torch_reserved 0.94
+2026-11-29 02:27:34 outside used 9.18 avail 112.45
+2026-11-29 02:27:34 used 9.21 avail 112.42 torch_reserved 0.94
+2026-11-29 02:27:36 outside used 9.21 avail 112.41
+2026-11-29 02:27:36 used 9.20 avail 112.43 torch_reserved 0.94
+2026-11-29 02:27:38 outside used 9.26 avail 112.37
+2026-11-29 02:27:38 used 9.23 avail 112.40 torch_reserved 0.94
+2026-11-29 02:27:40 outside used 9.28 avail 112.34
+2026-11-29 02:27:41 used 9.27 avail 112.36 torch_reserved 0.94
+2026-11-29 02:27:42 outside used 9.25 avail 112.38
+2026-11-29 02:27:43 used 9.30 avail 112.33 torch_reserved 0.94
+2026-11-29 02:27:44 outside used 9.30 avail 112.32
+2026-11-29 02:27:45 used 9.31 avail 112.32 torch_reserved 0.94
+2026-11-29 02:27:46 outside used 9.34 avail 112.29
+2026-11-29 02:27:47 used 9.33 avail 112.29 torch_reserved 0.94
+2026-11-29 02:27:48 outside used 9.32 avail 112.31
+2026-11-29 02:27:49 used 9.35 avail 112.28 torch_reserved 0.94
+2026-11-29 02:27:50 outside used 9.35 avail 112.27
+2026-11-29 02:27:51 used 9.34 avail 112.29 torch_reserved 0.94
+2026-11-29 02:27:52 outside used 9.34 avail 112.28
+2026-11-29 02:27:53 used 9.37 avail 112.26 torch_reserved 0.94
+2026-11-29 02:27:54 outside used 9.36 avail 112.27
+2026-11-29 02:27:55 used 9.35 avail 112.27 torch_reserved 0.94
+2026-11-29 02:27:56 outside used 9.33 avail 112.30
+2026-11-29 02:27:57 used 9.33 avail 112.29 torch_reserved 0.94
+2026-11-29 02:27:58 outside used 9.32 avail 112.31
+2026-11-29 02:27:59 used 9.35 avail 112.28 torch_reserved 0.94
+2026-11-29 02:28:00 outside used 9.33 avail 112.29
+2026-11-29 02:28:01 used 9.32 avail 112.31 torch_reserved 0.94
+2026-11-29 02:28:02 outside used 9.34 avail 112.29
+2026-11-29 02:28:03 used 9.34 avail 112.29 torch_reserved 0.94
+2026-11-29 02:28:04 outside used 9.37 avail 112.25
+2026-11-29 02:28:05 used 9.36 avail 112.27 torch_reserved 0.94
+2026-11-29 02:28:06 outside used 9.34 avail 112.28
+2026-11-29 02:28:07 used 9.33 avail 112.29 torch_reserved 0.94
+2026-11-29 02:28:08 outside used 9.35 avail 112.28
+2026-11-29 02:28:09 used 9.35 avail 112.28 torch_reserved 0.94
+2026-11-29 02:28:10 outside used 9.33 avail 112.29
+2026-11-29 02:28:11 used 9.35 avail 112.27 torch_reserved 0.94
+2026-11-29 02:28:12 outside used 9.36 avail 112.27
+2026-11-29 02:28:13 used 9.36 avail 112.27 torch_reserved 0.94
+2026-11-29 02:28:14 outside used 9.36 avail 112.26
+2026-11-29 02:28:15 used 9.36 avail 112.26 torch_reserved 0.94
+2026-11-29 02:28:16 outside used 9.37 avail 112.26
+2026-11-29 02:28:17 used 9.40 avail 112.22 torch_reserved 0.94
+2026-11-29 02:28:18 outside used 9.78 avail 111.85
+2026-11-29 02:28:19 used 9.76 avail 111.87 torch_reserved 1.30
+2026-11-29 02:28:20 outside used 9.76 avail 111.87
+2026-11-29 02:28:21 used 9.83 avail 111.80 torch_reserved 1.30
+2026-11-29 02:28:22 outside used 9.85 avail 111.78
+2026-11-29 02:28:23 used 9.85 avail 111.78 torch_reserved 1.30
+2026-11-29 02:28:24 outside used 9.83 avail 111.80
+2026-11-29 02:28:25 used 9.82 avail 111.81 torch_reserved 1.30
+2026-11-29 02:28:26 outside used 9.79 avail 111.84
+2026-11-29 02:28:27 used 9.79 avail 111.84 torch_reserved 1.30
+2026-11-29 02:28:28 outside used 9.77 avail 111.86
+2026-11-29 02:28:29 used 9.76 avail 111.86 torch_reserved 1.30
+2026-11-29 02:28:30 outside used 9.78 avail 111.84
+2026-11-29 02:28:31 used 9.75 avail 111.87 torch_reserved 1.30
+2026-11-29 02:28:32 outside used 9.79 avail 111.84
+2026-11-29 02:28:33 used 9.77 avail 111.86 torch_reserved 1.34
+2026-11-29 02:28:34 outside used 9.84 avail 111.79
+2026-11-29 02:28:35 used 9.84 avail 111.79 torch_reserved 1.34
+2026-11-29 02:28:36 outside used 9.82 avail 111.81
+2026-11-29 02:28:37 used 9.88 avail 111.74 torch_reserved 1.34
+2026-11-29 02:28:38 outside used 9.86 avail 111.76
+2026-11-29 02:28:39 used 9.86 avail 111.77 torch_reserved 1.34
+2026-11-29 02:28:40 outside used 9.89 avail 111.74
+2026-11-29 02:28:41 used 9.89 avail 111.74 torch_reserved 1.34
+2026-11-29 02:28:42 outside used 9.88 avail 111.74
+2026-11-29 02:28:43 used 9.85 avail 111.77 torch_reserved 1.34
+2026-11-29 02:28:44 outside used 9.88 avail 111.75
+2026-11-29 02:28:45 used 9.87 avail 111.76 torch_reserved 1.34
+2026-11-29 02:28:46 outside used 9.89 avail 111.74
+2026-11-29 02:28:47 used 9.88 avail 111.74 torch_reserved 1.34
+2026-11-29 02:28:48 outside used 9.86 avail 111.76
+2026-11-29 02:28:49 used 9.86 avail 111.77 torch_reserved 1.34
+2026-11-29 02:28:50 outside used 9.87 avail 111.76
+2026-11-29 02:28:51 used 9.86 avail 111.76 torch_reserved 1.34
+2026-11-29 02:28:52 outside used 9.86 avail 111.76
+2026-11-29 02:28:53 used 9.86 avail 111.77 torch_reserved 1.34
+2026-11-29 02:28:54 outside used 10.45 avail 111.18
+2026-11-29 02:28:55 used 10.56 avail 111.07 torch_reserved 1.34
+2026-11-29 02:28:56 outside used 10.64 avail 110.99
+2026-11-29 02:28:57 used 10.73 avail 110.90 torch_reserved 1.34
+2026-11-29 02:28:58 outside used 10.81 avail 110.82
+2026-11-29 02:28:59 used 10.82 avail 110.81 torch_reserved 1.34
+2026-11-29 02:29:00 outside used 10.80 avail 110.83
+2026-11-29 02:29:01 used 10.76 avail 110.87 torch_reserved 1.34
+2026-11-29 02:29:02 outside used 10.73 avail 110.89
+2026-11-29 02:29:03 used 10.75 avail 110.87 torch_reserved 1.34
+2026-11-29 02:29:04 outside used 10.73 avail 110.90
+2026-11-29 02:29:05 used 10.71 avail 110.91 torch_reserved 1.34
+2026-11-29 02:29:06 outside used 10.68 avail 110.94
+2026-11-29 02:29:07 used 10.67 avail 110.96 torch_reserved 1.34
+2026-11-29 02:29:08 outside used 10.67 avail 110.96
+2026-11-29 02:29:09 used 10.66 avail 110.97 torch_reserved 1.34
+2026-11-29 02:29:10 outside used 10.66 avail 110.97
+2026-11-29 02:29:11 used 10.64 avail 110.99 torch_reserved 1.34
+2026-11-29 02:29:12 outside used 10.62 avail 111.00
+2026-11-29 02:29:13 used 10.63 avail 110.99 torch_reserved 1.34
+2026-11-29 02:29:14 outside used 10.61 avail 111.01
+2026-11-29 02:29:15 used 10.59 avail 111.04 torch_reserved 1.34
+2026-11-29 02:29:16 outside used 10.59 avail 111.04
+2026-11-29 02:29:17 used 10.57 avail 111.05 torch_reserved 1.34
+2026-11-29 02:29:18 outside used 10.61 avail 111.01
+2026-11-29 02:29:19 used 10.58 avail 111.04 torch_reserved 1.34
+2026-11-29 02:29:20 outside used 10.59 avail 111.03
+2026-11-29 02:29:21 used 10.55 avail 111.07 torch_reserved 1.34
+2026-11-29 02:29:22 outside used 10.55 avail 111.08
+2026-11-29 02:29:23 used 10.53 avail 111.09 torch_reserved 1.34
+2026-11-29 02:29:24 outside used 10.59 avail 111.04
+2026-11-29 02:29:25 used 10.58 avail 111.05 torch_reserved 1.34
+2026-11-29 02:29:26 outside used 10.57 avail 111.06
+2026-11-29 02:29:27 used 10.55 avail 111.08 torch_reserved 1.34
+2026-11-29 02:29:28 outside used 10.53 avail 111.10
+2026-11-29 02:29:29 used 10.52 avail 111.11 torch_reserved 1.34
+2026-11-29 02:29:30 outside used 10.50 avail 111.13
+2026-11-29 02:29:31 used 10.48 avail 111.14 torch_reserved 1.34
+2026-11-29 02:29:32 outside used 10.48 avail 111.15
+2026-11-29 02:29:33 used 10.47 avail 111.16 torch_reserved 1.34
+2026-11-29 02:29:34 outside used 10.48 avail 111.15
+2026-11-29 02:29:35 used 10.45 avail 111.17 torch_reserved 1.34
+2026-11-29 02:29:36 outside used 10.47 avail 111.16
+2026-11-29 02:29:37 used 10.47 avail 111.16 torch_reserved 1.34
+2026-11-29 02:29:38 outside used 10.45 avail 111.18
+2026-11-29 02:29:39 used 10.44 avail 111.19 torch_reserved 1.34
+2026-11-29 02:29:40 outside used 10.43 avail 111.19
+2026-11-29 02:29:41 used 10.45 avail 111.18 torch_reserved 1.34
+2026-11-29 02:29:42 outside used 10.45 avail 111.17
+2026-11-29 02:29:43 used 10.45 avail 111.18 torch_reserved 1.34
+2026-11-29 02:29:44 outside used 10.47 avail 111.16
+2026-11-29 02:29:45 used 10.52 avail 111.10 torch_reserved 1.34
+2026-11-29 02:29:46 outside used 10.53 avail 111.10
+2026-11-29 02:29:47 used 10.56 avail 111.07 torch_reserved 1.34
+2026-11-29 02:29:48 outside used 10.59 avail 111.03
+2026-11-29 02:29:49 used 10.61 avail 111.02 torch_reserved 1.34
+2026-11-29 02:29:50 outside used 10.61 avail 111.02
+2026-11-29 02:29:51 used 10.60 avail 111.03 torch_reserved 1.34
+2026-11-29 02:29:52 outside used 10.60 avail 111.03
+2026-11-29 02:29:53 used 10.59 avail 111.04 torch_reserved 1.34
+2026-11-29 02:29:54 outside used 10.60 avail 111.02
+2026-11-29 02:29:55 used 10.63 avail 111.00 torch_reserved 1.34
+2026-11-29 02:29:56 outside used 10.61 avail 111.01
+2026-11-29 02:29:57 used 10.62 avail 111.01 torch_reserved 1.34
+2026-11-29 02:29:58 outside used 10.63 avail 111.00
+2026-11-29 02:29:59 used 10.59 avail 111.04 torch_reserved 1.34
+2026-11-29 02:30:00 outside used 10.60 avail 111.03
+2026-11-29 02:30:01 used 10.61 avail 111.02 torch_reserved 1.34
+2026-11-29 02:30:02 outside used 10.62 avail 111.01
+2026-11-29 02:30:03 used 10.67 avail 110.96 torch_reserved 1.34
+2026-11-29 02:30:04 outside used 10.64 avail 110.98
+2026-11-29 02:30:05 used 10.67 avail 110.95 torch_reserved 1.34
+2026-11-29 02:30:06 outside used 10.67 avail 110.96
+2026-11-29 02:30:07 used 10.65 avail 110.98 torch_reserved 1.34
+2026-11-29 02:30:08 outside used 10.65 avail 110.97
+2026-11-29 02:30:09 used 10.63 avail 111.00 torch_reserved 1.34
+2026-11-29 02:30:10 outside used 10.63 avail 111.00
+2026-11-29 02:30:11 used 10.60 avail 111.03 torch_reserved 1.34
+2026-11-29 02:30:12 outside used 10.60 avail 111.03
+2026-11-29 02:30:13 used 10.62 avail 111.00 torch_reserved 1.34
+2026-11-29 02:30:14 outside used 10.63 avail 111.00
+2026-11-29 02:30:15 used 10.65 avail 110.97 torch_reserved 1.34
+2026-11-29 02:30:16 outside used 10.68 avail 110.95
+2026-11-29 02:30:17 used 10.65 avail 110.98 torch_reserved 1.34
+2026-11-29 02:30:18 outside used 10.64 avail 110.98
+2026-11-29 02:30:19 used 10.65 avail 110.98 torch_reserved 1.34
+2026-11-29 02:30:20 outside used 10.64 avail 110.99
+2026-11-29 02:30:21 used 10.62 avail 111.01 torch_reserved 1.34
+2026-11-29 02:30:22 outside used 10.62 avail 111.01
+2026-11-29 02:30:23 used 10.64 avail 110.99 torch_reserved 1.34
+2026-11-29 02:30:24 outside used 10.70 avail 110.92
+2026-11-29 02:30:25 used 10.70 avail 110.92 torch_reserved 1.34
+2026-11-29 02:30:26 outside used 10.74 avail 110.89
+2026-11-29 02:30:27 used 10.74 avail 110.89 torch_reserved 1.34
+2026-11-29 02:30:28 outside used 10.77 avail 110.86
+2026-11-29 02:30:29 used 10.80 avail 110.83 torch_reserved 1.34
+2026-11-29 02:30:30 outside used 10.77 avail 110.86
+2026-11-29 02:30:31 used 10.83 avail 110.80 torch_reserved 1.34
+2026-11-29 02:30:32 outside used 10.82 avail 110.81
+2026-11-29 02:30:33 used 10.81 avail 110.81 torch_reserved 1.34
+2026-11-29 02:30:34 outside used 10.77 avail 110.85
+2026-11-29 02:30:35 used 10.74 avail 110.89 torch_reserved 1.34
+2026-11-29 02:30:36 outside used 10.70 avail 110.92
+2026-11-29 02:30:37 used 9.82 avail 111.81 torch_reserved 0.41
+2026-11-29 02:30:38 outside used 10.09 avail 111.53
+2026-11-29 02:30:39 used 10.10 avail 111.53 torch_reserved 0.67
+2026-11-29 02:30:40 outside used 10.12 avail 111.51
+2026-11-29 02:30:41 used 10.33 avail 111.30 torch_reserved 0.88
+2026-11-29 02:30:42 outside used 10.34 avail 111.29
+2026-11-29 02:30:43 used 10.34 avail 111.29 torch_reserved 0.88
+2026-11-29 02:30:44 outside used 10.36 avail 111.26
+2026-11-29 02:30:45 used 10.36 avail 111.27 torch_reserved 0.88
+2026-11-29 02:30:46 outside used 10.34 avail 111.29
+2026-11-29 02:30:47 used 10.33 avail 111.29 torch_reserved 0.88
+2026-11-29 02:30:48 outside used 10.04 avail 111.59
+2026-11-29 02:30:49 used 10.06 avail 111.57 torch_reserved 0.59
+2026-11-29 02:30:50 outside used 10.31 avail 111.32
+2026-11-29 02:30:51 used 10.32 avail 111.31 torch_reserved 0.84
+2026-11-29 02:30:52 outside used 10.32 avail 111.31
+2026-11-29 02:30:53 used 10.01 avail 111.62 torch_reserved 0.53
+2026-11-29 02:30:54 outside used 9.85 avail 111.78
+2026-11-29 02:30:55 used 9.99 avail 111.63 torch_reserved 0.49
+2026-11-29 02:30:56 outside used 10.01 avail 111.62
+2026-11-29 02:30:57 used 10.24 avail 111.39 torch_reserved 0.72
+2026-11-29 02:30:58 outside used 10.24 avail 111.38
+2026-11-29 02:30:59 used 10.22 avail 111.40 torch_reserved 0.72
+2026-11-29 02:31:00 outside used 10.45 avail 111.18
+2026-11-29 02:31:01 used 10.44 avail 111.19 torch_reserved 0.94
+2026-11-29 02:31:02 outside used 10.48 avail 111.15
+2026-11-29 02:31:03 used 10.49 avail 111.14 torch_reserved 0.94
+2026-11-29 02:31:04 outside used 10.19 avail 111.43
+2026-11-29 02:31:05 used 10.44 avail 111.18 torch_reserved 0.90
+2026-11-29 02:31:06 outside used 10.42 avail 111.21
+2026-11-29 02:31:07 used 10.42 avail 111.21 torch_reserved 0.90
+2026-11-29 02:31:08 outside used 10.44 avail 111.18
+2026-11-29 02:31:09 used 10.48 avail 111.15 torch_reserved 0.90
+2026-11-29 02:31:10 outside used 10.18 avail 111.45
+2026-11-29 02:31:11 used 10.02 avail 111.61 torch_reserved 0.39
+2026-11-29 02:31:12 outside used 10.17 avail 111.46
+2026-11-29 02:31:13 used 10.25 avail 111.37 torch_reserved 0.63
+2026-11-29 02:31:14 outside used 10.49 avail 111.14
+2026-11-29 02:31:15 used 10.50 avail 111.13 torch_reserved 0.88
+2026-11-29 02:31:16 outside used 10.50 avail 111.13
+2026-11-29 02:31:17 used 10.69 avail 110.94 torch_reserved 1.08
+2026-11-29 02:31:18 outside used 10.68 avail 110.95
+2026-11-29 02:31:19 used 10.69 avail 110.93 torch_reserved 1.08
+2026-11-29 02:31:20 outside used 10.71 avail 110.92
+2026-11-29 02:31:21 used 10.19 avail 111.43 torch_reserved 0.59
+2026-11-29 02:31:22 outside used 10.67 avail 110.96
+2026-11-29 02:31:23 used 10.67 avail 110.96 torch_reserved 1.04
+2026-11-29 02:31:24 outside used 10.70 avail 110.93
+2026-11-29 02:31:25 used 10.72 avail 110.90 torch_reserved 1.04
+2026-11-29 02:31:26 outside used 10.74 avail 110.89
+2026-11-29 02:31:27 used 10.37 avail 111.25 torch_reserved 0.72
+2026-11-29 02:31:28 outside used 10.13 avail 111.49
+2026-11-29 02:31:29 used 10.28 avail 111.34 torch_reserved 0.61
+2026-11-29 02:31:30 outside used 10.05 avail 111.58
+2026-11-29 02:31:31 used 10.30 avail 111.32 torch_reserved 0.63
+2026-11-29 02:31:32 outside used 10.32 avail 111.31
+2026-11-29 02:31:33 used 10.32 avail 111.31 torch_reserved 0.63
+2026-11-29 02:31:34 outside used 10.44 avail 111.19
+2026-11-29 02:31:35 used 10.42 avail 111.21 torch_reserved 0.76
+2026-11-29 02:31:36 outside used 10.42 avail 111.20
+2026-11-29 02:31:37 used 10.41 avail 111.21 torch_reserved 0.76
+2026-11-29 02:31:38 outside used 9.91 avail 111.71
+2026-11-29 02:31:39 used 10.05 avail 111.58 torch_reserved 0.35
+2026-11-29 02:31:40 outside used 10.17 avail 111.45
+2026-11-29 02:31:41 used 10.24 avail 111.39 torch_reserved 0.49
+2026-11-29 02:31:42 outside used 10.31 avail 111.32
+2026-11-29 02:31:43 used 10.30 avail 111.33 torch_reserved 0.57
+2026-11-29 02:31:44 outside used 10.51 avail 111.12
+2026-11-29 02:31:45 used 10.51 avail 111.12 torch_reserved 0.80
+2026-11-29 02:31:46 outside used 10.53 avail 111.10
+2026-11-29 02:31:47 used 10.14 avail 111.49 torch_reserved 0.39
+2026-11-29 02:31:48 outside used 10.37 avail 111.26
+2026-11-29 02:31:49 used 10.37 avail 111.25 torch_reserved 0.65
+2026-11-29 02:31:51 outside used 10.37 avail 111.25
+2026-11-29 02:31:51 used 10.55 avail 111.08 torch_reserved 0.80
+2026-11-29 02:31:53 outside used 10.53 avail 111.10
+2026-11-29 02:31:53 used 10.55 avail 111.08 torch_reserved 0.80
+2026-11-29 02:31:55 outside used 10.14 avail 111.49
+2026-11-29 02:31:55 used 10.27 avail 111.36 torch_reserved 0.53
+2026-11-29 02:31:57 outside used 10.34 avail 111.29
+2026-11-29 02:31:57 used 10.36 avail 111.27 torch_reserved 0.59
+2026-11-29 02:31:59 outside used 10.60 avail 111.03
+2026-11-29 02:31:59 used 10.59 avail 111.04 torch_reserved 0.84
+2026-11-29 02:32:01 outside used 10.59 avail 111.04
+2026-11-29 02:32:01 used 10.57 avail 111.05 torch_reserved 0.84
+2026-11-29 02:32:03 outside used 10.40 avail 111.22
+2026-11-29 02:32:03 used 10.41 avail 111.21 torch_reserved 0.71
+2026-11-29 02:32:05 outside used 10.40 avail 111.23
+2026-11-29 02:32:05 used 10.57 avail 111.05 torch_reserved 0.86
+2026-11-29 02:32:07 outside used 10.54 avail 111.09
+2026-11-29 02:32:07 used 10.62 avail 111.01 torch_reserved 0.86
+2026-11-29 02:32:09 outside used 10.62 avail 111.01
+2026-11-29 02:32:09 used 10.37 avail 111.26 torch_reserved 0.59
+2026-11-29 02:32:11 outside used 10.40 avail 111.22
+2026-11-29 02:32:11 used 10.45 avail 111.18 torch_reserved 0.65
+2026-11-29 02:32:13 outside used 10.76 avail 110.87
+2026-11-29 02:32:13 used 10.79 avail 110.83 torch_reserved 0.90
+2026-11-29 02:32:15 outside used 10.75 avail 110.87
+2026-11-29 02:32:15 used 10.75 avail 110.87 torch_reserved 0.90
+2026-11-29 02:32:17 outside used 10.41 avail 111.22
+2026-11-29 02:32:17 used 10.36 avail 111.27 torch_reserved 0.57
+2026-11-29 02:32:19 outside used 10.33 avail 111.30
+2026-11-29 02:32:19 used 10.34 avail 111.29 torch_reserved 0.57
+2026-11-29 02:32:21 outside used 10.31 avail 111.31
+2026-11-29 02:32:21 used 10.28 avail 111.34 torch_reserved 0.57
+2026-11-29 02:32:23 outside used 10.28 avail 111.34
+2026-11-29 02:32:23 used 10.34 avail 111.28 torch_reserved 0.61
+2026-11-29 02:32:25 outside used 10.33 avail 111.30
+2026-11-29 02:32:25 used 10.34 avail 111.29 torch_reserved 0.61
+2026-11-29 02:32:27 outside used 10.34 avail 111.29
+2026-11-29 02:32:27 used 10.36 avail 111.27 torch_reserved 0.65
+2026-11-29 02:32:29 outside used 10.43 avail 111.20
+2026-11-29 02:32:29 used 10.50 avail 111.13 torch_reserved 0.71
+2026-11-29 02:32:31 outside used 10.50 avail 111.13
+2026-11-29 02:32:31 used 10.49 avail 111.13 torch_reserved 0.71
+2026-11-29 02:32:33 outside used 10.56 avail 111.07
+2026-11-29 02:32:33 used 10.53 avail 111.10 torch_reserved 0.76
+2026-11-29 02:32:35 outside used 10.55 avail 111.08
+2026-11-29 02:32:35 used 10.10 avail 111.52 torch_reserved 0.33
+2026-11-29 02:32:37 outside used 10.28 avail 111.35
+2026-11-29 02:32:37 used 10.32 avail 111.31 torch_reserved 0.47
+2026-11-29 02:32:39 outside used 10.43 avail 111.19
+2026-11-29 02:32:39 used 10.69 avail 110.94 torch_reserved 0.78
+2026-11-29 02:32:41 outside used 10.69 avail 110.94
+2026-11-29 02:32:41 used 10.72 avail 110.91 torch_reserved 0.78
+2026-11-29 02:32:43 outside used 10.16 avail 111.47
+2026-11-29 02:32:43 used 10.65 avail 110.97 torch_reserved 0.76
+2026-11-29 02:32:45 outside used 10.34 avail 111.28
+2026-11-29 02:32:45 used 10.35 avail 111.28 torch_reserved 0.49
+2026-11-29 02:32:47 outside used 10.46 avail 111.17
+2026-11-29 02:32:47 used 10.68 avail 110.94 torch_reserved 0.80
+2026-11-29 02:32:49 outside used 10.66 avail 110.97
+2026-11-29 02:32:49 used 10.68 avail 110.94 torch_reserved 0.80
+2026-11-29 02:32:51 outside used 10.52 avail 111.11
+2026-11-29 02:32:51 used 10.26 avail 111.37 torch_reserved 0.39
+2026-11-29 02:32:53 outside used 10.39 avail 111.23
+2026-11-29 02:32:53 used 10.49 avail 111.14 torch_reserved 0.59
+2026-11-29 02:32:55 outside used 10.73 avail 110.90
+2026-11-29 02:32:55 used 10.73 avail 110.89 torch_reserved 0.84
+2026-11-29 02:32:57 outside used 10.74 avail 110.88
+2026-11-29 02:32:57 used 10.72 avail 110.91 torch_reserved 0.84
+2026-11-29 02:32:59 outside used 10.44 avail 111.19
+2026-11-29 02:32:59 used 10.61 avail 111.02 torch_reserved 0.72
+2026-11-29 02:33:01 outside used 10.61 avail 111.02
+2026-11-29 02:33:01 used 10.34 avail 111.29 torch_reserved 0.51
+2026-11-29 02:33:03 outside used 10.39 avail 111.24
+2026-11-29 02:33:03 used 10.36 avail 111.27 torch_reserved 0.45
+2026-11-29 02:33:05 outside used 10.48 avail 111.15
+2026-11-29 02:33:05 used 10.60 avail 111.03 torch_reserved 0.69
+2026-11-29 02:33:07 outside used 10.66 avail 110.97
+2026-11-29 02:33:07 used 10.60 avail 111.02 torch_reserved 0.73
+2026-11-29 02:33:09 outside used 10.74 avail 110.89
+2026-11-29 02:33:09 used 10.75 avail 110.88 torch_reserved 0.86
+2026-11-29 02:33:11 outside used 10.20 avail 111.43
+2026-11-29 02:33:11 used 10.17 avail 111.46 torch_reserved 0.31
+2026-11-29 02:33:13 outside used 10.59 avail 111.04
+2026-11-29 02:33:13 used 10.36 avail 111.27 torch_reserved 0.51
+2026-11-29 02:33:15 outside used 10.47 avail 111.16
+2026-11-29 02:33:15 used 10.13 avail 111.50 torch_reserved 0.22
+2026-11-29 02:33:17 outside used 10.21 avail 111.42
+2026-11-29 02:33:17 used 10.42 avail 111.20 torch_reserved 0.59
+2026-11-29 02:33:19 outside used 11.94 avail 109.69
+2026-11-29 02:33:19 used 12.78 avail 108.85 torch_reserved 2.54
+2026-11-29 02:33:21 outside used 12.76 avail 108.87
+2026-11-29 02:33:21 used 12.61 avail 109.02 torch_reserved 2.41
+2026-11-29 02:33:23 outside used 12.17 avail 109.46
+2026-11-29 02:33:24 used 13.00 avail 108.62 torch_reserved 2.80
+2026-11-29 02:33:25 outside used 12.87 avail 108.76
+2026-11-29 02:33:26 used 12.87 avail 108.76 torch_reserved 2.66
+2026-11-29 02:33:27 outside used 12.68 avail 108.95
+2026-11-29 02:33:28 used 13.50 avail 108.13 torch_reserved 3.29
+2026-11-29 02:33:29 outside used 13.49 avail 108.14
+2026-11-29 02:33:30 used 13.37 avail 108.25 torch_reserved 3.17
+2026-11-29 02:33:31 outside used 13.37 avail 108.26
+2026-11-29 02:33:32 used 12.86 avail 108.77 torch_reserved 2.66
+2026-11-29 02:33:33 outside used 12.28 avail 109.35
+2026-11-29 02:33:34 used 12.28 avail 109.35 torch_reserved 2.10
+2026-11-29 02:33:35 outside used 12.48 avail 109.15
+2026-11-29 02:33:36 used 12.39 avail 109.24 torch_reserved 2.23
+2026-11-29 02:33:37 outside used 12.60 avail 109.03
+2026-11-29 02:33:38 used 12.08 avail 109.55 torch_reserved 1.90
+2026-11-29 02:33:39 outside used 12.67 avail 108.95
+2026-11-29 02:33:40 used 11.20 avail 110.43 torch_reserved 1.04
+2026-11-29 02:33:41 outside used 12.87 avail 108.76
+2026-11-29 02:33:42 used 12.01 avail 109.62 torch_reserved 1.82
+2026-11-29 02:33:43 outside used 12.01 avail 109.62
+2026-11-29 02:33:44 used 12.36 avail 109.27 torch_reserved 2.17
+2026-11-29 02:33:45 outside used 12.06 avail 109.56
+2026-11-29 02:33:46 used 12.47 avail 109.15 torch_reserved 2.29
+2026-11-29 02:33:47 outside used 12.17 avail 109.46
+2026-11-29 02:33:48 used 12.34 avail 109.29 torch_reserved 2.17
+2026-11-29 02:33:49 outside used 11.57 avail 110.06
+2026-11-29 02:33:50 used 11.75 avail 109.88 torch_reserved 1.61
+2026-11-29 02:33:51 outside used 12.56 avail 109.07
+2026-11-29 02:33:52 used 12.56 avail 109.06 torch_reserved 2.41
+2026-11-29 02:33:53 outside used 12.57 avail 109.06
+2026-11-29 02:33:54 used 12.45 avail 109.18 torch_reserved 2.29
+2026-11-29 02:33:55 outside used 12.97 avail 108.66
+2026-11-29 02:33:56 used 12.83 avail 108.80 torch_reserved 2.66
+2026-11-29 02:33:57 outside used 12.83 avail 108.80
+2026-11-29 02:33:58 used 12.84 avail 108.78 torch_reserved 2.66
+2026-11-29 02:33:59 outside used 12.57 avail 109.06
+2026-11-29 02:34:00 used 12.57 avail 109.06 torch_reserved 2.41
+2026-11-29 02:34:01 outside used 13.47 avail 108.16
+2026-11-29 02:34:02 used 13.47 avail 108.16 torch_reserved 3.29
+2026-11-29 02:34:03 outside used 13.34 avail 108.28
+2026-11-29 02:34:04 used 13.35 avail 108.28 torch_reserved 3.17
+2026-11-29 02:34:05 outside used 13.35 avail 108.28
+2026-11-29 02:34:06 used 13.35 avail 108.27 torch_reserved 3.17
+2026-11-29 02:34:07 outside used 13.35 avail 108.28
+2026-11-29 02:34:08 used 12.83 avail 108.80 torch_reserved 2.66
+2026-11-29 02:34:09 outside used 12.83 avail 108.80
+2026-11-29 02:34:10 used 12.83 avail 108.80 torch_reserved 2.66
+2026-11-29 02:34:11 outside used 11.61 avail 110.02
+2026-11-29 02:34:12 used 12.45 avail 109.18 torch_reserved 2.29
+2026-11-29 02:34:13 outside used 11.14 avail 110.49
+2026-11-29 02:34:14 used 12.12 avail 109.50 torch_reserved 1.98
+2026-11-29 02:34:15 outside used 12.56 avail 109.06
+2026-11-29 02:34:16 used 12.56 avail 109.07 torch_reserved 2.41
+2026-11-29 02:34:17 outside used 12.38 avail 109.25
+2026-11-29 02:34:18 used 12.55 avail 109.08 torch_reserved 2.41
+2026-11-29 02:34:19 outside used 12.81 avail 108.81
+2026-11-29 02:34:20 used 12.66 avail 108.97 torch_reserved 2.54
+2026-11-29 02:34:21 outside used 11.86 avail 109.77
+2026-11-29 02:34:22 used 10.86 avail 110.77 torch_reserved 0.78
+2026-11-29 02:34:23 outside used 12.32 avail 109.31
+2026-11-29 02:34:24 used 12.03 avail 109.60 torch_reserved 1.88
+2026-11-29 02:34:25 outside used 12.44 avail 109.19
+2026-11-29 02:34:26 used 12.43 avail 109.20 torch_reserved 2.29
+2026-11-29 02:34:27 outside used 12.13 avail 109.50
+2026-11-29 02:34:28 used 12.56 avail 109.07 torch_reserved 2.41
+2026-11-29 02:34:29 outside used 11.06 avail 110.56
+2026-11-29 02:34:30 used 12.57 avail 109.05 torch_reserved 2.41
+2026-11-29 02:34:31 outside used 12.83 avail 108.80
+2026-11-29 02:34:32 used 13.34 avail 108.28 torch_reserved 3.17
+2026-11-29 02:34:33 outside used 13.34 avail 108.28
+2026-11-29 02:34:34 used 11.18 avail 110.44 torch_reserved 2.03
+2026-11-29 02:34:35 outside used 12.06 avail 109.57
+2026-11-29 02:34:36 used 12.32 avail 109.31 torch_reserved 2.17
+2026-11-29 02:34:37 outside used 12.33 avail 109.30
+2026-11-29 02:34:38 used 11.32 avail 110.30 torch_reserved 1.20
+2026-11-29 02:34:39 outside used 11.19 avail 110.44
+2026-11-29 02:34:40 used 11.70 avail 109.92 torch_reserved 0.51
+2026-11-29 02:34:41 outside used 17.51 avail 104.12
+2026-11-29 02:34:42 used 20.82 avail 100.81 torch_reserved 9.18
+2026-11-29 02:34:43 outside used 20.81 avail 100.81
+2026-11-29 02:34:44 used 20.81 avail 100.81 torch_reserved 9.18
+2026-11-29 02:34:45 outside used 20.82 avail 100.81
+2026-11-29 02:34:46 used 18.27 avail 103.35 torch_reserved 7.19
+2026-11-29 02:34:47 outside used 20.34 avail 101.29
+2026-11-29 02:34:48 used 20.34 avail 101.28 torch_reserved 8.69
+2026-11-29 02:34:49 outside used 16.54 avail 105.08
+2026-11-29 02:34:50 used 18.55 avail 103.08 torch_reserved 6.93
+2026-11-29 02:34:51 outside used 21.62 avail 100.01
+2026-11-29 02:34:52 used 21.85 avail 99.78 torch_reserved 10.18
+2026-11-29 02:34:53 outside used 21.84 avail 99.79
+2026-11-29 02:34:54 used 21.84 avail 99.79 torch_reserved 10.18
+2026-11-29 02:34:55 outside used 15.50 avail 106.13
+2026-11-29 02:34:56 used 21.34 avail 100.29 torch_reserved 9.69
+2026-11-29 02:34:57 outside used 21.34 avail 100.28
+2026-11-29 02:34:58 used 21.34 avail 100.29 torch_reserved 9.69
+2026-11-29 02:34:59 outside used 21.34 avail 100.29
+2026-11-29 02:35:00 used 22.09 avail 99.54 torch_reserved 10.43
+2026-11-29 02:35:01 outside used 20.81 avail 100.82
+2026-11-29 02:35:02 used 20.81 avail 100.82 torch_reserved 9.18
+2026-11-29 02:35:03 outside used 23.88 avail 97.75
+2026-11-29 02:35:04 used 24.14 avail 97.49 torch_reserved 12.44
+2026-11-29 02:35:05 outside used 24.13 avail 97.50
+2026-11-29 02:35:06 used 24.13 avail 97.50 torch_reserved 12.44
+2026-11-29 02:35:07 outside used 24.13 avail 97.49
+2026-11-29 02:35:08 used 24.13 avail 97.49 torch_reserved 12.44
+2026-11-29 02:35:09 outside used 24.13 avail 97.50
+2026-11-29 02:35:10 used 24.08 avail 97.55 torch_reserved 2.58
+2026-11-29 02:35:11 outside used 23.61 avail 98.02
+2026-11-29 02:35:12 used 23.61 avail 98.02 torch_reserved 11.93
+2026-11-29 02:35:13 outside used 23.62 avail 98.00
+2026-11-29 02:35:14 used 23.62 avail 98.00 torch_reserved 11.93
+2026-11-29 02:35:15 outside used 23.64 avail 97.99
+2026-11-29 02:35:16 used 23.64 avail 97.99 torch_reserved 11.93
+2026-11-29 02:35:17 outside used 23.62 avail 98.01
+2026-11-29 02:35:18 used 14.69 avail 106.94 torch_reserved 3.69
+2026-11-29 02:35:19 outside used 14.63 avail 107.00
+2026-11-29 02:35:20 used 16.67 avail 104.95 torch_reserved 5.12
+2026-11-29 02:35:21 outside used 18.79 avail 102.83
+2026-11-29 02:35:22 used 18.78 avail 102.85 torch_reserved 7.19
+2026-11-29 02:35:23 outside used 18.78 avail 102.85
+2026-11-29 02:35:24 used 17.88 avail 103.75 torch_reserved 6.68
+2026-11-29 02:35:25 outside used 19.78 avail 101.85
+2026-11-29 02:35:26 used 17.17 avail 104.46 torch_reserved 5.63
+2026-11-29 02:35:27 outside used 19.26 avail 102.36
+2026-11-29 02:35:28 used 19.27 avail 102.36 torch_reserved 7.68
+2026-11-29 02:35:29 outside used 19.52 avail 102.10
+2026-11-29 02:35:30 used 20.30 avail 101.33 torch_reserved 8.69
+2026-11-29 02:35:31 outside used 20.31 avail 101.32
+2026-11-29 02:35:32 used 18.19 avail 103.44 torch_reserved 6.62
+2026-11-29 02:35:33 outside used 18.85 avail 102.77
+2026-11-29 02:35:34 used 20.31 avail 101.32 torch_reserved 8.70
+2026-11-29 02:35:35 outside used 20.29 avail 101.34
+2026-11-29 02:35:36 used 20.30 avail 101.33 torch_reserved 8.70
+2026-11-29 02:35:37 outside used 20.98 avail 100.65
+2026-11-29 02:35:38 used 21.31 avail 100.32 torch_reserved 9.69
+2026-11-29 02:35:39 outside used 21.31 avail 100.32
+2026-11-29 02:35:40 used 21.31 avail 100.32 torch_reserved 9.69
+2026-11-29 02:35:41 outside used 21.31 avail 100.32
+2026-11-29 02:35:42 used 15.85 avail 105.78 torch_reserved 4.34
+2026-11-29 02:35:43 outside used 18.62 avail 103.01
+2026-11-29 02:35:44 used 18.62 avail 103.01 torch_reserved 7.05
+2026-11-29 02:35:45 outside used 19.33 avail 102.29
+2026-11-29 02:35:46 used 14.89 avail 106.74 torch_reserved 3.46
+2026-11-29 02:35:47 outside used 18.88 avail 102.75
+2026-11-29 02:35:48 used 18.91 avail 102.72 torch_reserved 7.31
+2026-11-29 02:35:49 outside used 19.79 avail 101.83
+2026-11-29 02:35:50 used 19.79 avail 101.84 torch_reserved 8.19
+2026-11-29 02:35:51 outside used 16.61 avail 105.01
+2026-11-29 02:35:52 used 19.39 avail 102.24 torch_reserved 7.80
+2026-11-29 02:35:53 outside used 19.38 avail 102.24
+2026-11-29 02:35:54 used 20.05 avail 101.57 torch_reserved 8.44
+2026-11-29 02:35:55 outside used 20.31 avail 101.32
+2026-11-29 02:35:56 used 18.55 avail 103.08 torch_reserved 2.58
+2026-11-29 02:35:57 outside used 19.88 avail 101.75
+2026-11-29 02:35:58 used 15.54 avail 106.09 torch_reserved 6.00
+2026-11-29 02:35:59 outside used 15.45 avail 106.18
+2026-11-29 02:36:00 used 17.75 avail 103.88 torch_reserved 6.19
+2026-11-29 02:36:01 outside used 14.25 avail 107.37
+2026-11-29 02:36:02 used 21.58 avail 100.05 torch_reserved 9.94
+2026-11-29 02:36:03 outside used 21.58 avail 100.05
+2026-11-29 02:36:04 used 21.57 avail 100.05 torch_reserved 9.94
+2026-11-29 02:36:05 outside used 14.06 avail 107.57
+2026-11-29 02:36:06 used 21.06 avail 100.57 torch_reserved 9.43
+2026-11-29 02:36:07 outside used 21.06 avail 100.57
+2026-11-29 02:36:08 used 14.68 avail 106.95 torch_reserved 2.58
+2026-11-29 02:36:09 outside used 19.78 avail 101.85
+2026-11-29 02:36:10 used 21.07 avail 100.56 torch_reserved 9.43
+2026-11-29 02:36:11 outside used 21.06 avail 100.56
+2026-11-29 02:36:12 used 21.08 avail 100.55 torch_reserved 9.43
+2026-11-29 02:36:13 outside used 21.08 avail 100.55
+2026-11-29 02:36:14 used 20.57 avail 101.06 torch_reserved 8.93
+2026-11-29 02:36:15 outside used 20.55 avail 101.07
+2026-11-29 02:36:16 used 20.55 avail 101.07 torch_reserved 8.93
+2026-11-29 02:36:17 outside used 20.56 avail 101.07
+2026-11-29 02:36:18 used 15.21 avail 106.41 torch_reserved 3.69
+2026-11-29 02:36:19 outside used 21.58 avail 100.05
+2026-11-29 02:36:20 used 22.60 avail 99.03 torch_reserved 10.94
+2026-11-29 02:36:21 outside used 22.60 avail 99.02
+2026-11-29 02:36:22 used 22.60 avail 99.02 torch_reserved 10.94
+2026-11-29 02:36:23 outside used 22.14 avail 99.49
+2026-11-29 02:36:24 used 22.08 avail 99.55 torch_reserved 10.43
+2026-11-29 02:36:25 outside used 22.07 avail 99.56
+2026-11-29 02:36:26 used 22.07 avail 99.56 torch_reserved 10.43
+2026-11-29 02:36:27 outside used 22.07 avail 99.56
+2026-11-29 02:36:28 used 21.77 avail 99.85 torch_reserved 10.18
+2026-11-29 02:36:29 outside used 22.07 avail 99.56
+2026-11-29 02:36:30 used 22.07 avail 99.56 torch_reserved 10.43
+2026-11-29 02:36:31 outside used 22.05 avail 99.58
+2026-11-29 02:36:32 used 22.07 avail 99.56 torch_reserved 10.43
+2026-11-29 02:36:33 outside used 22.07 avail 99.56
+2026-11-29 02:36:34 used 22.07 avail 99.56 torch_reserved 10.43
+2026-11-29 02:36:35 outside used 20.31 avail 101.32
+2026-11-29 02:36:36 used 21.04 avail 100.59 torch_reserved 9.43
+2026-11-29 02:36:37 outside used 21.04 avail 100.59
+2026-11-29 02:36:38 used 21.04 avail 100.59 torch_reserved 9.43
+2026-11-29 02:36:39 outside used 21.03 avail 100.59
+2026-11-29 02:36:40 used 21.03 avail 100.59 torch_reserved 9.43
+2026-11-29 02:36:41 outside used 21.04 avail 100.59
+2026-11-29 02:36:42 used 19.50 avail 102.13 torch_reserved 7.93
+2026-11-29 02:36:43 outside used 24.12 avail 97.51
+2026-11-29 02:36:44 used 24.86 avail 96.76 torch_reserved 13.18
+2026-11-29 02:36:45 outside used 24.86 avail 96.76
+2026-11-29 02:36:46 used 24.88 avail 96.75 torch_reserved 13.18
+2026-11-29 02:36:47 outside used 24.88 avail 96.75
+2026-11-29 02:36:48 used 20.23 avail 101.40 torch_reserved 8.69
+2026-11-29 02:36:49 outside used 20.31 avail 101.32
+2026-11-29 02:36:50 used 24.35 avail 97.27 torch_reserved 12.68
+2026-11-29 02:36:51 outside used 24.35 avail 97.27
+2026-11-29 02:36:52 used 24.38 avail 97.25 torch_reserved 12.68
+2026-11-29 02:36:53 outside used 24.38 avail 97.25
+2026-11-29 02:36:54 used 18.13 avail 103.49 torch_reserved 2.58
+2026-11-29 02:36:55 outside used 15.60 avail 106.03
+2026-11-29 02:36:56 used 24.40 avail 97.23 torch_reserved 12.68
+2026-11-29 02:36:57 outside used 24.39 avail 97.23
+2026-11-29 02:36:58 used 24.38 avail 97.25 torch_reserved 12.68
+2026-11-29 02:36:59 outside used 24.38 avail 97.25
+2026-11-29 02:37:00 used 24.36 avail 97.26 torch_reserved 12.68
+2026-11-29 02:37:01 outside used 24.36 avail 97.26
+2026-11-29 02:37:03 used 24.37 avail 97.26 torch_reserved 12.68
+2026-11-29 02:37:03 outside used 24.38 avail 97.25
+2026-11-29 02:37:05 used 24.38 avail 97.25 torch_reserved 12.68
+2026-11-29 02:37:05 outside used 24.38 avail 97.25
+2026-11-29 02:37:07 used 24.37 avail 97.26 torch_reserved 12.68
+2026-11-29 02:37:07 outside used 20.31 avail 101.32
+2026-11-29 02:37:09 used 22.33 avail 99.30 torch_reserved 10.68
+2026-11-29 02:37:09 outside used 22.33 avail 99.30
+2026-11-29 02:37:11 used 22.32 avail 99.31 torch_reserved 10.68
+2026-11-29 02:37:11 outside used 22.32 avail 99.31
+2026-11-29 02:37:13 used 22.32 avail 99.31 torch_reserved 10.68
+2026-11-29 02:37:13 outside used 22.32 avail 99.31
+2026-11-29 02:37:15 used 22.33 avail 99.30 torch_reserved 10.68
+2026-11-29 02:37:15 outside used 22.33 avail 99.30
+2026-11-29 02:37:17 used 22.33 avail 99.30 torch_reserved 10.68
+2026-11-29 02:37:17 outside used 22.33 avail 99.30
+2026-11-29 02:37:19 used 22.33 avail 99.30 torch_reserved 10.68
+2026-11-29 02:37:19 outside used 20.75 avail 100.88
+2026-11-29 02:37:21 used 18.77 avail 102.86 torch_reserved 7.19
+2026-11-29 02:37:21 outside used 18.77 avail 102.86
+2026-11-29 02:37:23 used 18.77 avail 102.86 torch_reserved 7.19
+2026-11-29 02:37:23 outside used 15.95 avail 105.67
+2026-11-29 02:37:25 used 20.54 avail 101.09 torch_reserved 8.93
+2026-11-29 02:37:25 outside used 20.54 avail 101.09
+2026-11-29 02:37:27 used 20.54 avail 101.08 torch_reserved 8.93
+2026-11-29 02:37:27 outside used 14.68 avail 106.95
+2026-11-29 02:37:29 used 20.55 avail 101.07 torch_reserved 8.93
+2026-11-29 02:37:29 outside used 20.55 avail 101.07
+2026-11-29 02:37:31 used 20.57 avail 101.06 torch_reserved 8.93
+2026-11-29 02:37:31 outside used 16.80 avail 104.83
+2026-11-29 02:37:33 used 19.28 avail 102.35 torch_reserved 7.68
+2026-11-29 02:37:33 outside used 19.27 avail 102.36
+2026-11-29 02:37:35 used 19.28 avail 102.35 torch_reserved 7.68
+2026-11-29 02:37:35 outside used 17.76 avail 103.86
+2026-11-29 02:37:37 used 21.06 avail 100.56 torch_reserved 9.44
+2026-11-29 02:37:37 outside used 21.07 avail 100.56
+2026-11-29 02:37:39 used 21.06 avail 100.56 torch_reserved 9.44
+2026-11-29 02:37:39 outside used 21.05 avail 100.57
+2026-11-29 02:37:41 used 20.66 avail 100.96 torch_reserved 9.18
+2026-11-29 02:37:41 outside used 21.06 avail 100.57
+2026-11-29 02:37:43 used 21.06 avail 100.57 torch_reserved 9.44
+2026-11-29 02:37:43 outside used 21.06 avail 100.57
+2026-11-29 02:37:45 used 16.11 avail 105.52 torch_reserved 2.58
+2026-11-29 02:37:45 outside used 20.30 avail 101.33
+2026-11-29 02:37:47 used 20.30 avail 101.33 torch_reserved 8.70
+2026-11-29 02:37:47 outside used 20.30 avail 101.33
+2026-11-29 02:37:49 used 20.30 avail 101.33 torch_reserved 8.70
+2026-11-29 02:37:49 outside used 18.28 avail 103.34
+2026-11-29 02:37:51 used 22.09 avail 99.54 torch_reserved 10.43
+2026-11-29 02:37:51 outside used 22.09 avail 99.54
+2026-11-29 02:37:53 used 22.09 avail 99.53 torch_reserved 10.43
+2026-11-29 02:37:53 outside used 22.12 avail 99.51
+2026-11-29 02:37:55 used 22.10 avail 99.53 torch_reserved 10.43
+2026-11-29 02:37:55 outside used 22.10 avail 99.53
+2026-11-29 02:37:57 used 22.09 avail 99.54 torch_reserved 10.43
+2026-11-29 02:37:57 outside used 21.47 avail 100.16
+2026-11-29 02:37:59 used 22.09 avail 99.54 torch_reserved 10.43
+2026-11-29 02:37:59 outside used 22.09 avail 99.54
+2026-11-29 02:38:01 used 22.08 avail 99.55 torch_reserved 10.43
+2026-11-29 02:38:01 outside used 22.08 avail 99.55
+2026-11-29 02:38:03 used 18.64 avail 102.98 torch_reserved 7.06
+2026-11-29 02:38:03 outside used 18.64 avail 102.98
+2026-11-29 02:38:05 used 18.64 avail 102.99 torch_reserved 7.06
+2026-11-29 02:38:05 outside used 18.64 avail 102.99
+2026-11-29 02:38:07 used 20.10 avail 101.53 torch_reserved 8.50
+2026-11-29 02:38:07 outside used 20.10 avail 101.53
+2026-11-29 02:38:09 used 20.10 avail 101.52 torch_reserved 8.50
+2026-11-29 02:38:09 outside used 20.10 avail 101.52
+2026-11-29 02:38:11 used 20.10 avail 101.53 torch_reserved 8.50
+2026-11-29 02:38:11 outside used 20.10 avail 101.53
+2026-11-29 02:38:13 used 16.87 avail 104.76 torch_reserved 2.58
+2026-11-29 02:38:13 outside used 18.88 avail 102.74
+2026-11-29 02:38:15 used 18.88 avail 102.75 torch_reserved 7.31
+2026-11-29 02:38:15 outside used 18.88 avail 102.75
+2026-11-29 02:38:17 used 19.35 avail 102.27 torch_reserved 7.93
+2026-11-29 02:38:17 outside used 20.53 avail 101.10
+2026-11-29 02:38:19 used 20.52 avail 101.11 torch_reserved 8.93
+2026-11-29 02:38:19 outside used 20.52 avail 101.11
+2026-11-29 02:38:21 used 14.58 avail 107.05 torch_reserved 2.58
+2026-11-29 02:38:21 outside used 20.53 avail 101.09
+2026-11-29 02:38:23 used 20.52 avail 101.11 torch_reserved 8.93
+2026-11-29 02:38:23 outside used 20.52 avail 101.11
+2026-11-29 02:38:25 used 19.37 avail 102.26 torch_reserved 7.80
+2026-11-29 02:38:25 outside used 19.37 avail 102.26
+2026-11-29 02:38:27 used 19.38 avail 102.25 torch_reserved 7.80
+2026-11-29 02:38:27 outside used 19.38 avail 102.25
+2026-11-29 02:38:29 used 19.75 avail 101.87 torch_reserved 8.19
+2026-11-29 02:38:29 outside used 21.03 avail 100.60
+2026-11-29 02:38:31 used 21.03 avail 100.59 torch_reserved 9.44
+2026-11-29 02:38:31 outside used 21.03 avail 100.59
+2026-11-29 02:38:33 used 21.04 avail 100.58 torch_reserved 9.44
+2026-11-29 02:38:33 outside used 21.04 avail 100.58
+2026-11-29 02:38:35 used 21.04 avail 100.58 torch_reserved 9.44
+2026-11-29 02:38:35 outside used 21.05 avail 100.58
+2026-11-29 02:38:37 used 21.04 avail 100.59 torch_reserved 9.44
+2026-11-29 02:38:37 outside used 21.04 avail 100.59
+2026-11-29 02:38:39 used 22.06 avail 99.57 torch_reserved 10.43
+2026-11-29 02:38:39 outside used 22.06 avail 99.57
+2026-11-29 02:38:41 used 22.07 avail 99.56 torch_reserved 10.43
+2026-11-29 02:38:41 outside used 22.06 avail 99.57
+2026-11-29 02:38:43 used 22.06 avail 99.57 torch_reserved 10.43
+2026-11-29 02:38:43 outside used 22.04 avail 99.58
+2026-11-29 02:38:45 used 20.16 avail 101.47 torch_reserved 8.93
+2026-11-29 02:38:45 outside used 24.34 avail 97.29
+2026-11-29 02:38:47 used 24.34 avail 97.29 torch_reserved 12.68
+2026-11-29 02:38:47 outside used 24.34 avail 97.29
+2026-11-29 02:38:49 used 24.34 avail 97.29 torch_reserved 12.68
+2026-11-29 02:38:49 outside used 24.35 avail 97.28
+2026-11-29 02:38:51 used 24.35 avail 97.28 torch_reserved 12.68
+2026-11-29 02:38:51 outside used 24.34 avail 97.29
+2026-11-29 02:38:53 used 24.34 avail 97.29 torch_reserved 12.68
+2026-11-29 02:38:53 outside used 21.65 avail 99.98
+2026-11-29 02:38:55 used 19.00 avail 102.63 torch_reserved 7.45
+2026-11-29 02:38:55 outside used 19.00 avail 102.62
+2026-11-29 02:38:57 used 19.00 avail 102.62 torch_reserved 7.45
+2026-11-29 02:38:57 outside used 19.00 avail 102.63
+2026-11-29 02:38:59 used 19.00 avail 102.63 torch_reserved 7.45
+2026-11-29 02:38:59 outside used 18.62 avail 103.00
+2026-11-29 02:39:01 used 20.01 avail 101.61 torch_reserved 8.44
+2026-11-29 02:39:01 outside used 20.01 avail 101.61
+2026-11-29 02:39:03 used 20.03 avail 101.60 torch_reserved 8.44
+2026-11-29 02:39:03 outside used 20.03 avail 101.60
+2026-11-29 02:39:05 used 20.03 avail 101.59 torch_reserved 8.44
+2026-11-29 02:39:05 outside used 20.03 avail 101.59
+2026-11-29 02:39:07 used 20.03 avail 101.60 torch_reserved 8.44
+2026-11-29 02:39:07 outside used 17.69 avail 103.93
+2026-11-29 02:39:09 used 16.07 avail 105.56 torch_reserved 4.57
+2026-11-29 02:39:10 outside used 16.07 avail 105.56
+2026-11-29 02:39:11 used 16.09 avail 105.54 torch_reserved 4.57
+2026-11-29 02:39:12 outside used 16.09 avail 105.54
+2026-11-29 02:39:13 used 12.25 avail 109.38 torch_reserved 1.78
+2026-11-29 02:39:14 outside used 11.35 avail 110.27
+2026-11-29 02:39:15 used 11.64 avail 109.99 torch_reserved 1.45
+2026-11-29 02:39:16 outside used 11.62 avail 110.00
+2026-11-29 02:39:17 used 12.42 avail 109.21 torch_reserved 2.15
+2026-11-29 02:39:18 outside used 12.42 avail 109.21
+2026-11-29 02:39:19 used 12.42 avail 109.21 torch_reserved 2.15
+2026-11-29 02:39:20 outside used 12.44 avail 109.19
+2026-11-29 02:39:21 used 12.40 avail 109.23 torch_reserved 2.15
+2026-11-29 02:39:22 outside used 12.42 avail 109.21
+2026-11-29 02:39:23 used 12.43 avail 109.20 torch_reserved 2.15
+2026-11-29 02:39:24 outside used 12.43 avail 109.20
+2026-11-29 02:39:25 used 11.99 avail 109.64 torch_reserved 1.76
+2026-11-29 02:39:26 outside used 11.99 avail 109.64
+2026-11-29 02:39:27 used 12.28 avail 109.35 torch_reserved 2.01
+2026-11-29 02:39:28 outside used 12.28 avail 109.35
+2026-11-29 02:39:29 used 12.31 avail 109.32 torch_reserved 2.01
+2026-11-29 02:39:30 outside used 12.28 avail 109.35

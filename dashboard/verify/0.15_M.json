@@ -1,0 +1,8 @@
+{
+  "version": "0.15_M",
+  "notebook": "code/0.15/0.15_M 실제 문서에서 스스로 찾은 중간 사실로 다시 묻기.ipynb",
+  "notebook_sha256": "34a158b39fe1107e048ecc6735d52eb25eecd1cb89976d61c3a7c7df888f57f1",
+  "verdict": "PASS",
+  "how": "사전 판정, 실제 동결 원 답 전수 재현, 시드별 장부 probe, 동일 토큰 교란과 전체 답을 자가 점검.",
+  "recorded": "2026-11-30 04:51:00 KST"
+}

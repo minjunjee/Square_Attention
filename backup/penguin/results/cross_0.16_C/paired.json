@@ -1,0 +1,1714 @@
+{
+ "sha": "cd56efc578a21bc88d071e50d4e67346d77ebf823c9947385aa7e3cc83963dec",
+ "complete_replay": true,
+ "metrics": {
+  "standard/standard/s0": {
+   "f1": 0.6813368055555555,
+   "em": 0.5703125,
+   "raw_matches": 128,
+   "seconds": 70.55599140003324,
+   "generated_tokens": 619,
+   "tokens_per_second": 8.773174151723541,
+   "peak_reserved_gib": 1.197265625
+  },
+  "standard/standard/s1": {
+   "f1": 0.6661458333333333,
+   "em": 0.5546875,
+   "raw_matches": 128,
+   "seconds": 73.25565512105823,
+   "generated_tokens": 648,
+   "tokens_per_second": 8.845733464933884,
+   "peak_reserved_gib": 1.197265625
+  },
+  "standard/selected_one/s0": {
+   "f1": 0.6850570436507937,
+   "em": 0.5859375,
+   "raw_matches": 110,
+   "seconds": 58.73992496356368,
+   "generated_tokens": 626,
+   "tokens_per_second": 10.65714674283815,
+   "peak_reserved_gib": 1.216796875
+  },
+  "standard/selected_one/s1": {
+   "f1": 0.6798487103174603,
+   "em": 0.578125,
+   "raw_matches": 106,
+   "seconds": 72.56436044350266,
+   "generated_tokens": 638,
+   "tokens_per_second": 8.792194902575288,
+   "peak_reserved_gib": 1.216796875
+  },
+  "standard/selected_two/s0": {
+   "f1": 0.6782862103174603,
+   "em": 0.5703125,
+   "raw_matches": 109,
+   "seconds": 59.35272841155529,
+   "generated_tokens": 643,
+   "tokens_per_second": 10.833537348803924,
+   "peak_reserved_gib": 1.216796875
+  },
+  "standard/selected_two/s1": {
+   "f1": 0.688702876984127,
+   "em": 0.578125,
+   "raw_matches": 108,
+   "seconds": 68.12854091450572,
+   "generated_tokens": 651,
+   "tokens_per_second": 9.555466640874311,
+   "peak_reserved_gib": 1.216796875
+  },
+  "selected_one/standard/s0": {
+   "f1": 0.6858072916666667,
+   "em": 0.5859375,
+   "raw_matches": 110,
+   "seconds": 61.449408017098904,
+   "generated_tokens": 637,
+   "tokens_per_second": 10.366251206565709,
+   "peak_reserved_gib": 1.197265625
+  },
+  "selected_one/standard/s1": {
+   "f1": 0.6717261904761905,
+   "em": 0.5703125,
+   "raw_matches": 108,
+   "seconds": 65.18051266297698,
+   "generated_tokens": 658,
+   "tokens_per_second": 10.095041801868934,
+   "peak_reserved_gib": 1.197265625
+  },
+  "selected_one/selected_one/s0": {
+   "f1": 0.68125,
+   "em": 0.578125,
+   "raw_matches": 128,
+   "seconds": 47.00726556032896,
+   "generated_tokens": 643,
+   "tokens_per_second": 13.678736517332114,
+   "peak_reserved_gib": 1.216796875
+  },
+  "selected_one/selected_one/s1": {
+   "f1": 0.69296875,
+   "em": 0.5859375,
+   "raw_matches": 128,
+   "seconds": 62.34182236716151,
+   "generated_tokens": 662,
+   "tokens_per_second": 10.618874695403639,
+   "peak_reserved_gib": 1.216796875
+  },
+  "selected_one/selected_two/s0": {
+   "f1": 0.7124999999999999,
+   "em": 0.609375,
+   "raw_matches": 118,
+   "seconds": 51.53182556852698,
+   "generated_tokens": 668,
+   "tokens_per_second": 12.962863097324082,
+   "peak_reserved_gib": 1.216796875
+  },
+  "selected_one/selected_two/s1": {
+   "f1": 0.7124999999999999,
+   "em": 0.609375,
+   "raw_matches": 118,
+   "seconds": 62.56165638938546,
+   "generated_tokens": 669,
+   "tokens_per_second": 10.693450886851934,
+   "peak_reserved_gib": 1.216796875
+  },
+  "selected_two/standard/s0": {
+   "f1": 0.6805989583333334,
+   "em": 0.578125,
+   "raw_matches": 109,
+   "seconds": 71.83391616865993,
+   "generated_tokens": 650,
+   "tokens_per_second": 9.048650479724024,
+   "peak_reserved_gib": 1.197265625
+  },
+  "selected_two/standard/s1": {
+   "f1": 0.6773065476190476,
+   "em": 0.5625,
+   "raw_matches": 108,
+   "seconds": 64.61359259858727,
+   "generated_tokens": 667,
+   "tokens_per_second": 10.322905338877309,
+   "peak_reserved_gib": 1.197265625
+  },
+  "selected_two/selected_one/s0": {
+   "f1": 0.6957589285714285,
+   "em": 0.5859375,
+   "raw_matches": 119,
+   "seconds": 73.40439941734076,
+   "generated_tokens": 650,
+   "tokens_per_second": 8.855055080614783,
+   "peak_reserved_gib": 1.216796875
+  },
+  "selected_two/selected_one/s1": {
+   "f1": 0.66953125,
+   "em": 0.5625,
+   "raw_matches": 119,
+   "seconds": 63.86159763857722,
+   "generated_tokens": 670,
+   "tokens_per_second": 10.491438122043935,
+   "peak_reserved_gib": 1.216796875
+  },
+  "selected_two/selected_two/s0": {
+   "f1": 0.7178943452380953,
+   "em": 0.6015625,
+   "raw_matches": 128,
+   "seconds": 73.88500110432506,
+   "generated_tokens": 662,
+   "tokens_per_second": 8.959869934430413,
+   "peak_reserved_gib": 1.216796875
+  },
+  "selected_two/selected_two/s1": {
+   "f1": 0.6916666666666667,
+   "em": 0.5859375,
+   "raw_matches": 128,
+   "seconds": 82.97821157425642,
+   "generated_tokens": 672,
+   "tokens_per_second": 8.098511491762311,
+   "peak_reserved_gib": 1.216796875
+  }
+ },
+ "comparisons": {
+  "runtime_at_twice_weights": {
+   "left": [
+    "selected_two",
+    "selected_two"
+   ],
+   "right": [
+    "selected_two",
+    "selected_one"
+   ],
+   "by_seed": [
+    0.022135416666666668,
+    0.022135416666666664
+   ],
+   "interval": [
+    -0.005208333333333334,
+    0.055989583333333336
+   ],
+   "changed": [
+    [
+     {
+      "id": "5a8b57f25542995d1e6f1371",
+      "gold": "yes",
+      "left": "no",
+      "right": "yes",
+      "em_change": -1
+     },
+     {
+      "id": "5a8c7595554299585d9e36b6",
+      "gold": "Chief of Protocol",
+      "left": "United States ambassador to Ghana and to Czechoslovakia",
+      "right": "United States ambassador",
+      "em_change": 0
+     },
+     {
+      "id": "5adbf0a255429947ff17385a",
+      "gold": "no",
+      "left": "no",
+      "right": "Ortaköy",
+      "em_change": 1
+     },
+     {
+      "id": "5adddccd5542997dc7907069",
+      "gold": "keyboard function keys",
+      "left": "iSight iMac G5",
+      "right": "Front Row",
+      "em_change": 0
+     },
+     {
+      "id": "5ae2070a5542994d89d5b313",
+      "gold": "Badly Drawn Boy",
+      "left": "Badly Drawn Boy",
+      "right": "Wolf Alice",
+      "em_change": 1
+     },
+     {
+      "id": "5ae22b8d554299234fd0440f",
+      "gold": "World's Best Goalkeeper",
+      "left": "World's Best Goalkeeper",
+      "right": "Peter Schmeichel",
+      "em_change": 1
+     },
+     {
+      "id": "5ab96ab755429970cfb8eacd",
+      "gold": "Max Martin, Savan Kotecha and Ilya Salmanzadeh",
+      "left": "Savan Kotecha and Ilya Salmanzadeh",
+      "right": "Max Martin, Savan Kotecha and Ilya Salmanzadeh",
+      "em_change": -1
+     },
+     {
+      "id": "5a8979f4554299669944a52e",
+      "gold": "Ann",
+      "left": "Sela",
+      "right": "Ward",
+      "em_change": 0
+     },
+     {
+      "id": "5a8b8b3155429949d91db5d7",
+      "gold": "business",
+      "left": "business",
+      "right": "investment",
+      "em_change": 1
+     }
+    ],
+    [
+     {
+      "id": "5a8b57f25542995d1e6f1371",
+      "gold": "yes",
+      "left": "no",
+      "right": "American",
+      "em_change": 0
+     },
+     {
+      "id": "5ab3e45655429976abd1bcd4",
+      "gold": "the North Atlantic Conference",
+      "left": "America East Conference",
+      "right": "North Atlantic Conference",
+      "em_change": -1
+     },
+     {
+      "id": "5adddccd5542997dc7907069",
+      "gold": "keyboard function keys",
+      "left": "iSight iMac G5",
+      "right": "Front Row (software)",
+      "em_change": 0
+     },
+     {
+      "id": "5ae2070a5542994d89d5b313",
+      "gold": "Badly Drawn Boy",
+      "left": "Badly Drawn Boy",
+      "right": "Wolf Alice",
+      "em_change": 1
+     },
+     {
+      "id": "5ae22b8d554299234fd0440f",
+      "gold": "World's Best Goalkeeper",
+      "left": "World's Best Goalkeeper",
+      "right": "Peter Bolesław Schmeichel",
+      "em_change": 1
+     },
+     {
+      "id": "5a7d54165542995f4f402256",
+      "gold": "Yellowcraig",
+      "left": "the Firth of Forth",
+      "right": "Firth of Forth",
+      "em_change": 0
+     },
+     {
+      "id": "5aba7cfe554299232ef4a2fd",
+      "gold": "Carabao Cup",
+      "left": "Carabao Cup",
+      "right": "League Cup",
+      "em_change": 1
+     },
+     {
+      "id": "5a8979f4554299669944a52e",
+      "gold": "Ann",
+      "left": "Sela",
+      "right": "Ward",
+      "em_change": 0
+     },
+     {
+      "id": "5a7a455c5542994f819ef1a7",
+      "gold": "George Archainbaud",
+      "left": "George Archainbaud",
+      "right": "February 20, 1959",
+      "em_change": 1
+     }
+    ]
+   ],
+   "positive": false
+  },
+  "weights_at_once_runtime": {
+   "left": [
+    "selected_two",
+    "selected_one"
+   ],
+   "right": [
+    "selected_one",
+    "selected_one"
+   ],
+   "by_seed": [
+    0.014508928571428572,
+    -0.0234375
+   ],
+   "interval": [
+    -0.020089285714285712,
+    0.010044642857142856
+   ],
+   "changed": [
+    [
+     {
+      "id": "5a8b57f25542995d1e6f1371",
+      "gold": "yes",
+      "left": "yes",
+      "right": "no",
+      "em_change": 1
+     },
+     {
+      "id": "5a7759fc5542993569682d60",
+      "gold": "Canary Islands, Spain",
+      "left": "Tenerife (Canary Islands, Spain)",
+      "right": "Tenerife",
+      "em_change": 0
+     }
+    ],
+    [
+     {
+      "id": "5a8b57f25542995d1e6f1371",
+      "gold": "yes",
+      "left": "American",
+      "right": "yes",
+      "em_change": -1
+     },
+     {
+      "id": "5ae22b8d554299234fd0440f",
+      "gold": "World's Best Goalkeeper",
+      "left": "Peter Bolesław Schmeichel",
+      "right": "Peter Schmeichel",
+      "em_change": 0
+     },
+     {
+      "id": "5ab51dae5542991779162d82",
+      "gold": "no",
+      "left": "yes",
+      "right": "no",
+      "em_change": -1
+     },
+     {
+      "id": "5a8e1027554299653c1aa15f",
+      "gold": "2009 Big 12 Conference",
+      "left": "2009, Big 12",
+      "right": "2009; Big 12",
+      "em_change": 0
+     },
+     {
+      "id": "5a7a455c5542994f819ef1a7",
+      "gold": "George Archainbaud",
+      "left": "February 20, 1959",
+      "right": "George Archainbaud",
+      "em_change": -1
+     }
+    ]
+   ],
+   "positive": false
+  },
+  "runtime_at_once_weights": {
+   "left": [
+    "selected_one",
+    "selected_two"
+   ],
+   "right": [
+    "selected_one",
+    "selected_one"
+   ],
+   "by_seed": [
+    0.03125,
+    0.01953125
+   ],
+   "interval": [
+    -0.013671875,
+    0.0703125
+   ],
+   "changed": [
+    [
+     {
+      "id": "5a8c7595554299585d9e36b6",
+      "gold": "Chief of Protocol",
+      "left": "United States ambassador to Ghana and to Czechoslovakia",
+      "right": "United States ambassador",
+      "em_change": 0
+     },
+     {
+      "id": "5adbf0a255429947ff17385a",
+      "gold": "no",
+      "left": "no",
+      "right": "Ortaköy",
+      "em_change": 1
+     },
+     {
+      "id": "5a8db19d5542994ba4e3dd00",
+      "gold": "yes",
+      "left": "no",
+      "right": "yes",
+      "em_change": -1
+     },
+     {
+      "id": "5adddccd5542997dc7907069",
+      "gold": "keyboard function keys",
+      "left": "iSight iMac G5",
+      "right": "Front Row",
+      "em_change": 0
+     },
+     {
+      "id": "5ae2070a5542994d89d5b313",
+      "gold": "Badly Drawn Boy",
+      "left": "Badly Drawn Boy",
+      "right": "Wolf Alice",
+      "em_change": 1
+     },
+     {
+      "id": "5ae22b8d554299234fd0440f",
+      "gold": "World's Best Goalkeeper",
+      "left": "World's Best Goalkeeper",
+      "right": "Peter Schmeichel",
+      "em_change": 1
+     },
+     {
+      "id": "5abc0a5d5542993f40c73c64",
+      "gold": "no",
+      "left": "no",
+      "right": "yes",
+      "em_change": 1
+     },
+     {
+      "id": "5a8979f4554299669944a52e",
+      "gold": "Ann",
+      "left": "Sela",
+      "right": "Ward",
+      "em_change": 0
+     },
+     {
+      "id": "5a7759fc5542993569682d60",
+      "gold": "Canary Islands, Spain",
+      "left": "in the center and north of the island of La Gomera",
+      "right": "Tenerife",
+      "em_change": 0
+     },
+     {
+      "id": "5a8b8b3155429949d91db5d7",
+      "gold": "business",
+      "left": "business",
+      "right": "investment",
+      "em_change": 1
+     }
+    ],
+    [
+     {
+      "id": "5a8b57f25542995d1e6f1371",
+      "gold": "yes",
+      "left": "no",
+      "right": "yes",
+      "em_change": -1
+     },
+     {
+      "id": "5adbf0a255429947ff17385a",
+      "gold": "no",
+      "left": "no",
+      "right": "Ortaköy",
+      "em_change": 1
+     },
+     {
+      "id": "5a8db19d5542994ba4e3dd00",
+      "gold": "yes",
+      "left": "no",
+      "right": "yes",
+      "em_change": -1
+     },
+     {
+      "id": "5adddccd5542997dc7907069",
+      "gold": "keyboard function keys",
+      "left": "iSight iMac G5",
+      "right": "Front Row (software)",
+      "em_change": 0
+     },
+     {
+      "id": "5ae2070a5542994d89d5b313",
+      "gold": "Badly Drawn Boy",
+      "left": "Badly Drawn Boy",
+      "right": "Wolf Alice",
+      "em_change": 1
+     },
+     {
+      "id": "5ae22b8d554299234fd0440f",
+      "gold": "World's Best Goalkeeper",
+      "left": "World's Best Goalkeeper",
+      "right": "Peter Schmeichel",
+      "em_change": 1
+     },
+     {
+      "id": "5abc0a5d5542993f40c73c64",
+      "gold": "no",
+      "left": "no",
+      "right": "yes",
+      "em_change": 1
+     },
+     {
+      "id": "5a7d54165542995f4f402256",
+      "gold": "Yellowcraig",
+      "left": "the Firth of Forth",
+      "right": "Firth of Forth",
+      "em_change": 0
+     },
+     {
+      "id": "5aba7cfe554299232ef4a2fd",
+      "gold": "Carabao Cup",
+      "left": "Carabao Cup",
+      "right": "League Cup",
+      "em_change": 1
+     },
+     {
+      "id": "5a8979f4554299669944a52e",
+      "gold": "Ann",
+      "left": "Sela",
+      "right": "Ward",
+      "em_change": 0
+     }
+    ]
+   ],
+   "positive": false
+  },
+  "weights_at_twice_runtime": {
+   "left": [
+    "selected_two",
+    "selected_two"
+   ],
+   "right": [
+    "selected_one",
+    "selected_two"
+   ],
+   "by_seed": [
+    0.005394345238095238,
+    -0.020833333333333336
+   ],
+   "interval": [
+    -0.03776041666666667,
+    0.02222842261904762
+   ],
+   "changed": [
+    [
+     {
+      "id": "5a8db19d5542994ba4e3dd00",
+      "gold": "yes",
+      "left": "yes",
+      "right": "no",
+      "em_change": 1
+     },
+     {
+      "id": "5abc0a5d5542993f40c73c64",
+      "gold": "no",
+      "left": "yes",
+      "right": "no",
+      "em_change": -1
+     },
+     {
+      "id": "5ab96ab755429970cfb8eacd",
+      "gold": "Max Martin, Savan Kotecha and Ilya Salmanzadeh",
+      "left": "Savan Kotecha and Ilya Salmanzadeh",
+      "right": "Max Martin, Savan Kotecha and Ilya Salmanzadeh",
+      "em_change": -1
+     },
+     {
+      "id": "5a7759fc5542993569682d60",
+      "gold": "Canary Islands, Spain",
+      "left": "Tenerife (Canary Islands, Spain)",
+      "right": "in the center and north of the island of La Gomera",
+      "em_change": 0
+     }
+    ],
+    [
+     {
+      "id": "5adbf0a255429947ff17385a",
+      "gold": "no",
+      "left": "Ortaköy",
+      "right": "no",
+      "em_change": -1
+     },
+     {
+      "id": "5a8db19d5542994ba4e3dd00",
+      "gold": "yes",
+      "left": "yes",
+      "right": "no",
+      "em_change": 1
+     },
+     {
+      "id": "5ab3e45655429976abd1bcd4",
+      "gold": "the North Atlantic Conference",
+      "left": "America East Conference",
+      "right": "North Atlantic Conference",
+      "em_change": -1
+     },
+     {
+      "id": "5abc0a5d5542993f40c73c64",
+      "gold": "no",
+      "left": "yes",
+      "right": "no",
+      "em_change": -1
+     },
+     {
+      "id": "5ab51dae5542991779162d82",
+      "gold": "no",
+      "left": "yes",
+      "right": "no",
+      "em_change": -1
+     },
+     {
+      "id": "5a8e1027554299653c1aa15f",
+      "gold": "2009 Big 12 Conference",
+      "left": "2009, Big 12",
+      "right": "2009; Big 12",
+      "em_change": 0
+     }
+    ]
+   ],
+   "positive": false
+  },
+  "runtime_at_standard_weights": {
+   "left": [
+    "standard",
+    "selected_two"
+   ],
+   "right": [
+    "standard",
+    "standard"
+   ],
+   "by_seed": [
+    -0.0030505952380952377,
+    0.022557043650793654
+   ],
+   "interval": [
+    -0.04427083333333333,
+    0.06384680369543659
+   ],
+   "changed": [
+    [
+     {
+      "id": "5a8b57f25542995d1e6f1371",
+      "gold": "yes",
+      "left": "no",
+      "right": "American",
+      "em_change": 0
+     },
+     {
+      "id": "5a85ea095542994775f606a8",
+      "gold": "Animorphs",
+      "left": "The Hork-Bajir Chronicles",
+      "right": "Animorphs",
+      "em_change": -1
+     },
+     {
+      "id": "5a8db19d5542994ba4e3dd00",
+      "gold": "yes",
+      "left": "no",
+      "right": "yes",
+      "em_change": -1
+     },
+     {
+      "id": "5ab3e45655429976abd1bcd4",
+      "gold": "the North Atlantic Conference",
+      "left": "America East Conference",
+      "right": "North Atlantic Conference",
+      "em_change": -1
+     },
+     {
+      "id": "5ae22b8d554299234fd0440f",
+      "gold": "World's Best Goalkeeper",
+      "left": "World's Best Goalkeeper",
+      "right": "Manchester United",
+      "em_change": 1
+     },
+     {
+      "id": "5a8a3e745542996c9b8d5e70",
+      "gold": "Arena of Khazan",
+      "left": "Arena of Khazan",
+      "right": "Tunnels & Trolls",
+      "em_change": 1
+     },
+     {
+      "id": "5ae4a3265542995ad6573de5",
+      "gold": "Fujioka, Gunma",
+      "left": "Ontario",
+      "right": "Japan",
+      "em_change": 0
+     },
+     {
+      "id": "5abc0a5d5542993f40c73c64",
+      "gold": "no",
+      "left": "no",
+      "right": "yes",
+      "em_change": 1
+     },
+     {
+      "id": "5a7be2595542997c3ec972ac",
+      "gold": "Adeline Virginia Woolf",
+      "left": "Virginia Woolf",
+      "right": "Emma Bull",
+      "em_change": 0
+     },
+     {
+      "id": "5aba7cfe554299232ef4a2fd",
+      "gold": "Carabao Cup",
+      "left": "League Cup",
+      "right": "Carabao Cup",
+      "em_change": -1
+     },
+     {
+      "id": "5ae1f4cb554299234fd0436d",
+      "gold": "276,170 inhabitants",
+      "left": "484,157",
+      "right": "276,170",
+      "em_change": 0
+     },
+     {
+      "id": "5a8979f4554299669944a52e",
+      "gold": "Ann",
+      "left": "Sela",
+      "right": "Ward",
+      "em_change": 0
+     },
+     {
+      "id": "5a88658955429938390d3f47",
+      "gold": "Conscription",
+      "left": "only men to register for the draft",
+      "right": "requiring only men to register for the draft",
+      "em_change": 0
+     },
+     {
+      "id": "5a7759fc5542993569682d60",
+      "gold": "Canary Islands, Spain",
+      "left": "in the center and north of the island of La Gomera",
+      "right": "Tenerife (Canary Islands, Spain)",
+      "em_change": 0
+     },
+     {
+      "id": "5ae2b770554299495565db0f",
+      "gold": "March and April",
+      "left": "March and April",
+      "right": "March",
+      "em_change": 1
+     },
+     {
+      "id": "5ac32b565542995ef918c154",
+      "gold": "North Avenue at Techwood Drive",
+      "left": "Grant Field in Atlanta",
+      "right": "Atlanta, Georgia",
+      "em_change": 0
+     },
+     {
+      "id": "5a7a455c5542994f819ef1a7",
+      "gold": "George Archainbaud",
+      "left": "George Archainbaud",
+      "right": "February 20, 1959",
+      "em_change": 1
+     },
+     {
+      "id": "5a89f5815542993b751ca9c5",
+      "gold": "Princess Jessica",
+      "left": "Princess Jessica in the TV film \"The Magical Legend of the Leprechauns\" (1999)",
+      "right": "Princess Jessica",
+      "em_change": -1
+     },
+     {
+      "id": "5ac120c55542992a796dedfc",
+      "gold": "KKR & Co",
+      "left": "Kohlberg Kravis Roberts",
+      "right": "Kohlberg Kravis Roberts & Co.",
+      "em_change": 0
+     }
+    ],
+    [
+     {
+      "id": "5a8b57f25542995d1e6f1371",
+      "gold": "yes",
+      "left": "no",
+      "right": "American",
+      "em_change": 0
+     },
+     {
+      "id": "5a85ea095542994775f606a8",
+      "gold": "Animorphs",
+      "left": "The Hork-Bajir Chronicles",
+      "right": "Animorphs",
+      "em_change": -1
+     },
+     {
+      "id": "5a8db19d5542994ba4e3dd00",
+      "gold": "yes",
+      "left": "no",
+      "right": "yes",
+      "em_change": -1
+     },
+     {
+      "id": "5ab3e45655429976abd1bcd4",
+      "gold": "the North Atlantic Conference",
+      "left": "America East Conference",
+      "right": "North Atlantic Conference",
+      "em_change": -1
+     },
+     {
+      "id": "5ae2070a5542994d89d5b313",
+      "gold": "Badly Drawn Boy",
+      "left": "Badly Drawn Boy",
+      "right": "Wolf Alice",
+      "em_change": 1
+     },
+     {
+      "id": "5ae22b8d554299234fd0440f",
+      "gold": "World's Best Goalkeeper",
+      "left": "World's Best Goalkeeper",
+      "right": "Manchester United",
+      "em_change": 1
+     },
+     {
+      "id": "5a8a3e745542996c9b8d5e70",
+      "gold": "Arena of Khazan",
+      "left": "Arena of Khazan",
+      "right": "Tunnels & Trolls",
+      "em_change": 1
+     },
+     {
+      "id": "5ae4a3265542995ad6573de5",
+      "gold": "Fujioka, Gunma",
+      "left": "Fujioka, Gunma",
+      "right": "Japan",
+      "em_change": 1
+     },
+     {
+      "id": "5abc0a5d5542993f40c73c64",
+      "gold": "no",
+      "left": "no",
+      "right": "yes",
+      "em_change": 1
+     },
+     {
+      "id": "5ab96ab755429970cfb8eacd",
+      "gold": "Max Martin, Savan Kotecha and Ilya Salmanzadeh",
+      "left": "Savan Kotecha",
+      "right": "Savan Kotecha and Ilya Salmanzadeh",
+      "em_change": 0
+     },
+     {
+      "id": "5a7be2595542997c3ec972ac",
+      "gold": "Adeline Virginia Woolf",
+      "left": "Virginia Woolf",
+      "right": "Emma Bull",
+      "em_change": 0
+     },
+     {
+      "id": "5aba7cfe554299232ef4a2fd",
+      "gold": "Carabao Cup",
+      "left": "League Cup",
+      "right": "Carabao Cup",
+      "em_change": -1
+     },
+     {
+      "id": "5ae1f4cb554299234fd0436d",
+      "gold": "276,170 inhabitants",
+      "left": "484,157",
+      "right": "276,170",
+      "em_change": 0
+     },
+     {
+      "id": "5a8979f4554299669944a52e",
+      "gold": "Ann",
+      "left": "Sela",
+      "right": "Ward",
+      "em_change": 0
+     },
+     {
+      "id": "5a7759fc5542993569682d60",
+      "gold": "Canary Islands, Spain",
+      "left": "center and north of the island of La Gomera",
+      "right": "Tenerife (Canary Islands, Spain)",
+      "em_change": 0
+     },
+     {
+      "id": "5ae2b770554299495565db0f",
+      "gold": "March and April",
+      "left": "March and April",
+      "right": "March",
+      "em_change": 1
+     },
+     {
+      "id": "5a84c4135542994c784dda31",
+      "gold": "no",
+      "left": "no",
+      "right": "prefecture-level city",
+      "em_change": 1
+     },
+     {
+      "id": "5ac32b565542995ef918c154",
+      "gold": "North Avenue at Techwood Drive",
+      "left": "Grant Field in Atlanta, Georgia",
+      "right": "Atlanta, Georgia",
+      "em_change": 0
+     },
+     {
+      "id": "5ab978855542996be2020512",
+      "gold": "three centuries",
+      "left": "three",
+      "right": "three centuries",
+      "em_change": -1
+     },
+     {
+      "id": "5a7a455c5542994f819ef1a7",
+      "gold": "George Archainbaud",
+      "left": "George Archainbaud",
+      "right": "February 20, 1959",
+      "em_change": 1
+     }
+    ]
+   ],
+   "positive": false
+  },
+  "weights_at_standard_runtime": {
+   "left": [
+    "selected_two",
+    "standard"
+   ],
+   "right": [
+    "standard",
+    "standard"
+   ],
+   "by_seed": [
+    -0.0007378472222222231,
+    0.011160714285714284
+   ],
+   "interval": [
+    -0.04076167999751984,
+    0.04884990389384921
+   ],
+   "changed": [
+    [
+     {
+      "id": "5a8b57f25542995d1e6f1371",
+      "gold": "yes",
+      "left": "yes",
+      "right": "American",
+      "em_change": 1
+     },
+     {
+      "id": "5a85ea095542994775f606a8",
+      "gold": "Animorphs",
+      "left": "The Hork-Bajir Chronicles",
+      "right": "Animorphs",
+      "em_change": -1
+     },
+     {
+      "id": "5adddccd5542997dc7907069",
+      "gold": "keyboard function keys",
+      "left": "Front Row",
+      "right": "iSight iMac G5",
+      "em_change": 0
+     },
+     {
+      "id": "5ae22b8d554299234fd0440f",
+      "gold": "World's Best Goalkeeper",
+      "left": "Peter Schmeichel",
+      "right": "Manchester United",
+      "em_change": 0
+     },
+     {
+      "id": "5a7a0e1e5542990783324e1a",
+      "gold": "Scotch Collie",
+      "left": "The Manchester Terrier",
+      "right": "the Manchester Terrier",
+      "em_change": 0
+     },
+     {
+      "id": "5a8e1027554299653c1aa15f",
+      "gold": "2009 Big 12 Conference",
+      "left": "2009, Big 12",
+      "right": "2009",
+      "em_change": 0
+     },
+     {
+      "id": "5ab96ab755429970cfb8eacd",
+      "gold": "Max Martin, Savan Kotecha and Ilya Salmanzadeh",
+      "left": "Max Martin, Savan Kotecha and Ilya Salmanzadeh",
+      "right": "Savan Kotecha",
+      "em_change": 1
+     },
+     {
+      "id": "5ae73acb5542991e8301cc07",
+      "gold": "Drifting",
+      "left": "Drifting",
+      "right": "drifting",
+      "em_change": 0
+     },
+     {
+      "id": "5a8b20335542996c9b8d5fb3",
+      "gold": "shortest player ever to play in the National Basketball Association",
+      "left": "The distinction held by the former NBA player who was a member of the Charlotte Hornets during their 1992-",
+      "right": "head coach of the now-defunct WNBA team Charlotte Sting",
+      "em_change": 0
+     },
+     {
+      "id": "5a8f4c8d554299458435d5a3",
+      "gold": "more than 70 countries",
+      "left": "Halliburton",
+      "right": "more than 70",
+      "em_change": 0
+     },
+     {
+      "id": "5a80840f554299485f59863b",
+      "gold": "Charmed",
+      "left": "The WB supernatural drama series \"Charmed\"",
+      "right": "Charmed",
+      "em_change": -1
+     },
+     {
+      "id": "5ae5aba0554299546bf82f17",
+      "gold": "Teen Titans Go!",
+      "left": "Teen Titans Go!",
+      "right": "Rugrats",
+      "em_change": 1
+     },
+     {
+      "id": "5a8b8b3155429949d91db5d7",
+      "gold": "business",
+      "left": "investment",
+      "right": "business",
+      "em_change": -1
+     },
+     {
+      "id": "5ab978855542996be2020512",
+      "gold": "three centuries",
+      "left": "three centuries",
+      "right": "three",
+      "em_change": 1
+     },
+     {
+      "id": "5a7a455c5542994f819ef1a7",
+      "gold": "George Archainbaud",
+      "left": "George Archainbaud",
+      "right": "February 20, 1959",
+      "em_change": 1
+     },
+     {
+      "id": "5add11935542994734353827",
+      "gold": "no",
+      "left": "yes",
+      "right": "no",
+      "em_change": -1
+     }
+    ],
+    [
+     {
+      "id": "5a85ea095542994775f606a8",
+      "gold": "Animorphs",
+      "left": "The Hork-Bajir Chronicles",
+      "right": "Animorphs",
+      "em_change": -1
+     },
+     {
+      "id": "5adddccd5542997dc7907069",
+      "gold": "keyboard function keys",
+      "left": "Front Row",
+      "right": "iSight iMac G5",
+      "em_change": 0
+     },
+     {
+      "id": "5ae2070a5542994d89d5b313",
+      "gold": "Badly Drawn Boy",
+      "left": "Badly Drawn Boy",
+      "right": "Wolf Alice",
+      "em_change": 1
+     },
+     {
+      "id": "5ae22b8d554299234fd0440f",
+      "gold": "World's Best Goalkeeper",
+      "left": "Peter Schmeichel",
+      "right": "Manchester United",
+      "em_change": 0
+     },
+     {
+      "id": "5a8e1027554299653c1aa15f",
+      "gold": "2009 Big 12 Conference",
+      "left": "2009, Big 12",
+      "right": "2009",
+      "em_change": 0
+     },
+     {
+      "id": "5ab84bf555429916710eb01f",
+      "gold": "1,462",
+      "left": "1,462 hypermarkets",
+      "right": "1,462",
+      "em_change": -1
+     },
+     {
+      "id": "5ab96ab755429970cfb8eacd",
+      "gold": "Max Martin, Savan Kotecha and Ilya Salmanzadeh",
+      "left": "Max Martin, Savan Kotecha and Ilya Salmanzadeh",
+      "right": "Savan Kotecha and Ilya Salmanzadeh",
+      "em_change": 1
+     },
+     {
+      "id": "5ae73acb5542991e8301cc07",
+      "gold": "Drifting",
+      "left": "Drifting",
+      "right": "drifting",
+      "em_change": 0
+     },
+     {
+      "id": "5a8b20335542996c9b8d5fb3",
+      "gold": "shortest player ever to play in the National Basketball Association",
+      "left": "The shortest player ever to play in the National Basketball Association",
+      "right": "head coach of the now-defunct WNBA team Charlotte Sting",
+      "em_change": 1
+     },
+     {
+      "id": "5a80840f554299485f59863b",
+      "gold": "Charmed",
+      "left": "The WB supernatural drama series \"Charmed\"",
+      "right": "Charmed",
+      "em_change": -1
+     },
+     {
+      "id": "5a835478554299123d8c20ed",
+      "gold": "250 million",
+      "left": "more than 250 million copies",
+      "right": "more than 250 million",
+      "em_change": 0
+     },
+     {
+      "id": "5aba749055429901930fa7d8",
+      "gold": "director",
+      "left": "cinematographer and film director",
+      "right": "cinematographer",
+      "em_change": 0
+     },
+     {
+      "id": "5ae2b770554299495565db0f",
+      "gold": "March and April",
+      "left": "March and April",
+      "right": "March",
+      "em_change": 1
+     },
+     {
+      "id": "5a84c4135542994c784dda31",
+      "gold": "no",
+      "left": "no",
+      "right": "prefecture-level city",
+      "em_change": 1
+     },
+     {
+      "id": "5a8b8b3155429949d91db5d7",
+      "gold": "business",
+      "left": "investment",
+      "right": "business",
+      "em_change": -1
+     },
+     {
+      "id": "5a7a455c5542994f819ef1a7",
+      "gold": "George Archainbaud",
+      "left": "George Archainbaud",
+      "right": "February 20, 1959",
+      "em_change": 1
+     },
+     {
+      "id": "5add11935542994734353827",
+      "gold": "no",
+      "left": "yes",
+      "right": "no",
+      "em_change": -1
+     }
+    ]
+   ],
+   "positive": false
+  },
+  "twice_vs_standard_runtime_at_twice_weights": {
+   "left": [
+    "selected_two",
+    "selected_two"
+   ],
+   "right": [
+    "selected_two",
+    "standard"
+   ],
+   "by_seed": [
+    0.037295386904761904,
+    0.014360119047619047
+   ],
+   "interval": [
+    -0.01902029854910714,
+    0.07630208333333334
+   ],
+   "changed": [
+    [
+     {
+      "id": "5a8b57f25542995d1e6f1371",
+      "gold": "yes",
+      "left": "no",
+      "right": "yes",
+      "em_change": -1
+     },
+     {
+      "id": "5adddccd5542997dc7907069",
+      "gold": "keyboard function keys",
+      "left": "iSight iMac G5",
+      "right": "Front Row",
+      "em_change": 0
+     },
+     {
+      "id": "5ae22b8d554299234fd0440f",
+      "gold": "World's Best Goalkeeper",
+      "left": "World's Best Goalkeeper",
+      "right": "Peter Schmeichel",
+      "em_change": 1
+     },
+     {
+      "id": "5a8a3e745542996c9b8d5e70",
+      "gold": "Arena of Khazan",
+      "left": "Arena of Khazan",
+      "right": "Tunnels & Trolls",
+      "em_change": 1
+     },
+     {
+      "id": "5ae4a3265542995ad6573de5",
+      "gold": "Fujioka, Gunma",
+      "left": "Fujioka, Gunma",
+      "right": "Japan",
+      "em_change": 1
+     },
+     {
+      "id": "5a7a0e1e5542990783324e1a",
+      "gold": "Scotch Collie",
+      "left": "the Manchester Terrier",
+      "right": "The Manchester Terrier",
+      "em_change": 0
+     },
+     {
+      "id": "5ab96ab755429970cfb8eacd",
+      "gold": "Max Martin, Savan Kotecha and Ilya Salmanzadeh",
+      "left": "Savan Kotecha and Ilya Salmanzadeh",
+      "right": "Max Martin, Savan Kotecha and Ilya Salmanzadeh",
+      "em_change": -1
+     },
+     {
+      "id": "5ae73acb5542991e8301cc07",
+      "gold": "Drifting",
+      "left": "drifting",
+      "right": "Drifting",
+      "em_change": 0
+     },
+     {
+      "id": "5a8b20335542996c9b8d5fb3",
+      "gold": "shortest player ever to play in the National Basketball Association",
+      "left": "The shortest player ever to play in the National Basketball Association",
+      "right": "The distinction held by the former NBA player who was a member of the Charlotte Hornets during their 1992-",
+      "em_change": 1
+     },
+     {
+      "id": "5a8f4c8d554299458435d5a3",
+      "gold": "more than 70 countries",
+      "left": "more than 70",
+      "right": "Halliburton",
+      "em_change": 0
+     },
+     {
+      "id": "5a80840f554299485f59863b",
+      "gold": "Charmed",
+      "left": "Charmed",
+      "right": "The WB supernatural drama series \"Charmed\"",
+      "em_change": 1
+     },
+     {
+      "id": "5ae5aba0554299546bf82f17",
+      "gold": "Teen Titans Go!",
+      "left": "Rugrats",
+      "right": "Teen Titans Go!",
+      "em_change": -1
+     },
+     {
+      "id": "5a8979f4554299669944a52e",
+      "gold": "Ann",
+      "left": "Sela",
+      "right": "Ward",
+      "em_change": 0
+     },
+     {
+      "id": "5ae2b770554299495565db0f",
+      "gold": "March and April",
+      "left": "March and April",
+      "right": "March",
+      "em_change": 1
+     },
+     {
+      "id": "5ac32b565542995ef918c154",
+      "gold": "North Avenue at Techwood Drive",
+      "left": "Grant Field in Atlanta, Georgia",
+      "right": "Atlanta, Georgia",
+      "em_change": 0
+     },
+     {
+      "id": "5a8b8b3155429949d91db5d7",
+      "gold": "business",
+      "left": "business",
+      "right": "investment",
+      "em_change": 1
+     },
+     {
+      "id": "5ab978855542996be2020512",
+      "gold": "three centuries",
+      "left": "three",
+      "right": "three centuries",
+      "em_change": -1
+     },
+     {
+      "id": "5add11935542994734353827",
+      "gold": "no",
+      "left": "no",
+      "right": "yes",
+      "em_change": 1
+     },
+     {
+      "id": "5a89f5815542993b751ca9c5",
+      "gold": "Princess Jessica",
+      "left": "Princess Jessica in the TV film \"The Magical Legend of the Leprechauns\" (1999)",
+      "right": "Princess Jessica",
+      "em_change": -1
+     }
+    ],
+    [
+     {
+      "id": "5a8b57f25542995d1e6f1371",
+      "gold": "yes",
+      "left": "no",
+      "right": "American",
+      "em_change": 0
+     },
+     {
+      "id": "5adbf0a255429947ff17385a",
+      "gold": "no",
+      "left": "Ortaköy",
+      "right": "no",
+      "em_change": -1
+     },
+     {
+      "id": "5ab3e45655429976abd1bcd4",
+      "gold": "the North Atlantic Conference",
+      "left": "America East Conference",
+      "right": "North Atlantic Conference",
+      "em_change": -1
+     },
+     {
+      "id": "5adddccd5542997dc7907069",
+      "gold": "keyboard function keys",
+      "left": "iSight iMac G5",
+      "right": "Front Row",
+      "em_change": 0
+     },
+     {
+      "id": "5ae22b8d554299234fd0440f",
+      "gold": "World's Best Goalkeeper",
+      "left": "World's Best Goalkeeper",
+      "right": "Peter Schmeichel",
+      "em_change": 1
+     },
+     {
+      "id": "5a8a3e745542996c9b8d5e70",
+      "gold": "Arena of Khazan",
+      "left": "Arena of Khazan",
+      "right": "Tunnels & Trolls",
+      "em_change": 1
+     },
+     {
+      "id": "5ae4a3265542995ad6573de5",
+      "gold": "Fujioka, Gunma",
+      "left": "Fujioka, Gunma",
+      "right": "Japan",
+      "em_change": 1
+     },
+     {
+      "id": "5ab51dae5542991779162d82",
+      "gold": "no",
+      "left": "yes",
+      "right": "no",
+      "em_change": -1
+     },
+     {
+      "id": "5a7d54165542995f4f402256",
+      "gold": "Yellowcraig",
+      "left": "the Firth of Forth",
+      "right": "Firth of Forth",
+      "em_change": 0
+     },
+     {
+      "id": "5ab84bf555429916710eb01f",
+      "gold": "1,462",
+      "left": "1,462",
+      "right": "1,462 hypermarkets",
+      "em_change": 1
+     },
+     {
+      "id": "5ae73acb5542991e8301cc07",
+      "gold": "Drifting",
+      "left": "drifting",
+      "right": "Drifting",
+      "em_change": 0
+     },
+     {
+      "id": "5a80840f554299485f59863b",
+      "gold": "Charmed",
+      "left": "Charmed",
+      "right": "The WB supernatural drama series \"Charmed\"",
+      "em_change": 1
+     },
+     {
+      "id": "5a8979f4554299669944a52e",
+      "gold": "Ann",
+      "left": "Sela",
+      "right": "Ward",
+      "em_change": 0
+     },
+     {
+      "id": "5a7759fc5542993569682d60",
+      "gold": "Canary Islands, Spain",
+      "left": "in the center and north of the island of La Gomera",
+      "right": "Tenerife (Canary Islands, Spain)",
+      "em_change": 0
+     },
+     {
+      "id": "5a835478554299123d8c20ed",
+      "gold": "250 million",
+      "left": "more than 250 million",
+      "right": "more than 250 million copies",
+      "em_change": 0
+     },
+     {
+      "id": "5aba749055429901930fa7d8",
+      "gold": "director",
+      "left": "cinematographer",
+      "right": "cinematographer and film director",
+      "em_change": 0
+     },
+     {
+      "id": "5ac32b565542995ef918c154",
+      "gold": "North Avenue at Techwood Drive",
+      "left": "Grant Field in Atlanta, Georgia",
+      "right": "Atlanta, Georgia",
+      "em_change": 0
+     },
+     {
+      "id": "5a8b8b3155429949d91db5d7",
+      "gold": "business",
+      "left": "business",
+      "right": "investment",
+      "em_change": 1
+     },
+     {
+      "id": "5ab978855542996be2020512",
+      "gold": "three centuries",
+      "left": "three",
+      "right": "three centuries",
+      "em_change": -1
+     },
+     {
+      "id": "5add11935542994734353827",
+      "gold": "no",
+      "left": "no",
+      "right": "yes",
+      "em_change": 1
+     }
+    ]
+   ],
+   "positive": false
+  },
+  "twice_vs_standard_weights_at_twice_runtime": {
+   "left": [
+    "selected_two",
+    "selected_two"
+   ],
+   "right": [
+    "standard",
+    "selected_two"
+   ],
+   "by_seed": [
+    0.03960813492063492,
+    0.0029637896825396816
+   ],
+   "interval": [
+    -0.020045882936507935,
+    0.06424858940972224
+   ],
+   "changed": [
+    [
+     {
+      "id": "5a8db19d5542994ba4e3dd00",
+      "gold": "yes",
+      "left": "yes",
+      "right": "no",
+      "em_change": 1
+     },
+     {
+      "id": "5ab3e45655429976abd1bcd4",
+      "gold": "the North Atlantic Conference",
+      "left": "North Atlantic Conference",
+      "right": "America East Conference",
+      "em_change": 1
+     },
+     {
+      "id": "5ae4a3265542995ad6573de5",
+      "gold": "Fujioka, Gunma",
+      "left": "Fujioka, Gunma",
+      "right": "Ontario",
+      "em_change": 1
+     },
+     {
+      "id": "5abc0a5d5542993f40c73c64",
+      "gold": "no",
+      "left": "yes",
+      "right": "no",
+      "em_change": -1
+     },
+     {
+      "id": "5a8e1027554299653c1aa15f",
+      "gold": "2009 Big 12 Conference",
+      "left": "2009, Big 12",
+      "right": "2009",
+      "em_change": 0
+     },
+     {
+      "id": "5ab96ab755429970cfb8eacd",
+      "gold": "Max Martin, Savan Kotecha and Ilya Salmanzadeh",
+      "left": "Savan Kotecha and Ilya Salmanzadeh",
+      "right": "Savan Kotecha",
+      "em_change": 0
+     },
+     {
+      "id": "5a8b20335542996c9b8d5fb3",
+      "gold": "shortest player ever to play in the National Basketball Association",
+      "left": "The shortest player ever to play in the National Basketball Association",
+      "right": "head coach of the now-defunct WNBA team Charlotte Sting",
+      "em_change": 1
+     },
+     {
+      "id": "5a7be2595542997c3ec972ac",
+      "gold": "Adeline Virginia Woolf",
+      "left": "Emma Bull",
+      "right": "Virginia Woolf",
+      "em_change": 0
+     },
+     {
+      "id": "5aba7cfe554299232ef4a2fd",
+      "gold": "Carabao Cup",
+      "left": "Carabao Cup",
+      "right": "League Cup",
+      "em_change": 1
+     },
+     {
+      "id": "5ae1f4cb554299234fd0436d",
+      "gold": "276,170 inhabitants",
+      "left": "276,170",
+      "right": "484,157",
+      "em_change": 0
+     },
+     {
+      "id": "5a88658955429938390d3f47",
+      "gold": "Conscription",
+      "left": "requiring only men to register for the draft",
+      "right": "only men to register for the draft",
+      "em_change": 0
+     },
+     {
+      "id": "5a7759fc5542993569682d60",
+      "gold": "Canary Islands, Spain",
+      "left": "Tenerife (Canary Islands, Spain)",
+      "right": "in the center and north of the island of La Gomera",
+      "em_change": 0
+     },
+     {
+      "id": "5ac32b565542995ef918c154",
+      "gold": "North Avenue at Techwood Drive",
+      "left": "Grant Field in Atlanta, Georgia",
+      "right": "Grant Field in Atlanta",
+      "em_change": 0
+     },
+     {
+      "id": "5ac120c55542992a796dedfc",
+      "gold": "KKR & Co",
+      "left": "Kohlberg Kravis Roberts & Co.",
+      "right": "Kohlberg Kravis Roberts",
+      "em_change": 0
+     }
+    ],
+    [
+     {
+      "id": "5adbf0a255429947ff17385a",
+      "gold": "no",
+      "left": "Ortaköy",
+      "right": "no",
+      "em_change": -1
+     },
+     {
+      "id": "5a8db19d5542994ba4e3dd00",
+      "gold": "yes",
+      "left": "yes",
+      "right": "no",
+      "em_change": 1
+     },
+     {
+      "id": "5abc0a5d5542993f40c73c64",
+      "gold": "no",
+      "left": "yes",
+      "right": "no",
+      "em_change": -1
+     },
+     {
+      "id": "5ab51dae5542991779162d82",
+      "gold": "no",
+      "left": "yes",
+      "right": "no",
+      "em_change": -1
+     },
+     {
+      "id": "5a7d54165542995f4f402256",
+      "gold": "Yellowcraig",
+      "left": "the Firth of Forth",
+      "right": "Firth of Forth",
+      "em_change": 0
+     },
+     {
+      "id": "5a8e1027554299653c1aa15f",
+      "gold": "2009 Big 12 Conference",
+      "left": "2009, Big 12",
+      "right": "2009",
+      "em_change": 0
+     },
+     {
+      "id": "5ab96ab755429970cfb8eacd",
+      "gold": "Max Martin, Savan Kotecha and Ilya Salmanzadeh",
+      "left": "Max Martin, Savan Kotecha and Ilya Salmanzadeh",
+      "right": "Savan Kotecha",
+      "em_change": 1
+     },
+     {
+      "id": "5a8b20335542996c9b8d5fb3",
+      "gold": "shortest player ever to play in the National Basketball Association",
+      "left": "The shortest player ever to play in the National Basketball Association",
+      "right": "head coach of the now-defunct WNBA team Charlotte Sting",
+      "em_change": 1
+     },
+     {
+      "id": "5a7be2595542997c3ec972ac",
+      "gold": "Adeline Virginia Woolf",
+      "left": "Emma Bull",
+      "right": "Virginia Woolf",
+      "em_change": 0
+     },
+     {
+      "id": "5aba7cfe554299232ef4a2fd",
+      "gold": "Carabao Cup",
+      "left": "Carabao Cup",
+      "right": "League Cup",
+      "em_change": 1
+     },
+     {
+      "id": "5ae1f4cb554299234fd0436d",
+      "gold": "276,170 inhabitants",
+      "left": "276,170",
+      "right": "484,157",
+      "em_change": 0
+     },
+     {
+      "id": "5a7759fc5542993569682d60",
+      "gold": "Canary Islands, Spain",
+      "left": "in the center and north of the island of La Gomera",
+      "right": "center and north of the island of La Gomera",
+      "em_change": 0
+     }
+    ]
+   ],
+   "positive": false
+  }
+ }
+}

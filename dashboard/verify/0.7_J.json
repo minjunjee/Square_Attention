@@ -1,0 +1,8 @@
+{
+ "version": "0.7_J",
+ "notebook": "code/0.7/0.7_J 실제 글에서 이득이 나는 자리.ipynb",
+ "notebook_sha256": "df467a06361829132e0787816a12ba4dd233164ad7bb2b0fe7f8f2b2735a77bb",
+ "verdict": "PASS",
+ "how": "독립 검증 2회차(정적): sha df467a06. 1회차 FAIL 3건(기록 없는 모델 사용, 조각별 대조 서술, 0.6_F gdn_shift) 수정 확인 + 선택 수정 4(엄격 로드 실패 시 mismatch.json 후 다음 모델, 매 반복 build_model로 새 모델이라 stale model 재사용 없음). 칸 3~10 0.7_B(5f176efd)와 바이트 동일, 칸 2는 VERSION/NOTEBOOK만. ast 통과, pyflakes 새 오류 없음. 검증 글만 사용, j<t 짝만으로 자리 분류(정답 누설 없음), bootstrap(조각/seed→조각) 0.7_B paired_pos와 같음, 메모리 상한·85%·penguin 온도/112 GiB 감시, 쓰기는 0.7_J 전용 파일과 공용 GPU 장부뿐. 칸 0·노트가 코드와 일치.",
+ "recorded": "2026-11-29 04:00 KST"
+}

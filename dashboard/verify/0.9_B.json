@@ -1,0 +1,8 @@
+{
+ "version": "0.9_B",
+ "notebook": "code/0.9/0.9_B 실제 회상·다단계 QA 벤치마크의 정답 bits per byte.ipynb",
+ "notebook_sha256": "80ea422d0c7308061c108c1abc4c255882f8cf51e83e2fad47b8d59c970a63fa",
+ "verdict": "PASS",
+ "how": "v3(sha 80ea422d) 독립 검증 통과: v2와 칸별·AST 비교에서 회상 세 과제의 채점·판정 함수는 그대로이고 cs103에서는 admit_b가 admit_gpu만 부른다. 다단계 QA는 dev 파일만 쓰고(판·sha256 고정), 0.9_C 순열에서 정한 2,000문항씩, 0.9_C 문단 틀(975 token 안), 같은 정답 bpb 채점. 노트 6절 규칙과 verdict_mh 코드가 같다. penguin 규칙(상한+6≤100, 잠금 아래 사용량+(1+최근)×(상한+6)≤115, 첫 GPU 텐서 전 상한)은 0.9_L과 같다. ast 통과, pyflakes 미정의 이름 없음(경고는 v2와 같음). 막지 않는 참고: penguin의 '최근 프로세스' 수는 이 노트북 것만 세므로 다른 노트북 시작 10분 안에는 띄우지 않기, penguin에서는 CUDA_VISIBLE_DEVICES를 UUID로",
+ "recorded": "2026-11-29 18:04 KST"
+}

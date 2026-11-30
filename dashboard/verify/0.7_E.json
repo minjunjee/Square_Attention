@@ -1,0 +1,8 @@
+{
+ "version": "0.7_E",
+ "notebook": "code/0.7/0.7_E 실제 글 모델 전체의 학습 시간.ipynb",
+ "notebook_sha256": "91c3b85db217f143d4f7c7421b8c5dc24e5ea9a83f66faa2d27dbfcb3a1df255",
+ "verdict": "PASS",
+ "how": "v2 (91c3b85d), 3 rounds, static only. Diff vs v1 46ab8484: cells 0,1,8,13,16,17,18,20 only. Cell 13 dead-row rule (fwd b_inv=where(|z|>1e-6,1/|z|,0), raw |z| in Nrm; bwd dz*b_inv) identical to 0.7_A b14f5119 lines; no other division by |z| at level 3. Cell 16 unit_read verbatim 0.7_C at the 4 hop normalisations. Cell 18 check_dead_read: q0=k0=e1, v0=-e1, beta0=1 gives z=0 exactly in the kernel (dead0 asserts it is hit); v1 kernel fails at n=4,8 (1e12 per pass -> inf); in the gate. Cell 20: fast-only non-finite raises; both non-finite not timed, no opt step, and len(times)<steps raises (round-2 fix), so every timed row has exactly steps steps; slow recompute outside timing. Memory cap / MEM_MARGIN / alone-check unchanged (slow recompute only bounded by in-process cap). Cell 0 + note wording matched (round-3 fix). ast ok, pyflakes same 9 benign warnings as v1.",
+ "recorded": "2026-11-29 03:54 KST"
+}

@@ -1,0 +1,8 @@
+{
+ "version": "0.7_P",
+ "notebook": "code/0.7/0.7_P 두 번 건너는 짝 기억 다시 학습.ipynb",
+ "notebook_sha256": "dc7878c0a113fc9822789c2c1c9f4b3612510e9475e314fa6a16d395c8b79490",
+ "verdict": "PASS",
+ "how": "2 rounds, static only. R1 FAIL (4 note/cell-0 text mismatches). R2 sha dc7878c0: cells 3-11,13,15 byte-identical to 0.7_D (70a48945), cell 2 VERSION/NOTEBOOK only, cell 12/16 unchanged from R1 (defaults = 0.7_D behaviour + final save; curriculum 8->64 at check>=0.8 every 100 steps, saved/restored; val 459/test 463/check 462/part1 460 seeds disjoint from training; best.pt by val loss, lr by val acc; part1 rebuild+param assert+strict load, read-only; cs103 records/best.json checked read-only). Cell 14: GRID 45, 11 probe rows (mqar2 N64 + mqar2_n11 per arm, N11 = max chunk states 248), needs_from takes max cap/hold over both rows, single nvidia-smi site with --id=<allowed UUID>, fits/caps/limit<=90 unchanged. Verdict code = pre-registered 04:33 rules; 2 result records. ast ok, pyflakes identical to 0.7_D. Note and cells 0/1 match code.",
+ "recorded": "2026-11-29 04:52 KST"
+}

@@ -1,0 +1,336 @@
+{
+ "settings": {
+  "version": "0.10_H items v1",
+  "tokenizer": "fla-hub/transformer-1.3B-100B",
+  "files": {
+   "swde": {
+    "repo": "hazyresearch/based-swde",
+    "rev": "27f0223028a5d1ce174011051d3d22a5fafda830",
+    "file": "data/validation-00000-of-00001.parquet",
+    "sha": "5a23577a07a8318667d0f1d353a46dda7716c7d60af6a1c8e676b2c56397980a"
+   },
+   "fda": {
+    "repo": "hazyresearch/based-fda",
+    "rev": "42569d301e12fbcf8d5a69e04e892aa013e20314",
+    "file": "data/validation-00000-of-00001.parquet",
+    "sha": "8be771261b43c826e39525697ca6b2d84102e5034066781221f171504c1a2542"
+   },
+   "squad": {
+    "repo": "hazyresearch/based-squad",
+    "rev": "d152c14c2d7d8d5114db4cb1306eee547bdbb5a7",
+    "file": "data/validation-00000-of-00001.parquet",
+    "sha": "a97003a58c17f401670ef1f86991a4b64da56ed13096425423d36641370d0248"
+   },
+   "nq": {
+    "repo": "hazyresearch/based_nq_2048",
+    "rev": "d3338c4e6d8ead085e20b880376ff83399f5a0dc",
+    "file": "data/validation-00000-of-00001.parquet",
+    "sha": "6ff0096087092c51068b7608f1779f00a899cc8b8895146d3fca0c131af59d1f"
+   },
+   "triviaqa": {
+    "repo": "hazyresearch/based_triviaqa",
+    "rev": "5c39988c6a2b8d71b39582b469dec5f21d255666",
+    "file": "data/validation-00000-of-00001.parquet",
+    "sha": "660a6c4c9872a6a7bd820d36b1eb189e7a83e3c7a354d3e51f7e703c7cf9cfbe"
+   },
+   "drop": {
+    "repo": "hazyresearch/based_drop",
+    "rev": "ad796806f1b90189fa5728ae8c25830707e47864",
+    "file": "data/validation-00000-of-00001.parquet",
+    "sha": "f8ce7cad13065d838fe7c30736804c308f2585ab5605a102575f4688416ea11f"
+   }
+  },
+  "source": "HazyResearch/prefix-linear-attention main: lm_eval/api/task.py truncate_context, tasks/based_*/task.py doc_to_text",
+  "task": "nq",
+  "kind": "hz462",
+  "limit": 20
+ },
+ "items": [
+  {
+   "id": "-3290814144789249484#0",
+   "answer": "Wilhelm Conrad Röntgen, of Germany",
+   "labels": [
+    "Wilhelm Conrad Röntgen, of Germany"
+   ],
+   "prompt": "ipedia <H1> List of Nobel laureates in Physics </H1> Jump to : navigation , search Front side ( obverse ) of the Nobel Prize Medal for Physics presented to Edward Victor Appleton in 1947 <P> The Nobel Prize in Physics ( Swedish : Nobelpriset i fysik ) is awarded annually by the Royal Swedish Academy of Sciences to scientists in the various fields of physics . It is one of the five Nobel Prizes established by the 1895 will of Alfred Nobel ( who died in 1896 ) , awarded for outstanding contributions in physics . As dictated by Nobel 's will , the award is administered by the Nobel Foundation and awarded by a committee that consists of five members elected by the Royal Swedish Academy of Sciences . The award is presented in Stockholm at an annual ceremony on December 10 , the anniversary of Nobel 's death . Each recipient receives a medal , a diploma and a monetary award prize that has varied throughout the years . </P> <P> </P> <H2> Contents </H2> ( hide ) <Ul> <Li> 1 Statistics </Li> <Li> 2 Laureates </Li> <Li> 3 See also </Li> <Li> 4 References <Ul> <Li> 4.1 Notes </Li> <Li> 4.2 Citations </Li> <Li> 4.3 Sources </Li> </Ul> </Li> <Li> 5 External links </Li> </Ul> <P> </P> <H2> Statistics ( edit ) </H2> <P> The first Nobel Prize in Physics was awarded in 1901 to Wilhelm Conrad Röntgen , of Germany , who received 150,782 SEK , which is equal to 7,731,004 SEK in December 2007 . John Bardeen is the only laureate to win the prize twice -- in 1956 and 1972. The first Nobel Prize in Physics was awarded to",
+   "found": 0,
+   "start": 14,
+   "win_tokens": 462,
+   "ans_pos": 231,
+   "n_doc": 4503,
+   "ans_in_window": 0
+  },
+  {
+   "id": "8851020722386421469#1",
+   "answer": "May 18, 2018",
+   "labels": [
+    "May 18, 2018"
+   ],
+   "prompt": "<Li> Josh Brolin </Li> <Li> Morena Baccarin </Li> <Li> Julian Dennison </Li> <Li> Zazie Beetz </Li> <Li> T.J. Miller </Li> <Li> Brianna Hildebrand </Li> <Li> Jack Kesy </Li> <Li> Stefan Kapičić </Li> </Ul> </Td> </Tr> <Tr> <Th> Music by </Th> <Td> Tyler Bates </Td> </Tr> <Tr> <Th> Cinematography </Th> <Td> Jonathan Sela </Td> </Tr> <Tr> <Th> Edited by </Th> <Td> <Ul> <Li> Craig Alpert </Li> <Li> Elísabet Ronaldsdóttir </Li> </Ul> </Td> </Tr> <Tr> <Th> Production company </Th> <Td> <Ul> <Li> Marvel Entertainment </Li> <Li> The Donners ' Company </Li> <Li> Genre Films </Li> </Ul> </Td> </Tr> <Tr> <Th> Distributed by </Th> <Td> 20th Century Fox </Td> </Tr> <Tr> <Th> Release date </Th> <Td> <Ul> <Li> May 18 , 2018 ( 2018 - 05 - 18 ) ( United States ) </Li> <Li> </Li> <Li> </Li> <Li> </Li> <Li> </Li> </Ul> </Td> </Tr> <Tr> <Th> Country </Th> <Td> United States </Td> </Tr> <Tr> <Th> Language </Th> <Td> English </Td> </Tr> </Table> <P> Deadpool 2 is an upcoming American superhero film based on the Marvel Comics character Deadpool , distributed by 20th Century Fox . It is intended. The next Deadpool movie is being released on",
+   "found": 0,
+   "start": 300,
+   "win_tokens": 462,
+   "ans_pos": 231,
+   "n_doc": 3200,
+   "ans_in_window": 0
+  },
+  {
+   "id": "-7660771254611710392#2",
+   "answer": "as a cross between Minecraft and Left 4 Dead",
+   "labels": [
+    "as a cross between Minecraft and Left 4 Dead"
+   ],
+   "prompt": "> <Th> Genre ( s ) </Th> <Td> Survival </Td> </Tr> <Tr> <Th> Mode ( s ) </Th> <Td> Single - player , multiplayer </Td> </Tr> </Table> <P> Fortnite is a co-op sandbox survival game developed by Epic Games and People Can Fly and published by Epic Games . The game was released as a paid - for early access title for Microsoft Windows , macOS , PlayStation 4 and Xbox One on July 25 , 2017 , with a full free - to - play release expected in 2018 . The retail versions of the game were published by Gearbox Publishing , while online distribution of the PC versions is handled by Epic 's launcher . </P> <P> Fortnite is set in contemporary Earth , where the sudden appearance of a worldwide storm causes 98 % of the world 's population to disappear , and zombie - like creatures rise to attack the remainder . Considered by Epic as a cross between Minecraft and Left 4 Dead , Fortnite has up to four players cooperating on various missions on randomly - generated maps to collect resources , build fortifications around defensive objectives that are meant to help fight the storm and protect survivors , and construct weapons and traps to engage in combat with waves of these creatures that attempt to destroy the objectives . Players gain rewards through these missions to improve their hero characters , support teams , and arsenal of weapon and trap schematics to be able to take on more difficult missions . The game is supported through microtransactions to purchase in - game currency that can be used towards these upgrades . </P> <P> A standalone mode , Fortnite Battle Royale , based on the battle royale game genre but based on the core Fortnite gameplay , was released for the same platforms in September 2017 . </P> <P> </P> <H2> Contents </H2> ( hide ) <Ul> <Li> 1 Synopsis </Li> <Li> 2 Gameplay </Li> <Li. The idea of Fortnite originated",
+   "found": 1,
+   "start": 378,
+   "win_tokens": 462,
+   "ans_pos": 231,
+   "n_doc": 2675,
+   "ans_in_window": 1
+  },
+  {
+   "id": "-8817510910624892182#3",
+   "answer": "MFSK",
+   "labels": [
+    "MFSK"
+   ],
+   "prompt": "long - term unavailable ( or unaffordable ) . </Li> <Li> Shortwave radio travels much farther than broadcast FM ( 88 -- 108 MHz ) . Shortwave broadcasts can be easily transmitted over a distance of several thousands of kilometers , including from one continent to another . </Li> <Li> Particularly in tropical regions , SW is somewhat less prone to interference from thunderstorms than medium wave radio , and is able to cover a large geographic area with relatively low power ( and hence cost ) . Therefore , in many of these countries it is widely used for domestic broadcasting . </Li> <Li> Very little infrastructure is required for long - distance two - way communications using shortwave radio . All one needs is a pair of transceivers , each with an antenna , and a source of energy ( such as a battery , a portable generator , or the electrical grid ) . This makes shortwave radio one of the most robust means of communications , which can be disrupted only by interference or bad ionospheric conditions . Modern digital transmission modes such as MFSK and Olivia are even more robust , allowing successful reception of signals well below the noise floor of a conventional receiver . </Li> </Ul> <H3> Disadvantages ( edit ) </H3> <P> Shortwave radio 's benefits are sometimes regarded as being outweighed by its drawbacks , including : </P> <Ul> <Li> In most Western countries , shortwave radio ownership is usually limited to true enthusiasts , since most new standard radios do not receive the shortwave band . Therefore , Western audiences are limited . </Li> <Li> In the developed world , shortwave reception is very difficult in urban areas because of excessive noise from switched - mode power adapters , fluorescent or LED light sources , internet modems and routers , computers and many other sources of radio interference . </Li> </Ul> <H2> Shortwave listening ( edit ) </H2> A pennant sent to overseas listeners by Radio Budapest in the late 1980s Main article : Shortwave listening <P> The Asia - Pacific Tele. The mode used for short wave broadcast service is",
+   "found": 1,
+   "start": 1555,
+   "win_tokens": 462,
+   "ans_pos": 231,
+   "n_doc": 3170,
+   "ans_in_window": 1
+  },
+  {
+   "id": "-4340755100872459608#4",
+   "answer": "hit points or health points",
+   "labels": [
+    "hit points or health points"
+   ],
+   "prompt": "Health ( Gaming ) - wikipedia <H1> Health ( Gaming ) </H1> Jump to : navigation , search A health bar , a possible representation of the health of a character . <P> Health or vitality is an attribute assigned to entities , such as the player character , enemies and objects within a role - playing or video game , that indicates its state in combat . Health is usually measured in hit points or health points , shortened to HP . When the HP of a player character reaches zero , the player may lose a life or their character might become incapacitated or die . When the HP of an enemy reaches zero , it may be defeated or die and the player is usually rewarded in some way . </P> <P> Any entity within a game could have a health value , including the player character , non-player characters and objects . Indestructible entities have no diminishable health value . </P> <P> Health might be displayed as a numeric value , such as `` 50 / 100 '' . Here , the first number indicates the current amount of HP an entity has and the second number indicates the entity 's maximum HP . In video games , health can also be displayed graphically , such as with a bar that empties itself when an entity loses health ( a health bar , typically red ) , icons that are `` chipped away '' , or in more novel ways . </P> <P> </P> <H2> Contents </H2> ( hide ) <Ul> <Li> 1 History </Li> <Li> 2 Usage <Ul> <Li> 2.1 Regeneration </Li> </Ul> </Li> <Li> 3 Display </Li> <Li> 4 References </Li> </Ul> <P> </P> <H2> History ( edit ) </H2> <P> Dungeons & Dragons co-creator Dave Arneson described the origin of hit points in a 2002 interview . When Arneson was adapting the medieval wargame Chainmail ( 1971 ). In the game War and Order, HP stands for",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 462,
+   "ans_pos": 89,
+   "n_doc": 3206,
+   "ans_in_window": 1
+  },
+  {
+   "id": "-4752044886865067782#5",
+   "answer": "Cyrus",
+   "labels": [
+    "Cyrus"
+   ],
+   "prompt": "Cyrus Cylinder - wikipedia <H1> Cyrus Cylinder </H1> Jump to : navigation , search <Table> <Tr> <Th colspan=\"2\"> Cyrus Cylinder </Th> </Tr> <Tr> <Td colspan=\"2\"> The Cyrus Cylinder , obverse and reverse sides </Td> </Tr> <Tr> <Th> Material </Th> <Td> Baked clay </Td> </Tr> <Tr> <Th> Size </Th> <Td> 22.5 centimetres ( 8.9 in ) x 10 centimetres ( 3.9 in ) ( maximum ) </Td> </Tr> <Tr> <Th> Writing </Th> <Td> Akkadian cuneiform script </Td> </Tr> <Tr> <Th> Created </Th> <Td> About 539 -- 538 BC </Td> </Tr> <Tr> <Th> Period / culture </Th> <Td> Achaemenid Empire </Td> </Tr> <Tr> <Th> Discovered </Th> <Td> Babylon , Mesopotamia by Hormuzd Rassam in March 1879 </Td> </Tr> <Tr> <Th> Present location </Th> <Td> Room 52 , British Museum , London </Td> </Tr> <Tr> <Th> Identification </Th> <Td> BM 90920 </Td> </Tr> <Tr> <Th> Registration </Th> <Td> 1880 , 0617.1941 </Td> </Tr> </Table> <P> The Cyrus Cylinder ( Persian : استوانه کوروش ‎ , translit . Ostovane - ye Kūrosh ) or Cyrus Charter ( منشور کوروش Manshūre Kū. The first declaration of human rights was written by",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 462,
+   "ans_pos": 1,
+   "n_doc": 3228,
+   "ans_in_window": 1
+  },
+  {
+   "id": "3221262508309669486#6",
+   "answer": "Louis Mountbatten, 1st Earl Mountbatten of Burma",
+   "labels": [
+    "Louis Mountbatten, 1st Earl Mountbatten of Burma"
+   ],
+   "prompt": "an constitutions in 1950 and 1956 , respectively . </P> <P> Until 1858 , the governor - general was selected by the Court of Directors of the East India Company , to whom he was responsible . Thereafter , he was appointed by the sovereign on the advice of the British government ; the Secretary of State for India , a member of the UK Cabinet , was responsible for instructing him on the exercise of his powers . After 1947 , the sovereign continued to appoint the governor - general , but did so on the advice of the Indian government . </P> <P> Governors - General served at the pleasure of the sovereign , though the practice was to have them serve five - year terms . Governors - General could have their commission rescinded ; and if one was removed , or left , a provisional governor - general was sometimes appointed until a new holder of the office could be chosen . The first Governor - General of British India was Warren Hastings , and the first Governor - General of independent India was Louis Mountbatten . </P> <P> </P> <H2> Contents </H2> ( hide ) <Ul> <Li> 1 History </Li> <Li> 2 Functions </Li> <Li> 3 Council </Li> <Li> 4 Style and title </Li> <Li> 5 Flag </Li> <Li> 6 Residence </Li> <Li> 7 Insignia </Li> <Li> 8 See also </Li> <Li> 9 References </Li> <Li> 10 Further reading </Li> </Ul> <P> </P> <H2> History ( edit ) </H2> Warren Hastings , the first Governor - General of Fort William from 1773 to 1785 . <P> Many parts of the Indian subcontinent were governed by the East India Company , which nominally acted as the agent of the Mughal Emperor . In 1773 , motivated by corruption in the Company , the British government assumed partial control over. When India became independent, the Governor General of India was",
+   "found": 0,
+   "start": 801,
+   "win_tokens": 462,
+   "ans_pos": 231,
+   "n_doc": 2857,
+   "ans_in_window": 0
+  },
+  {
+   "id": "-3632974700795137148#7",
+   "answer": "Dai Yongge",
+   "labels": [
+    "Dai Yongge"
+   ],
+   "prompt": "Reading FC - Wikipedia <H1> Reading FC </H1> Jump to : navigation , search Not to be confused with Reading F.C. Women . <Table> Reading <Tr> <Td colspan=\"2\"> </Td> </Tr> <Tr> <Th> Full name </Th> <Td> Reading Football Club </Td> </Tr> <Tr> <Th> Nickname ( s ) </Th> <Td> The Royals </Td> </Tr> <Tr> <Th> Founded </Th> <Td> 1871 ; 147 years ago ( 1871 ) </Td> </Tr> <Tr> <Th> Ground </Th> <Td> Madejski Stadium </Td> </Tr> <Tr> <Th> Ground Capacity </Th> <Td> 24,161 </Td> </Tr> <Tr> <Th> Owner </Th> <Td> Dai Yongge and Dai Xiuli ( majority ) </Td> </Tr> <Tr> <Th> Chairman </Th> <Td> Sir John Madejski </Td> </Tr> <Tr> <Th> Manager </Th> <Td> Jaap Stam </Td> </Tr> <Tr> <Th> League </Th> <Td> Championship </Td> </Tr> <Tr> <Th> 2016 -- 17 </Th> <Td> Championship , 3rd </Td> </Tr> <Tr> <Th> Website </Th> <Td> Club website </Td> </Tr> <Tr> <Td colspan=\"2\"> </Td> </Tr> <Tr> <Td colspan=\"2\"> <Table> <Tr> <Td> Home colours </Td> <Td> Away colours </Td> </Tr> </Table> </Td> </Tr> <Tr> <Td colspan=\"2\"> </Td> </Tr> <Tr> <. The owner of Reading Football Club is",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 462,
+   "ans_pos": 221,
+   "n_doc": 3198,
+   "ans_in_window": 1
+  },
+  {
+   "id": "-7123670178204378853#8",
+   "answer": "Moton Field, the Tuskegee Army Air Field",
+   "labels": [
+    "Moton Field, the Tuskegee Army Air Field"
+   ],
+   "prompt": "ation ) . <Table> <Tr> <Th colspan=\"2\"> Tuskegee Airmen ( unofficial ) </Th> </Tr> <Tr> <Td colspan=\"2\"> <P> </P> Emblems of wing </Td> </Tr> <Tr> <Th> Active </Th> <Td> 1940 -- 1948 </Td> </Tr> <Tr> <Th> Country </Th> <Td> United States </Td> </Tr> <Tr> <Th> Branch </Th> <Td> United States Army Air Corps United States Army Air Forces United States Air Force </Td> </Tr> <Tr> <Th> Role </Th> <Td> trained for aerial combat </Td> </Tr> <Tr> <Th> Part of </Th> <Td> graduates assigned to the 332nd Fighter Group ( 99th Fighter Squadron , 100th Fighter Squadron , 301st Fighter Squadron , 302d Fighter Squadron ) , 477th Medium Bombardment Group ( 616th Bombardment Squadron , 617th Bombardment Squadron , 618th Bombardment Squadron , 619th Bombardment Squadron ) </Td> </Tr> <Tr> <Th> Nickname ( s ) </Th> <Td> Red Tails Red - Tail Angels </Td> </Tr> <Tr> <Th> Motto ( s ) </Th> <Td> Spit Fire </Td> </Tr> <Tr> <Th> Engagements </Th> <Td> World War II </Td> </Tr> </Table> <P> The Tuskegee Airmen / tʌsˈkiːɡiː / is the popular name of a group of African - American military pilots ( fighter and bomber ) who fought in World War II . They formed the 332nd Fighter Group and the 477th Bombard. The first African American Air Force unit trained at",
+   "found": 0,
+   "start": 47,
+   "win_tokens": 462,
+   "ans_pos": 231,
+   "n_doc": 3236,
+   "ans_in_window": 0
+  },
+  {
+   "id": "-8129143127887276431#9",
+   "answer": "February 1, 2018",
+   "labels": [
+    "February 1, 2018"
+   ],
+   "prompt": ". The next episode of Scandal is coming out on",
+   "found": 0,
+   "start": 5942,
+   "win_tokens": -961,
+   "ans_pos": 231,
+   "n_doc": 4981,
+   "ans_in_window": 0
+  },
+  {
+   "id": "-3429928405660073272#10",
+   "answer": "28.0.0.137",
+   "labels": [
+    "28.0.0.137"
+   ],
+   "prompt": "Adobe Flash Player - wikipedia <H1> Adobe Flash Player </H1> Jump to : navigation , search <Table> Adobe Flash Player <Tr> <Td colspan=\"2\"> </Td> </Tr> <Tr> <Th> Original author ( s ) </Th> <Td> FutureWave Macromedia </Td> </Tr> <Tr> <Th> Developer ( s ) </Th> <Td> Adobe Systems </Td> </Tr> <Tr> <Th> Initial release </Th> <Td> 1996 ; 22 years ago ( 1996 ) </Td> </Tr> <Tr> <Td colspan=\"2\"> </Td> </Tr> <Tr> <Th colspan=\"2\"> Stable release ( s ) ( ± ) </Th> </Tr> <Tr> <Td colspan=\"2\"> <Table> <Tr> <Th> Windows , macOS , Linux , Chrome OS </Th> <Td> 28.0. 0.137 / January 9 , 2018 ; 16 days ago ( 2018 - 01 - 09 ) </Td> </Tr> <Tr> <Th> Android 4.0. x </Th> <Td> 11.1. 115.81 / September 10 , 2013 ; 4 years ago ( 2013 - 09 - 10 ) </Td> </Tr> <Tr> <Th> Android 2. x and 3. x </Th> <Td> 11.1. 111.73 / September 10 , 2013 ; 4 years ago ( 2013 - 09 - 10 ) </Td> </Tr> <Tr> <Th> Solaris </Th> <Td> 11.2. 202.223 / March 28 ,. The most current Adobe Flash Player version is",
+   "found": 0,
+   "start": 0,
+   "win_tokens": 462,
+   "ans_pos": 96,
+   "n_doc": 3184,
+   "ans_in_window": 0
+  },
+  {
+   "id": "8199559637713501129#11",
+   "answer": "Pyotr Ilyich Tchaikovsky",
+   "labels": [
+    "Pyotr Ilyich Tchaikovsky"
+   ],
+   "prompt": "The Sleeping Beauty ( ballet ) - wikipedia <H1> The Sleeping Beauty ( ballet ) </H1> Jump to : navigation , search <Table> <Tr> <Th> Ballets by Pyotr Ilyich Tchaikovsky </Th> </Tr> <Tr> <Td> <P> Swan Lake ( 1876 ) Sleeping Beauty ( 1889 ) The Nutcracker ( 1892 ) List of all compositions </P> </Td> </Tr> <Tr> <Td> <Ul> <Li> </Li> <Li> </Li> <Li> </Li> </Ul> </Td> </Tr> </Table> <P> The Sleeping Beauty ( Russian : Спящая красавица / Spyashchaya krasavitsa ) is a ballet in a prologue and three acts , first performed in 1890 . The music was composed by Pyotr Ilyich Tchaikovsky ( his opus 66 ) . The score was completed in 1889 , and is the second of his three ballets . The original scenario was conceived by Ivan Vsevolozhsky , and is based on Charles Perrault 's La Belle au bois dormant . The choreographer of the original production was Marius Petipa . </P> <P> The premiere performance took place at the Mariinsky Theatre in St. Petersburg on January 15 , 1890 . The work has become one of the classical repertoire 's most famous ballets . </P> <P> </P> <H2> Contents </H2> ( hide ) <Ul> <Li> 1 History <Ul> <Li> 1.1 Composition history </Li> <Li> 1.2 Performance history </Li> </Ul> </Li> <Li> 2 Roles and original cast </Li> <Li> 3 Instrumentation </Li> <. Swan Lake, The Sleeping Beauty, and The Nutcracker are three famous ballets by",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 462,
+   "ans_pos": 52,
+   "n_doc": 3699,
+   "ans_in_window": 1
+  },
+  {
+   "id": "-303776797247457856#12",
+   "answer": "Christopher Meloni",
+   "labels": [
+    "Christopher Meloni"
+   ],
+   "prompt": "T. Feeling there were too many police characters on the show , Beach left the show after only one season . Michaela McManus was originally felt to be too young for the role of an Assistant District Attorney ( ADA ) before being cast as ADA Kim Greylek in the tenth season . McManus , months removed from a recurring role on One Tree Hill , remained with the series only half a season , however , before departing for unspecified reasons . </P> <P> Paula Patton joined the cast as ADA Mikka Von . She replaced Stephanie March . However , Patton dropped out after one episode to film Mission : Impossible -- Ghost Protocol , and was replaced by Melissa Sagemiller in the recurring role of ADA Gillian Hardwicke . </P> <P> Before the end of season twelve , Mariska Hargitay asked for a lighter workload . As a way of writing her out of certain episodes , a plan to have her character promoted to a supervisory role was discussed . At the end of season twelve , Christopher Meloni departed the cast , unable to come to terms with his contract . Warren Leight became the new showrunner during this same year and signed on before he knew that Meloni would be leaving the cast . The second major departure to be announced in 2011 was that of B. D. Wong . On July 17 , Wong announced on Twitter that , `` I actually do not return for season 13 , I am jumping to Awake ! It 's awesome ! '' Wong added , `` I do n't know if or when I 'll be back on SVU ! It was amazing to have such a cool job for 11 years and to be a real NY Actor . '' Wong reprised his role as Dr. Huang in season 13 's episode `` Father Dearest '' . In response to these departures , two new main actors were hired , and several changes were made to the recurring cast . </P> <P> In June 2011 , it was announced that Kelli Giddish and Danny Pino would join. The cast of Law & Order: Special Victims Unit includes",
+   "found": 1,
+   "start": 82,
+   "win_tokens": 462,
+   "ans_pos": 231,
+   "n_doc": 3507,
+   "ans_in_window": 1
+  },
+  {
+   "id": "-3672139806378353884#13",
+   "answer": "The planner Raymond Unwin and the architect Barry Parker",
+   "labels": [
+    "The planner Raymond Unwin and the architect Barry Parker"
+   ],
+   "prompt": "04 by the architect Raymond Unwin , after which the Joseph Rowntree Village Trust ( now the Joseph Rowntree Housing Trust ) was established to continue building and manage the new village . The Joseph Rowntree Housing Trust is part of the Joseph Rowntree Foundation . </P> <P> The village had contemporaries such as Bournville , Saltaire , Port Sunlight and others . This was in sharp contrast to the slums that had developed in York and other cities during the previous century , the deprivation of which had been revealed in Seebohm Rowntree 's report of 1901 , entitled Poverty : a study of town life . It revealed appalling statistics of dark , overcrowded and insanitary housing . </P> <P> As a result of the report , Joseph Rowntree 's conviction that it must be possible to provide better housing for people on low incomes led him to acquire 150 acres of land near the village of Earswick , two and a half miles to the north of the centre of York . The planner Raymond Unwin and the architect Barry Parker were commissioned to produce an overall plan for a new ' garden ' village and the detailed designs for its first houses . They also designed the garden cities of Letchworth and Welwyn Garden City . </P> <P> The building of New Earswick created a balanced village community where rents were kept low , but still represented a modest commercial return on the capital invested . Houses were open to any working people , not just Rowntree employees . The village was to be a demonstration of good practice . </P> <P> The Trust Deed of the Joseph Rowntree Village Trust , which was set up in 1904 to build and manage New Earswick , safeguarded generous open green space . All the grass verges were planted with trees after which almost all the roads are named . The village was built with bricks that were made in the brickworks on the outskirts of New Earswick . From 1950 the brickyard , which closed down in the 1930s , was developed into a nature. The garden city of New Earswick was designed by",
+   "found": 1,
+   "start": 1220,
+   "win_tokens": 462,
+   "ans_pos": 231,
+   "n_doc": 3505,
+   "ans_in_window": 1
+  },
+  {
+   "id": "6556718257422998662#14",
+   "answer": "photoreceptor proteins that sense light",
+   "labels": [
+    "photoreceptor proteins that sense light"
+   ],
+   "prompt": "A shared trait common to all light - sensitive organs are opsins . Opsins belong to a family of photo - sensitive proteins and fall into nine groups , which already existed in the urbilaterian , the last common ancestor of all bilateral symmetrical animals . Additionally , the genetic toolkit for positioning eyes is shared by all animals : The PAX6 gene controls where eyes develop in animals ranging from octopuses to mice and fruit flies . Such high - level genes are , by implication , much older than many of the structures that they control today ; they must originally have served a different purpose , before they were co-opted for eye development . </P> <P> Eyes and other sensory organs probably evolved before the brain : There is no need for an information - processing organ ( brain ) before there is information to process . </P> <H2> Stages of eye evolution ( edit ) </H2> The stigma ( 2 ) of the euglena hides a light - sensitive spot . <P> The earliest predecessors of the eye were photoreceptor proteins that sense light , found even in unicellular organisms , called `` eyespots '' . Eyespots can only sense ambient brightness : they can distinguish light from dark , sufficient for photoperiodism and daily synchronization of circadian rhythms . They are insufficient for vision , as they can not distinguish shapes or determine the direction light is coming from . Eyespots are found in nearly all major animal groups , and are common among unicellular organisms , including euglena . The euglena 's eyespot , called a stigma , is located at its anterior end . It is a small splotch of red pigment which shades a collection of light sensitive crystals . Together with the leading flagellum , the eyespot allows the organism to move in response to light , often toward the light to assist in photosynthesis , and to predict day and night , the primary function of circadian rhythms . Visual pigments are located in the brains of more complex organisms , and are thought to have. The first step in the evolution of the eye is the development of",
+   "found": 1,
+   "start": 1172,
+   "win_tokens": 462,
+   "ans_pos": 231,
+   "n_doc": 2729,
+   "ans_in_window": 1
+  },
+  {
+   "id": "3062778689902618642#15",
+   "answer": "Oak Island",
+   "labels": [
+    "Oak Island"
+   ],
+   "prompt": "The Curse of Oak Island - wikipedia <H1> The Curse of Oak Island </H1> Jump to : navigation , search <Table> <Tr> <Th colspan=\"2\"> The Curse of Oak Island </Th> </Tr> <Tr> <Td colspan=\"2\"> </Td> </Tr> <Tr> <Th> Genre </Th> <Td> Reality </Td> </Tr> <Tr> <Th> Narrated by </Th> <Td> Robert Clotworthy </Td> </Tr> <Tr> <Th> Country of origin </Th> <Td> Canada </Td> </Tr> <Tr> <Th> Original language ( s ) </Th> <Td> English </Td> </Tr> <Tr> <Th> No. of seasons </Th> <Td> 5 </Td> </Tr> <Tr> <Th> No. of episodes </Th> <Td> 62 </Td> </Tr> <Tr> <Th colspan=\"2\"> Production </Th> </Tr> <Tr> <Th> Executive producer ( s ) </Th> <Td> Kevin Burns </Td> </Tr> <Tr> <Th> Camera setup </Th> <Td> Multiple </Td> </Tr> <Tr> <Th> Running time </Th> <Td> 43 minutes </Td> </Tr> <Tr> <Th> Production company ( s ) </Th> <Td> Prometheus Entertainment </Td> </Tr> <Tr> <Th> Distributor </Th> <Td> A&E Networks </Td> </Tr> <Tr> <Th colspan=\"2\"> Release </Th> </Tr> <Tr> <Th> Original network </Th> <Td> History Canada </Td> </Tr> <Tr> <Th> Original release </Th> <Td> January 5 , 2014 ( 2014 - 01 - 05 ). The TV show \"The Curse of",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 462,
+   "ans_pos": 6,
+   "n_doc": 4136,
+   "ans_in_window": 1
+  },
+  {
+   "id": "-2162391145049066060#16",
+   "answer": "David Motl",
+   "labels": [
+    "David Motl"
+   ],
+   "prompt": "Director of the United States Mint - wikipedia <H1> Director of the United States Mint </H1> Jump to : navigation , search Seal of the United States Mint . <P> The Director of the United States Mint is the head of the United States Mint . The position is currently vacant . Since January 20 , 2017 , the senior career official at the Mint has been Acting Principal Deputy Director David Motl . </P> <P> The office of Director has existed since the creation of the Mint by the Coinage Act of 1792 . Initially appointed serving at the pleasure of the President of the United States , the Coinage Act of 1873 specified a five - year term for Directors . The Director operates with general directions provided by the United States Secretary of the Treasury . </P> <P> Since the resignation of Edmund C. Moy in 2011 the mint has been without an official director . Initially Matthew Rhett Jeppson was nominated by US President Barack Obama to become the mint 's 39th director and was given the temporary title of principal deputy director , however the nomination was never confirmed by the Senate . Jeppson stepped down as principal deputy director in January 2017 , being replaced by Acting Principal Deputy Director David Motl . </P> <H2> List of Directors of the United States Mint ( edit ) </H2> <Table> <Tr> <Th> Name </Th> <Th> Assumed Office </Th> <Th> Left Office </Th> <Th> President Appointed By </Th> </Tr> <Tr> <Td> David Rittenhouse </Td> <Td> April 1792 </Td> <Td> June 1795 </Td> <Td> George Washington </Td> </Tr> <Tr> <Td> Henry William de Saussure </Td> <Td> July 1795 </Td> <Td> October 17. The current director of the US Mint is",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 462,
+   "ans_pos": 100,
+   "n_doc": 3279,
+   "ans_in_window": 1
+  },
+  {
+   "id": "-7855437198803764135#17",
+   "answer": "lithium",
+   "labels": [
+    "lithium"
+   ],
+   "prompt": "resources are reasonable . A total of 75 % of everything can typically be found in the ten largest deposits of the world . Another study noted that 83 % of the geological resources of lithium are located in six brine , two pegmatite , and two sedimentary deposits . </P> <P> Deposits are found in South America throughout the Andes mountain chain . Chile is the leading producer , followed by Argentina . Both countries recover lithium from brine pools . According to USGS , Bolivia 's Uyuni Desert has 5.4 million tonnes of lithium . </P> <P> In the US , lithium is recovered from brine pools in Nevada . Half the world 's known reserves are located in Bolivia along the central eastern slope of the Andes . In 2009 , Bolivia negotiated with Japanese , French , and Korean firms to begin extraction . A deposit discovered in 2013 in Wyoming 's Rock Springs Uplift is estimated to contain 228,000 tons . Additional deposits in the same formation were estimated to be as much as 18 million tons . </P> <P> Opinions differ about potential growth . A 2008 study concluded that `` realistically achievable lithium carbonate production will be sufficient for only a small fraction of future PHEV and EV global market requirements '' , that `` demand from the portable electronics sector will absorb much of the planned production increases in the next decade '' , and that `` mass production of lithium carbonate is not environmentally sound , it will cause irreparable ecological damage to ecosystems that should be protected and that LiIon propulsion is incompatible with the notion of the ' Green Car ' '' . </P> <P> According to a 2011 study by Lawrence Berkeley National Laboratory and the University of California , Berkeley , the currently estimated reserve base of lithium should not be a limiting factor for large - scale battery production for electric vehicles because an estimated 1 billion 40 kWh Li - based batteries could be built with current. The main mineral in",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 462,
+   "ans_pos": 43,
+   "n_doc": 3007,
+   "ans_in_window": 1
+  },
+  {
+   "id": "-3129873875789425845#18",
+   "answer": "constitutional right",
+   "labels": [
+    "constitutional right"
+   ],
+   "prompt": "But in 2014 , India has improved marginally to a rank of 85 . The right to equality in matters regarding public employment shall not be conferred to overseas citizens of India , according to the Citizenship ( Amendment ) Bill , 2003 . </P> <P> As per Article 19 of Part III of the Indian constitution , the fundamental rights of people such as freedom of speech and expression , gathering peaceably without arms and forming associations or unions shall not effect the interests of the sovereignty and integrity of India but not unity of India . The words sovereignty and integrity are the qualities to be cultivated / emulated by Indian people as urged by the Indian constitution but not used related to territory of India . Article 1 of Part 1 of the Indian constitution , defines India ( Bharat ) as union of states . In nutshell , India is its people not its land as enshrined in its constitution . </P> <P> Since speedy trial is not the constitutional right of the citizens , the cases involving violations of fundamental rights take inordinate time for resolution by the Supreme Court which is against the legal maxim ' justice delayed is justice denied ' . </P> <H2> Amendments ( edit ) </H2> <P> Changes to the fundamental rights require a constitutional amendment , which has to be passed by a special majority of both houses of Parliament . This means that an amendment requires the approval of two - thirds of the members present and voting . However , the number of members voting in support of the amendment shall not be less than the simple majority of the total members of a house -- whether the Lok Sabha or Rajya Sabha . </P> <H2> Fundamental rights not sacrosanct ( edit ) </H2> <P> While deciding the Golaknath case in February 1967 , Supreme Court ruled that the Parliament has no power to curtail the fundamental rights . They were made permanent and sacrosanct reversing the Supreme Court 's earlier decision which had upheld Parliament 's power to amend all parts of the Constitution , including Part III. According to the Constitution of India, the right to property is a",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 462,
+   "ans_pos": 220,
+   "n_doc": 2912,
+   "ans_in_window": 1
+  },
+  {
+   "id": "-7709111104155953766#19",
+   "answer": "Donald Trump",
+   "labels": [
+    "Donald Trump"
+   ],
+   "prompt": "<Ul> <Li> Minority Leader Nancy Pelosi ( D ) </Li> </Ul> <Ul> <Li> Congressional districts </Li> </Ul> <P> </P> <Ul> <Li> United States Senate </Li> </Ul> <Ul> <Li> President Mike Pence ( R ) </Li> </Ul> <Ul> <Li> President Pro Tempore Orrin Hatch ( R ) </Li> </Ul> <Ul> <Li> President Pro Tempore Emeritus Patrick Leahy ( D ) </Li> </Ul> <Ul> <Li> Majority Leader Mitch McConnell ( R ) </Li> </Ul> <Ul> <Li> Minority Leader Chuck Schumer ( D ) </Li> </Ul> </Td> </Tr> <Tr> <Td> Executive ( show ) <Ul> <Li> President of the United States </Li> </Ul> <Ul> <Li> Donald Trump ( R ) </Li> </Ul> <P> </P> <Ul> <Li> Vice President of the United States </Li> </Ul> <Ul> <Li> Mike Pence ( R ) </Li> </Ul> <Ul> <Li> Cabinet </Li> <Li> Federal agencies </Li> <Li> Executive Office </Li> </Ul> </Td> </Tr> <Tr> <Td> Judiciary ( show ) <Ul> <Li> Supreme Court of the United States </Li> </Ul> <Ul> <Li> Chief Justice John Roberts </Li> </Ul> <Ul> <Li> Kennedy </Li> <Li> Thomas </Li> <Li> Ginsburg </Li> <Li> Breyer </Li> <Li> Alito </Li> <Li> Sotomayor </Li> <Li> Kagan </Li> <Li> Gorsuch </Li> </Ul> <Ul> <Li> Cour. The current President of the United States is",
+   "found": 1,
+   "start": 531,
+   "win_tokens": 462,
+   "ans_pos": 231,
+   "n_doc": 3456,
+   "ans_in_window": 1
+  }
+ ],
+ "dropped": {
+  "no_centre": 0,
+  "not_found": 0
+ },
+ "items_sha256": "6cbd8a0df5a5b9ff35ba929971bb766176e12bbc9db962a1e142880c15f3012b",
+ "time": "2026-11-30T11:10:21+09:00"
+}

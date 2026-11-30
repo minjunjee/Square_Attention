@@ -1,0 +1,8 @@
+{
+ "version": "0.6_P",
+ "notebook": "code/0.6/0.6_P 긴 사슬에서 정답률이 떨어지지 않는 읽기.ipynb",
+ "notebook_sha256": "622188755abc00dab8d175cbd448bfb666158b02d285d35de6e88ef08b3d04b3",
+ "verdict": "PASS",
+ "how": "칸 4: GPU_LIMIT_GB = gpu_limit_gb(74.5). 쓰는 곳(cap_memory 시작 확인, 예산 assert, fits, 다른 프로세스가 있는 GPU에서 재기 규칙, 메시지)은 모두 같은 이름. 이전 검증본(sha256이 기록과 같음)과 칸별 비교: 바뀐 것은 칸 0의 환경 변수 설명 한 줄과 한도 상수 한 곳(도우미 gpu_limit_gb 추가)뿐이고 다른 칸, 출력, 메타데이터는 같음. NB_GPU_LIMIT_GB가 없으면 예전 값 그대로이고, 숫자가 아니거나 0 이하, 90 초과, nan, inf이면 이유를 적고 멈춤. 실행마다 걸리는 상한은 여전히 측정값에서 나오고, 첫 GPU 텐서 전에 걸리는 순서도 그대로임. JSON, ast.parse 정상이고 pyflakes 경고는 예전과 같음. 노트 줄도 맞음. 측정 기록이 변환된 스크립트의 code_hash에 묶여 있어 다시 띄우기 전에 새로 재야 함. (Opus 한도 변수화 독립 검증, 2026-11-29)",
+ "recorded": "2026-11-29 01:45 KST"
+}

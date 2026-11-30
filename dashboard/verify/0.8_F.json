@@ -1,0 +1,8 @@
+{
+ "version": "0.8_F",
+ "notebook": "code/0.8/0.8_F 프로그램 따라가기 비교 다시 세우기.ipynb",
+ "notebook_sha256": "698ca3234f07ec48b31d6c5fb8de69463e4e64e2fee69a03b056fd99bca919bc",
+ "verdict": "PASS",
+ "how": "2 rounds, static only. Round 1 FAIL (a222125f): nvidia-smi without --id in cell 19 _smi/gpu_state; note 8 --id claim and r=6 memory figure. Round 2 (698ca323): only cells 1, 17, 19 changed vs round 1 (metadata same, no outputs); cell 19 _smi, gpu_state and _num identical to 0.8_D cell 13 (ast segments); the only nvidia-smi subprocess call carries --id=<allowed UUIDs> and returns None for any UUID outside gpu_allowed (cell 4), so fits/quiet/probe_room fail safe; cell 17 adds only: probe_ labels set e.r_lo = e.r_hi (probe trains at r=6 every step, the worst-case memory; real labels prog_* are unaffected; e6_selftest parses its own e and still checks r_lo=2); note 8 and 11 corrected (16.8 MB, 135-200 MB, --id sentence, byte-identity claim, new sha). Round 1 checks still hold: cells 3-16, 18, 20 = 0.7_H d7470b5c; 0.6_E copies verbatim (ce23ea99); params 313,419; float32; r 2-6/6; rule, rivals and TF_MIN unchanged and pre-registered; verdict only at 14000x64; held-out tests, training depth <=4; probe covers e6; limit <=90; ast ok, pyflakes +1 benign (rescale from 0.6_E). The probe must be run fresh (code_hash changed).",
+ "recorded": "2026-11-29 13:18 KST"
+}

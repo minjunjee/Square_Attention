@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 864 320" role="img" aria-labelledby="t d"><title id="t">훈련할 때만 문서로 가는 직접 경로를 제한하기</title><desc id="d">여섯 전체 어텐션에서 훈련 질문 절반의 직접 문서 접근을 제한한다. 8번과 20번 GDN 읽기를 달리 학습하고 자유 생성 때에는 모든 직접 경로를 연다.</desc><style>text{font-family:Apple SD Gothic Neo,Noto Sans CJK KR,sans-serif;fill:#1b1f24}.h{font-size:20px;font-weight:700}.m{font-size:15px;font-weight:600}.s{font-size:13px}.tiny{font-size:11px}</style><rect width="864" height="320" fill="#fff"/><text x="16" y="28" class="h">Qwen3.5 · 훈련할 때만 여섯 전체 어텐션의 직접 문서 읽기를 제한</text>
+<rect x="18" y="43" width="31" height="25" rx="3" fill="#f1f2f4" stroke="#a3a9b2"/><text x="33.5" y="60" text-anchor="middle" class="tiny">0</text>
+<rect x="53" y="43" width="31" height="25" rx="3" fill="#f1f2f4" stroke="#a3a9b2"/><text x="68.5" y="60" text-anchor="middle" class="tiny">1</text>
+<rect x="88" y="43" width="31" height="25" rx="3" fill="#f1f2f4" stroke="#a3a9b2"/><text x="103.5" y="60" text-anchor="middle" class="tiny">2</text>
+<rect x="123" y="43" width="31" height="25" rx="3" fill="#e9eefd" stroke="#3b5bdb"/><text x="138.5" y="60" text-anchor="middle" class="tiny">3</text>
+<rect x="158" y="43" width="31" height="25" rx="3" fill="#f1f2f4" stroke="#a3a9b2"/><text x="173.5" y="60" text-anchor="middle" class="tiny">4</text>
+<rect x="193" y="43" width="31" height="25" rx="3" fill="#f1f2f4" stroke="#a3a9b2"/><text x="208.5" y="60" text-anchor="middle" class="tiny">5</text>
+<rect x="228" y="43" width="31" height="25" rx="3" fill="#f1f2f4" stroke="#a3a9b2"/><text x="243.5" y="60" text-anchor="middle" class="tiny">6</text>
+<rect x="263" y="43" width="31" height="25" rx="3" fill="#e9eefd" stroke="#3b5bdb"/><text x="278.5" y="60" text-anchor="middle" class="tiny">7</text>
+<rect x="298" y="43" width="31" height="25" rx="3" fill="#fdede4" stroke="#d9480f"/><text x="313.5" y="60" text-anchor="middle" class="tiny">8</text>
+<rect x="333" y="43" width="31" height="25" rx="3" fill="#f1f2f4" stroke="#a3a9b2"/><text x="348.5" y="60" text-anchor="middle" class="tiny">9</text>
+<rect x="368" y="43" width="31" height="25" rx="3" fill="#f1f2f4" stroke="#a3a9b2"/><text x="383.5" y="60" text-anchor="middle" class="tiny">10</text>
+<rect x="403" y="43" width="31" height="25" rx="3" fill="#e9eefd" stroke="#3b5bdb"/><text x="418.5" y="60" text-anchor="middle" class="tiny">11</text>
+<rect x="438" y="43" width="31" height="25" rx="3" fill="#f1f2f4" stroke="#a3a9b2"/><text x="453.5" y="60" text-anchor="middle" class="tiny">12</text>
+<rect x="473" y="43" width="31" height="25" rx="3" fill="#f1f2f4" stroke="#a3a9b2"/><text x="488.5" y="60" text-anchor="middle" class="tiny">13</text>
+<rect x="508" y="43" width="31" height="25" rx="3" fill="#f1f2f4" stroke="#a3a9b2"/><text x="523.5" y="60" text-anchor="middle" class="tiny">14</text>
+<rect x="543" y="43" width="31" height="25" rx="3" fill="#e9eefd" stroke="#3b5bdb"/><text x="558.5" y="60" text-anchor="middle" class="tiny">15</text>
+<rect x="578" y="43" width="31" height="25" rx="3" fill="#f1f2f4" stroke="#a3a9b2"/><text x="593.5" y="60" text-anchor="middle" class="tiny">16</text>
+<rect x="613" y="43" width="31" height="25" rx="3" fill="#f1f2f4" stroke="#a3a9b2"/><text x="628.5" y="60" text-anchor="middle" class="tiny">17</text>
+<rect x="648" y="43" width="31" height="25" rx="3" fill="#f1f2f4" stroke="#a3a9b2"/><text x="663.5" y="60" text-anchor="middle" class="tiny">18</text>
+<rect x="683" y="43" width="31" height="25" rx="3" fill="#e9eefd" stroke="#3b5bdb"/><text x="698.5" y="60" text-anchor="middle" class="tiny">19</text>
+<rect x="718" y="43" width="31" height="25" rx="3" fill="#fdede4" stroke="#d9480f"/><text x="733.5" y="60" text-anchor="middle" class="tiny">20</text>
+<rect x="753" y="43" width="31" height="25" rx="3" fill="#f1f2f4" stroke="#a3a9b2"/><text x="768.5" y="60" text-anchor="middle" class="tiny">21</text>
+<rect x="788" y="43" width="31" height="25" rx="3" fill="#f1f2f4" stroke="#a3a9b2"/><text x="803.5" y="60" text-anchor="middle" class="tiny">22</text>
+<rect x="823" y="43" width="31" height="25" rx="3" fill="#e9eefd" stroke="#3b5bdb"/><text x="838.5" y="60" text-anchor="middle" class="tiny">23</text>
+<text x="18" y="88" class="s">파랑 · 전체 어텐션 3, 7, 11, 15, 19, 23번</text><text x="436" y="88" class="s">주황 · GDN 읽기를 바꾸는 8, 20번</text>
+<rect x="18" y="105" width="397" height="114" rx="8" fill="#f3f5fb" stroke="#8193c8"/><text x="33" y="131" class="m">훈련 · 열 문단 질문 256개</text>
+<text x="33" y="155" class="s">질문 ID로 고른 128개에서만 문서 KV를 가린다.</text>
+<text x="33" y="177" class="s">마지막 질문·정답이 문서를 직접 보는 경로를 제한한다.</text>
+<text x="33" y="199" class="s">나머지 128개와 GDN 기억 경로는 평소대로 둔다.</text>
+<rect x="456" y="105" width="390" height="114" rx="8" fill="#edf6f4" stroke="#60988b"/><text x="471" y="131" class="m">평가 · 모든 직접 경로를 다시 열기</text>
+<text x="471" y="155" class="s">열 문단 질문 256개에서 정상 자유 생성을 한다.</text>
+<text x="471" y="177" class="s">같은 학습량으로 원래 GDN, 한 번, 두 번을 비교한다.</text>
+<text x="471" y="199" class="s">두 번 학습한 같은 가중치의 한 번 읽기도 대조한다.</text>
+<path d="M421 163h26m-7-6 7 6-7 6" fill="none" stroke="#6f7680" stroke-width="2"/>
+<rect x="18" y="238" width="828" height="64" rx="7" fill="#f5f6f7" stroke="#c4c9cc"/><text x="32" y="261" class="m">판정 · 같은 질문에서 시드 둘과 네 대조군을 모두 확인한다</text><text x="32" y="284" class="s">위 세 대조와 기존 일반 SFT 원 GDN 대비 F1 차이가 두 시드에서 양수이고, 네 문항짝 98.75% 구간 하한이 모두 양수여야 한다.</text></svg>

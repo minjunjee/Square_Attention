@@ -1,0 +1,8 @@
+{
+ "version": "0.17_E",
+ "notebook": "code/0.17/0.17_E 현재 키를 보존하며 직전 키의 쓰기 간섭 줄이기.ipynb",
+ "notebook_sha256": "f62b7085f8a935d52ef75d232c733740ff679967637587e38222cedbba8781a7",
+ "verdict": "PASS",
+ "how": "정적 독립 검토. 추정 키는 원 k, 쓰기 k+d의 보정 d는 k 직교이고 이전 토큰 키만 사용. 32단위 삼각계와 단일 재귀에서 같은 갱신, 이전 키 캐시, neutral·rotated·동결 원본 및 QA/문서별 재표집 설계를 확인.",
+ "recorded": "2026-11-30 06:17 KST"
+}

@@ -1,0 +1,8 @@
+{
+ "version": "0.15_E",
+ "notebook": "code/0.15/0.15_E 최근 32토큰과 창 밖의 두 번 읽기.ipynb",
+ "notebook_sha256": "9381ff4488f2877ee5f7bc394a7334899d8cfefcb8438ded90bd0ba987d11f5a",
+ "verdict": "PASS",
+ "how": "작성자 자가 점검. SHA·정의 이름·GPU 상한·최장 입력·2시드·동일 학습 토큰 확인. 실제 local/once 최대 층별 상대 RMS 0.363/0.369%. 길이 33 전체 모델 로짓 오차가 커서 생성 결과는 추가 검증 중.",
+ "recorded": "2026-11-30 04:33 KST"
+}

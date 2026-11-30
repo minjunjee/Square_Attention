@@ -1,0 +1,8 @@
+{
+ "version": "0.13_Gcache",
+ "notebook": "code/0.13/0.13_Gcache 공통 코드의 캐시 로짓 정밀도 점검.ipynb",
+ "notebook_sha256": "4dfb90d1f63faba168c9bad08d4ce3a99d2745ed2e1b43ebdec2add19f310da7",
+ "verdict": "PASS",
+ "how": "실제 SHA 4dfb90d1. 원 가중치와 같은 모델·학습을 사용한 회전 대조의 동일 토큰 3걸음 수치와 두 최종 시드를 확인.",
+ "recorded": "2026-11-30 03:23 KST"
+}

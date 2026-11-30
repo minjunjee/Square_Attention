@@ -1,0 +1,8 @@
+{
+ "version": "0.7_D",
+ "notebook": "code/0.7/0.7_D 고친 트랜스포머를 포함한 비교.ipynb",
+ "notebook_sha256": "70a489454ffa4f70091a869df71658540c0e909280e4c0da16f7e3b9bb213159",
+ "verdict": "PASS",
+ "how": "2nd independent verification of 70a48945 (static only): cells 0,11,14,16 changed vs 05248b0f, all others byte-identical; mqar2 min(MQ_Q,N) traced at N=32/64/128/256 (row length 3N+3nq, answer at o+1 = next input, masks/groups via lab>=0, eval/val/test row counts, self-test 32/64/256); CLAIM chain_long only, k-hop 1-4 not-below, k-hop 8-32 report-only, chance 0.44; seeds chain 3/cap 3/others 2, GRID 177; 41 probe rows, cap per arm = max of 4, launch refuses any missing key; interim/verdict/capacity records match note; no new memory risk; ast ok, pyflakes no new warnings. Nit: interim seeds count includes square0.",
+ "recorded": "2026-11-29 02:57 KST"
+}

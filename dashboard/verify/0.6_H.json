@@ -1,0 +1,8 @@
+{
+ "version": "0.6_H",
+ "notebook": "code/0.6/0.6_H 학습을 마친 모델에 덧붙이기.ipynb",
+ "notebook_sha256": "5c79fe6c8167843dd69757cccb275ab6a377263d4bb2196b5dc6a93fa99eb859",
+ "verdict": "PASS",
+ "how": "[Opus] 0.6_G·H 재검증 (예산 잠금): static diff v2/v3→v4 (only cells 0,10,12 vs v2; 0,12 vs v3); start_budgeted holds budget_lock (identical to 0.6_G's) across budget_cap + start_on_gpu + post-start re-check (TERM/KILL) for probe, train and cost measurement; timeout = no start; order budget→gpu, no cycle; R validated (missing-when-required/NaN/neg → exit), busy probe needs R, train refuses unless R + PARALLEL×(cap+2) <= 74.5; logits tol 1e-5; optimiser group asserts; design-flag check vs 0.6_F square_final records (types/defaults match); switch folders only with last.pt/done.json, disagreement refuses; 20 guard objects + main cap order unchanged vs 0.6_F; ast + pyflakes clean. Notes: quiet probe without R bypasses the lock by spec; 0.6_F operator rule undocumented",
+ "recorded": "2026-11-28 22:03 KST"
+}

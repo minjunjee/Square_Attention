@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 548" width="1000" height="548" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#868c96"/></marker>
+  </defs>
+  <rect width="1000" height="548" fill="#ffffff"/>
+  <!-- legend -->
+  <rect x="16" y="14" width="14" height="14" rx="3" fill="#f2f3f6" stroke="#c9ced6"/>
+  <text x="38" y="26" font-size="12.5" fill="#454b55">기존 그대로</text>
+  <rect x="122" y="14" width="14" height="14" rx="3" fill="#fff1e6" stroke="#d9480f" stroke-width="1.6"/>
+  <text x="144" y="26" font-size="12.5" fill="#454b55">이 후보가 바꾼 곳</text>
+  <!-- column titles -->
+  <g text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">
+    <text x="190" y="64">기존: 네 층 모두 Square 층</text>
+    <text x="570" y="64">이 후보: 한 층만 Square 층 (예: 첫 층)</text>
+  </g>
+  <!-- arrows -->
+  <g fill="none" stroke="#868c96" stroke-width="1.6" marker-end="url(#ah)">
+    <path d="M190 118 V142"/>
+    <path d="M190 200 V224"/>
+    <path d="M190 282 V306"/>
+    <path d="M190 364 V388"/>
+    <path d="M190 446 V470"/>
+    <path d="M570 118 V142"/>
+    <path d="M570 200 V224"/>
+    <path d="M570 282 V306"/>
+    <path d="M570 364 V388"/>
+    <path d="M570 446 V470"/>
+    <path d="M350 295 H408"/>
+  </g>
+  <!-- unchanged boxes -->
+  <g fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2">
+    <rect x="110" y="80" width="160" height="38" rx="10"/>
+    <rect x="40" y="144" width="300" height="56" rx="10"/>
+    <rect x="40" y="226" width="300" height="56" rx="10"/>
+    <rect x="40" y="308" width="300" height="56" rx="10"/>
+    <rect x="40" y="390" width="300" height="56" rx="10"/>
+    <rect x="110" y="472" width="160" height="38" rx="10"/>
+    <rect x="490" y="80" width="160" height="38" rx="10"/>
+    <rect x="420" y="144" width="300" height="56" rx="10"/>
+    <rect x="490" y="472" width="160" height="38" rx="10"/>
+  </g>
+  <!-- changed boxes -->
+  <g fill="#fff1e6" stroke="#d9480f" stroke-width="1.8">
+    <rect x="420" y="226" width="300" height="56" rx="10"/>
+    <rect x="420" y="308" width="300" height="56" rx="10"/>
+    <rect x="420" y="390" width="300" height="56" rx="10"/>
+  </g>
+  <!-- box text -->
+  <g text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">
+    <text x="190" y="104">입력 토큰</text>
+    <text x="190" y="168">층 0 · Square 층</text>
+    <text x="190" y="250">층 1 · Square 층</text>
+    <text x="190" y="332">층 2 · Square 층</text>
+    <text x="190" y="414">층 3 · Square 층</text>
+    <text x="190" y="496">다음 토큰 예측</text>
+    <text x="570" y="104">입력 토큰</text>
+    <text x="570" y="168">층 0 · Square 층</text>
+    <text x="570" y="250">층 1 · Gated DeltaNet</text>
+    <text x="570" y="332">층 2 · Gated DeltaNet</text>
+    <text x="570" y="414">층 3 · Gated DeltaNet</text>
+    <text x="570" y="496">다음 토큰 예측</text>
+  </g>
+  <g text-anchor="middle" fill="#454b55" font-size="12">
+    <text x="190" y="187">같은 표를 8번 따라가며 읽는다</text>
+    <text x="190" y="269">같은 표를 8번 따라가며 읽는다</text>
+    <text x="190" y="351">같은 표를 8번 따라가며 읽는다</text>
+    <text x="190" y="433">같은 표를 8번 따라가며 읽는다</text>
+    <text x="570" y="187">같은 표를 8번 따라가며 읽는다</text>
+    <text x="570" y="269">표를 한 번 읽는다</text>
+    <text x="570" y="351">표를 한 번 읽는다</text>
+    <text x="570" y="433">표를 한 번 읽는다</text>
+  </g>
+  <!-- callouts -->
+  <g fill="none" stroke="#d9480f" stroke-width="1.6">
+    <path d="M722 172 H736"/>
+    <path d="M724 230 H732 V442 H724"/>
+  </g>
+  <g fill="#d9480f" font-size="12.5" font-weight="700">
+    <text x="744" y="160">넣는 자리를 바꿔 본다:</text>
+    <text x="744" y="178">첫 층, 둘째 층, 마지막 층,</text>
+    <text x="744" y="196">첫 층과 마지막 층</text>
+    <text x="744" y="328">나머지 층은 보통의</text>
+    <text x="744" y="346">Gated DeltaNet 층으로 둔다</text>
+    <text x="744" y="486">모델 전체의 학습 한 번 시간을</text>
+    <text x="744" y="504">GPU를 혼자 쓰며 직접 잰다</text>
+  </g>
+  <g fill="#454b55" font-size="12">
+    <text x="744" y="364">(같은 seed의 같은 층과 시작값이 같다)</text>
+    <text x="40" y="536">각 층 뒤의 MLP와 임베딩은 두 모델이 같다</text>
+  </g>
+</svg>

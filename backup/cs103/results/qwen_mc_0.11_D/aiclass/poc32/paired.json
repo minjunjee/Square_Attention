@@ -1,0 +1,337 @@
+{
+  "stage": "poc32",
+  "host": "aiclass",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "evaluator_sha": "1edc47bcab35bd6092f5adb0a3f15a1e20627f4f59e3ea2801189f7e902a899c",
+  "source_notebooks": {
+    "all_lora": "feb734fa5d4a4cd1e89fce8897d034cfa6348d52cbb2d1758c7d7e536878bc39",
+    "plain": "794f5f45118009e455db63e29a66ec0af79f4f8be600ebaca95991eb6ed91cd3",
+    "square": "794f5f45118009e455db63e29a66ec0af79f4f8be600ebaca95991eb6ed91cd3"
+  },
+  "task_results": {
+    "piqa": {
+      "n": 32,
+      "items_sha256": "283b45ff1a94e85729993b1e83a2d3991661ef7864ee3fbb8e5a383035370052",
+      "task_version": 1.0,
+      "installed_task_files": {
+        "piqa/piqa.yaml": "e874f7956ccac325b888d4a5dc600bad867b79fba2bd358fe8761ab8263270fb"
+      },
+      "comparisons": {
+        "all_lora_acc_norm": {
+          "delta": -0.03125,
+          "ci95": [
+            -0.09375,
+            0.0
+          ],
+          "per_seed": [
+            -0.03125,
+            -0.03125
+          ],
+          "paired_p_two_sided": 1.0,
+          "reference": 0.71875,
+          "square": 0.6875,
+          "holm_adjusted_p": 1.0,
+          "confirmed_gain": false
+        },
+        "all_lora_acc": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "per_seed": [
+            0.0,
+            0.0
+          ],
+          "paired_p_two_sided": 1.0,
+          "reference": 0.75,
+          "square": 0.75
+        },
+        "plain_acc_norm": {
+          "delta": -0.03125,
+          "ci95": [
+            -0.09375,
+            0.0
+          ],
+          "per_seed": [
+            -0.03125,
+            -0.03125
+          ],
+          "paired_p_two_sided": 1.0,
+          "reference": 0.71875,
+          "square": 0.6875,
+          "holm_adjusted_p": 1.0,
+          "confirmed_gain": false
+        },
+        "plain_acc": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "per_seed": [
+            0.0,
+            0.0
+          ],
+          "paired_p_two_sided": 1.0,
+          "reference": 0.75,
+          "square": 0.75
+        }
+      },
+      "checkpoints": {
+        "square_s0": "c114e5ffc22d36f4a3c2a472f564ef0041ef052dc613d86001d1144d61aec34a",
+        "square_s1": "ed42ff6b377df8ef0481be3b5c4a02f08bf7adcdf79f0714000717a8d814c1bc",
+        "all_lora_s0": "b49104a7d9760520f1041bf762e65c73368f1ae8da2dfde2e28f60369de36bdc",
+        "all_lora_s1": "3bd7a21d1c9045337539df755ecc438e156275d2c4aed04b7eda2b7ab1d7fefc",
+        "plain_s0": "2410397bb109b6d273af2fa5ed408f27536e34e426a2221993746bb11bc2547c",
+        "plain_s1": "c64caca71642a5bf994a0f49e76acc291f3c01acfd3633ea38758a5c487740b6"
+      }
+    },
+    "arc_easy": {
+      "n": 32,
+      "items_sha256": "6ddfab30ee1e3c41454d5de85d0c27d5e2ce81229e277c40c4671fe73c0adb41",
+      "task_version": 1.0,
+      "installed_task_files": {
+        "arc/arc_easy.yaml": "96da1d9efe1df88659481cedc13985cb347dc068554a2eae561303fa39bfab3f"
+      },
+      "comparisons": {
+        "all_lora_acc_norm": {
+          "delta": -0.015625,
+          "ci95": [
+            -0.046875,
+            0.0
+          ],
+          "per_seed": [
+            0.0,
+            -0.03125
+          ],
+          "paired_p_two_sided": 1.0,
+          "reference": 0.765625,
+          "square": 0.75,
+          "holm_adjusted_p": 1.0,
+          "confirmed_gain": false
+        },
+        "all_lora_acc": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "per_seed": [
+            0.0,
+            0.0
+          ],
+          "paired_p_two_sided": 1.0,
+          "reference": 0.75,
+          "square": 0.75
+        },
+        "plain_acc_norm": {
+          "delta": -0.015625,
+          "ci95": [
+            -0.046875,
+            0.0
+          ],
+          "per_seed": [
+            0.0,
+            -0.03125
+          ],
+          "paired_p_two_sided": 1.0,
+          "reference": 0.765625,
+          "square": 0.75,
+          "holm_adjusted_p": 1.0,
+          "confirmed_gain": false
+        },
+        "plain_acc": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "per_seed": [
+            0.0,
+            0.0
+          ],
+          "paired_p_two_sided": 1.0,
+          "reference": 0.75,
+          "square": 0.75
+        }
+      },
+      "checkpoints": {
+        "square_s0": "c114e5ffc22d36f4a3c2a472f564ef0041ef052dc613d86001d1144d61aec34a",
+        "square_s1": "ed42ff6b377df8ef0481be3b5c4a02f08bf7adcdf79f0714000717a8d814c1bc",
+        "all_lora_s0": "b49104a7d9760520f1041bf762e65c73368f1ae8da2dfde2e28f60369de36bdc",
+        "all_lora_s1": "3bd7a21d1c9045337539df755ecc438e156275d2c4aed04b7eda2b7ab1d7fefc",
+        "plain_s0": "2410397bb109b6d273af2fa5ed408f27536e34e426a2221993746bb11bc2547c",
+        "plain_s1": "c64caca71642a5bf994a0f49e76acc291f3c01acfd3633ea38758a5c487740b6"
+      }
+    },
+    "arc_challenge": {
+      "n": 32,
+      "items_sha256": "c8d7254da5104d860d529acdddffa2a6555d29e563f3f01f40959b18aa353520",
+      "task_version": 1.0,
+      "installed_task_files": {
+        "arc/arc_challenge.yaml": "682621c26ae24b1065a2d732460a55a8ef2b9f2544574431666c9309a9efd7bd",
+        "arc/arc_easy.yaml": "96da1d9efe1df88659481cedc13985cb347dc068554a2eae561303fa39bfab3f"
+      },
+      "comparisons": {
+        "all_lora_acc_norm": {
+          "delta": 0.03125,
+          "ci95": [
+            0.0,
+            0.078125
+          ],
+          "per_seed": [
+            0.0625,
+            0.0
+          ],
+          "paired_p_two_sided": 0.5061493850614939,
+          "reference": 0.390625,
+          "square": 0.421875,
+          "holm_adjusted_p": 1.0,
+          "confirmed_gain": false
+        },
+        "all_lora_acc": {
+          "delta": 0.0,
+          "ci95": [
+            -0.046875,
+            0.046875
+          ],
+          "per_seed": [
+            0.0,
+            0.0
+          ],
+          "paired_p_two_sided": 1.0,
+          "reference": 0.328125,
+          "square": 0.328125
+        },
+        "plain_acc_norm": {
+          "delta": 0.015625,
+          "ci95": [
+            -0.125,
+            0.140625
+          ],
+          "per_seed": [
+            0.03125,
+            0.0
+          ],
+          "paired_p_two_sided": 1.0,
+          "reference": 0.40625,
+          "square": 0.421875,
+          "holm_adjusted_p": 1.0,
+          "confirmed_gain": false
+        },
+        "plain_acc": {
+          "delta": 0.0,
+          "ci95": [
+            -0.046875,
+            0.046875
+          ],
+          "per_seed": [
+            0.03125,
+            -0.03125
+          ],
+          "paired_p_two_sided": 1.0,
+          "reference": 0.328125,
+          "square": 0.328125
+        }
+      },
+      "checkpoints": {
+        "square_s0": "c114e5ffc22d36f4a3c2a472f564ef0041ef052dc613d86001d1144d61aec34a",
+        "square_s1": "ed42ff6b377df8ef0481be3b5c4a02f08bf7adcdf79f0714000717a8d814c1bc",
+        "all_lora_s0": "b49104a7d9760520f1041bf762e65c73368f1ae8da2dfde2e28f60369de36bdc",
+        "all_lora_s1": "3bd7a21d1c9045337539df755ecc438e156275d2c4aed04b7eda2b7ab1d7fefc",
+        "plain_s0": "2410397bb109b6d273af2fa5ed408f27536e34e426a2221993746bb11bc2547c",
+        "plain_s1": "c64caca71642a5bf994a0f49e76acc291f3c01acfd3633ea38758a5c487740b6"
+      }
+    },
+    "hellaswag": {
+      "n": 32,
+      "items_sha256": "ab29110ab3799f4d757a1d21fdb869cb2431854d0e15e0e9e5361517c5f32e55",
+      "task_version": 1.0,
+      "installed_task_files": {
+        "hellaswag/hellaswag.yaml": "e9ef8ac3fed02bf283777d946ae76cbf906152e9c92533c9794e5a9dad78d1cf",
+        "hellaswag/utils.py": "07d23b60b28f2a4f658dcf8440623a63fe6644854ce9b846a114dde980dc1214"
+      },
+      "comparisons": {
+        "all_lora_acc_norm": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "per_seed": [
+            0.0,
+            0.0
+          ],
+          "paired_p_two_sided": 1.0,
+          "reference": 0.46875,
+          "square": 0.46875,
+          "holm_adjusted_p": 1.0,
+          "confirmed_gain": false
+        },
+        "all_lora_acc": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "per_seed": [
+            0.0,
+            0.0
+          ],
+          "paired_p_two_sided": 1.0,
+          "reference": 0.4375,
+          "square": 0.4375
+        },
+        "plain_acc_norm": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "per_seed": [
+            0.0,
+            0.0
+          ],
+          "paired_p_two_sided": 1.0,
+          "reference": 0.46875,
+          "square": 0.46875,
+          "holm_adjusted_p": 1.0,
+          "confirmed_gain": false
+        },
+        "plain_acc": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "per_seed": [
+            0.0,
+            0.0
+          ],
+          "paired_p_two_sided": 1.0,
+          "reference": 0.4375,
+          "square": 0.4375
+        }
+      },
+      "checkpoints": {
+        "square_s0": "c114e5ffc22d36f4a3c2a472f564ef0041ef052dc613d86001d1144d61aec34a",
+        "square_s1": "ed42ff6b377df8ef0481be3b5c4a02f08bf7adcdf79f0714000717a8d814c1bc",
+        "all_lora_s0": "b49104a7d9760520f1041bf762e65c73368f1ae8da2dfde2e28f60369de36bdc",
+        "all_lora_s1": "3bd7a21d1c9045337539df755ecc438e156275d2c4aed04b7eda2b7ab1d7fefc",
+        "plain_s0": "2410397bb109b6d273af2fa5ed408f27536e34e426a2221993746bb11bc2547c",
+        "plain_s1": "c64caca71642a5bf994a0f49e76acc291f3c01acfd3633ea38758a5c487740b6"
+      }
+    }
+  },
+  "macro": {
+    "all_lora": {
+      "acc": 0.0,
+      "acc_norm": -0.00390625
+    },
+    "plain": {
+      "acc": 0.0,
+      "acc_norm": -0.0078125
+    }
+  }
+}

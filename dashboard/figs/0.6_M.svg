@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 576" width="720" height="576" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#868c96"/></marker>
+  </defs>
+  <rect width="720" height="576" fill="#ffffff"/>
+  <!-- legend -->
+  <rect x="16" y="14" width="14" height="14" rx="3" fill="#f2f3f6" stroke="#c9ced6"/>
+  <text x="38" y="26" font-size="13" fill="#454b55">보통 head (기존 층의 head)</text>
+  <rect x="228" y="14" width="14" height="14" rx="3" fill="#e8f0fe" stroke="#3b6fd8" stroke-width="1.6"/>
+  <text x="250" y="26" font-size="13" fill="#454b55">Square head (여러 번 따라가는 읽기)</text>
+  <rect x="490" y="14" width="14" height="14" rx="3" fill="none" stroke="#d9480f" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <text x="512" y="26" font-size="13" fill="#454b55">이 후보가 바꾼 곳</text>
+
+  <!-- panel 1: the current layer, all four heads square -->
+  <text x="16" y="64" font-size="15" font-weight="700" fill="#0f1115">지금 방식 (최종 층): 네 head 모두 여러 번 따라가는 읽기</text>
+  <g fill="none" stroke="#868c96" stroke-width="1.6">
+    <path d="M108 151 H126" marker-end="url(#ah)"/>
+    <path d="M252 151 H264 M264 97 V205"/>
+    <path d="M264 97 H280" marker-end="url(#ah)"/>
+    <path d="M264 133 H280" marker-end="url(#ah)"/>
+    <path d="M264 169 H280" marker-end="url(#ah)"/>
+    <path d="M264 205 H280" marker-end="url(#ah)"/>
+    <path d="M478 97 H492 M478 133 H492 M478 169 H492 M478 205 H492 M492 97 V205"/>
+    <path d="M492 151 H506" marker-end="url(#ah)"/>
+    <path d="M600 151 H708" marker-end="url(#ah)"/>
+  </g>
+  <g fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2">
+    <rect x="16" y="123" width="92" height="56" rx="10"/>
+    <rect x="128" y="126" width="124" height="50" rx="10"/>
+    <rect x="508" y="126" width="92" height="50" rx="10"/>
+  </g>
+  <g fill="#e8f0fe" stroke="#3b6fd8" stroke-width="1.6">
+    <rect x="282" y="82" width="196" height="30" rx="8"/>
+    <rect x="282" y="118" width="196" height="30" rx="8"/>
+    <rect x="282" y="154" width="196" height="30" rx="8"/>
+    <rect x="282" y="190" width="196" height="30" rx="8"/>
+  </g>
+  <g text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">
+    <text x="62" y="146">층 입력</text>
+    <text x="190" y="147">공유 코드</text>
+    <text x="554" y="156">출력 투영</text>
+  </g>
+  <g text-anchor="middle" fill="#454b55" font-size="13">
+    <text x="62" y="165">정규화한 x</text>
+    <text x="190" y="165">c = W·x</text>
+    <text x="660" y="141">층 출력</text>
+  </g>
+  <g text-anchor="middle" fill="#0f1115" font-size="13">
+    <text x="380" y="102"><tspan font-weight="700">Square head</tspan> · 8번 따라가기</text>
+    <text x="380" y="138"><tspan font-weight="700">Square head</tspan> · 8번 따라가기</text>
+    <text x="380" y="174"><tspan font-weight="700">Square head</tspan> · 8번 따라가기</text>
+    <text x="380" y="210"><tspan font-weight="700">Square head</tspan> · 8번 따라가기</text>
+  </g>
+
+  <line x1="16" y1="240" x2="704" y2="240" stroke="#e3e6eb" stroke-width="1.2"/>
+
+  <!-- panel 2: the mixed layer (two Square heads shown) -->
+  <text x="16" y="270" font-size="15" font-weight="700" fill="#d9480f">새 방식 (그림은 한 예): 두 head만 여러 번 따라가는 읽기, 나머지 둘은 보통 head</text>
+  <g fill="none" stroke="#868c96" stroke-width="1.6">
+    <path d="M108 363 H118 V321 H126" marker-end="url(#ah)"/>
+    <path d="M108 383 H118 V425 H126" marker-end="url(#ah)"/>
+    <path d="M252 321 H264 M264 303 V339 M252 425 H264 M264 407 V443"/>
+    <path d="M264 303 H280" marker-end="url(#ah)"/>
+    <path d="M264 339 H280" marker-end="url(#ah)"/>
+    <path d="M264 407 H280" marker-end="url(#ah)"/>
+    <path d="M264 443 H280" marker-end="url(#ah)"/>
+    <path d="M478 303 H492 M478 339 H492 M492 303 V339 M478 407 H492 M478 443 H492 M492 407 V443"/>
+    <path d="M492 321 H506" marker-end="url(#ah)"/>
+    <path d="M492 425 H506" marker-end="url(#ah)"/>
+    <path d="M600 321 H646 V355" marker-end="url(#ah)"/>
+    <path d="M600 425 H646 V391" marker-end="url(#ah)"/>
+    <path d="M662 373 H708" marker-end="url(#ah)"/>
+  </g>
+  <rect x="122" y="382" width="490" height="86" rx="12" fill="none" stroke="#d9480f" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <g fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2">
+    <rect x="16" y="345" width="92" height="56" rx="10"/>
+    <rect x="128" y="296" width="124" height="50" rx="10"/>
+    <rect x="508" y="296" width="92" height="50" rx="10"/>
+    <rect x="128" y="400" width="124" height="50" rx="10"/>
+    <rect x="282" y="392" width="196" height="30" rx="8"/>
+    <rect x="282" y="428" width="196" height="30" rx="8"/>
+    <rect x="508" y="400" width="92" height="50" rx="10"/>
+  </g>
+  <circle cx="646" cy="373" r="16" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <g fill="#e8f0fe" stroke="#3b6fd8" stroke-width="1.6">
+    <rect x="282" y="288" width="196" height="30" rx="8"/>
+    <rect x="282" y="324" width="196" height="30" rx="8"/>
+  </g>
+  <g text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">
+    <text x="62" y="368">층 입력</text>
+    <text x="190" y="317">공유 코드</text>
+    <text x="554" y="326">출력 투영</text>
+    <text x="190" y="421">따로 투영</text>
+    <text x="554" y="430">출력 투영</text>
+    <text x="646" y="379" font-size="18">+</text>
+  </g>
+  <g text-anchor="middle" fill="#454b55" font-size="13">
+    <text x="62" y="387">정규화한 x</text>
+    <text x="190" y="335">c = W·x</text>
+    <text x="190" y="439">키·값·질문 + 합성곱</text>
+    <text x="685" y="363">층 출력</text>
+  </g>
+  <g text-anchor="middle" fill="#0f1115" font-size="13">
+    <text x="380" y="308"><tspan font-weight="700">Square head</tspan> · 8번 따라가기</text>
+    <text x="380" y="344"><tspan font-weight="700">Square head</tspan> · 8번 따라가기</text>
+    <text x="380" y="412"><tspan font-weight="700">보통 head</tspan> · 한 번 읽기</text>
+    <text x="380" y="448"><tspan font-weight="700">보통 head</tspan> · 한 번 읽기</text>
+  </g>
+  <!-- notes -->
+  <g font-size="13" font-weight="700" fill="#d9480f">
+    <text x="122" y="488">보통 head 묶음: 기존 층과 같은 방식으로 만들고, 출력 투영도 따로 둔다</text>
+    <text x="16" y="516">따로 주는 점수, 경로 끊기, 시험 때 횟수 바꾸기는 Square head에만 걸린다.</text>
+    <text x="16" y="536">보통 head는 늘 그대로 계산하고, 층의 출력은 두 묶음의 출력을 더한 것이다.</text>
+  </g>
+  <text x="16" y="562" font-size="13" fill="#454b55">Square 1개 + 보통 3개인 층도 잰다. 그 층을 둘째 층에만 두고 나머지는 기존 층으로 둔 모델도 잰다.</text>
+</svg>

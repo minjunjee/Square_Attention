@@ -1,0 +1,243 @@
+{
+  "evaluator_sha": "dfb296a5cc360293ab6bd66b1d54b2a8a55da09c128321eed1f49a4a34dcfbba",
+  "training_sha": "feb734fa5d4a4cd1e89fce8897d034cfa6348d52cbb2d1758c7d7e536878bc39",
+  "host": "penguin",
+  "gpu": "NVIDIA GB10",
+  "fixed_training_seeds": [
+    1
+  ],
+  "zero_shot_seed": 0,
+  "paired_resamples": 4000,
+  "sampling": "same questions or consecutive 4096 targets; fixed seed 1",
+  "tasks": {
+    "twowiki": {
+      "plain": {
+        "seeds": [
+          1
+        ],
+        "units": 128,
+        "sources": [
+          [
+            "backup/penguin/results/general_0.11_C/twowiki_square_s1_1ded13fd_dfb296a5.json",
+            "backup/penguin/results/general_0.11_C/twowiki_plain_s1_1ded13fd_dfb296a5.json"
+          ]
+        ],
+        "manifest": "8b67fe158424ecfc2865678d127636ac6de4f1f6d05213b55f8e6dcb6e46e8ef",
+        "metrics": {
+          "f1": {
+            "reference": 0.14718406593406594,
+            "square": 0.11176739926739926,
+            "relative_pct": -24.06284025509411,
+            "relative_pct_ci95": [
+              -51.98777679727441,
+              13.885886564653484
+            ]
+          },
+          "em": {
+            "reference": 0.109375,
+            "square": 0.0625,
+            "relative_pct": -42.85714285714286,
+            "relative_pct_ci95": [
+              -75.0,
+              0.0
+            ]
+          },
+          "bpb": {
+            "reference": 0.5882233588009754,
+            "square": 0.8094202236048605,
+            "relative_pct": 37.60423000792914,
+            "relative_pct_ci95": [
+              28.976908803455217,
+              47.42021814131661
+            ]
+          }
+        }
+      },
+      "all_lora": {
+        "seeds": [
+          1
+        ],
+        "units": 128,
+        "sources": [
+          [
+            "backup/penguin/results/general_0.11_C/twowiki_square_s1_1ded13fd_dfb296a5.json",
+            "backup/penguin/results/general_0.11_C/twowiki_all_lora_s1_1ded13fd_dfb296a5.json"
+          ]
+        ],
+        "manifest": "8b67fe158424ecfc2865678d127636ac6de4f1f6d05213b55f8e6dcb6e46e8ef",
+        "metrics": {
+          "f1": {
+            "reference": 0.6475622901404152,
+            "square": 0.11176739926739926,
+            "relative_pct": -82.74028599732637,
+            "relative_pct_ci95": [
+              -89.4751242805821,
+              -75.02891755327629
+            ]
+          },
+          "em": {
+            "reference": 0.5703125,
+            "square": 0.0625,
+            "relative_pct": -89.04109589041096,
+            "relative_pct_ci95": [
+              -95.77464788732395,
+              -81.08108108108108
+            ]
+          },
+          "bpb": {
+            "reference": 0.25224567097578093,
+            "square": 0.8094202236048605,
+            "relative_pct": 220.88567485567518,
+            "relative_pct_ci95": [
+              170.53998990368177,
+              287.6716489178552
+            ]
+          }
+        }
+      },
+      "zero_shot": {
+        "seeds": [
+          1
+        ],
+        "units": 128,
+        "sources": [
+          [
+            "backup/penguin/results/general_0.11_C/twowiki_square_s1_1ded13fd_dfb296a5.json",
+            "backup/penguin/results/general_0.11_C/twowiki_zero_shot_s0_1ded13fd_dfb296a5.json"
+          ]
+        ],
+        "manifest": "8b67fe158424ecfc2865678d127636ac6de4f1f6d05213b55f8e6dcb6e46e8ef",
+        "metrics": {
+          "f1": {
+            "reference": 0.07421875,
+            "square": 0.11176739926739926,
+            "relative_pct": 50.59186427607478,
+            "relative_pct_ci95": [
+              11.865518627713753,
+              139.88392857142858
+            ]
+          },
+          "em": {
+            "reference": 0.046875,
+            "square": 0.0625,
+            "relative_pct": 33.33333333333333,
+            "relative_pct_ci95": [
+              NaN,
+              NaN
+            ]
+          },
+          "bpb": {
+            "reference": 1.0409962922583047,
+            "square": 0.8094202236048605,
+            "relative_pct": -22.245618968639192,
+            "relative_pct_ci95": [
+              -24.416877425052718,
+              -20.14845085515985
+            ]
+          }
+        }
+      }
+    },
+    "wikitext": {
+      "plain": {
+        "seeds": [
+          1
+        ],
+        "units": 261409,
+        "sources": [
+          [
+            "backup/penguin/results/general_0.11_C/wikitext_square_s1_1ded13fd_dfb296a5.json",
+            "backup/penguin/results/general_0.11_C/wikitext_plain_s1_1ded13fd_dfb296a5.json"
+          ]
+        ],
+        "manifest": "610a0a5ec1e8b1a33cd89d312bdfb2f5b7cb85687005397791c17c66e234b7a1",
+        "metrics": {
+          "ppl": {
+            "reference": 15.156945855635103,
+            "square": 14.767229172369607,
+            "relative_pct": -2.5712085203537627,
+            "relative_pct_ci95": [
+              -2.6836745176856804,
+              -2.4632459282563954
+            ]
+          },
+          "token_accuracy": {
+            "reference": 0.4630215486077373,
+            "square": 0.4672524664414768,
+            "relative_pct": 0.9137626200036442,
+            "relative_pct_ci95": [
+              0.7434385133679827,
+              1.0832137466118752
+            ]
+          }
+        }
+      },
+      "all_lora": {
+        "seeds": [
+          1
+        ],
+        "units": 261409,
+        "sources": [
+          [
+            "backup/penguin/results/general_0.11_C/wikitext_square_s1_1ded13fd_dfb296a5.json",
+            "backup/penguin/results/general_0.11_C/wikitext_all_lora_s1_1ded13fd_dfb296a5.json"
+          ]
+        ],
+        "manifest": "610a0a5ec1e8b1a33cd89d312bdfb2f5b7cb85687005397791c17c66e234b7a1",
+        "metrics": {
+          "ppl": {
+            "reference": 14.727777602758477,
+            "square": 14.767229172369607,
+            "relative_pct": 0.2678718451298412,
+            "relative_pct_ci95": [
+              0.2234441299359302,
+              0.3121006317292868
+            ]
+          },
+          "token_accuracy": {
+            "reference": 0.46743608674529186,
+            "square": 0.4672524664414768,
+            "relative_pct": -0.0392824407489778,
+            "relative_pct_ci95": [
+              -0.1416248471456119,
+              0.06731190341416564
+            ]
+          }
+        }
+      },
+      "zero_shot": {
+        "seeds": [
+          1
+        ],
+        "units": 261409,
+        "sources": [
+          [
+            "backup/penguin/results/general_0.11_C/wikitext_square_s1_1ded13fd_dfb296a5.json",
+            "backup/penguin/results/general_0.11_C/wikitext_zero_shot_s0_1ded13fd_dfb296a5.json"
+          ]
+        ],
+        "manifest": "610a0a5ec1e8b1a33cd89d312bdfb2f5b7cb85687005397791c17c66e234b7a1",
+        "metrics": {
+          "ppl": {
+            "reference": 14.730584867711908,
+            "square": 14.767229172369607,
+            "relative_pct": 0.24876340611579284,
+            "relative_pct_ci95": [
+              0.2127625652571824,
+              0.28578033380962153
+            ]
+          },
+          "token_accuracy": {
+            "reference": 0.46747434097525337,
+            "square": 0.4672524664414768,
+            "relative_pct": -0.047462398324094046,
+            "relative_pct_ci95": [
+              -0.14406367808037862,
+              0.044131189981804785
+            ]
+          }
+        }
+      }
+    }
+  }
+}

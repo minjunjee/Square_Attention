@@ -1,0 +1,154 @@
+{
+ "task": "hotpot",
+ "evaluator_sha": "4642ce7a3c165e1fa94a9f32473deedde7f996197c8c0731d424d68ec03d274f",
+ "seeds": [
+  0,
+  1
+ ],
+ "weights": {
+  "layer8": {
+   "both": 0.5,
+   "only8": 0.5,
+   "only20": -0.5,
+   "neither": -0.5
+  },
+  "layer20": {
+   "both": 0.5,
+   "only8": -0.5,
+   "only20": 0.5,
+   "neither": -0.5
+  },
+  "interaction": {
+   "both": 1,
+   "only8": -1,
+   "only20": -1,
+   "neither": 1
+  }
+ },
+ "sources": {
+  "both_0": "1ff95919d0c32f535d9b256d52b136742540eecddf3a011afae937400e2eab16",
+  "neither_0": "a946fb9d4f366e4df026ad2ebd419309fe10c5421556031753ee2cca8dc196e2",
+  "only8_0": "5c562a950c9adcd1243c1ab174270efe1552a8f16a621246c1aacfdce9bbd14a",
+  "only20_0": "5a0afd1fa26470fcdfe41da633886cd7a686e5522341804bd4db45755e0a87c7",
+  "both_1": "8e6ead736940aec02e0e217ec6c29359746bce5b55cedee9c79b8ddc220f9bdd",
+  "neither_1": "af7242a44ba69977bf0567faab6098654d9dfab237a589c485240114d6705208",
+  "only8_1": "b77009de76d802d7f0f843fb9935b7dee16a4625d79802d03e63a0d0912b32e1",
+  "only20_1": "6991603c13f725ec161f8b6933146b252cea20c9900cde6746bd095e12947498"
+ },
+ "metrics": {
+  "f1": {
+   "layer8": {
+    "estimate": 1.4211309523809472,
+    "each_seed": [
+     1.1718749999999944,
+     1.6703869047619002
+    ],
+    "ci95": [
+     -0.19531250000000555,
+     3.632812499999996
+    ],
+    "unit": "percentage_points"
+   },
+   "layer20": {
+    "estimate": 0.040922619047623066,
+    "each_seed": [
+     -0.23437499999999223,
+     0.31622023809523836
+    ],
+    "ci95": [
+     -0.5189732142857173,
+     0.5357607886904799
+    ],
+    "unit": "percentage_points"
+   },
+   "interaction": {
+    "estimate": -0.9077380952380865,
+    "each_seed": [
+     -1.4062499999999978,
+     -0.40922619047617514
+    ],
+    "ci95": [
+     -2.031715029761911,
+     -0.022321428571431268
+    ],
+    "unit": "percentage_points"
+   }
+  },
+  "em": {
+   "layer8": {
+    "estimate": 1.171875,
+    "each_seed": [
+     0.390625,
+     1.953125
+    ],
+    "ci95": [
+     -1.171875,
+     3.90625
+    ],
+    "unit": "percentage_points"
+   },
+   "layer20": {
+    "estimate": 0.0,
+    "each_seed": [
+     -0.390625,
+     0.390625
+    ],
+    "ci95": [
+     -0.78125,
+     0.78125
+    ],
+    "unit": "percentage_points"
+   },
+   "interaction": {
+    "estimate": -0.78125,
+    "each_seed": [
+     -2.34375,
+     0.78125
+    ],
+    "ci95": [
+     -2.34375,
+     0.78125
+    ],
+    "unit": "percentage_points"
+   }
+  },
+  "bpb": {
+   "layer8": {
+    "estimate": -0.00021785458147868808,
+    "each_seed": [
+     -0.000491015647558643,
+     5.530648460126686e-05
+    ],
+    "ci95": [
+     -0.003135782651336003,
+     0.0028011037053237596
+    ],
+    "unit": "bits_per_byte"
+   },
+   "layer20": {
+    "estimate": -0.0003853874194943152,
+    "each_seed": [
+     -6.273941670437155e-06,
+     -0.0007645008973181933
+    ],
+    "ci95": [
+     -0.001175609350499134,
+     0.0003149880802806423
+    ],
+    "unit": "bits_per_byte"
+   },
+   "interaction": {
+    "estimate": 0.0010484418929189165,
+    "each_seed": [
+     0.0008774531581657863,
+     0.0012194306276720468
+    ],
+    "ci95": [
+     -0.00021199633442382896,
+     0.00261569111528083
+    ],
+    "unit": "bits_per_byte"
+   }
+  }
+ }
+}

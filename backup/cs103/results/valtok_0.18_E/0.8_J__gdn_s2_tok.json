@@ -1,0 +1,21 @@
+{
+ "key": "0.8_J/gdn_s2",
+ "passed": true,
+ "shape": [
+  3906,
+  1024
+ ],
+ "val_loss": 3.06564,
+ "check": {
+  "source": "results/valchunks_0.8_J/gdn_s2.npy",
+  "chunks": 64,
+  "mean_abs_chunk_diff": 0.0,
+  "mean_diff": 0.0,
+  "all_chunks": 3906,
+  "all_mean_abs_diff": 2e-05,
+  "all_mean": 3.06564,
+  "record_val_loss": 3.0656
+ },
+ "code_hash": "b628a49ff0",
+ "time": "2026-11-30T11:06:52+09:00"
+}

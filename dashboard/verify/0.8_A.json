@@ -1,0 +1,8 @@
+{
+ "version": "0.8_A",
+ "notebook": "code/0.8/0.8_A 합친 사슬 학습.ipynb",
+ "notebook_sha256": "0ad361e486d1ddca94c9707546c5db076e82eaaf58147149eb45659ca9cc3e49",
+ "verdict": "PASS",
+ "how": "독립 검증 1회(정적 검사만, sha256 0ad361e4…): 3,4,5,6,7,10,12,14번 칸이 0.7_R과 바이트 단위로 같음; 0.7_M 블록 8개·0.7_T 블록 7개·verbatim 한 줄 6개를 원본(93a4e586, 269d101a)과 줄 단위로 대조, 0.7_T 8번 칸의 고친 세 줄(VARIED_TRAIN 두 곳, INACTIVE 제외) 올바름; merged에서 gen_maxgap 5, succ 순서, 다리, hidden 512·lr 1e-3이 함께 걸리고 nobridge/nosucc/eps가 하나씩만 다름; 다리 꼴 점검이 deep_probe_eval과 같은 난수 순서로 같은 문제를 뽑고 step 2,000까지만 쓰임; 시험은 답만, 판정은 sets.unseen_proc·seen(학습용 이름)만, wide_base와 같은 seed 짝 t 구간; 200문제 SE 약 1.7점 노트에 적힘; 판정 기준 결과 전 명시; 이어 돌리기 상태(succ_stage, succ_log), 표준 결과 기록, 그림, self-test, nvidia-smi --id, NB_GPU_LIMIT_GB<=90 확인. 사소한 점: 11번 칸 400번 줄의 출력 문자열 변경에 '# 0.8_A' 표시 없음(숫자에 영향 없음).",
+ "recorded": "2026-11-29 09:52 KST"
+}

@@ -1,0 +1,95 @@
+{
+ "task": "wikitext",
+ "left": [
+  "0.12_M",
+  "",
+  "square"
+ ],
+ "right": [
+  "0.11_C",
+  "",
+  "all_lora"
+ ],
+ "sources": [
+  [
+   {
+    "train_sha": "42fdcc896088933739cc1e22efd34489ba420c8d0fef7cb24953cdf4918a8899",
+    "eval_sha": "c7c2a3b41673c0691aea2284b327206f9e9747d83bb4cb594cc839825ad080b6",
+    "arm": [
+     "0.12_M",
+     "",
+     "square"
+    ],
+    "seed": 0
+   },
+   {
+    "train_sha": "15a7a0c64724e4b6a2504ae6f3c1fdad67adc372ad62f851670a2686daafe112",
+    "eval_sha": "e7eb0e82825833419b101b85219ddaef34d48fa8e117e2847ee3c49edeb79f0b",
+    "arm": [
+     "0.11_C",
+     "",
+     "all_lora"
+    ],
+    "seed": 0
+   }
+  ],
+  [
+   {
+    "train_sha": "3c2e83406fce713893d70019c97a16eaeda58a0793fca470ccb3b589f1f1f0ce",
+    "eval_sha": "b58e1e2e3f3129bd65d27f644b54c58312fef59589732143de67a42296bc46fe",
+    "arm": [
+     "0.12_M",
+     "",
+     "square"
+    ],
+    "seed": 1
+   },
+   {
+    "train_sha": "ec35090aba8cb70704544c372f1b920b2726776c3458efd224485770f348985a",
+    "eval_sha": "6db04fa65bfc5025ab90d7d36a9105057b95b8e3aae7e52184d8326566ee9dc4",
+    "arm": [
+     "0.11_C",
+     "",
+     "all_lora"
+    ],
+    "seed": 1
+   }
+  ]
+ ],
+ "manifest": [
+  "610a0a5ec1e8b1a33cd89d312bdfb2f5b7cb85687005397791c17c66e234b7a1",
+  "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c"
+ ],
+ "metrics": {
+  "ppl": {
+   "left": 14.74082529399232,
+   "right": 14.726765574153692,
+   "delta": 0.014059719838627416,
+   "relative_pct": 0.09547052112586218,
+   "ci95": [
+    0.010500020836764134,
+    0.01809736143488814
+   ],
+   "each_seed": [
+    0.01158212475912812,
+    0.016537251930921926
+   ]
+  },
+  "token_accuracy": {
+   "left": 0.4671683071355615,
+   "right": 0.4675298096086975,
+   "delta": -0.0003615024731359884,
+   "relative_pct": -0.07732180188436688,
+   "ci95": [
+    -0.0007133960723876953,
+    -3.767282449129544e-06
+   ],
+   "each_seed": [
+    -0.0004399236445570276,
+    -0.00028308130171494916
+   ]
+  }
+ },
+ "gate": false,
+ "unit": "fixed-seed paired 95% interval"
+}

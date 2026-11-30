@@ -1,0 +1,336 @@
+{
+ "settings": {
+  "version": "0.10_H items v1",
+  "tokenizer": "fla-hub/transformer-1.3B-100B",
+  "files": {
+   "swde": {
+    "repo": "hazyresearch/based-swde",
+    "rev": "27f0223028a5d1ce174011051d3d22a5fafda830",
+    "file": "data/validation-00000-of-00001.parquet",
+    "sha": "5a23577a07a8318667d0f1d353a46dda7716c7d60af6a1c8e676b2c56397980a"
+   },
+   "fda": {
+    "repo": "hazyresearch/based-fda",
+    "rev": "42569d301e12fbcf8d5a69e04e892aa013e20314",
+    "file": "data/validation-00000-of-00001.parquet",
+    "sha": "8be771261b43c826e39525697ca6b2d84102e5034066781221f171504c1a2542"
+   },
+   "squad": {
+    "repo": "hazyresearch/based-squad",
+    "rev": "d152c14c2d7d8d5114db4cb1306eee547bdbb5a7",
+    "file": "data/validation-00000-of-00001.parquet",
+    "sha": "a97003a58c17f401670ef1f86991a4b64da56ed13096425423d36641370d0248"
+   },
+   "nq": {
+    "repo": "hazyresearch/based_nq_2048",
+    "rev": "d3338c4e6d8ead085e20b880376ff83399f5a0dc",
+    "file": "data/validation-00000-of-00001.parquet",
+    "sha": "6ff0096087092c51068b7608f1779f00a899cc8b8895146d3fca0c131af59d1f"
+   },
+   "triviaqa": {
+    "repo": "hazyresearch/based_triviaqa",
+    "rev": "5c39988c6a2b8d71b39582b469dec5f21d255666",
+    "file": "data/validation-00000-of-00001.parquet",
+    "sha": "660a6c4c9872a6a7bd820d36b1eb189e7a83e3c7a354d3e51f7e703c7cf9cfbe"
+   },
+   "drop": {
+    "repo": "hazyresearch/based_drop",
+    "rev": "ad796806f1b90189fa5728ae8c25830707e47864",
+    "file": "data/validation-00000-of-00001.parquet",
+    "sha": "f8ce7cad13065d838fe7c30736804c308f2585ab5605a102575f4688416ea11f"
+   }
+  },
+  "source": "HazyResearch/prefix-linear-attention main: lm_eval/api/task.py truncate_context, tasks/based_*/task.py doc_to_text",
+  "task": "triviaqa",
+  "kind": "hz974",
+  "limit": 20
+ },
+ "items": [
+  {
+   "id": "tc_2287--111/111_2598179.txt#0#0",
+   "answer": "1929",
+   "labels": [
+    "1929"
+   ],
+   "prompt": "81 years since the first inflight movie was shown ...81 years since the first inflight movie was shown - Travelers United  Travelers United  81 years since the first inflight movie was shown  October 8, 2010  Filed Under: Today By Charlie Leocha Leave a Comment  Our government at work — This is the daily “Profile America” feature from the U.S. Census Bureau for today, Friday, October 8th. This is the 81st anniversary of the first inflight movie ever shown. A little-known travel gem.  Friday, October 8th, celebrates one of the few joys left in long-distance flying, sitting back and enjoying a feature-length movie. But recently, one major airline announced it will be ending this entertainment, joining several low-cost airlines in the policy. While movies have been generally available on long flights for decades, the first movies shown in the air were a newsreel and two cartoons. These were shown on this date in 1929 aboard a Ford Trimotor operated by Transcontinental Air Transport. Regular in-flight movie service began in July 1961 on a Trans World airline flight from New York to Los Angeles. Now, more than 3.9 million passengers fly between New York and Los Angeles every year. You can find these and more facts about America from the U.S. Census Bureau online at  . The first in-flight movie was shown on an internal flight in the USA in",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 334,
+   "ans_pos": 243,
+   "n_doc": 334,
+   "ans_in_window": 1
+  },
+  {
+   "id": "qz_2391--171/171_2605376.txt#0#1",
+   "answer": "enrico caruso",
+   "labels": [
+    "enrico caruso"
+   ],
+   "prompt": "First million seller record | Guinness World RecordsFirst million seller record | Guinness World Records  First million seller record  When  1902  The first record to sell over a million copies was 'Vesti la giubba' from Leoncavallo's I Pagliacci, sung by the Italian opera singer Enrico Caruso (1873–1921). It was recorded in November 1902 and released by GT.  Caruso released two further recordings of 'Vesti la giubba' in February 1904 and March 1907 for the Victor Talking Machine Company (predecessor of the RCA Red Seal label).  In 1987, the National Academy of Recording Arts and Sciences recognised Caruso with a posthumous Grammy Lifetime Achievement Award.  All records listed on our website are current and up-to-date. For a full list of record titles, please use our Record Application Search. (You will be need to register / login for access). The first person to sell one million records was",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 255,
+   "ans_pos": 90,
+   "n_doc": 255,
+   "ans_in_window": 1
+  },
+  {
+   "id": "qz_4839--21/21_216681.txt#0#2",
+   "answer": "gregorovitch",
+   "labels": [
+    "gregorovitch"
+   ],
+   "prompt": "Viktor Krum's wand - Harry Potter Wiki - WikiaViktor Krum's wand | Harry Potter Wiki | Fandom powered by Wikia  History  Viktor pointing his wand  In 1997 , Harry Potter realised through his connection to Lord Voldemort that the Dark Lord was seeking Gregorovitch, but could not recall where he had heard the name before, only being able to recall that it was somehow connected to Quidditch .  When he spoke to Viktor at the wedding of Bill Weasley and Fleur Delacour in 1997 , Harry recalled suddenly that he had heard the name when he saw the wand-weighing ceremony. Viktor was somewhat alarmed that Harry, who was disguised as a Weasley cousin at the time, knew anything about his wand, as he never spoke to the public about it. [2]  Behind the scenes  It is possible that the wand entry on Pottermore may be a reference to Krum's wand, as Ollivander states that hornbeam wands generally lean towards wizards with a lifelong obsession. Krum is said to be obsessed with Quidditch.  In the film, the wand appears with a light colour, is curved at the handle and the tip, and does not have a separate handle. At the end of the handle is a roughly carved face that resembles a bird. Victor Krum's wand was made by",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 332,
+   "ans_pos": 88,
+   "n_doc": 332,
+   "ans_in_window": 1
+  },
+  {
+   "id": "qb_980--54/54_402842.txt#0#3",
+   "answer": "thailand",
+   "labels": [
+    "thailand"
+   ],
+   "prompt": "Wang RiverThe Wang River (, ,) is a river in northern Thailand.  Geography  The Wang River is altogether 335 km long. Its waters flow from north to south. The Wang river has its source in the Phi Pan Nam Range  in Wiang Pa Pao District, Chiang Rai Province. One of the principal settlements along the river is Lampang, which is situated on the north bank of a curve in the river. From Lampang, the river flows southwards passing by Thoen into Tak Province. It joins the Ping River near Mae Salit, Ban Tak District, north of the town of Tak. The Ping River is itself a tributary of the Chao Phraya River.  Tributaries  Tributaries of the Wang include the Mo, Tui, Chang & Soi Rivers  Wang Basin  The Wang Basin is part of the Greater Ping Basin and the Chao Phraya Watershed.  The total land area drained by the Wang River and its tributaries is 10792 km2.   Kiu Lom Dam (เขื่อนกิ่วลม) is a dam on the Wang River located about 38 km from Lampang town.  Rivers in Asia - Physical Map of AsiaRivers in Asia  Myanmar (Tachileik) -Thailand (Mae Sai)  Marikina River  Philippines (Marikina City, Metro Manila)  Mekong River  China, Laos, Myanmar, Thailand, Vietnam, Cambodia.  Mindanao River. The Wang River is located in",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 395,
+   "ans_pos": 24,
+   "n_doc": 395,
+   "ans_in_window": 1
+  },
+  {
+   "id": "qb_1400--176/176_304165.txt#0#4",
+   "answer": "arthur hailey",
+   "labels": [
+    "arthur hailey"
+   ],
+   "prompt": "Arthur Hailey Bibliography - Fantastic FictionArthur Hailey  Arthur Hailey  ( 1920 - 2004 )  Arthur Hailey was born in England and began his writing career while an RAF pilot during the Second World War. After the war he lived and wrote in Canada, becoming a Canadian citizen as well as British; he also lived briefly in the United States. For the past twenty-six years Arthur Hailey and his wife Sheila have made their home in the Bahamas. Hailey's novels include the bestselling Hotel, Strong Medicine, Airport, In High Places, The Final Diagnosis and Detective and have been published in thirty-nine languages; an estimated 160 million copies are in print worldwide. Most of his books have been made into films or TV series. The former RAF pilot who wrote the novel 'Airport' was",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 192,
+   "ans_pos": 10,
+   "n_doc": 192,
+   "ans_in_window": 1
+  },
+  {
+   "id": "qb_1574--174/174_309137.txt#0#5",
+   "answer": "butterfly",
+   "labels": [
+    "butterfly"
+   ],
+   "prompt": "Dog Head & Face Terminology - CaninestDog Head & Face Terminology  Dog Head & Face Terminology  By Paige  Whether you are a full time breeder or a casual dog owner, knowing terminology associated with the canine breed can make you better at what you do.  Here are simple definitions for basic dog head & nose terminology.  Apple-headed  A rounded or domed shaped head.  Brachycephalic  A broad head with a short, squashed looking muzzle.  Butterfly Nose  A dark and light patterned nose, the light spots lacking pigment.  Dish-faced  A concave profile with the nose slightly tipped up.  Dolichocephalic  A narrow head with a long, slender muzzle.  Down-faced  A convex profile with the muzzle slightly curved downward.  Dudley Nose  A flesh or liver colored nose.  Flews  The upper lips of a dog, especially those that are pendulous.  Haw  A membrane of the eye that can be exposed, basically a third eyelid.  Mesaticephalic  A dog whose cranium & nasal cavity are about the same length.  Occiput  Image from SheltieBoy  This is the highest point on the back of a dog’s skull, just above where the neck joins the head.  Stop  A depression at the junction between the muzzle and the head.  Snipey. A Dog Face is a type of",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 403,
+   "ans_pos": 143,
+   "n_doc": 403,
+   "ans_in_window": 1
+  },
+  {
+   "id": "qb_1945--158/158_319294.txt#0#6",
+   "answer": "shekel",
+   "labels": [
+    "shekel"
+   ],
+   "prompt": "Israeli monetary unit - The Free DictionaryIsraeli monetary unit - definition of Israeli monetary unit by The Free Dictionary  Israeli monetary unit - definition of Israeli monetary unit by The Free Dictionary  http://www.thefreedictionary.com/Israeli+monetary+unit  Related to Israeli monetary unit: Israeli Shekel  ThesaurusAntonymsRelated WordsSynonymsLegend:  monetary unit - a unit of money  shekel - the basic unit of money in Israel  agora - 100 agorot equal 1 shekel in Israel  Want to thank TFD for its existence? Tell a friend about us , add a link to this page, or visit the webmaster's page for free fun content .  Link to this page:  Copyright © 2003-2017 Farlex, Inc  Disclaimer  All content on this website, including dictionary, thesaurus, literature, geography, and other reference data is for informational purposes only. This information should not be considered complete, up to date, and is not intended to be used in place of a visit, consultation, or advice of a legal, medical, or any other professional.     shekels (Israeli monetary unit) - Memidex dictionary/thesaurusshekels (Israeli monetary unit) - Memidex dictionary/thesaurus  Wikipedia:  Shekel | sheqel | šiqlu | siqlu | shekels | sheqels | sheqalim  any of several ancient units of weight or of currency. The first usage is from Mesopotamia around 3000 BC. Initially, it may have referred to a weight of barley. This shekel was about 180 grains. The Hebrew word shekel is based on the verbal root for . The basic monetary unit of Israel is the",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 456,
+   "ans_pos": 86,
+   "n_doc": 456,
+   "ans_in_window": 1
+  },
+  {
+   "id": "qb_3400--51/51_361756.txt#0#7",
+   "answer": "wolf",
+   "labels": [
+    "wolf"
+   ],
+   "prompt": "Lupine | Define Lupine at Dictionary.comLupine | Define Lupine at Dictionary.com  lupine  of, relating to, or resembling a wolf  Word Origin  C17: from Latin lupīnus, from lupus wolf  Collins English Dictionary - Complete & Unabridged 2012 Digital Edition  © William Collins Sons & Co. Ltd. 1979, 1986 © HarperCollins  Publishers 1998, 2000, 2003, 2005, 2006, 2007, 2009, 2012  Word Origin and History for lupine  Expand  adj.  \"wolf-like,\" 1650s, from French lupine \"wolf-like,\" from Latin lupinus \"of the wolf,\" from lupus \"wolf\" (see wolf (n.)).  Online Etymology Dictionary, © 2010 Douglas Harper  Lupine : wolf :: lutrine : ___ - Crossword Clue Answer ...Lupine : wolf :: lutrine : ___ - Crossword Clue Answer  | Crossword Heaven  Last Seen In:  New York Times - July 02, 2003  Found an answer for the clue Lupine : wolf :: lutrine : ___ that we don't have? Then please submit it to us so we can make the clue database even better!. Lupine relates to the",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 385,
+   "ans_pos": 53,
+   "n_doc": 385,
+   "ans_in_window": 1
+  },
+  {
+   "id": "qb_4626--197/197_2896630.txt#0#8",
+   "answer": "sow",
+   "labels": [
+    "sow"
+   ],
+   "prompt": "What is a female skunk called? - Research ManiacsWhat is a female skunk called?  What is a female skunk called?  What do you call a female skunk?  You probably know that a female human is called a woman, but do you know what a female skunk is called?  Here, we answer one simple question: What is a female skunk called?  A female skunk is called:  sow  So next time you see a female skunk, don't call her a woman!  Although people would understand what you mean, it would be more correct to call her a sow.  What do you call a female skunk? - ANIMAL PRINTSWHAT DO YOU CALL A FEMALE SKUNK?  What do you call a female skunk?  Answer: sow  A female skunk is called a sow. Skunks (sometimes referred to as polecats) are mammals best known for their ability to excrete a strong, foul-smelling odour. General appearance ranges from species to species from black and white to brown or cream colored. They belong to the family Mephitidae and to the order Carnivora. There are 11 species of skunks, which are divided into four genera: Mephitis (hooded and striped skunks, two species), Spilogale (spotted skunks, two species), Mydaus (stink badgers, two species), and Conepatus (hog-nosed skunks, five species). The two skunk species in the Mydaus genus inhabit Indonesia and the Philippines; all other skunks inhabit the Americas from Canada to central South America. A female skunk is called a",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 400,
+   "ans_pos": 113,
+   "n_doc": 400,
+   "ans_in_window": 1
+  },
+  {
+   "id": "tc_133--70/70_4595.txt#0_0#9",
+   "answer": "nikkei",
+   "labels": [
+    "nikkei"
+   ],
+   "prompt": "Nikkei Definition | InvestopediaNikkei Definition | Investopedia  Nikkei  What is the 'Nikkei'  Nikkei is short for Japan's Nikkei 225 Stock Average, the leading and most-respected index of Japanese stocks. It is a price-weighted index comprised of Japan's top 225 blue-chip companies traded on the Tokyo Stock Exchange . The Nikkei is equivalent to the Dow Jones Industrial Average Index in the United States.  BREAKING DOWN 'Nikkei'  Originally called the Nikkei Dow Jones Stock Average (from 1975 to 1985), it is now named for the \"Nihon Keizai Shimbun\" or Japan Economic Newspaper, commonly known as Nikkei, which sponsors the calculation of the index. The index has been calculated since September 1950, retroactive to May 1949. Among the best-known companies included in the Nikkei index are Canon Inc., Sony Corporation and Toyota Motor Corporation. It is the oldest stock index in Asia.  The Nikkei was established as part of the rebuilding and industrialization of Japan in the aftermath of the Second World War. Constituent stocks are ranked by share price, rather than by market capitalization as is common in most indexes. Valuations are denominated in Japanese yen. The composition of the Nikkei is reviewed every September, and any needed changes take place in October.  Background  The Tokyo Stock Exchange was established in 1878. The Japanese share index is called the",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 372,
+   "ans_pos": 10,
+   "n_doc": 372,
+   "ans_in_window": 1
+  },
+  {
+   "id": "tc_540--99/99_13816.txt#0_0#10",
+   "answer": "japan",
+   "labels": [
+    "japan"
+   ],
+   "prompt": "Kagoshima Airport, Japan (Code :: KOJ) - Prokerala.comKagoshima Airport, Japan (Code :: KOJ) | Kagoshima Airport Map, Kagoshima Airport Code  Timezone : Asia/Tokyo  Kagoshima Airport Timezone : GMT +09:00 hours  Current time and date at Kagoshima Airport is 08:42:52 AM (JST) on Friday, Jan 20, 2017  Looking for information on Kagoshima Airport, Kagoshima, Japan? Know about Kagoshima Airport in detail. Find out the location of Kagoshima Airport on Japan map and also find out airports near to Kagoshima. This airport locator is a very useful tool for travelers to know where is Kagoshima Airport located and also provide information like hotels near Kagoshima Airport, airlines operating to Kagoshima Airport etc... IATA Code and ICAO Code of all airports in Japan. Scroll down to know more about Kagoshima Airport or Kagoshima Airport, Japan.  Kagoshima Airport Map - Location of Kagoshima Airport  Load Map  This page provides all the information you need to know about Kagoshima Airport, Japan. This page is created with the aim of helping travelers and tourists visiting Japan or traveling to Kagoshima Airport. Kagoshima International Airport is located in",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 334,
+   "ans_pos": 16,
+   "n_doc": 334,
+   "ans_in_window": 1
+  },
+  {
+   "id": "tc_518--10/10_13175.txt#0_0#11",
+   "answer": "48 hours",
+   "labels": [
+    "48 hours"
+   ],
+   "prompt": "Eddie Murphy - Rotten TomatoesBirthplace:  Brooklyn, New York  The son of a Brooklyn policeman who died when he was eight, African-American comedy superstar Eddie Murphy was raised in the comfortable middle-class community of Hempstead, NY, by his mother and stepfather. A natural-born class clown, he was voted the most popular student at Roosevelt Junior and Senior High. By the age of 15, he was doing standup gigs at 25 to 50 dollars a pop, and within a few years he was headlining on the comedy-club circuit.  Murphy was 19 he was when hired as one of the backup performers on the NBC comedy weekly Saturday Night Live. His unique blend of youthful arrogance, sharkish good cheer, underlying rage, and street-smart versatility transformed the comedian into SNL's prime attraction, and soon the country was reverberating with imitations of such choice Murphy characterizations as sourball celebrity Gumby, inner-city kiddie host Mr. Robinson, prison poet Tyrone Green, and the Little Rascals' Buckwheat. Just when it seemed that he couldn't get any more popular, Murphy was hastily added to the cast of Walter Hill's 1982 comedy/melodrama feature film 48 Hours, and voila, an eight-million-dollars-per-picture movie star was born. Eddie Murphy's first movie was",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 329,
+   "ans_pos": 302,
+   "n_doc": 329,
+   "ans_in_window": 1
+  },
+  {
+   "id": "tc_261--33/33_7290.txt#0_0#12",
+   "answer": "my fair lady",
+   "labels": [
+    "my fair lady"
+   ],
+   "prompt": "On the Street Where You Live (2:39) - Listen to free music ...Vic Damone — On the Street Where You Live — Listen, watch, download and discover music for free at Last.fm  easy listening  \"On the Street Where You Live\" is a song with music by Frederick Loewe and lyrics by Alan Jay Lerner from the 1956 Broadway musical My Fair Lady. It is sung in the musical by the character Freddy Eynsford-Hill, who was portrayed by John Michael King in the original production. In the 1964 film version, it was sung by Bill Shirley, dubbing for actor Jeremy Brett.  Vic Damone recorded the most popular version of this song in 1956 for Columbia… read more  Don't want to see ads? Subscribe now  Similar Tracks  On The Street Where You Live ~ Vic Damone - YouTubeOn The Street Where You Live ~ Vic Damone - YouTube  On The Street Where You Live ~ Vic Damone  Want to watch this again later?  Sign in to add this video to a playlist.  Need to report the video?  Sign in to report inappropriate content.  Rating is available when the video has been rented.  This feature is not available right now. Please try again later. The song \"The Street Where You Live\" is featured in the musical",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 323,
+   "ans_pos": 97,
+   "n_doc": 323,
+   "ans_in_window": 1
+  },
+  {
+   "id": "tc_517--165/165_13119.txt#0_0#13",
+   "answer": "rudolf hess",
+   "labels": [
+    "rudolf hess"
+   ],
+   "prompt": "Spandau Prison | prison, Berlin, Germany | Britannica.comSpandau Prison | prison, Berlin, Germany | Britannica.com  Spandau Prison  THIS IS A DIRECTORY PAGE. Britannica does not currently have an article on this topic.  Learn about this topic in these articles:     in Spandau  ...of the Spree. Originally the site of a Sorbian (Wendish) fortress, Spandau became German about 1230 and was granted civic rights in 1232. It was incorporated into Berlin in 1920. After 1946 the Spandau Prison, on the Wilhelmstrasse, housed Nazi war criminals sentenced by the Allies. The prison was demolished following the death of the last inmate, Rudolf Hess, in 1987. Spandau is the chief...  in Rudolf Hess  After the war, Hess was tried at the Nuremberg (Nürnberg) war crimes trials, convicted, and given a life sentence. He served his sentence at Spandau prison in Berlin, where from 1966 he was the sole inmate. After his death in 1987, Hess was buried in Wunsiedel, Bavaria, and his grave later became a pilgrimage site for neo-Nazis. In 2011 it was decided that his body should be moved. Hess’s...  Spandau Prison - Hess's Lonely Dungeon - NYTimes.c. The last inmate of Spandau jail in Berlin was",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 384,
+   "ans_pos": 206,
+   "n_doc": 384,
+   "ans_in_window": 1
+  },
+  {
+   "id": "tc_241--166/166_2204158.txt#0_0#14",
+   "answer": "niger",
+   "labels": [
+    "niger"
+   ],
+   "prompt": "Niamey City - Fortune of Africa NigerNiamey City - Fortune of Africa Niger  Niamey City  Location  Niamey is the capital and largest city of the West African country Niger. Niamey lies on the Niger River, primarily situated on the east bank. It is an administrative, cultural and economic centre.  The city is located in a pearl millet growing region, while manufacturing industries include bricks, ceramic goods, cement and weaving.  History of the City  Niamey was founded in the e18th century, but was of little importance to most of the country until the French developed a colonial post in the 1890s. This rapidly grew into an important centre.  In 1926 it became the capital of Niger and the population gradually increased, from about 3,000 in 1930 to around 30,000 in 1960. The period from 1970 to 1988 was one in which the economy of Niger boomed, driven by revenue from the uranium mines at Arlit.  Population  Google Map of Niamey, Niger - Nations Online ProjectGoogle Map of Niamey, Niger - Nations Online Project  Image: Roland  Satellite view is showing Niamey, largest city and since 1960 the national capital of independent  Niger , a landlocked country in West Africa. The city is located along both sides of the Niger River in south west of the country, about 90 km east of the border to Burkina Faso .  At the beginning of the 20th century,    in times of the 'Scramble for Africa', the  French established a colonial military post  in the in the Sahel zone close to five Foulani villages. Niamey is the capital of",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 432,
+   "ans_pos": 19,
+   "n_doc": 432,
+   "ans_in_window": 1
+  },
+  {
+   "id": "tc_2--61/61_97.txt#0_0#15",
+   "answer": "david seville",
+   "labels": [
+    "david seville"
+   ],
+   "prompt": "The Chipmunks - Biography | BillboardThe Chipmunks - Biography | Billboard  The Chipmunks  Alvin Simon Theodore Ross Bagdasarian David Seville  Possibly the most popular TV and musical cartoon of all time, the Chipmunks enjoyed several periods of prosperity -- beginning with the '60s era of adolescent Baby Boomers, cresting in the '80s, when the Boomers' children were growing up, and riding the wave clear into the new millennium.  The man who brought the Chipmunks to life, Ross Bagdasarian, was born on January 27, 1919, in Fresno, California. He came to Los Angeles in 1950, and appeared in the films Viva Zapata, Stalag 17, and Rear Window. Bagdasarian also worked as a songwriter, reaching the charts first in 1956, as his production of Alfi & Harry's \"The Trouble with Harry\" hit number 44. He later charted two solo singles (recorded as David Seville), \"Armen's Theme\" and \"Gotta Get to Your House.\" In 1958, Bagdasarian began experimenting with a novel technique -- recording normal vocals but then speeding up the playback on a tape machine. The process yielded the number one hit \"Witch Doctor\" in early 1958, and the phenomenon mushroomed later that year when his Christmas gimmick single \"The Chipmunk Song\" spent four weeks at the top of the charts. The man behind The Chipmunks was",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 376,
+   "ans_pos": 53,
+   "n_doc": 376,
+   "ans_in_window": 1
+  },
+  {
+   "id": "tc_219--45/45_2866739.txt#0_0#16",
+   "answer": "green",
+   "labels": [
+    "green"
+   ],
+   "prompt": "National Flag of Libya: History and Meaning - BuzzleFascinating History and Meaning of the National Flag of Libya  Follow Us  Fascinating History and Meaning of the National Flag of Libya  The flag of Libya has a very interesting history and meaning. It has stood as a symbol of hope and victory for the people of Libya through various shifts in power.  Advertisement  Did You Know?  Under Muammar Gaddafi's rule, the national flag of Libya was the only monochromatic flag in the world. It consisted of a rectangle of green, with no insignia, stripes, or symbols of any kind.  Libya is a North African country on the Mediterranean coast. It has been a part of several kingdoms and imperial regimes, as well as had its share of dictators. Its flag reflects this chaotic history of the nation better than anything else.  1951-present  ★ The current national flag of Libya was first used in 1951, as the flag of the Kingdom of Libya, which was formed in culmination of the Allied occupation of Libya after the Second World War. The flag of Libya is a plain rectangle of",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 283,
+   "ans_pos": 150,
+   "n_doc": 283,
+   "ans_in_window": 1
+  },
+  {
+   "id": "tc_69--158/158_2486.txt#0_0#17",
+   "answer": "octopussy",
+   "labels": [
+    "octopussy"
+   ],
+   "prompt": "All Time High by Rita Coolidge SongfactsAll Time High by Rita Coolidge Songfacts  All Time High by Rita Coolidge Songfacts  Songfacts  Rita Coolidge's career hit an all time high when she got to perform this theme song to the James Bond movie Octopussy. However, Coolidge was never a big fan of the song, as she felt the lyrics were never really finished.  The song was written by film composer John Barry and lyricist Tim Rice, who both worked on the music for Octopussy. Coolidge flew to London to record the song, and found that Rice was still working on the lyrics. \"Even after we did the record, the song felt a little incomplete,\" she said.  Audiences did not share Coolidge's reticence, and the song was a hit. Bond themes are not literal, but written to capture the mood of the characters. This song is written from the perspective of a typical Bond girl who falls in love with 007 and finds herself on a thrilling adventure.  It Octopussy's producer Cubby Broccoli who chose Coolidge for the theme song. His daughter was a big fan of Rita, and convinced her dad that she was the right vocalist. Rita Coolidge sang the title song for the Bond film",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 292,
+   "ans_pos": 80,
+   "n_doc": 292,
+   "ans_in_window": 1
+  },
+  {
+   "id": "tc_561--61/61_14409.txt#0_0#18",
+   "answer": "vancouver",
+   "labels": [
+    "vancouver"
+   ],
+   "prompt": "Lions Gate Bridge - The Canadian EncyclopediaLions Gate Bridge - The Canadian Encyclopedia  Transportation  Lions Gate Bridge  Lions Gate Bridge, which officially opened on 29 May 1939, spans Burrard Inlet at the First Narrows, connecting Stanley Park and Vancouver’s city centre to the North Shore.  Lions Gate Bridge, which officially opened on 29 May 1939, spans Burrard Inlet at the First Narrows, connecting Stanley Park and Vancouver ’s city centre to the North Shore. It’s a suspension bridge — that is, a roadway suspended from cables that are saddled on high towers and securely anchored into the banks at either end of the bridge. With a 473 m main span, Lions Gate Bridge is one of the longest bridges in Canada, comparable in length to the Brooklyn Bridge in New York. The beauty of the bridge, which was named for the twin peaks in the North Shore Mountains, has made it an iconic symbol of Vancouver.  Background  The City of Vancouver long resisted the idea of building a bridge across the First Narrows because of the impact it would have on Stanley Park. Citizens defeated the idea in a plebiscite in 1927. The driving force behind overcoming these objections was Alfred James Towle Taylor, an engineer who had worked on a variety of large projects in British Columbia . Taylor moved to England, where he persuaded the Guinness brewing family to finance residential suburbs in West Vancouver. The Lion's Gate bridge is located in",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 362,
+   "ans_pos": 84,
+   "n_doc": 362,
+   "ans_in_window": 1
+  },
+  {
+   "id": "tc_288--131/131_8309.txt#0_0#19",
+   "answer": "61",
+   "labels": [
+    "61"
+   ],
+   "prompt": "Classic Albums Remade: Bob Dylan, 'Highway 61 Revisited'Classic Albums Remade: Bob Dylan, 'Highway 61 Revisited'  Classic Albums Remade: Bob Dylan, 'Highway 61 Revisited'  Robert of the Radish  Pin it  Share  Our Classic Albums Remade playlist series is an opportunity for us to dig out timeless albums, and rebuild them track for track. We do it by compiling cover versions of every song that appeared on the original album, and put them in the same order. It’s a great way to get a sense of the influence these albums have, as well as a way to experience the diverse range of interpretations available for a single artist.   The album we’ve chosen to remake this time is Bob Dylan’s Highway 61 Revisited, which was named by Rolling Stone magazine as the fourth-best album of all time, and they described it as “one of those albums that, quite simply, changed everything.” It has stood the test of time, and continues to influence new generations of musicians regardless of current fashions.  Bob Dylan - Highway 61 Revisited – Classic Pick on The ...Bob Dylan - Highway 61 Revisited – Classic Pick on The Home Stretch - KXCI Tucson 91.3. The classic 60s album by Bob Dylan that was revisited is Highway",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 319,
+   "ans_pos": 21,
+   "n_doc": 319,
+   "ans_in_window": 1
+  }
+ ],
+ "dropped": {
+  "no_centre": 0,
+  "not_found": 0
+ },
+ "items_sha256": "b35f84e0ecf0854e91e01965b219bec1b80a507caeb4012ec9e18d86b80e7ed1",
+ "time": "2026-11-30T11:10:21+09:00"
+}

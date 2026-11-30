@@ -1,0 +1,56 @@
+{
+ "task": "wikitext",
+ "left": "both",
+ "right": "neither",
+ "evaluator_sha": "4642ce7a3c165e1fa94a9f32473deedde7f996197c8c0731d424d68ec03d274f",
+ "seeds": [
+  0,
+  1
+ ],
+ "sources": [
+  {
+   "seed": 0,
+   "source_file_sha": "1ff95919d0c32f535d9b256d52b136742540eecddf3a011afae937400e2eab16",
+   "adapter_sha": "c114e5ffc22d36f4a3c2a472f564ef0041ef052dc613d86001d1144d61aec34a",
+   "mask_sha": "da0823f1173a554ac2db04ad8e5b8ee79543b6ded7c5af705274f009284c0fd7",
+   "manifest": "610a0a5ec1e8b1a33cd89d312bdfb2f5b7cb85687005397791c17c66e234b7a1"
+  },
+  {
+   "seed": 1,
+   "source_file_sha": "8e6ead736940aec02e0e217ec6c29359746bce5b55cedee9c79b8ddc220f9bdd",
+   "adapter_sha": "ed42ff6b377df8ef0481be3b5c4a02f08bf7adcdf79f0714000717a8d814c1bc",
+   "mask_sha": "28bece35e913b86ce0d63094db8aabe69dbb84e1f0bad1b91c76438d821d0265",
+   "manifest": "610a0a5ec1e8b1a33cd89d312bdfb2f5b7cb85687005397791c17c66e234b7a1"
+  }
+ ],
+ "scores": {
+  "ppl": {
+   "left": 14.740451713110044,
+   "right": 14.728376127905106,
+   "delta": 0.012075585204938122,
+   "relative_pct": 0.08198857158501216,
+   "ci95": [
+    0.008482946815923454,
+    0.016050241351588924
+   ],
+   "each_seed": [
+    0.011968215616658284,
+    0.012182960440416224
+   ]
+  },
+  "token_accuracy": {
+   "left": 0.46722951390349987,
+   "right": 0.46753363503169365,
+   "delta": -0.00030412112819377946,
+   "relative_pct": -0.0650479677623994,
+   "ci95": [
+    -0.0005951404571533203,
+    -1.1397752577671337e-05
+   ],
+   "each_seed": [
+    -0.00029455757070340205,
+    -0.00031368468568410135
+   ]
+  }
+ }
+}

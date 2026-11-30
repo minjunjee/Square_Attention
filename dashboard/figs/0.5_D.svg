@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 380" width="1000" height="380" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#868c96"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d9480f"/></marker>
+  </defs>
+  <rect width="1000" height="380" fill="#ffffff"/>
+  <!-- legend -->
+  <rect x="16" y="14" width="14" height="14" rx="3" fill="#f2f3f6" stroke="#c9ced6"/>
+  <text x="38" y="26" font-size="12.5" fill="#454b55">기존 그대로</text>
+  <rect x="122" y="14" width="14" height="14" rx="3" fill="#fff1e6" stroke="#d9480f" stroke-width="1.6"/>
+  <text x="144" y="26" font-size="12.5" fill="#454b55">이 후보가 바꾼 곳 (번호는 표의 ①~③, ④는 ①과 ②를 함께 넣은 것)</text>
+  <!-- the multi-hop read, drawn open -->
+  <rect x="30" y="140" width="846" height="226" rx="12" fill="none" stroke="#c9ced6" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="96" y="164" font-size="13.5" font-weight="700" fill="#0f1115">여러 걸음 읽기</text>
+  <text x="212" y="164" font-size="12" fill="#454b55">기존에는 8번 반복한 y₈을 그대로 내보냈다</text>
+  <!-- arrows (unchanged path) -->
+  <g fill="none" stroke="#868c96" stroke-width="1.6" marker-end="url(#ah)">
+    <path d="M100 81 H122"/>
+    <path d="M228 81 H250"/>
+    <path d="M416 81 H438"/>
+    <path d="M590 81 H638"/>
+    <path d="M790 81 H911"/>
+    <path d="M947 81 H990"/>
+    <path d="M334 106 V122 H81 V216"/>
+    <path d="M515 106 V138"/>
+    <path d="M116 240 H140"/>
+    <path d="M272 240 H318"/>
+    <path d="M450 240 H488"/>
+    <path d="M518 240 H546"/>
+    <path d="M678 240 H726"/>
+    <path d="M858 240 H896"/>
+    <path d="M930 212 V100"/>
+  </g>
+  <!-- every intermediate result goes to the mixture (2) -->
+  <g fill="none" stroke="#d9480f" stroke-width="1.6" stroke-dasharray="5 4">
+    <path d="M295 240 V300 H793 V270" marker-end="url(#ao)"/>
+    <path d="M469 240 V300"/>
+  </g>
+  <!-- (3) bracket over the repeated steps -->
+  <path d="M142 204 V198 H678 V204" fill="none" stroke="#d9480f" stroke-width="1.4"/>
+  <!-- unchanged boxes -->
+  <g fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2">
+    <rect x="16" y="56" width="84" height="50" rx="10"/>
+    <rect x="124" y="56" width="104" height="50" rx="10"/>
+    <rect x="252" y="56" width="164" height="50" rx="10"/>
+    <rect x="440" y="56" width="150" height="50" rx="10"/>
+    <rect x="640" y="56" width="150" height="50" rx="10"/>
+    <circle cx="930" cy="81" r="17"/>
+    <rect x="46" y="218" width="70" height="44" rx="10"/>
+    <rect x="898" y="212" width="64" height="56" rx="10"/>
+  </g>
+  <!-- changed boxes -->
+  <g fill="#fff1e6" stroke="#d9480f" stroke-width="1.8">
+    <rect x="142" y="215" width="130" height="50" rx="10"/>
+    <rect x="320" y="215" width="130" height="50" rx="10"/>
+    <rect x="548" y="215" width="130" height="50" rx="10"/>
+    <rect x="728" y="212" width="130" height="56" rx="10"/>
+  </g>
+  <!-- box text -->
+  <g text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">
+    <text x="58" y="86">입력 토큰</text>
+    <text x="176" y="77">공유 코드</text>
+    <text x="334" y="77">키·값·질문 만들기</text>
+    <text x="515" y="77">상태 S에 쓰기</text>
+    <text x="715" y="77">한 번 읽기</text>
+    <text x="930" y="87" font-size="18">+</text>
+    <text x="81" y="245">y₀ = q</text>
+    <text x="207" y="236">한 걸음</text>
+    <text x="385" y="236">한 걸음</text>
+    <text x="613" y="236">한 걸음</text>
+    <text x="793" y="236">걸음별 결과 섞기</text>
+    <text x="930" y="236">게이트</text>
+    <text x="503" y="246" font-size="18">⋯</text>
+  </g>
+  <g text-anchor="middle" fill="#454b55" font-size="12">
+    <text x="176" y="96">c = W·x</text>
+    <text x="334" y="96">최근 토큰 12개에서</text>
+    <text x="515" y="96">"키 → 값" 연결을 저장</text>
+    <text x="715" y="96">o⁰ = S·q</text>
+    <text x="968" y="104">출력</text>
+    <text x="207" y="255">unit(α·y + S·y)</text>
+    <text x="385" y="255">unit(α·y + S·y)</text>
+    <text x="613" y="255">unit(α·y + S·y)</text>
+    <text x="793" y="256">unit(Σ wⱼ·yⱼ)</text>
+    <text x="930" y="255">g (0~1)</text>
+    <text x="295" y="232">y₁</text>
+    <text x="469" y="232">y₂</text>
+    <text x="702" y="232">y₈</text>
+  </g>
+  <text x="523" y="127" font-size="12" fill="#454b55">모든 걸음이 같은 S를 쓴다</text>
+  <text x="640" y="318" text-anchor="middle" font-size="12" fill="#d9480f">y₃ ~ y₇도 넘긴다</text>
+  <!-- callouts -->
+  <g fill="#d9480f" font-size="12.5" font-weight="700">
+    <text x="410" y="191" text-anchor="middle">③ 반복 횟수: 기존 8번 → 학습 때 4·8·16번 가운데 무작위 (시험은 8번)</text>
+    <text x="793" y="204" text-anchor="middle">② y₁ ~ y₈을 섞는다</text>
+    <text x="142" y="345">① 한 걸음: unit(y + S·y) → unit(α·y + S·y), α는 head마다 학습 (시작값 0.993)</text>
+  </g>
+</svg>

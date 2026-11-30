@@ -1,0 +1,8 @@
+{
+ "version": "0.7_M",
+ "notebook": "code/0.7/0.7_M 문장 틀 학습이 무너지는 지점.ipynb",
+ "notebook_sha256": "93a4e586e65a4c71f927407c9d9911f5581117ebf81330d2ee2669f213b3da84",
+ "verdict": "PASS",
+ "how": "독립 검증 1회(정적만): sha 93a4e586 직접 계산. 0.7_C(ccf25e74) 대비 칸별 diff: 바뀐 칸 0,1,2,8,9,11,13,15뿐, 3-7,10,12,14 바이트 동일. 행 4개=final_many+--gen_* 하나씩, seed 3개=12실행. proc_frames 기본값이면 0.7_C와 난수 호출 동일, order fixed도 draw 유지, m000.. 은 h 뒤에 붙어 0-257 번호/시험 세트 불변, frames6=g000-g005 논증+시작 시 비교 확인. 보충 문장은 COVER_WORDS가 비었으면 rng 호출 없음(단락 평가)이라 0.7_C 글과 동일. varied_check가 학습 글(보충 문장 포함)에서 h000-h049·world·terse·사람 틀 0-5의 매치 0을 assert, 시험 틀 토큰 전부 학습 글에 있음 assert. switch_selftest 3단계 모두 실제 비교(비면 0나눗셈으로 멈춤), sha256은 RESULT의 gen_check.test_sha. 읽기 80/80/60, report_only 참, verdict null, 값=unseen_proc(시험 데이터). NB_MAX_RUNS는 Popen 전, 프로세스 메모리 상한·NB_GPU_LIMIT_GB<=90 로직 불변. ast 통과, pyflakes 7건 0.7_C와 동일. 사소(필수 아님): 노트·0칸의 34.9%는 처음 보는 만든 틀의 가까운 문제 값; verdict()는 모든 행 seen이 None이면 best=None으로 실패; _fixed_test_docs docstring은 첫 조건만 평가 문제와 겹침.",
+ "recorded": "2026-11-29 04:11 KST"
+}

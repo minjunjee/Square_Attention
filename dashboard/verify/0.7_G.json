@@ -1,0 +1,8 @@
+{
+ "version": "0.7_G",
+ "notebook": "code/0.7/0.7_G 사슬 학습 순서와 양방향 저장.ipynb",
+ "notebook_sha256": "622fd52581606a86231db2b4f45e4184b7c4fe88ac82a7f79b48cb86f07b2b04",
+ "verdict": "PASS",
+ "how": "independent static verification, 2 rounds: round 1 (sha 64cb3371) code cells 2-15 checked against 0.7_F (cells 3,4,5,6,9,10,12,14 byte-identical), sym_write causality/decay/beta/kernel interleave and self-tests, curriculum cap 3->19 by step 2400, warm_hand 1-1500, train/test frame sets disjoint, test generators unchanged, verdict/fallback/standard record, 3 seeds, memory cap and budget unchanged, ast + pyflakes (no new messages); 5 note/cell-0 text fixes required. Round 2 (sha 622fd525): only cell 0 changed, all 5 fixes confirmed, cells 1-15 identical to round 1, the added 0.7_F-rejected limitation matches cell 15's fallback (use_f = all 3 seeds of 0.7_F final_many finished)",
+ "recorded": "2026-11-29 04:00 KST"
+}

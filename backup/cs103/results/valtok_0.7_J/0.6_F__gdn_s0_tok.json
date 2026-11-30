@@ -1,0 +1,25 @@
+{
+ "key": "0.6_F/gdn_s0",
+ "fam": "0.6_F",
+ "row": "gdn",
+ "seed": 0,
+ "name": "gdn_s0",
+ "model": "/data/daehan/Square_Attention/ckpt/0.6/0.6_F_tok1.5e8/gdn_s0.pt",
+ "val_loss": 3.83873,
+ "record_val_loss": 3.8387,
+ "chunk_mean_abs_diff": 0.0,
+ "record_found": true,
+ "shape": [
+  3906,
+  1024
+ ],
+ "eval_bs": 32,
+ "peak_reserved_gb": 12.87,
+ "cap_gb": 24.0,
+ "seconds": 8.4,
+ "host": "cs103",
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "code_hash": "abca9b81b7",
+ "notebook": "code/0.7/0.7_J 실제 글에서 이득이 나는 자리.ipynb",
+ "time": "2026-11-29T04:32:39+09:00"
+}

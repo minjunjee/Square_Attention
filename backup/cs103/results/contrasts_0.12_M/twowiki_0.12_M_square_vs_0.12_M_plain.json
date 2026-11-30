@@ -1,0 +1,109 @@
+{
+ "task": "twowiki",
+ "left": [
+  "0.12_M",
+  "",
+  "square"
+ ],
+ "right": [
+  "0.12_M",
+  "",
+  "plain"
+ ],
+ "sources": [
+  [
+   {
+    "train_sha": "42fdcc896088933739cc1e22efd34489ba420c8d0fef7cb24953cdf4918a8899",
+    "eval_sha": "ba05f52eb2b5c94dd7f984806a97a8f60ff4d32dbf37e8e5bb8de1e9da265357",
+    "arm": [
+     "0.12_M",
+     "",
+     "square"
+    ],
+    "seed": 0
+   },
+   {
+    "train_sha": "2701c793fd202bf4f0df81c979d289085fb2ccaf50528c1ac4561b959a4c9f3e",
+    "eval_sha": "79c1cf8dd76756f4ac1e46dbc7f230c4b7a6c9174becdee96432f6c539917d3c",
+    "arm": [
+     "0.12_M",
+     "",
+     "plain"
+    ],
+    "seed": 0
+   }
+  ],
+  [
+   {
+    "train_sha": "3c2e83406fce713893d70019c97a16eaeda58a0793fca470ccb3b589f1f1f0ce",
+    "eval_sha": "5c66b1bd60823b6f8a0214083ae9ee511d9e964395a2eacb1e7943b3900aefeb",
+    "arm": [
+     "0.12_M",
+     "",
+     "square"
+    ],
+    "seed": 1
+   },
+   {
+    "train_sha": "a91d0a4db25fca5444c4a7553b95526733931abb83a2ab19391541dbd8750b98",
+    "eval_sha": "c5021c1e04a8ddc1fbecea6e51c90f3827ebefae1dabc0c9e263effe52f5dfb7",
+    "arm": [
+     "0.12_M",
+     "",
+     "plain"
+    ],
+    "seed": 1
+   }
+  ]
+ ],
+ "manifest": [
+  "8b67fe158424ecfc2865678d127636ac6de4f1f6d05213b55f8e6dcb6e46e8ef",
+  "c0d8b60b9026b728fb07ad74c5252a0f188f6942e8ba5c02df4dfa369502ea8d"
+ ],
+ "metrics": {
+  "f1": {
+   "left": 0.6327848800505051,
+   "right": 0.6249565972222222,
+   "delta": 0.007828282828282962,
+   "relative_pct": 1.2526122394863393,
+   "ci95": [
+    -0.020919152462121282,
+    0.039647549715909135
+   ],
+   "each_seed": [
+    0.007812500000000111,
+    0.007844065656565702
+   ]
+  },
+  "em": {
+   "left": 0.546875,
+   "right": 0.53515625,
+   "delta": 0.01171875,
+   "relative_pct": 2.1897810218978186,
+   "ci95": [
+    -0.01953125,
+    0.046875
+   ],
+   "each_seed": [
+    0.0078125,
+    0.015625
+   ]
+  },
+  "bpb": {
+   "left": 0.25218632624797443,
+   "right": 0.25111593905294904,
+   "delta": 0.0010703871950253907,
+   "relative_pct": 0.4262521921396978,
+   "ci95": [
+    -0.008187552654809443,
+    0.010661161468763619
+   ],
+   "each_seed": [
+    0.0006135702335974269,
+    0.00152720415645341
+   ]
+  }
+ },
+ "gate": false,
+ "unit": "fixed-seed paired 95% interval"
+}

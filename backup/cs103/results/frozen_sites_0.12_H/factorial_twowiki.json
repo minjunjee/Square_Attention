@@ -1,0 +1,154 @@
+{
+ "task": "twowiki",
+ "evaluator_sha": "4642ce7a3c165e1fa94a9f32473deedde7f996197c8c0731d424d68ec03d274f",
+ "seeds": [
+  0,
+  1
+ ],
+ "weights": {
+  "layer8": {
+   "both": 0.5,
+   "only8": 0.5,
+   "only20": -0.5,
+   "neither": -0.5
+  },
+  "layer20": {
+   "both": 0.5,
+   "only8": -0.5,
+   "only20": 0.5,
+   "neither": -0.5
+  },
+  "interaction": {
+   "both": 1,
+   "only8": -1,
+   "only20": -1,
+   "neither": 1
+  }
+ },
+ "sources": {
+  "both_0": "cd0beb218bd16b818e7afbc570657005bedd862bf8e3cbf57fbe705b1a180ca0",
+  "neither_0": "89a8b0d0f871b8b82ad761db2e4c03f7a7d42fe738295e7faf6f1bbbcd4d9782",
+  "only8_0": "6154e3946c3eced75a19786718f362d91e5ddaf4f95aff303c856105387aff13",
+  "only20_0": "c2bdeeec8fe61bdcfc4f2fc8262e286cdf94c88b11ad2769d4d955814a9857f0",
+  "both_1": "e0e7f97ef262eb80e44c5f3fd6f702f06988f9850b6ef580927aa07c535a57a1",
+  "neither_1": "2c42d7e297dd01a1dd78e012e9646c4377320c5ea94e43ff820c192a01deefc1",
+  "only8_1": "ebc0e29142ecb62909df65ebc510907aed9f19f3ca66493323c77262126dcff7",
+  "only20_1": "f8d60d17febfb421e118e392eeddbbbed6fa6112be1093e6d630260bd6934c1c"
+ },
+ "metrics": {
+  "f1": {
+   "layer8": {
+    "estimate": 0.9533110119047616,
+    "each_seed": [
+     1.4508928571428492,
+     0.45572916666667407
+    ],
+    "ci95": [
+     -1.260230654761907,
+     3.5342261904761916
+    ],
+    "unit": "percentage_points"
+   },
+   "layer20": {
+    "estimate": -0.2929687500000028,
+    "each_seed": [
+     -0.78125,
+     0.19531249999999445
+    ],
+    "ci95": [
+     -1.1067708333333344,
+     0.42317708333333426
+    ],
+    "unit": "percentage_points"
+   },
+   "interaction": {
+    "estimate": -1.3671875000000056,
+    "each_seed": [
+     -1.5625,
+     -1.171875000000011
+    ],
+    "ci95": [
+     -3.0598958333333313,
+     0.0
+    ],
+    "unit": "percentage_points"
+   }
+  },
+  "em": {
+   "layer8": {
+    "estimate": 0.390625,
+    "each_seed": [
+     0.78125,
+     0.0
+    ],
+    "ci95": [
+     -1.7578125,
+     2.9296875
+    ],
+    "unit": "percentage_points"
+   },
+   "layer20": {
+    "estimate": 0.0,
+    "each_seed": [
+     -0.78125,
+     0.78125
+    ],
+    "ci95": [
+     -0.9765625,
+     0.9765625
+    ],
+    "unit": "percentage_points"
+   },
+   "interaction": {
+    "estimate": -0.78125,
+    "each_seed": [
+     -1.5625,
+     0.0
+    ],
+    "ci95": [
+     -2.734375,
+     1.171875
+    ],
+    "unit": "percentage_points"
+   }
+  },
+  "bpb": {
+   "layer8": {
+    "estimate": 0.0037927547340088907,
+    "each_seed": [
+     0.004221154259702958,
+     0.003364355208314823
+    ],
+    "ci95": [
+     -0.0012740187016174588,
+     0.010048117414460588
+    ],
+    "unit": "bits_per_byte"
+   },
+   "layer20": {
+    "estimate": -0.0006665629238086571,
+    "each_seed": [
+     -0.0008435111351929453,
+     -0.0004896147124243688
+    ],
+    "ci95": [
+     -0.001221951961649452,
+     -0.00015838424060251897
+    ],
+    "unit": "bits_per_byte"
+   },
+   "interaction": {
+    "estimate": 0.00019846138222136267,
+    "each_seed": [
+     -0.00015453935633744087,
+     0.0005514621207801662
+    ],
+    "ci95": [
+     -0.0008953886251151122,
+     0.0012882210209541009
+    ],
+    "unit": "bits_per_byte"
+   }
+  }
+ }
+}

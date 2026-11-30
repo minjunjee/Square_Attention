@@ -1,0 +1,8 @@
+{
+ "version": "0.9_I",
+ "notebook": "code/0.9/0.9_I 문맥 4,096과 짧은 창 어텐션.ipynb",
+ "notebook_sha256": "52ec0ed063c066c3894fe9451c6ac7345bbee31b2a68a8d47dbd01a204fa9c06",
+ "verdict": "PASS",
+ "how": "fresh verifier, 1 round, sha 52ec0ed0 (e5b6537a + cell-12 penguin probe marker fix). Static: ast ok, pyflakes no undefined names (same 9 warnings as 0.9_A). Diff vs 0.9_A v3 (7adab13e) exactly as claimed: VERSION/NOTEBOOK, Attn window lines byte-identical to 0.8_L (band j in [t-127,t] = flash window_size (127,0); cs103 .venv has no flash_attn so SDPA band path everywhere, probe/training/eval/bench/valtok same path), MODEL_KEYS +attn_window,eval_bs, FLAGS seq_len 4096/attn_window 128/eval_bs 2, rows gdn_w(g1)/plain_w(g2, --variant square --tie_kv 0 + hops_sample 2,4,8), seeds 0-2. 64x4096=262144 tok/step, accum 64/micro_bs, MICRO_BS divides 64, 2288 steps, 146432 of 149377 chunks (no repeat); val = first 4M held-out tokens, 976 chunks of 4097 (val_eval 488). Probe at T=4096 mbs 1,2,4 includes band mask + eval forward at eval_bs 2; bench_bs=MICRO_BS. In-process cap/ledger/NB_GPU_LIMIT_GB<=90 unchanged. Verdict = note rule; extra 일부 채택 is a label only (solves_limit only for final 채택), non-blocking. Record fields = 0.9_A. Figure safe on partial data. Marker fix: penguin never writes/waits on marker (shared False), cap stays machine_room, cs103/training unchanged. Non-blocking: busy penguin probe measures 1,2,4 not only NB_MICRO_BS; attention path not recorded in run record; valpos_masks two-hop loop slower at T=4096.",
+ "recorded": "2026-11-29 15:40 KST"
+}

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="1000" height="400" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#868c96"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d9480f"/></marker>
+  </defs>
+  <rect width="1000" height="400" fill="#ffffff"/>
+  <rect x="16" y="14" width="14" height="14" rx="3" fill="#f2f3f6" stroke="#c9ced6"/>
+  <text x="38" y="26" font-size="12.5" fill="#454b55">기존 그대로</text>
+  <rect x="122" y="14" width="14" height="14" rx="3" fill="#fff1e6" stroke="#d9480f" stroke-width="1.6"/>
+  <text x="144" y="26" font-size="12.5" fill="#454b55">이 후보가 바꾼 곳</text>
+  <text x="16" y="62" font-size="13.5" fill="#0f1115" font-weight="700" text-anchor="start">앞 구현: 층의 두 읽기를 따로 계산한다</text>
+  <rect x="16" y="76" width="120" height="50" rx="10" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="76.0" y="106.0" text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">키·값·질문</text>
+  <path d="M136 101 H168" fill="none" stroke="#868c96" stroke-width="1.6" marker-end="url(#ah)"/>
+  <rect x="170" y="76" width="190" height="50" rx="10" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="265.0" y="97.0" text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">상태를 만든다</text>
+  <text x="265.0" y="115.0" text-anchor="middle" fill="#454b55" font-size="12">글을 따라 앞에서 뒤로</text>
+  <path d="M360 101 H392" fill="none" stroke="#868c96" stroke-width="1.6" marker-end="url(#ah)"/>
+  <rect x="394" y="76" width="230" height="50" rx="10" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="509.0" y="97.0" text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">한 번 읽기</text>
+  <text x="509.0" y="115.0" text-anchor="middle" fill="#454b55" font-size="12">o⁰ = S·q</text>
+  <path d="M624 101 H656" fill="none" stroke="#868c96" stroke-width="1.6" marker-end="url(#ah)"/>
+  <rect x="658" y="76" width="210" height="50" rx="10" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="763.0" y="97.0" text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">상태 역전파</text>
+  <text x="763.0" y="115.0" text-anchor="middle" fill="#454b55" font-size="12">기울기를 글을 거슬러 보낸다</text>
+  <rect x="16" y="146" width="120" height="50" rx="10" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="76.0" y="176.0" text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">키·값·질문</text>
+  <path d="M136 171 H168" fill="none" stroke="#868c96" stroke-width="1.6" marker-end="url(#ah)"/>
+  <rect x="170" y="146" width="190" height="50" rx="10" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="265.0" y="167.0" text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">상태를 만든다</text>
+  <text x="265.0" y="185.0" text-anchor="middle" fill="#454b55" font-size="12">글을 따라 앞에서 뒤로</text>
+  <path d="M360 171 H392" fill="none" stroke="#868c96" stroke-width="1.6" marker-end="url(#ah)"/>
+  <rect x="394" y="146" width="230" height="50" rx="10" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="509.0" y="167.0" text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">여러 번 따라가는 읽기</text>
+  <text x="509.0" y="185.0" text-anchor="middle" fill="#454b55" font-size="12">y ← unit(y + S·y) 를 8번</text>
+  <path d="M624 171 H656" fill="none" stroke="#868c96" stroke-width="1.6" marker-end="url(#ah)"/>
+  <rect x="658" y="146" width="210" height="50" rx="10" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="763.0" y="167.0" text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">상태 역전파</text>
+  <text x="763.0" y="185.0" text-anchor="middle" fill="#454b55" font-size="12">기울기를 글을 거슬러 보낸다</text>
+  <text x="884" y="106" font-size="12.5" fill="#454b55" text-anchor="start">한 번</text>
+  <text x="884" y="176" font-size="12.5" fill="#454b55" text-anchor="start">또 한 번</text>
+  <text x="16" y="240" font-size="13.5" fill="#0f1115" font-weight="700" text-anchor="start">이 후보: 두 읽기를 한 번에 계산한다</text>
+  <rect x="16" y="256" width="120" height="60" rx="10" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="76.0" y="291.0" text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">키·값·질문</text>
+  <path d="M136 286 H168" fill="none" stroke="#868c96" stroke-width="1.6" marker-end="url(#ah)"/>
+  <rect x="170" y="256" width="190" height="60" rx="10" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="265.0" y="282.0" text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">상태를 만든다</text>
+  <text x="265.0" y="300.0" text-anchor="middle" fill="#454b55" font-size="12">한 번만</text>
+  <path d="M360 286 H392" fill="none" stroke="#868c96" stroke-width="1.6" marker-end="url(#ah)"/>
+  <rect x="394" y="256" width="230" height="60" rx="10" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="509.0" y="282.0" text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">GPU 프로그램 하나</text>
+  <text x="509.0" y="300.0" text-anchor="middle" fill="#454b55" font-size="12">o⁰과 y를 함께 낸다</text>
+  <path d="M624 286 H656" fill="none" stroke="#868c96" stroke-width="1.6" marker-end="url(#ah)"/>
+  <rect x="658" y="256" width="210" height="60" rx="10" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="763.0" y="282.0" text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">상태 역전파</text>
+  <text x="763.0" y="300.0" text-anchor="middle" fill="#454b55" font-size="12">한 번만</text>
+  <text x="394" y="340" font-size="12.5" fill="#d9480f" font-weight="700" text-anchor="start">① 첫 반복이 이미 S·q를 계산한다. o⁰을 거기서 꺼낸다</text>
+  <text x="394" y="362" font-size="12.5" fill="#d9480f" font-weight="700" text-anchor="start">② o⁰의 기울기를 첫 반복의 기울기에 더해 함께 거슬러 보낸다</text>
+  <text x="16" y="388" font-size="12.5" fill="#454b55" text-anchor="start">층 하나의 학습 시간(문맥 4천 토큰, 8번 반복): 기존 층의 4.63배 → 3.84배. 기울기는 그대로다</text>
+</svg>

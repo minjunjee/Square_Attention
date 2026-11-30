@@ -1,0 +1,200 @@
+{
+ "G_sha": "594fc42d2afed669d552882ab976a1be8d71fe0d70ec251b1f97067c9f5d12f8",
+ "C_sha": "feb734fa5d4a4cd1e89fce8897d034cfa6348d52cbb2d1758c7d7e536878bc39",
+ "host": "aiclass",
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "seeds": [
+  {
+   "seed": 0,
+   "metrics": {
+    "f1": {
+     "scores": {
+      "both": 30.24381868131868,
+      "only8": 28.53608630952381,
+      "only20": 25.86495535714286,
+      "neither": 25.08370535714286
+     },
+     "unit": "points",
+     "only20_minus_only8": -2.6711309523809526,
+     "only20_vs_only8_relative_improvement_pct": -9.360537122742974,
+     "paired_95": [
+      -6.670758928571428,
+      1.1569940476190472
+     ],
+     "improved_questions": 2,
+     "worsened_questions": 7,
+     "unchanged_questions": 119
+    },
+    "em": {
+     "scores": {
+      "both": 21.875,
+      "only8": 21.875,
+      "only20": 18.75,
+      "neither": 17.96875
+     },
+     "unit": "points",
+     "only20_minus_only8": -3.125,
+     "only20_vs_only8_relative_improvement_pct": -14.28571428571429,
+     "paired_95": [
+      -7.03125,
+      0.78125
+     ],
+     "improved_questions": 1,
+     "worsened_questions": 5,
+     "unchanged_questions": 122
+    },
+    "bpb": {
+     "scores": {
+      "both": 0.7006483844140949,
+      "only8": 0.7026723058697161,
+      "only20": 0.7493872793438042,
+      "neither": 0.7507849047121813
+     },
+     "unit": "bits/byte",
+     "only20_minus_only8": 0.04671497347408821,
+     "only20_vs_only8_relative_improvement_pct": -6.648187652175608,
+     "paired_95": [
+      0.03611891058152552,
+      0.05866850834716139
+     ],
+     "improved_questions": 17,
+     "worsened_questions": 111,
+     "unchanged_questions": 0
+    }
+   },
+   "raw": "results/sites_0.11_G/square_s0_e00f3ace_feb734fa_594fc42d_audited_raw.json",
+   "raw_sha256": "c049fcf50b61b917f6f9a9e1883b3e9d27bfaccc9987f8e845bb770b9ba34840"
+  },
+  {
+   "seed": 1,
+   "metrics": {
+    "f1": {
+     "scores": {
+      "both": 32.48139880952381,
+      "only8": 28.887648809523814,
+      "only20": 29.082961309523814,
+      "neither": 26.64620535714286
+     },
+     "unit": "points",
+     "only20_minus_only8": 0.1953125,
+     "only20_vs_only8_relative_improvement_pct": 0.6761107533805433,
+     "paired_95": [
+      -2.5439453124999982,
+      3.125
+     ],
+     "improved_questions": 2,
+     "worsened_questions": 2,
+     "unchanged_questions": 124
+    },
+    "em": {
+     "scores": {
+      "both": 24.21875,
+      "only8": 21.09375,
+      "only20": 21.875,
+      "neither": 19.53125
+     },
+     "unit": "points",
+     "only20_minus_only8": 0.78125,
+     "only20_vs_only8_relative_improvement_pct": 3.703703703703698,
+     "paired_95": [
+      -1.5625,
+      3.125
+     ],
+     "improved_questions": 2,
+     "worsened_questions": 1,
+     "unchanged_questions": 125
+    },
+    "bpb": {
+     "scores": {
+      "both": 0.7163874203102508,
+      "only8": 0.7183127972177586,
+      "only20": 0.7620856691562982,
+      "neither": 0.7641839898830151
+     },
+     "unit": "bits/byte",
+     "only20_minus_only8": 0.04377287193853952,
+     "only20_vs_only8_relative_improvement_pct": -6.093845481813087,
+     "paired_95": [
+      0.03243296967070744,
+      0.056611270456363764
+     ],
+     "improved_questions": 16,
+     "worsened_questions": 112,
+     "unchanged_questions": 0
+    }
+   },
+   "raw": "results/sites_0.11_G/square_s1_e00f3ace_feb734fa_594fc42d_audited_raw.json",
+   "raw_sha256": "4941788084037912f5d849cff115818a6e1e41686d61fde6178ddc6bacb949ea"
+  }
+ ],
+ "decision": "위치 미정",
+ "interpretation": "같은 장치 기종·같은 시드 안에서 학습된 두 LoRA를 유지한 128문항의 계수 소거 효과. 위치 판정은 생성 F1만 사용.",
+ "pooled": {
+  "f1": {
+   "scores": {
+    "both": 31.362608745421248,
+    "only8": 28.711867559523807,
+    "only20": 27.473958333333336,
+    "neither": 25.86495535714286
+   },
+   "unit": "points",
+   "only20_minus_only8": -1.237909226190476,
+   "only20_vs_only8_relative_improvement_pct": -4.311489747659591,
+   "paired_95": [
+    -3.445242745535714,
+    0.9228050595238103
+   ],
+   "improved_questions": 3,
+   "worsened_questions": 8,
+   "unchanged_questions": 117,
+   "seed_and_question_paired_95": [
+    -5.279389880952381,
+    2.34375
+   ]
+  },
+  "em": {
+   "scores": {
+    "both": 23.046875,
+    "only8": 21.484375,
+    "only20": 20.3125,
+    "neither": 18.75
+   },
+   "unit": "points",
+   "only20_minus_only8": -1.171875,
+   "only20_vs_only8_relative_improvement_pct": -5.454545454545457,
+   "paired_95": [
+    -3.125,
+    0.78125
+   ],
+   "improved_questions": 2,
+   "worsened_questions": 5,
+   "unchanged_questions": 121,
+   "seed_and_question_paired_95": [
+    -5.46875,
+    2.34375
+   ]
+  },
+  "bpb": {
+   "scores": {
+    "both": 0.7085179023621728,
+    "only8": 0.7104925515437374,
+    "only20": 0.7557364742500513,
+    "neither": 0.7574844472975981
+   },
+   "unit": "bits/byte",
+   "only20_minus_only8": 0.045243922706313874,
+   "only20_vs_only8_relative_improvement_pct": -6.3679658017539165,
+   "paired_95": [
+    0.034651695501999064,
+    0.0575204777301709
+   ],
+   "improved_questions": 15,
+   "worsened_questions": 113,
+   "unchanged_questions": 0,
+   "seed_and_question_paired_95": [
+    0.034352749078369806,
+    0.05790998947475789
+   ]
+  }
+ }
+}

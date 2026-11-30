@@ -1,0 +1,9 @@
+{
+ "version": "0.6_B",
+ "notebook": "code/0.6/0.6_B 최종 층의 부품을 하나씩 빼 보기.ipynb",
+ "notebook_sha256": "90388912ac5f18c7863fc3221c298d38272c74d5f520c32c453f52e019575886",
+ "verdict": "PASS",
+ "how": "1차 PASS",
+ "recorded": "2026-11-28 20:12 KST",
+ "recorded_by": "main session from the verifiers' reports (backfill)"
+}

@@ -1,0 +1,8 @@
+{
+ "version": "0.6_R",
+ "notebook": "code/0.6/0.6_R 모든 head로 싸게 학습하기.ipynb",
+ "notebook_sha256": "bb384b96aebe8a5ce8a3051711039f9695efaa1892d5e695f457c22ce409bd7e",
+ "verdict": "PASS",
+ "how": "독립 검증 1회차: 0.6_O 통과본(458e64327bb9) 대비 칸별 diff. 바뀐 칸 0·1·2·11(REEVAL_DEFAULT 경로뿐)·13·15, 나머지 3~10·12·14는 바이트 동일. 행 4개×seed 4(seed 0 먼저, 16개): final=FINAL, final_s24(--hops_sample 2,4, 시험 8), final_r4_g(--hops_r 2 --grad_half 1: 늘 4번, grad_last 2, 시험 4), final_s24_g(2·4 뽑기+grad_last n//2: 2→1, 4→2, 시험 8)를 학습 루프(hops_for_step, set_hops, set_grad_last, square_read_i, 평가 전 set_hops 복귀)에서 확인. 기준·판정 매핑 0.6_O와 같음, 2026-11-28 정함, 진행 중 처리, 보고 벌. k_cost 그대로; k_half는 같은 필터·같은 최신 기록에서 0.6_K cell 19 ratios 키 '싼 설정: 뒤쪽 절반만 미분 r=2/3'(cell 17 M_TR, nb=2^r//2, d=128 BENCH)을 읽고, src 불일치·숫자 아님이면 0.6_O 식으로 대체, 깨진 줄 건너뜀. 예상 비용 다시 계산 3.29/1.88/1.94/1.76 일치. MEM_OF 행 자신+gdn, 상한·예산·바쁜 GPU 규칙 그대로, 실행 명령에 --mem_cap_gb. other_experiment는 0.6_O gdn 보고 벌만, 판정 밖. JSON·ast 통과, pyflakes 0.6_O와 같은 경고 8개, 정의 안 된 이름 없음",
+ "recorded": "2026-11-28 22:44 KST"
+}

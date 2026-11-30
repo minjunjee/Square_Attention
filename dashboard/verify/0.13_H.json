@@ -1,0 +1,8 @@
+{
+ "version": "0.13_H",
+ "notebook": "code/0.13/0.13_H 같은 출발어에서 한 단계와 두 단계의 답을 가르기.ipynb",
+ "notebook_sha256": "d1d95f3a33c819352aa275bb9350ba340c1528dc7ded0908ecb341017f9f0fff",
+ "verdict": "PASS",
+ "how": "자가 점검: 같은 토큰·양성/교란·7개 대조, 256개 훈련 실제 SHA와 51,252토큰 일치, E/J 시험 어휘 분리와 최대 길이 확인.",
+ "recorded": "2026-11-30 02:48 KST"
+}

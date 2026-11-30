@@ -1,0 +1,8 @@
+{
+ "version": "0.14_Pcost",
+ "notebook": "code/0.14/0.14_Pcost GB10에서 실제 문서 학습 표준과 P의 전체 입력과 생성 시간.ipynb",
+ "notebook_sha256": "13d11f5b0414083d71ff3ba0759dc2312ac662b740491ba851719b34e391916e",
+ "verdict": "PASS",
+ "how": "작성자 자가 점검 OK. 정적 컴파일, pyflakes 미정의 이름 0건(미사용 또는 재선언 import 6건), 기존 P/표준 seed 1의 동일 dev·학습 순서, pqueue 12GiB·CUDA 5.8GiB, PID 4605·온도 조건을 확인. 실행 SHA 13d11f5b0414083d71ff3ba0759dc2312ac662b740491ba851719b34e391916e.",
+ "recorded": "2026-11-30 04:40 KST"
+}

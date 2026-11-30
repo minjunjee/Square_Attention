@@ -1,0 +1,8 @@
+{
+ "version": "0.14_Preadcost",
+ "notebook": "code/0.14/0.14_Preadcost GB10 같은 가중치에서 두 번째 읽기의 답과 시간.ipynb",
+ "notebook_sha256": "305d66f88618554b31473acbade24edc2e6a038441c7a04dddee0465f72a5791",
+ "verdict": "PASS",
+ "how": "작성자 정적 컴파일과 원격 SHA 대조. P 시드1의 동일 체크포인트, 한 번·두 번 읽기 과거 답 대조, 공식 생성 최대 1·24토큰, GPU UUID와 12 GiB cgroup 확인.",
+ "recorded": "2026-11-30 04:54 KST"
+}

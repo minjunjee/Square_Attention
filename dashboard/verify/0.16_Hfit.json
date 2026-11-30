@@ -1,0 +1,8 @@
+{
+ "version": "0.16_Hfit",
+ "notebook": "code/0.16/0.16_Hfit 실제 질문에서 배운 주소로 첫 답을 다시 읽기.ipynb",
+ "notebook_sha256": "8dc221a00472f23b18f4ec84b7e235104f3847ceeafcce40bfad2c5106eb9bf9",
+ "verdict": "PASS",
+ "how": "독립 재검토. 현재 SHA와 원격 두 시드, Eread 재현·128문항 표준 비교를 확인. 주소 회귀는 train에만 맞추고 실제 생성에는 문항 정답이 들어가지 않는다.",
+ "recorded": "2026-11-30 05:51 KST"
+}

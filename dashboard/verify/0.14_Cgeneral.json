@@ -1,0 +1,8 @@
+{
+ "version": "0.14_Cgeneral",
+ "notebook": "code/0.14/0.14_Cgeneral 쓰기와 출력 후보의 새 질문과 일반 글.ipynb",
+ "notebook_sha256": "eb5f5eca1d818d5a2a0741d145259766f8161a9d228b4c7f5060c31e62d8250c",
+ "verdict": "PASS",
+ "how": "네 후보의 원본 구성이 cs103 CPU에서 정상 실행되고 두 공식 자료 지문이 일치. 실제 CUDA 가중치·첫 답은 행별 probe에서 추가 검사.",
+ "recorded": "2026-11-30 03:26 KST"
+}

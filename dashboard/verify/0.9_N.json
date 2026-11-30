@@ -1,0 +1,8 @@
+{
+ "version": "0.9_N",
+ "notebook": "code/0.9/0.9_N MesaNet식 읽기.ipynb",
+ "notebook_sha256": "fbfdc3cd034573532ec20e0bdc8dff28893ade5cf70361d99f0d84f5f26602a9",
+ "verdict": "PASS",
+ "how": "93 GiB 한도 수정 검증: 수정 전 사본 sha = 기존 PASS 기록, assert 한 줄과 메시지 한 줄만 바뀜(메타데이터·출력 동일). 비용 측정 모드: 하한 88은 그대로라 NB_GPU_LIMIT_GB=90을 주면 전과 똑같이 돌고, 93이어도 상한 84 + 2를 잡은 뒤 남는 자리가 7 GiB 이하라 13 GiB 넘는 학습 실행은 옆에 못 들어옴. 프로세스 상한·장부 규칙·MLML 80% 그대로, ast 통과, pyflakes 정의 안 된 이름 0",
+ "recorded": "2026-11-29 19:27 KST"
+}

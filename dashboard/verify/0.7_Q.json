@@ -1,0 +1,8 @@
+{
+ "version": "0.7_Q",
+ "notebook": "code/0.7/0.7_Q 질문 짝을 문맥에 되풀이하는 학습.ipynb",
+ "notebook_sha256": "09323a4d09dd9123977be35dfcbdc31b47a8f3e2aa08ca21cc91929beec2bf47",
+ "verdict": "PASS",
+ "how": "Round 2, static only. Round 1 (8c4516d7) passed the code but failed 4 text fixes. 09323a4d: only cells 0, 14 and 16 changed, and only by those fixes (cell 0 line 53, cell 14 line 65, cell 16 lines 235 and 255). ast ok; pyflakes same as 0.7_P. Line 239 (interim progress message) needs no change: the interim records use the corrected cmp_metric. Rebuilt note re-read in full against the notebook and matches: rep_p 0.5, rep_rows semantics, 0.625, no repetition in val/check/test, pad/rep self-tests, 4 arms x 2 lr x 3 seeds = 24, 12 probe rows at rep_p 1.0, token maximum 12,285, margins 1.25 x peak + 0.5 GB with 12 GB probe cap, 05:02 rules verbatim with rivals tf/gdp2/gdn and gdn_shift exclusion stated, learned >= 0.8, report-only 0.7_P comparison. Round-1 checks of cells 3-13/15 and the rep/leakage code still hold (cells unchanged).",
+ "recorded": "2026-11-29 05:19 KST"
+}

@@ -1,0 +1,8 @@
+{
+ "version": "0.15_C",
+ "notebook": "code/0.15/0.15_C 합성에서 익힌 두 번 읽기를 실제 답에 옮기기.ipynb",
+ "notebook_sha256": "6facf072d4534475f8daadc1cbb2e211be3576aa71790b099ef4fc946828a17f",
+ "verdict": "PASS",
+ "how": "자가 점검. 같은 시드와 데이터·첫 체크포인트 및 원 손실 복원, 실제 문서 4조건과 마지막 읽기 끔, 각 조건 GPU 상한 적용.",
+ "recorded": "2026-11-30 04:15 KST"
+}

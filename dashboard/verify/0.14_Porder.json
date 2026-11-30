@@ -1,0 +1,8 @@
+{
+ "version": "0.14_Porder",
+ "notebook": "code/0.14/0.14_Porder GB10 근거 문단 순서가 바뀐 실제 질문의 답.ipynb",
+ "notebook_sha256": "4b45a8d9545c378b181ccb2806c220138a669a711e2429481f08b07ef8d0600e",
+ "verdict": "PASS",
+ "how": "작성자 정적 컴파일, 원격 SHA 일치. 128문항 원순 답 강제 일치, 동일 문항·정답의 문단 역순, 표준/P 교차 비교, 온도·UUID·cgroup·할당 상한 확인.",
+ "recorded": "2026-11-30 05:00 KST"
+}

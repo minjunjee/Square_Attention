@@ -1,0 +1,8 @@
+{
+ "version": "0.14_D",
+ "notebook": "code/0.14/0.14_D 근거 연도만 바꿀 때 답이 따라가는 기억.ipynb",
+ "notebook_sha256": "d1afe9ba6f4ce4a82035a7b29ff5c980d8bb666fbbe46864a8ab1a6ccece4ad7",
+ "verdict": "PASS",
+ "how": "같은 학습 가중치 두 시드·64문항의 양방향에서 전체 교환이 기증 문서의 native 토큰과 숫자 로그확률을 재현했다. 원자료 results/qa_state_swap_0.14_D/paired.json, 소스·학습 분리·노출 조건을 확인했다.",
+ "recorded": "2026-11-30 04:02 KST"
+}

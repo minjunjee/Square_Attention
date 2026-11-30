@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 864 320" width="768" height="284.44" role="img" aria-labelledby="title desc">
+<title id="title">Qwen3.5의 8번 GDN에서 같은 기억의 강한 방향을 조절하기</title>
+<desc id="desc">24개 층 가운데 8번 GDN만 바꾼다. 원래 읽기 r에서 같은 기억의 전치와 원행렬을 차례로 읽고 r에 수직인 방향을 계산한다. 원래 출력과 억제, 강화, 축 회전을 비교한다. 헤드별 출력 노름을 보존하고 영구 추가 상태는 0바이트다.</desc>
+<style>text{font-family:'Apple SD Gothic Neo','Noto Sans CJK KR',sans-serif;fill:#1b1f24}.h{font-size:20px;font-weight:700}.label{font-size:14px}.small{font-size:12px}.formula{font-family:'DejaVu Sans','Arial',sans-serif;font-size:21px;font-weight:600}.node{fill:#f1f2f4;stroke:#a3a9b2}.edit{fill:#fdede4;stroke:#d9480f}.att{fill:#e9eefd;stroke:#3b5bdb}.arrow{stroke:#6f7680;stroke-width:1.7;fill:none;marker-end:url(#tip)}</style>
+<defs><marker id="tip" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#6f7680"/></marker></defs>
+<rect width="864" height="320" fill="#fff"/>
+<text x="15" y="27" class="h">Qwen3.5 · 8번 GDN에서 같은 기억을 다시 읽는 방향</text>
+<rect class="node" x="15" y="41" width="31" height="22"/><text x="30.5" y="57" text-anchor="middle" class="small">0</text>
+<rect class="node" x="50" y="41" width="31" height="22"/><text x="65.5" y="57" text-anchor="middle" class="small">1</text>
+<rect class="node" x="85" y="41" width="31" height="22"/><text x="100.5" y="57" text-anchor="middle" class="small">2</text>
+<rect class="att" x="120" y="41" width="31" height="22"/><text x="135.5" y="57" text-anchor="middle" class="small">3</text>
+<rect class="node" x="155" y="41" width="31" height="22"/><text x="170.5" y="57" text-anchor="middle" class="small">4</text>
+<rect class="node" x="190" y="41" width="31" height="22"/><text x="205.5" y="57" text-anchor="middle" class="small">5</text>
+<rect class="node" x="225" y="41" width="31" height="22"/><text x="240.5" y="57" text-anchor="middle" class="small">6</text>
+<rect class="att" x="260" y="41" width="31" height="22"/><text x="275.5" y="57" text-anchor="middle" class="small">7</text>
+<rect class="edit" x="295" y="41" width="31" height="22"/><text x="310.5" y="57" text-anchor="middle" class="small">8</text>
+<rect class="node" x="330" y="41" width="31" height="22"/><text x="345.5" y="57" text-anchor="middle" class="small">9</text>
+<rect class="node" x="365" y="41" width="31" height="22"/><text x="380.5" y="57" text-anchor="middle" class="small">10</text>
+<rect class="att" x="400" y="41" width="31" height="22"/><text x="415.5" y="57" text-anchor="middle" class="small">11</text>
+<rect class="node" x="435" y="41" width="31" height="22"/><text x="450.5" y="57" text-anchor="middle" class="small">12</text>
+<rect class="node" x="470" y="41" width="31" height="22"/><text x="485.5" y="57" text-anchor="middle" class="small">13</text>
+<rect class="node" x="505" y="41" width="31" height="22"/><text x="520.5" y="57" text-anchor="middle" class="small">14</text>
+<rect class="att" x="540" y="41" width="31" height="22"/><text x="555.5" y="57" text-anchor="middle" class="small">15</text>
+<rect class="node" x="575" y="41" width="31" height="22"/><text x="590.5" y="57" text-anchor="middle" class="small">16</text>
+<rect class="node" x="610" y="41" width="31" height="22"/><text x="625.5" y="57" text-anchor="middle" class="small">17</text>
+<rect class="node" x="645" y="41" width="31" height="22"/><text x="660.5" y="57" text-anchor="middle" class="small">18</text>
+<rect class="att" x="680" y="41" width="31" height="22"/><text x="695.5" y="57" text-anchor="middle" class="small">19</text>
+<rect class="node" x="715" y="41" width="31" height="22"/><text x="730.5" y="57" text-anchor="middle" class="small">20</text>
+<rect class="node" x="750" y="41" width="31" height="22"/><text x="765.5" y="57" text-anchor="middle" class="small">21</text>
+<rect class="node" x="785" y="41" width="31" height="22"/><text x="800.5" y="57" text-anchor="middle" class="small">22</text>
+<rect class="att" x="820" y="41" width="31" height="22"/><text x="835.5" y="57" text-anchor="middle" class="small">23</text>
+<rect class="att" x="15" y="77" width="13" height="10"/><text x="35" y="87" class="small">전체 어텐션</text>
+<rect class="node" x="131" y="77" width="13" height="10"/><text x="151" y="87" class="small">Gated DeltaNet</text>
+<rect class="edit" x="284" y="77" width="13" height="10"/><text x="304" y="87" class="small">바꾸는 위치 · 8번 층</text>
+<rect x="15" y="104" width="160" height="67" rx="4" class="node"/><text x="95.0" y="128" text-anchor="middle" class="label">원래 읽기</text><text x="95.0" y="156" text-anchor="middle" class="formula">r = qᵀS</text>
+<rect x="208" y="104" width="160" height="67" rx="4" class="att"/><text x="288.0" y="128" text-anchor="middle" class="label">키 좌표로 돌아가기</text><text x="288.0" y="156" text-anchor="middle" class="formula">r Sᵀ</text>
+<rect x="401" y="104" width="160" height="67" rx="4" class="att"/><text x="481.0" y="128" text-anchor="middle" class="label">같은 기억 다시 읽기</text><text x="481.0" y="156" text-anchor="middle" class="formula">p = r SᵀS</text>
+<rect x="594" y="104" width="255" height="67" rx="4" class="edit"/><text x="721.5" y="128" text-anchor="middle" class="label">p에서 r 방향 성분을 빼기</text><text x="721.5" y="156" text-anchor="middle" class="formula">u = p⊥ / ‖p⊥‖</text>
+<path d="M178 138h24" class="arrow"/>
+<path d="M371 138h24" class="arrow"/>
+<path d="M564 138h24" class="arrow"/>
+<text x="15" y="198" class="label" font-weight="700">같은 가중치에서 네 가지 읽기를 비교</text>
+<rect x="15" y="209" width="201" height="52" rx="4" class="node"/><text x="115.5" y="230" text-anchor="middle" class="label" font-weight="700">원 GDN</text><text x="115.5" y="250" text-anchor="middle" class="label">r 유지</text>
+<rect x="226" y="209" width="201" height="52" rx="4" class="edit"/><text x="326.5" y="230" text-anchor="middle" class="label" font-weight="700">강한 방향 억제</text><text x="326.5" y="250" text-anchor="middle" class="label">r − ¼‖r‖u</text>
+<rect x="437" y="209" width="201" height="52" rx="4" class="edit"/><text x="537.5" y="230" text-anchor="middle" class="label" font-weight="700">강한 방향 강화</text><text x="537.5" y="250" text-anchor="middle" class="label">r + ¼‖r‖u</text>
+<rect x="648" y="209" width="201" height="52" rx="4" class="att"/><text x="748.5" y="230" text-anchor="middle" class="label" font-weight="700">축 회전 대조</text><text x="748.5" y="250" text-anchor="middle" class="label">p를 64칸 돌린 뒤 억제</text>
+<text x="15" y="287" class="label">편집한 출력은 헤드마다 원래 출력의 노름으로 복원한다.</text>
+<text x="15" y="307" class="small">원래 상태 S 1 MiB 공유 · 영구 추가 상태 0 B · 학습 변수 추가 0개</text>
+</svg>

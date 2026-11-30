@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="392" viewBox="0 0 760 392" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<rect width="760" height="392" fill="#ffffff"/>
+<text x="16" y="24" font-size="14" font-weight="700" fill="#1b1f24">0.7_B의 다섯 모델을 같은 seed의 기존 층과 짝지어 두 가지로 잰다 (학습 없음)</text>
+<text x="16" y="50" font-size="12" font-weight="700" fill="#1b1f24">0.7_B 최종 모델 · 1억 파라미터 · 6억 token</text>
+<g font-size="12" text-anchor="middle">
+<rect x="16" y="62" width="160" height="34" fill="none" stroke="#6f7680" stroke-width="0.9"/>
+<text x="96" y="78" fill="#1b1f24">gdn</text><text x="96" y="91" font-size="10.5" fill="#868c96">기존 층만 (짝의 기준)</text>
+<rect x="16" y="106" width="160" height="34" fill="none" stroke="#d9480f" stroke-width="0.9"/>
+<text x="96" y="122" fill="#d9480f">gdn_shift</text><text x="96" y="135" font-size="10.5" fill="#868c96">2·6번 층 자리 섞기만</text>
+<rect x="16" y="150" width="160" height="34" fill="none" stroke="#d9480f" stroke-width="0.9"/>
+<text x="96" y="166" fill="#d9480f">square0</text><text x="96" y="179" font-size="10.5" fill="#868c96">같은 코드 c_t, 한 번 읽기</text>
+<rect x="16" y="194" width="160" height="34" fill="#fff4e6" stroke="#d9480f" stroke-width="0.9"/>
+<text x="96" y="210" fill="#d9480f">square_final</text><text x="96" y="223" font-size="10.5" fill="#868c96">(I + S_t)^8 q_t, 게이트 g</text>
+<rect x="16" y="238" width="160" height="34" fill="#fff4e6" stroke="#d9480f" stroke-width="0.9"/>
+<text x="96" y="254" fill="#d9480f">square_half</text><text x="96" y="267" font-size="10.5" fill="#868c96">head 6개 중 3개만 Square</text>
+</g>
+<g stroke="#a3a9b2" stroke-width="0.9" fill="none">
+<path d="M 176 123 L 214 167"/><path d="M 176 167 L 214 167"/><path d="M 176 211 L 214 167"/><path d="M 176 255 L 214 167"/>
+<path d="M 176 79 L 214 167" stroke-dasharray="3 2"/>
+<path d="M 360 150 L 392 110"/><path d="M 360 184 L 392 224"/>
+</g>
+<g font-size="12" fill="#1b1f24">
+<rect x="214" y="140" width="146" height="56" fill="none" stroke="#868c96" stroke-width="0.75"/>
+<text x="224" y="160" font-weight="700">짝: 행 − gdn</text>
+<text x="224" y="176" font-size="11" fill="#555b66">같은 seed s = 0, 1, 2</text>
+<text x="224" y="190" font-size="11" fill="#555b66">두 실행이 끝난 seed만</text>
+</g>
+<g font-size="12" fill="#1b1f24">
+<rect x="392" y="62" width="352" height="96" fill="none" stroke="#868c96" stroke-width="0.75"/>
+<text x="402" y="81" font-weight="700">(가) 자리별 손실 (0.7_U)</text>
+<text x="402" y="99" font-size="11" fill="#555b66">검증 조각의 자리 t: a = x[t], c = x[t+1]</text>
+<text x="402" y="115" font-size="11" fill="#555b66">AR 적중: (a, c) 짝이 앞(j &lt; t)에 이미 있다</text>
+<text x="402" y="131" font-size="11" fill="#555b66">AR 적중 아닌 자리 · 모든 자리의 token당 손실 차이</text>
+<text x="402" y="147" font-size="11" fill="#868c96">예: 1 2 3 1 2 4 …에서 t = 3의 (1, 2)는 AR 적중</text>
+<rect x="392" y="176" width="352" height="96" fill="none" stroke="#868c96" stroke-width="0.75"/>
+<text x="402" y="195" font-weight="700">(나) 실제 과제 (0.7_W)</text>
+<text x="402" y="213" font-size="11" fill="#555b66">추출 SWDE · FDA · SQuAD: 탐욕 생성 48 token 이하에</text>
+<text x="402" y="228" font-size="11" fill="#555b66">답이 들어 있으면 정답 (문서 앞을 잘라 976 token)</text>
+<text x="402" y="244" font-size="11" fill="#555b66">객관식 HellaSwag · ARC-E · ARC-C · PIQA:</text>
+<text x="402" y="259" font-size="11" fill="#555b66">정답 선택지의 −log2 p ÷ byte (bits per byte)</text>
+</g>
+<line x1="16" x2="744" y1="290" y2="290" stroke="#eceef1" stroke-width="0.75"/>
+<text x="16" y="310" font-size="12" fill="#1b1f24">d_s = AR 적중 자리의 손실 차이(nats), D_s = 세 추출 과제 평균 정답률 차이(점), 짝마다 seed 0, 1, 2</text>
+<text x="16" y="328" font-size="11.5" fill="#555b66">"AR 적중 자리에서 기존 층보다 낮다": 모든 seed에서 d_s &lt; 0이고 구간 위 끝 &lt; 0</text>
+<text x="16" y="345" font-size="11.5" fill="#555b66">"실제 과제에서 기존 층보다 낫다": 모든 seed에서 D_s &gt; 0이고 구간 아래 끝 &gt; 0</text>
+<text x="16" y="363" font-size="11" fill="#868c96">구간: seed를 다시 뽑고 그 안에서 조각(예시)을 다시 뽑기 2,000번 · seed가 셋보다 적으면 중간 · 한계 판정은 0.7_B의 기준</text>
+<text x="16" y="380" font-size="11" fill="#868c96">시작 시험: 엄격한 읽기, 잘라 계산 = 원래 층(square_half), 검증 손실 = 실행 기록(0.002 nats 안), AR 표시 손 예시</text>
+</svg>

@@ -1,0 +1,8 @@
+{
+ "version": "0.7_S",
+ "notebook": "code/0.7/0.7_S 키를 미룬 기존 head를 합친 기준 층.ipynb",
+ "notebook_sha256": "7c8385e6dfa1bc6cab4cbff95311f3b29345827ee752df860e865c8bd98ceec7",
+ "verdict": "PASS",
+ "how": "독립 검증(정적, 글 수정 재검증): sha 7c8385e6. 칸 1-16(코드 칸 전부, 칸 1, 15)과 metadata가 ad30d476 원본과 바이트 동일, 칸 0만 다름. 칸 0과 노트의 0.7_P 표 45개 값을 res_server.jsonl(0.7_P, n64_hop2, val_acc)에서 다시 계산해 일치(고른 학습률 tf 1e-3 100.0, base 3e-3 93.9, gdp2 3e-3 91.1, gdn_shift 1e-3 90.7, gdn 3e-3 84.8; base-gdn_shift 짝 +13.7/-11.3/+7.1 평균 +3.1; 1걸음 seed 평균 모두 99.5 이상; +7.8은 0.7_P 최종 판정 줄과 같음; 3e-4가 넷 모두 검증 최저). 판정 기준, 목표 90%, 사전 등록 시각 원본과 같음. base_shiftgdn-base는 보고만(칸 16 pair_line). 노트 frontmatter, headline, 연구 기록 07:30 행, 구조 그림(07:31 새로 그림, 93.9/90.7/84.8) 확인.",
+ "recorded": "2026-11-29 07:34 KST"
+}

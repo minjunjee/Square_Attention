@@ -1,0 +1,8 @@
+{
+ "version": "0.6_G",
+ "notebook": "code/0.6/0.6_G 실제 과제로 평가.ipynb",
+ "notebook_sha256": "c0a40ad8cc3782e3977d5c4800f983a50ab5885985247efb40e1e8d7291cc807",
+ "verdict": "PASS",
+ "how": "[Opus] 0.6_G·H 재검증 (예산 잠금): static diff v3→v4; budget_lock (fcntl LOCK_EX|LOCK_NB, 60 s retry, unlock in finally, ckpt/0.6/gpu_locks/<uuid>.budget.lock, AST-identical to 0.6_H) wraps probe_budget/start_budget + start_on_gpu in probe and fine-tune loops; timeout = no start; order budget→gpu, no cycle with 0.6_F/children; arithmetic R + ledger max(cap+2,held) + cap+2 <= 74.5, outside <= R, unreadable = no room; run lock fcntl lifetime + LOCK_SH test, done.json return, BABILong same_question stop, cost/caption fixes; 20 guard objects + constants byte-identical to 0.6_F; cells 3-9/entry identical; ast + pyflakes (same 10 warnings as 0.6_F, no undefined names). Minors: no post-start re-check (0.6_H has one), '세 묶음 평균' label at c15 l.290, 0.6_F operator rule undocumented",
+ "recorded": "2026-11-28 22:03 KST"
+}

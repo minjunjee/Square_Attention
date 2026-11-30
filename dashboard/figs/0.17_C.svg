@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="문서에서 제목 연결과 답 위치를 남기는 16개 슬롯" viewBox="0 0 760 210"><rect width="760" height="210" rx="10" fill="#f6f8fa"/><g font-family="sans-serif" fill="#143246"><text x="22" y="32" font-size="21" font-weight="bold">문서에서 제목 연결과 답 위치를 남기는 16개 슬롯</text><text x="22" y="55" font-size="14">질문과 정답을 읽기 전에 각 문단의 제목 2개·본문 6개 위치를 선택한다.</text>
+<rect x="22" y="74" width="716" height="34" rx="6" fill="#e4edf4"/><text x="35" y="96" font-size="15" font-weight="bold">출발 문단 본문</text><text x="238" y="96" font-size="15">훈련에서 드문 단어를 선택해 첫 토큰 위치 보존</text>
+<rect x="22" y="116" width="716" height="34" rx="6" fill="#d5eae8"/><text x="35" y="138" font-size="15" font-weight="bold">도착 문단 제목</text><text x="238" y="138" font-size="15">출발 본문에서 반복되는 같은 단어를 확인</text>
+<rect x="22" y="158" width="716" height="34" rx="6" fill="#e4edf4"/><text x="35" y="180" font-size="15" font-weight="bold">도착 문단 본문</text><text x="238" y="180" font-size="15">끝점에 첫 정답 토큰이 실제로 남았는지 사후 채점</text>
+</g></svg>

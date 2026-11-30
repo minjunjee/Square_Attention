@@ -1,0 +1,8 @@
+{
+ "version": "0.15_Icache",
+ "notebook": "code/0.15/0.15_Icache 학습 후 생성의 캐시 검증.ipynb",
+ "notebook_sha256": "ec7612f44e7e82313576de369441290ddadef283ecd37a8e12a49872ab4ccb3d",
+ "verdict": "PASS",
+ "how": "작성자 점검. 정적 pyflakes 0, I와 동일한 주소 구현 및 완료 체크포인트 SHA, 16개 고정 문항의 캐시 생성과 검증, 실측 기반 상한.",
+ "recorded": "2026-11-30 04:45 KST"
+}

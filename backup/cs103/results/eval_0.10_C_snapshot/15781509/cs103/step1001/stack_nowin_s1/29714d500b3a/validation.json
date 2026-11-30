@@ -1,0 +1,28 @@
+{
+ "identity": {
+  "family": "0.10_C",
+  "row": "stack_nowin",
+  "run": "stack_nowin_s1",
+  "step": 1001,
+  "seed": 1,
+  "best_loss": 3.308349756967454,
+  "weights_sha": "29714d500b3abf0d8a629831448c1404fb32953bd8e9b67d7c29f1643abd4e9e",
+  "args_sha": "979d160740ee3f94f457c2526895cfa062d99cb4b0a1cbe040cf90af302e1806",
+  "best_sha": "81e9ff94dc2d65c5e6867e163204671e9787f6558fd1570598ff2bdee5bbd7ed",
+  "notebook": "15781509312e648e2d87f0a425bde4c6c56509ea1225946acc0141b845d03fbe",
+  "training": {
+   "preset": "125M",
+   "seq_len": 1024,
+   "tokenizer": "fla-hub/transformer-1.3B-100B",
+   "data_tokens": 612000000,
+   "fw_subset": "sample/10BT/",
+   "val_eval_tokens": 2000000,
+   "train_tokens": 600000000.0,
+   "tokens_per_step": 262144,
+   "mix_hop": 0.05
+  }
+ },
+ "anchor": 3.8994486331939697,
+ "measured": 3.308345551925382,
+ "method": "full original training validation positions"
+}

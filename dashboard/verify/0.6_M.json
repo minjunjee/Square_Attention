@@ -1,0 +1,8 @@
+{
+ "version": "0.6_M",
+ "notebook": "code/0.6/0.6_M 새 읽기를 일부 head에만 넣기.ipynb",
+ "notebook_sha256": "92e0daba37f648c97c9e216cecdacad6545b0850dc6754c49333254a4bc24122",
+ "verdict": "PASS",
+ "how": "모델·결과 칸 통과 뒤 런처의 바쁜 GPU 측정 조건을 두 번 고쳐 재검증: 코드 통과. 검증자가 지정한 설명 구절 하나를 markdown 칸 0에 넣고 그 구절만 바뀐 것을 기계적으로 대조",
+ "recorded": "2026-11-28 20:39 KST"
+}

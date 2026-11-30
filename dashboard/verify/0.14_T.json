@@ -1,0 +1,8 @@
+{
+ "version": "0.14_T",
+ "notebook": "code/0.14/0.14_T 같은 기억 신호를 다음 전체 어텐션의 값에 넣기.ipynb",
+ "notebook_sha256": "b456d442fbe5ceaae878097b3a957a5b097c5c2f9a7b3f58188d6a93ab64b676",
+ "verdict": "PASS",
+ "how": "실제 GPU의 최장 2걸음에서 2822500개 변수 기울기 확인. 8번 신호만 켜면 앞쪽 두 KV와 11번 키는 비트 동일, 11번 값 변화. 최대 예약 2.709 GiB. 캐시 직접/연속 시도 PASS b456d442",
+ "recorded": "2026-11-30 03:59 KST"
+}

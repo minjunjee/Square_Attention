@@ -1,0 +1,80 @@
+def results_table():
+    """One line per row: mean over the finished seeds (the per-seed values are in the run list below) and the source of the 0.8_J
+    records (gdn, plain: the hybrid, report only), then the validation losses during training, the paired differences, the
+    positions, the step-1001 report, the final rule and the gap to the hybrid (validation loss only)."""
+    last = finished_runs()
+    probe = probe_records()
+    header = ["행", "끝난 seed", "parameter", "검증 ppl", f"{BASE} 대비 ppl 비", "ppl 비 95% 하한", "ppl 비 95% 상한", "깊이 1~2 %", "깊이 3~6 %",
+              "학습 token/s (측정 모드)", "학습 token/s (실행, seed 평균)", "생성 token/s (참고)", "학습 token"]
+    rows = []
+    for v in ROW_NAMES:
+        runs = runs_of(last, v)
+        if not runs:
+            if not MIX_SET:                                     # another NB_MIX_HOP: only the rows that have runs of it
+                rows.append([v, "아직"] + [""] * (len(header) - 2))
+            continue
+        r0 = runs[0][1]
+        ci = ppl_ratio_ci(last, v, ref=BASE) if v != BASE else None
+        pr = probe.get((ROWS[v]["mem"], GRAD_CKPT, MICRO_BS))
+        gen = next((r["gen"]["gen_tok_s"] for s, r in runs if s == 0 and r.get("gen")), None)
+        tps = [r["tok_s"] for _, r in runs if r.get("tok_s")]
+        rows.append([v, len(runs), f"{r0['params'] / 1e6:.2f}M",
+                     mean_seeds(runs, lambda r: r["val_ppl"], 1.0, "{:.3f}"),
+                     *([f"{ci[0]:.4f}", f"{ci[1]:.4f}", f"{ci[2]:.4f}"] if ci else (["1", "", ""] if v == BASE else ["", "", ""])),
+                     mean_seeds(runs, lambda r: r.get("deep_d12_train")), mean_seeds(runs, lambda r: r.get("deep_extrap_train")),
+                     f"{pr['tok_s']:,}" if pr and not pr.get("oom") else "",
+                     f"{np.mean(tps):,.0f}" if tps else "",
+                     f"{gen:.1f}" if gen else "", f"{np.mean([r['tokens'] for _, r in runs]) / 1e6:.0f}M"])
+    show((f"이 표의 실행은 학습 글의 {100 * MIX_HOP_F:g}%를 사슬 글로 바꿔 학습했으므로, perplexity를 사슬 글 5%로 학습한 실행(0.8_J의 기록 포함)과 "
+          "비교할 수 없다. " if MIX_SET else "")
+         + f"token 예산 {TRAIN_TOKENS}(2,288 step). gdn_noattn은 어텐션 층 없이 12층이 모두 기존 층(GDN)인 모델이고, plain_noattn은 그 2·6번 층에 "
+         "여러 번 읽기(0.8_J의 plain과 같은 층), clean_noattn은 2·6번 층에 0.10_B의 정확한 읽기(걸음마다 정리), plain_noattn_all은 12층 모두에 "
+         "여러 번 읽기를 넣은 부담 행이다. gdn과 plain 줄은 0.8_J의 섞은 구조(어텐션 3층) 기록이고(참고), 어디서 왔는지는 표 아래에 적는다. "
+         "값은 끝난 seed의 평균이다. 규칙은 최종 검증 손실로만 보고, 이 표의 사슬 문제와 나머지는 참고다. ppl 비는 같은 seed의 "
+         f"{BASE} 대비 검증 perplexity 비의 seed 평균이고, 하한과 상한은 1,025 token 검증 조각 단위로 다시 뽑아 구한 95% 구간이다. 실행의 "
+         "학습 token/s는 GPU를 나눠 썼을 수 있는 seed 평균이다. 생성 token/s는 seed 0에서 한 번 잰 참고 값이다.\n\n"
+         + mdt(header, rows))
+    for row, s in sorted(REF_SRC):
+        print(f"- {row} seed {s}의 기록: {REF_SRC[(row, s)]}")
+    for (v, s), r in sorted(((k, r) for k, r in last.items() if k[0] in ROW_NAMES), key=lambda kv: (ROW_NAMES.index(kv[0][0]), kv[0][1])):
+        print(v, s, "tag", r.get("tag"), "gpu", r.get("gpu"), "params", r.get("params"), "layout", "".join(LAYOUT_CHAR.get(x, "?") for x in r.get("layout") or []),
+              "val_loss", r.get("val_loss"), "branch cut", r.get("val_loss_cut"), "gates", r.get("square_gates"), "clean_tau", r.get("clean_tau"),
+              "deep_train", r.get("deep_train"), "mqar", r.get("mqar"), "peak mem GB", r.get("peak_mem_gb"),
+              "hours", round(r.get("train_seconds", 0) / 3600, 2), "model", r.get("model_path"))
+    curve_table(last)
+    paired_table(last)
+    pos_table(last)                                             # report: induction and two-hop positions
+    recall_table(last)                                          # report: the per-distance recall loss
+    if MIX_SET:                                                 # the rule is pre-registered for this candidate's chain share 0.05 only
+        print(f"규칙을 보지 않음: 사슬 글 비율 {MIX_HOP}은 이 후보의 설정(0.05)이 아니다")
+    else:
+        early_report(last)                                      # note section 3: step 1001, report only
+        verdict(last)
+        secondary_reading(last)
+
+
+QUARTERS = (1, 2, 3, 4)                                         # 25, 50, 75, 100% of the training steps
+N_BOOT = 2000                                                   # resamples of every interval
+RESULT_PATH = RESULTS / f"result_{VERSION}_{HOST}.jsonl"       # the period's standard result record (notes/0.7, section 4), one file per server
+# the paired differences of final validation loss, a - b (nats): the first N_RULE_PAIRS are the rule's (note section 3), then the report pairs
+PAIRS = (("plain_noattn", BASE, "규칙: 어텐션 없음, 여러 번 읽기(2·6번 층) − 기존 층"),
+         ("clean_noattn", BASE, "규칙: 어텐션 없음, 정확한 읽기(2·6번 층, 0.10_B) − 기존 층"),
+         ("clean_noattn", "plain_noattn", "규칙: 어텐션 없음, 정확한 읽기 − 여러 번 읽기"),
+         (STRESS, BASE, "규칙(부담 행): 어텐션 없음, 12층 모두 여러 번 읽기 − 기존 층"),
+         (BASE, HYB, "보고: 어텐션 없는 기존 층 − 섞은 구조의 기존 층(0.8_J gdn), 어텐션 세 층의 몫"),
+         ("plain_noattn", HYB, "보고: 어텐션 없음 여러 번 읽기 − 섞은 구조의 기존 층"),
+         ("clean_noattn", HYB, "보고: 어텐션 없음 정확한 읽기 − 섞은 구조의 기존 층"),
+         (STRESS, HYB, "보고: 부담 행 − 섞은 구조의 기존 층"),
+         ("plain", HYB, "참고: 0.8_J plain − gdn(섞은 구조에서 여러 번 읽기의 몫)"))
+N_RULE_PAIRS = 4
+assert [(a, b) for a, b, _ in PAIRS[:N_RULE_PAIRS]] == [("plain_noattn", BASE), ("clean_noattn", BASE), ("clean_noattn", "plain_noattn"), (STRESS, BASE)]
+CLEAR_GAIN = -0.0202                                            # 뚜렷한 이득: every seed's d <= this (perplexity at least 2% lower: ln 0.98 = -0.0202)
+GAIN_NATS = -CLEAR_GAIN                                         # the dashed line of the figure's paired-difference panel
+TENTHS = tuple(range(1, 11))                                    # 10, 20, ..., 100% of the training steps
+ROW_TEXT = {"gdn": "섞은 구조의 기존 층(0.8_J, 어텐션 3층, 참고)",
+            "plain": "섞은 구조의 여러 번 읽기(0.8_J plain, 2·6번 층, 참고)",
+            "gdn_noattn": "어텐션 없이 12층 모두 기존 층(GDN)",
+            "plain_noattn": "어텐션 없음 + 2·6번 층 여러 번 읽기(0.8_J plain과 같은 층)",
+            "clean_noattn": "어텐션 없음 + 2·6번 층 정확한 읽기(0.10_B, S 읽기 뒤 걸음마다 정리)",
+            "plain_noattn_all": "어텐션 없음 + 12층 모두 여러 번 읽기(부담 행)"}
+assert set(ROW_TEXT) == set(ROWS)

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="250" viewBox="0 0 560 250" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<rect width="560" height="250" fill="#ffffff"/>
+<text x="16" y="24" font-size="14" font-weight="700" fill="#1b1f24">검증 조각 하나 (1,025 token)와 자리 t의 종류</text>
+<g font-size="13" text-anchor="middle" fill="#1b1f24">
+<rect x="40" y="58" width="34" height="26" fill="none" stroke="#868c96" stroke-width="0.75"/><text x="57" y="76">…</text>
+<rect x="80" y="58" width="34" height="26" fill="#fff4e6" stroke="#d9480f" stroke-width="0.9"/><text x="97" y="76">a</text>
+<rect x="120" y="58" width="34" height="26" fill="#fff4e6" stroke="#d9480f" stroke-width="0.9"/><text x="137" y="76">c</text>
+<rect x="160" y="58" width="34" height="26" fill="none" stroke="#868c96" stroke-width="0.75"/><text x="177" y="76">…</text>
+<rect x="200" y="58" width="34" height="26" fill="none" stroke="#868c96" stroke-width="0.75"/><text x="217" y="76">…</text>
+<rect x="240" y="58" width="34" height="26" fill="#fff4e6" stroke="#d9480f" stroke-width="0.9"/><text x="257" y="76">a</text>
+<rect x="280" y="58" width="34" height="26" fill="none" stroke="#3b5bdb" stroke-width="0.9" stroke-dasharray="3 2"/><text x="297" y="76" fill="#3b5bdb">?</text>
+</g>
+<g font-size="11" fill="#555b66" text-anchor="middle">
+<text x="97" y="100">x[j]</text><text x="137" y="100">x[j+1]</text>
+<text x="257" y="100">x[t]</text><text x="297" y="100">x[t+1] = c</text>
+</g>
+<path d="M 117 56 C 160 30, 240 30, 277 56" fill="none" stroke="#d9480f" stroke-width="0.9"/>
+<text x="197" y="38" font-size="11" text-anchor="middle" fill="#d9480f">j &lt; t: 짝 (a, c)가 앞에 있다</text>
+<text x="340" y="68" font-size="12.5" fill="#1b1f24">AR 적중: 앞의 짝을 그대로 이으면 맞힌다</text>
+<text x="340" y="86" font-size="12.5" fill="#555b66">AR 적중이 아닌 자리: 그 밖의 모든 자리</text>
+<line x1="16" x2="544" y1="124" y2="124" stroke="#eceef1" stroke-width="0.75"/>
+<text x="16" y="148" font-size="13" font-weight="700" fill="#1b1f24">같은 자리에서 짝지어 읽는 차이 (0.7_N의 두 모델, 같은 seed)</text>
+<text x="16" y="174" font-size="13" fill="#1b1f24">d_s = 평균_{t ∈ AR 적중} [ ℓ_t(base_fast) − ℓ_t(gdn) ]   (nats, seed s = 0, 1, 2)</text>
+<text x="16" y="198" font-size="12" fill="#555b66">ℓ_t = −log p(x[t+1] | x[0..t]), 학습에 쓰지 않은 검증 글, 느린 구현, 최종 모델 파일</text>
+<text x="16" y="222" font-size="12" fill="#555b66">지지 근거: 모든 seed에서 d_s &lt; 0이고, seed 평균의 95% 구간(seed와 조각을 다시 뽑기 2,000번) 위 끝 &lt; 0</text>
+<text x="16" y="242" font-size="11" fill="#868c96">base_fast: 2·6번 층의 head 2개가 Square((I+S_t)ⁿ q_t, 학습 때 n ∈ {2, 4, 8}), 나머지 head 2개는 기존 층 · gdn: 기존 층만</text>
+</svg>

@@ -1,0 +1,26 @@
+{
+ "key": "0.7_N/gdn_s1",
+ "fam": "0.7_N",
+ "row": "gdn",
+ "seed": 1,
+ "name": "gdn_s1",
+ "model": "/data/daehan/Square_Attention/ckpt/0.7/0.7_N_tok1.5e8/gdn_s1.pt",
+ "val_loss": 3.84389,
+ "record_val_loss": 3.8439,
+ "chunk_mean_abs_diff": 0.00039343954995274544,
+ "record_found": true,
+ "shape": [
+  3906,
+  1024
+ ],
+ "eval_bs": 16,
+ "peak_reserved_gb": 6.33,
+ "cap_gb": 16.0,
+ "seconds": 79.5,
+ "host": "cs103",
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "code_hash": "3713f14900",
+ "notebook": "code/0.7/0.7_U 0.7_N 모델의 자리별 손실.ipynb",
+ "took": [],
+ "time": "2026-11-29T07:19:27+09:00"
+}

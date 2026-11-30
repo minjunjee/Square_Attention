@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 310" width="1000" height="310" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#868c96"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d9480f"/></marker>
+  </defs>
+  <rect width="1000" height="310" fill="#ffffff"/>
+  <!-- legend -->
+  <rect x="16" y="14" width="14" height="14" rx="3" fill="#f2f3f6" stroke="#c9ced6"/>
+  <text x="38" y="26" font-size="12.5" fill="#454b55">기존 그대로</text>
+  <rect x="122" y="14" width="14" height="14" rx="3" fill="#fff1e6" stroke="#d9480f" stroke-width="1.6"/>
+  <text x="144" y="26" font-size="12.5" fill="#454b55">이 후보가 바꾼 곳 (번호는 앞 표의 ①②③)</text>
+
+  <!-- column headers -->
+  <text x="16" y="62" font-size="12.5" font-weight="700" fill="#d9480f">① 학습 글의 5%를 사슬 문제로</text>
+  <text x="344" y="62" font-size="12.5" font-weight="700" fill="#454b55">같은 데이터로 학습하는 세 모델</text>
+  <text x="640" y="62" font-size="12.5" font-weight="700" fill="#454b55">시험: 배우지 않은 깊이까지</text>
+
+  <!-- data: 20 documents, 1 of them a chain document -->
+  <g fill="#f2f3f6" stroke="#c9ced6" stroke-width="1">
+    <rect x="31" y="78" width="22" height="26" rx="3"/><rect x="59" y="78" width="22" height="26" rx="3"/>
+    <rect x="87" y="78" width="22" height="26" rx="3"/><rect x="115" y="78" width="22" height="26" rx="3"/>
+    <rect x="143" y="78" width="22" height="26" rx="3"/><rect x="171" y="78" width="22" height="26" rx="3"/>
+    <rect x="199" y="78" width="22" height="26" rx="3"/><rect x="227" y="78" width="22" height="26" rx="3"/>
+    <rect x="255" y="78" width="22" height="26" rx="3"/><rect x="283" y="78" width="22" height="26" rx="3"/>
+    <rect x="31" y="110" width="22" height="26" rx="3"/><rect x="59" y="110" width="22" height="26" rx="3"/>
+    <rect x="87" y="110" width="22" height="26" rx="3"/><rect x="115" y="110" width="22" height="26" rx="3"/>
+    <rect x="143" y="110" width="22" height="26" rx="3"/><rect x="171" y="110" width="22" height="26" rx="3"/>
+    <rect x="199" y="110" width="22" height="26" rx="3"/><rect x="227" y="110" width="22" height="26" rx="3"/>
+    <rect x="255" y="110" width="22" height="26" rx="3"/>
+  </g>
+  <rect x="283" y="110" width="22" height="26" rx="3" fill="#fff1e6" stroke="#d9480f" stroke-width="1.6"/>
+  <g fill="none" stroke="#d9480f" stroke-width="1.2" stroke-dasharray="4 3">
+    <path d="M283 136 L262 172"/>
+    <path d="M305 136 L320 172"/>
+  </g>
+  <text x="140" y="158" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f1115">일반 글 95% + 사슬 문제 5%</text>
+  <rect x="16" y="172" width="304" height="92" rx="10" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <g font-size="11.5" fill="#0f1115">
+    <text x="30" y="194">Alice was born in 1971.</text>
+    <text x="30" y="212">Eve was born in the same year as Alice.</text>
+    <text x="30" y="230">Question: In what year was Eve born?</text>
+    <text x="30" y="248">Answer: Eve was born in 1971.</text>
+  </g>
+  <text x="168" y="284" text-anchor="middle" font-size="12" fill="#454b55">학습에 넣는 사슬은 깊이 1~2뿐이다</text>
+
+  <!-- arrows between columns -->
+  <g fill="none" stroke="#868c96" stroke-width="1.6" marker-end="url(#ah)">
+    <path d="M322 187 H342"/>
+    <path d="M620 187 H636"/>
+  </g>
+
+  <!-- three models -->
+  <g fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2">
+    <rect x="344" y="92" width="240" height="54" rx="10"/>
+    <rect x="344" y="228" width="240" height="54" rx="10"/>
+  </g>
+  <rect x="344" y="160" width="240" height="54" rx="10" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <g text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">
+    <text x="464" y="115">Gated DeltaNet</text>
+    <text x="464" y="183">공유 코드 Square 층</text>
+    <text x="464" y="251">한 번만 읽는 대조군</text>
+  </g>
+  <g text-anchor="middle" fill="#454b55" font-size="12">
+    <text x="464" y="134">한 번 읽기</text>
+    <text x="464" y="202">한 번 + 여러 걸음 읽기(8번)</text>
+    <text x="464" y="270">공유 코드, 한 번 읽기</text>
+  </g>
+  <!-- comparison brackets -->
+  <g fill="none" stroke="#d9480f" stroke-width="1.4">
+    <path d="M588 121 H598 V183 H588"/>
+    <path d="M588 191 H598 V253 H588"/>
+  </g>
+  <g fill="#d9480f" font-size="12.5" font-weight="700">
+    <text x="603" y="157">②</text>
+    <text x="603" y="227">③</text>
+  </g>
+
+  <!-- test depth chain -->
+  <text x="640" y="130" font-size="12" fill="#454b55">깊이: 연도까지 따라가야 하는 연결 수</text>
+  <text x="640" y="150" font-size="12" fill="#454b55">예) 깊이 2: Eve → Alice → 1971</text>
+  <g fill="none" stroke="#868c96" stroke-width="1.4" marker-end="url(#ah)">
+    <path d="M675 187 H693"/>
+    <path d="M721 187 H739"/>
+    <path d="M767 187 H785"/>
+    <path d="M813 187 H831"/>
+    <path d="M859 187 H877"/>
+    <path d="M905 187 H920"/>
+  </g>
+  <g fill="#fff1e6" stroke="#d9480f" stroke-width="1.6">
+    <circle cx="662" cy="187" r="13"/>
+    <circle cx="708" cy="187" r="13"/>
+    <circle cx="754" cy="187" r="13"/>
+    <circle cx="800" cy="187" r="13"/>
+  </g>
+  <g fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2">
+    <circle cx="846" cy="187" r="13"/>
+    <circle cx="892" cy="187" r="13"/>
+    <rect x="922" y="174" width="54" height="26" rx="13"/>
+  </g>
+  <g text-anchor="middle" fill="#0f1115" font-size="12" font-weight="700">
+    <text x="662" y="191">6</text><text x="708" y="191">5</text><text x="754" y="191">4</text>
+    <text x="800" y="191">3</text><text x="846" y="191">2</text><text x="892" y="191">1</text>
+    <text x="949" y="191">1971</text>
+  </g>
+  <g fill="none" stroke-width="1.4">
+    <path d="M650 210 V216 H812 V210" stroke="#d9480f"/>
+    <path d="M834 210 V216 H904 V210" stroke="#868c96"/>
+  </g>
+  <text x="731" y="236" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d9480f">시험에만 나오는 깊이 3~6</text>
+  <text x="878" y="236" text-anchor="middle" font-size="12.5" font-weight="700" fill="#454b55">배운 깊이 1~2</text>
+  <text x="640" y="284" font-size="12" fill="#454b55">판정은 깊이 3~6 정답률로, perplexity도 함께 본다</text>
+</svg>

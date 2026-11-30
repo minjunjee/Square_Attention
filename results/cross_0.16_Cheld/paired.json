@@ -1,0 +1,2095 @@
+{
+ "sha": "e9282660e9e464cbdfdd013f8b72a678efa5668e43faee674cb96fcdf511fb6f",
+ "complete_replay": true,
+ "metrics": {
+  "selected_one/selected_one/s0": {
+   "source_sha": "045af16b3ae43b2fd990445d9d0e6f1e060c9f401d35a92119accfb6bce2d874",
+   "replay": 128,
+   "f1": 0.7042306142208486,
+   "em": 0.580078125
+  },
+  "selected_one/selected_one/s1": {
+   "source_sha": "bd78a4afa5da7fbe1a9f8d6cb09a3069809ab52197a45baaa28c0caa006e01ba",
+   "replay": 128,
+   "f1": 0.6911317989735959,
+   "em": 0.56640625
+  },
+  "selected_one/selected_two/s0": {
+   "source_sha": "54b4c08f2bba62d51660b8562ba9f27b4e9dd77e188ea5a44f6933c7240743c9",
+   "replay": 128,
+   "f1": 0.6962941062843406,
+   "em": 0.564453125
+  },
+  "selected_one/selected_two/s1": {
+   "source_sha": "9c02c2032255a210bfef380a43843cb67888a24b761efc7588c2efd081c50e20",
+   "replay": 128,
+   "f1": 0.6893217600541819,
+   "em": 0.56640625
+  },
+  "selected_two/selected_one/s0": {
+   "source_sha": "7a03f3bb9a3d1c7a33656c7c2a3851616b37e5c5ae515217319a561fa408f0fe",
+   "replay": 128,
+   "f1": 0.6968242402129121,
+   "em": 0.572265625
+  },
+  "selected_two/selected_one/s1": {
+   "source_sha": "724987c2386337306a571673c5d984611a09a3a58cfe3bfbf916095071030a58",
+   "replay": 128,
+   "f1": 0.6937550221046316,
+   "em": 0.568359375
+  },
+  "selected_two/selected_two/s0": {
+   "source_sha": "e0bef0daf871e883c9d14d9b6efac7694ea32d868e71fa7102bbad0fb5bd3c97",
+   "replay": 128,
+   "f1": 0.6912097808875153,
+   "em": 0.5625
+  },
+  "selected_two/selected_two/s1": {
+   "source_sha": "dac3523da6831dcb3140244f71298a62b39abc5a915d38be362fd5768cabd282",
+   "replay": 128,
+   "f1": 0.6868963339178182,
+   "em": 0.560546875
+  }
+ },
+ "comparisons": {
+  "runtime_at_twice_weights": {
+   "left": [
+    "selected_two",
+    "selected_two"
+   ],
+   "right": [
+    "selected_two",
+    "selected_one"
+   ],
+   "by_seed": [
+    -0.005614459325396825,
+    -0.0068586881868131855
+   ],
+   "interval": [
+    -0.023314770895337303,
+    0.010389671688988106
+   ],
+   "positive": false,
+   "changed": [
+    [
+     {
+      "id": "5a8c06bb5542995e66a47530",
+      "gold": "\"Rich Girl\"",
+      "left": "Rich Girl",
+      "right": "\"Rich Girl\"",
+      "em_change": 0
+     },
+     {
+      "id": "5a7ee0d05542994959419a88",
+      "gold": "\"Fudge\"",
+      "left": "Bug Hall",
+      "right": "Stuck in the Suburbs",
+      "em_change": 0
+     },
+     {
+      "id": "5ae0159855429925eb1afc09",
+      "gold": "Odysseas Elytis",
+      "left": "1979",
+      "right": "Anaïs Nin",
+      "em_change": 0
+     },
+     {
+      "id": "5a74bdce55429929fddd84e1",
+      "gold": "Vladimir Igorevich Arnold",
+      "left": "Vladimir Arnold",
+      "right": "1918",
+      "em_change": 0
+     },
+     {
+      "id": "5a80cf4c55429938b61421f6",
+      "gold": "to ensure wide visibility and understanding of cases in a region",
+      "left": "circuit courts",
+      "right": "litigation",
+      "em_change": 0
+     },
+     {
+      "id": "5a9068075542990a9849361a",
+      "gold": "Ramsey has also worked with other well-known artists",
+      "left": "not the same",
+      "right": "Sly Stone is an American musician, songwriter, and record producer, most famous for his role as frontman for Sly and",
+      "em_change": 0
+     },
+     {
+      "id": "5a7a030c5542996a35c17077",
+      "gold": "State Street",
+      "left": "Central Avenue",
+      "right": "Albany Schenectady Road",
+      "em_change": 0
+     },
+     {
+      "id": "5ae0ba9055429924de1b715c",
+      "gold": "December 1993",
+      "left": "December",
+      "right": "December 1993",
+      "em_change": -1
+     },
+     {
+      "id": "5a90b43455429916514e7523",
+      "gold": "Sun Valley, Idaho",
+      "left": "Sun Valley",
+      "right": "Sun Valley, Idaho",
+      "em_change": -1
+     },
+     {
+      "id": "5abc546b554299700f9d786c",
+      "gold": "Shinjuku",
+      "left": "Shinjuku",
+      "right": "Shinjuku Eastside Square Building",
+      "em_change": 1
+     },
+     {
+      "id": "5a831af855429954d2e2ec1e",
+      "gold": "no",
+      "left": "yes",
+      "right": "no",
+      "em_change": -1
+     },
+     {
+      "id": "5a7c2819554299683c1c62db",
+      "gold": "Greg Gorman and Helmut Newton",
+      "left": "Greg Gorman",
+      "right": "Greg Gorman and Helmut Newton",
+      "em_change": -1
+     },
+     {
+      "id": "5ae256c35542994d89d5b3e9",
+      "gold": "13 February 2004",
+      "left": "13 February",
+      "right": "Friday 13 February 2004",
+      "em_change": 0
+     },
+     {
+      "id": "5a7e31c055429934daa2fbee",
+      "gold": "Kodaline",
+      "left": "Rivermaya",
+      "right": "Kodaline",
+      "em_change": -1
+     },
+     {
+      "id": "5ae5669755429960a22e02ec",
+      "gold": "presidential campaign of Donald Trump",
+      "left": "Donald Trump presidential campaign, 2016",
+      "right": "Donald Trump presidential campaign",
+      "em_change": 0
+     },
+     {
+      "id": "5a7df1095542990b8f503afe",
+      "gold": "Thomas Carr",
+      "left": "July 4, 1907",
+      "right": "Thomas Carr",
+      "em_change": -1
+     },
+     {
+      "id": "5a8e42d15542995a26add4a6",
+      "gold": "People's Republic of China",
+      "left": "central Gansu Province",
+      "right": "prefecture-level city",
+      "em_change": 0
+     },
+     {
+      "id": "5ab5e9865542992aa134a3db",
+      "gold": "Greek mythology",
+      "left": "Greek mythology",
+      "right": "Greek",
+      "em_change": 1
+     },
+     {
+      "id": "5a76fda05542994aec3b71b0",
+      "gold": "novelist",
+      "left": "playwright and novelist",
+      "right": "author and screenwriter",
+      "em_change": 0
+     },
+     {
+      "id": "5a7d93945542990b8f5039b8",
+      "gold": "Washington",
+      "left": "Washington",
+      "right": "Seattle",
+      "em_change": 1
+     },
+     {
+      "id": "5ab925fd554299131ca42281",
+      "gold": "Ecumenical Award",
+      "left": "Little Golden Lion award",
+      "right": "The Little Golden Lion award",
+      "em_change": 0
+     },
+     {
+      "id": "5ab9812d554299753720f821",
+      "gold": "no",
+      "left": "no",
+      "right": "Austrian",
+      "em_change": 1
+     },
+     {
+      "id": "5a75f0bf5542994ccc91866b",
+      "gold": "Pelle Almqvist",
+      "left": "Pelle Almqvist",
+      "right": "Steve Winwood",
+      "em_change": 1
+     },
+     {
+      "id": "5a7793275542992a6e59df04",
+      "gold": "Australia",
+      "left": "England",
+      "right": "South Australia",
+      "em_change": 0
+     },
+     {
+      "id": "5ae28b76554299495565daa8",
+      "gold": "\"personal earnings\" (such as salary and wages), \"business income\" and \"capital gains\"",
+      "left": "\"personal earnings\" (such as salary and wages), \"business income\" and \"capital gains\"",
+      "right": "personal earnings, business income, capital gains",
+      "em_change": 1
+     },
+     {
+      "id": "5ae46ebc5542995dadf24331",
+      "gold": "Airbus A380",
+      "left": "RedBoot",
+      "right": "Airbus A380",
+      "em_change": -1
+     },
+     {
+      "id": "5ae09ce855429924de1b7113",
+      "gold": "25",
+      "left": "25",
+      "right": "number 25",
+      "em_change": 1
+     },
+     {
+      "id": "5ae020f5554299025d62a41b",
+      "gold": "867",
+      "left": "867 feet",
+      "right": "265",
+      "em_change": 0
+     },
+     {
+      "id": "5a87ef2f55429938390d3eb9",
+      "gold": "Aberdeen Regional Airport",
+      "left": "Valley International Airport",
+      "right": "Aberdeen Regional Airport",
+      "em_change": -1
+     },
+     {
+      "id": "5a824e0b554299676cceb254",
+      "gold": "Albanian origin",
+      "left": "Albanian",
+      "right": "Albania",
+      "em_change": 0
+     },
+     {
+      "id": "5abdf8c45542993f32c2a072",
+      "gold": "Kona coast",
+      "left": "Kona",
+      "right": "Kona coast",
+      "em_change": -1
+     },
+     {
+      "id": "5a77d5b855429949eeb29f77",
+      "gold": "Spanish",
+      "left": "Spain",
+      "right": "Spanish",
+      "em_change": -1
+     },
+     {
+      "id": "5ae1dac95542997283cd229b",
+      "gold": "SEAL Team Six",
+      "left": "United States Naval Special Warfare Development Group",
+      "right": "SEAL Team Six",
+      "em_change": -1
+     },
+     {
+      "id": "5ae5fb2d554299546bf82ff5",
+      "gold": "Æthelwald Moll",
+      "left": "Æthelred I",
+      "right": "Æthelred I of Northumbria",
+      "em_change": 0
+     },
+     {
+      "id": "5ae72ca35542991e8301cb92",
+      "gold": "Belarus",
+      "left": "Russia",
+      "right": "Belarus",
+      "em_change": -1
+     },
+     {
+      "id": "5ae46b615542995dadf24327",
+      "gold": "Otto Ludwig Preminger",
+      "left": "film director",
+      "right": "Edward Dmytryk",
+      "em_change": 0
+     },
+     {
+      "id": "5a7f18a35542994959419aa6",
+      "gold": "west",
+      "left": "The California Aqueduct and the Lake Washington Ship Canal are found on the coast of **California**.",
+      "right": "Northern and Central California",
+      "em_change": 0
+     },
+     {
+      "id": "5a791ce955429974737f798e",
+      "gold": "Queensland",
+      "left": "Brisbane",
+      "right": "Queensland",
+      "em_change": -1
+     },
+     {
+      "id": "5a90ad595542990a9849368b",
+      "gold": "200,000",
+      "left": "2,400",
+      "right": "200,000",
+      "em_change": -1
+     },
+     {
+      "id": "5a752fb75542993748c897df",
+      "gold": "Erreway",
+      "left": "Erreway",
+      "right": "Luisana Lopilato",
+      "em_change": 1
+     },
+     {
+      "id": "5a80b8845542992bc0c4a7de",
+      "gold": "Stargate",
+      "left": "Rihanna",
+      "right": "Ester Dean",
+      "em_change": 0
+     },
+     {
+      "id": "5a810d7655429903bc27b915",
+      "gold": "bass",
+      "left": "bass",
+      "right": "Bass",
+      "em_change": 0
+     },
+     {
+      "id": "5ae12bcc5542997b2ef7d11a",
+      "gold": "no",
+      "left": "no",
+      "right": "yes",
+      "em_change": 1
+     },
+     {
+      "id": "5a87f3cb5542994846c1ce03",
+      "gold": "Hampton's hump and Hampton's line",
+      "left": "Walter Reed Army Medical Center",
+      "right": "hump",
+      "em_change": 0
+     }
+    ],
+    [
+     {
+      "id": "5a7ee0d05542994959419a88",
+      "gold": "\"Fudge\"",
+      "left": "Bug Hall",
+      "right": "Stuck in the Suburbs",
+      "em_change": 0
+     },
+     {
+      "id": "5abd81ff5542993062266cb3",
+      "gold": "Greek Eastern Orthodox church",
+      "left": "Eastern Orthodox sanctuary",
+      "right": "both are Eastern Orthodox",
+      "em_change": 0
+     },
+     {
+      "id": "5a77d65055429949eeb29f7b",
+      "gold": "250",
+      "left": "6",
+      "right": "7",
+      "em_change": 0
+     },
+     {
+      "id": "5a74bdce55429929fddd84e1",
+      "gold": "Vladimir Igorevich Arnold",
+      "left": "Vladimir Arnold",
+      "right": "1918",
+      "em_change": 0
+     },
+     {
+      "id": "5a80cf4c55429938b61421f6",
+      "gold": "to ensure wide visibility and understanding of cases in a region",
+      "left": "litigation",
+      "right": "circuit courts",
+      "em_change": 0
+     },
+     {
+      "id": "5ac14d0c5542991316484ae2",
+      "gold": "Jacques Tourneur",
+      "left": "Kelly Reichardt",
+      "right": "Jacques Tourneur",
+      "em_change": -1
+     },
+     {
+      "id": "5a7345185542992359bc32cb",
+      "gold": "Europe",
+      "left": "Europe",
+      "right": "Middle East",
+      "em_change": 1
+     },
+     {
+      "id": "5a9068075542990a9849361a",
+      "gold": "Ramsey has also worked with other well-known artists",
+      "left": "not the same",
+      "right": "Sly Stone is an American musician, songwriter, and record producer, most famous for his role as frontman for Sly and",
+      "em_change": 0
+     },
+     {
+      "id": "5adfd30c55429906c02daa53",
+      "gold": "Revolution Studios",
+      "left": "Revolution Studios and Happy Madison Productions",
+      "right": "Revolution Studios",
+      "em_change": -1
+     },
+     {
+      "id": "5aba55f25542994dbf0198e0",
+      "gold": "STS-51-L",
+      "left": "Challenger",
+      "right": "STS-51-L",
+      "em_change": -1
+     },
+     {
+      "id": "5ab6dbc15542995eadef00cd",
+      "gold": "genus of plants",
+      "left": "flowering plant",
+      "right": "flowering plants",
+      "em_change": 0
+     },
+     {
+      "id": "5ae532e955429908b632656f",
+      "gold": "Chilopsis",
+      "left": "one",
+      "right": "yes",
+      "em_change": 0
+     },
+     {
+      "id": "5a80e47d55429938b6142238",
+      "gold": "no",
+      "left": "no",
+      "right": "American",
+      "em_change": 1
+     },
+     {
+      "id": "5a7a030c5542996a35c17077",
+      "gold": "State Street",
+      "left": "Central Avenue",
+      "right": "Albany Schenectady Road",
+      "em_change": 0
+     },
+     {
+      "id": "5add5f395542990dbb2f7e50",
+      "gold": "is a 2016 science fiction psychological horror",
+      "left": "psychological horror",
+      "right": "horror",
+      "em_change": 0
+     },
+     {
+      "id": "5a81e097554299676cceb129",
+      "gold": "French, English and Spanish",
+      "left": "French, English and Spanish",
+      "right": "French, English, Spanish",
+      "em_change": 1
+     },
+     {
+      "id": "5a831af855429954d2e2ec1e",
+      "gold": "no",
+      "left": "yes",
+      "right": "no",
+      "em_change": -1
+     },
+     {
+      "id": "5a7c2819554299683c1c62db",
+      "gold": "Greg Gorman and Helmut Newton",
+      "left": "Greg Gorman",
+      "right": "Greg Gorman and Helmut Newton",
+      "em_change": -1
+     },
+     {
+      "id": "5ae256c35542994d89d5b3e9",
+      "gold": "13 February 2004",
+      "left": "13 February 2004",
+      "right": "Friday 13 February 2004",
+      "em_change": 1
+     },
+     {
+      "id": "5a8e42d15542995a26add4a6",
+      "gold": "People's Republic of China",
+      "left": "central Gansu Province",
+      "right": "prefecture-level city",
+      "em_change": 0
+     },
+     {
+      "id": "5ab5e9865542992aa134a3db",
+      "gold": "Greek mythology",
+      "left": "sacred",
+      "right": "Greek mythology",
+      "em_change": -1
+     },
+     {
+      "id": "5ade51515542992fa25da745",
+      "gold": "report Hess's illegal May 1941 flight to Scotland",
+      "left": "flew solo to Scotland in an attempt to negotiate peace with the United Kingdom during World War II",
+      "right": "he flew solo to Scotland in an attempt to negotiate peace with the United Kingdom during World War II",
+      "em_change": 0
+     },
+     {
+      "id": "5ab2f53d5542991669774157",
+      "gold": "Welterweight",
+      "left": "welterweight",
+      "right": "Welterweight",
+      "em_change": 0
+     },
+     {
+      "id": "5a75f0bf5542994ccc91866b",
+      "gold": "Pelle Almqvist",
+      "left": "Pelle Almqvist",
+      "right": "Steve Winwood",
+      "em_change": 1
+     },
+     {
+      "id": "5ab52cb2554299637185c4f1",
+      "gold": "Highland Heights",
+      "left": "Highland Heights",
+      "right": "Highland Heights, seven miles (11 km) southeast of downtown Cincinnati, Ohio",
+      "em_change": 1
+     },
+     {
+      "id": "5add47bf5542992200553a7f",
+      "gold": "yes",
+      "left": "no",
+      "right": "American",
+      "em_change": 0
+     },
+     {
+      "id": "5ae07b0155429945ae95935d",
+      "gold": "Paul Thomas Mann",
+      "left": "Thomas Mann",
+      "right": "German",
+      "em_change": 0
+     },
+     {
+      "id": "5ae46ebc5542995dadf24331",
+      "gold": "Airbus A380",
+      "left": "RedBoot",
+      "right": "Airbus A380",
+      "em_change": -1
+     },
+     {
+      "id": "5a8781b65542993e715abf8f",
+      "gold": "no",
+      "left": "no",
+      "right": "France",
+      "em_change": 1
+     },
+     {
+      "id": "5a84a5385542990548d0b2d9",
+      "gold": "Ohio Turnpike",
+      "left": "Ohio Turnpike",
+      "right": "The Ohio Turnpike",
+      "em_change": 0
+     },
+     {
+      "id": "5abcfd7e5542993a06baf9df",
+      "gold": "Las Vegas Strip",
+      "left": "Las Vegas Strip",
+      "right": "Las Vegas Strip in Paradise, Nevada",
+      "em_change": 1
+     },
+     {
+      "id": "5ae020f5554299025d62a41b",
+      "gold": "867",
+      "left": "867 feet",
+      "right": "265",
+      "em_change": 0
+     },
+     {
+      "id": "5a905f2a55429933b8a204fb",
+      "gold": "no",
+      "left": "no",
+      "right": "Spanish",
+      "em_change": 1
+     },
+     {
+      "id": "5a87ef2f55429938390d3eb9",
+      "gold": "Aberdeen Regional Airport",
+      "left": "Valley International Airport",
+      "right": "Aberdeen Regional Airport",
+      "em_change": -1
+     },
+     {
+      "id": "5a77d5b855429949eeb29f77",
+      "gold": "Spanish",
+      "left": "Spain",
+      "right": "Spanish",
+      "em_change": -1
+     },
+     {
+      "id": "5ae1dac95542997283cd229b",
+      "gold": "SEAL Team Six",
+      "left": "United States Naval Special Warfare Development Group",
+      "right": "SEAL Team Six",
+      "em_change": -1
+     },
+     {
+      "id": "5a9042825542990a984935d6",
+      "gold": "the designated hitter rule",
+      "left": "designated hitter",
+      "right": "Designated hitter",
+      "em_change": 0
+     },
+     {
+      "id": "5ac3bd0c554299204fd21e21",
+      "gold": "filmmaker.",
+      "left": "director",
+      "right": "filmmaker",
+      "em_change": -1
+     },
+     {
+      "id": "5ae72ca35542991e8301cb92",
+      "gold": "Belarus",
+      "left": "Russia",
+      "right": "Belarus",
+      "em_change": -1
+     },
+     {
+      "id": "5ae46b615542995dadf24327",
+      "gold": "Otto Ludwig Preminger",
+      "left": "film director",
+      "right": "director",
+      "em_change": 0
+     },
+     {
+      "id": "5a7f18a35542994959419aa6",
+      "gold": "west",
+      "left": "Southern California",
+      "right": "Northern and Central California",
+      "em_change": 0
+     },
+     {
+      "id": "5a791ce955429974737f798e",
+      "gold": "Queensland",
+      "left": "Brisbane",
+      "right": "Brisbane, Queensland",
+      "em_change": 0
+     },
+     {
+      "id": "5a90ad595542990a9849368b",
+      "gold": "200,000",
+      "left": "Around 200,000",
+      "right": "200,000",
+      "em_change": -1
+     },
+     {
+      "id": "5ab811e95542995dae37ea22",
+      "gold": "Wiz Khalifa",
+      "left": "Meghan Trainor",
+      "right": "Wiz Khalifa",
+      "em_change": -1
+     },
+     {
+      "id": "5a80b8845542992bc0c4a7de",
+      "gold": "Stargate",
+      "left": "Rihanna",
+      "right": "Ester Dean, Maureen Anne McDonald and Rihanna",
+      "em_change": 0
+     },
+     {
+      "id": "5ae12bcc5542997b2ef7d11a",
+      "gold": "no",
+      "left": "no",
+      "right": "Hungary",
+      "em_change": 1
+     },
+     {
+      "id": "5a87f3cb5542994846c1ce03",
+      "gold": "Hampton's hump and Hampton's line",
+      "left": "Walter Reed Army Medical Center",
+      "right": "Hampton's hump",
+      "em_change": 0
+     },
+     {
+      "id": "5ae7922f5542994a481bbdac",
+      "gold": "Prince George's County, Maryland",
+      "left": "Adelphi in Prince George's County, Maryland",
+      "right": "Adelphi in Prince George's County, Maryland in the United States",
+      "em_change": 0
+     }
+    ]
+   ]
+  },
+  "weights_at_once_runtime": {
+   "left": [
+    "selected_two",
+    "selected_one"
+   ],
+   "right": [
+    "selected_one",
+    "selected_one"
+   ],
+   "by_seed": [
+    -0.0074063740079365085,
+    0.002623223131035631
+   ],
+   "interval": [
+    -0.010614064348195208,
+    0.005319339135257104
+   ],
+   "positive": false,
+   "changed": [
+    [
+     {
+      "id": "5a8c06bb5542995e66a47530",
+      "gold": "\"Rich Girl\"",
+      "left": "\"Rich Girl\"",
+      "right": "Rich Girl",
+      "em_change": 0
+     },
+     {
+      "id": "5a7306a655429901807daf67",
+      "gold": "Umaro Mokhtar Sissoco Embaló",
+      "left": "Umaro Mokhtar Sissoco Embaló",
+      "right": "Umaro Sissoco Embaló",
+      "em_change": 1
+     },
+     {
+      "id": "5ab611cc5542992aa134a411",
+      "gold": "director and producer",
+      "left": "director and producer",
+      "right": "director",
+      "em_change": 1
+     },
+     {
+      "id": "5ae256c35542994d89d5b3e9",
+      "gold": "13 February 2004",
+      "left": "Friday 13 February 2004",
+      "right": "13 February 2004",
+      "em_change": -1
+     },
+     {
+      "id": "5ae5669755429960a22e02ec",
+      "gold": "presidential campaign of Donald Trump",
+      "left": "Donald Trump presidential campaign",
+      "right": "Donald Trump presidential campaign, 2016",
+      "em_change": 0
+     },
+     {
+      "id": "5a8e42d15542995a26add4a6",
+      "gold": "People's Republic of China",
+      "left": "prefecture-level city",
+      "right": "central Gansu Province",
+      "em_change": 0
+     },
+     {
+      "id": "5a7d93945542990b8f5039b8",
+      "gold": "Washington",
+      "left": "Seattle",
+      "right": "Washington",
+      "em_change": -1
+     },
+     {
+      "id": "5ab9812d554299753720f821",
+      "gold": "no",
+      "left": "Austrian",
+      "right": "no",
+      "em_change": -1
+     },
+     {
+      "id": "5ae09ce855429924de1b7113",
+      "gold": "25",
+      "left": "number 25",
+      "right": "25",
+      "em_change": -1
+     },
+     {
+      "id": "5a83093c55429966c78a6b01",
+      "gold": "no",
+      "left": "yes",
+      "right": "no",
+      "em_change": -1
+     },
+     {
+      "id": "5ac283f7554299677310254a",
+      "gold": "Xinghua () is a county-level city",
+      "left": "prefecture-level city",
+      "right": "no",
+      "em_change": 0
+     },
+     {
+      "id": "5abdf8c45542993f32c2a072",
+      "gold": "Kona coast",
+      "left": "Kona coast",
+      "right": "Kona",
+      "em_change": 1
+     },
+     {
+      "id": "5a9042825542990a984935d6",
+      "gold": "the designated hitter rule",
+      "left": "designated hitter",
+      "right": "Designated hitter",
+      "em_change": 0
+     },
+     {
+      "id": "5ae5fb2d554299546bf82ff5",
+      "gold": "Æthelwald Moll",
+      "left": "Æthelred I of Northumbria",
+      "right": "Æthelred I",
+      "em_change": 0
+     },
+     {
+      "id": "5a8492ab5542992a431d1a5b",
+      "gold": "The Northrop P-61 Black Widow",
+      "left": "the Northrop F-15 Reporter",
+      "right": "Northrop P-61 Black Widow",
+      "em_change": -1
+     },
+     {
+      "id": "5a752fb75542993748c897df",
+      "gold": "Erreway",
+      "left": "Luisana Lopilato",
+      "right": "Erreway",
+      "em_change": -1
+     },
+     {
+      "id": "5a810d7655429903bc27b915",
+      "gold": "bass",
+      "left": "Bass",
+      "right": "bass",
+      "em_change": 0
+     }
+    ],
+    [
+     {
+      "id": "5a77d65055429949eeb29f7b",
+      "gold": "250",
+      "left": "7",
+      "right": "6",
+      "em_change": 0
+     },
+     {
+      "id": "5aba55f25542994dbf0198e0",
+      "gold": "STS-51-L",
+      "left": "STS-51-L",
+      "right": "Challenger",
+      "em_change": 1
+     },
+     {
+      "id": "5a80e47d55429938b6142238",
+      "gold": "no",
+      "left": "American",
+      "right": "no",
+      "em_change": -1
+     },
+     {
+      "id": "5a778d7855429967ab1051fa",
+      "gold": "Pyotr Ilyich Tchaikovsky",
+      "left": "Pyotr Ilyich Tchaikovsky",
+      "right": "Pushkin, Glinka and Pyotr Ilyich Tchaikovsky",
+      "em_change": 1
+     },
+     {
+      "id": "5a7306a655429901807daf67",
+      "gold": "Umaro Mokhtar Sissoco Embaló",
+      "left": "Umaro Mokhtar Sissoco Embaló",
+      "right": "Umaro Sissoco Embaló",
+      "em_change": 1
+     },
+     {
+      "id": "5a7e31c055429934daa2fbee",
+      "gold": "Kodaline",
+      "left": "Rivermaya",
+      "right": "Kodaline",
+      "em_change": -1
+     },
+     {
+      "id": "5a7df1095542990b8f503afe",
+      "gold": "Thomas Carr",
+      "left": "July 4, 1907",
+      "right": "June 30, 1930",
+      "em_change": 0
+     },
+     {
+      "id": "5a8fb0be5542997ba9cb32ed",
+      "gold": "the Las Vegas Hilton",
+      "left": "LVH – Las Vegas Hotel and Casino",
+      "right": "LVH",
+      "em_change": 0
+     },
+     {
+      "id": "5a76fda05542994aec3b71b0",
+      "gold": "novelist",
+      "left": "playwright and novelist",
+      "right": "author and screenwriter",
+      "em_change": 0
+     },
+     {
+      "id": "5ab2f53d5542991669774157",
+      "gold": "Welterweight",
+      "left": "Welterweight",
+      "right": "welterweight",
+      "em_change": 0
+     },
+     {
+      "id": "5add47bf5542992200553a7f",
+      "gold": "yes",
+      "left": "American",
+      "right": "no",
+      "em_change": 0
+     },
+     {
+      "id": "5a84a5385542990548d0b2d9",
+      "gold": "Ohio Turnpike",
+      "left": "The Ohio Turnpike",
+      "right": "Ohio Turnpike",
+      "em_change": 0
+     },
+     {
+      "id": "5a83093c55429966c78a6b01",
+      "gold": "no",
+      "left": "Brigadier General",
+      "right": "yes",
+      "em_change": 0
+     },
+     {
+      "id": "5a905f2a55429933b8a204fb",
+      "gold": "no",
+      "left": "Spanish",
+      "right": "no",
+      "em_change": -1
+     },
+     {
+      "id": "5a8a1a975542992e4fca8505",
+      "gold": "Preston County",
+      "left": "Preston County",
+      "right": "Preston",
+      "em_change": 1
+     },
+     {
+      "id": "5a824e0b554299676cceb254",
+      "gold": "Albanian origin",
+      "left": "Albanian",
+      "right": "Albania",
+      "em_change": 0
+     },
+     {
+      "id": "5a9042825542990a984935d6",
+      "gold": "the designated hitter rule",
+      "left": "Designated hitter",
+      "right": "designated hitter",
+      "em_change": 0
+     },
+     {
+      "id": "5ac3bd0c554299204fd21e21",
+      "gold": "filmmaker.",
+      "left": "filmmaker",
+      "right": "director",
+      "em_change": 1
+     },
+     {
+      "id": "5ae46b615542995dadf24327",
+      "gold": "Otto Ludwig Preminger",
+      "left": "director",
+      "right": "film director",
+      "em_change": 0
+     },
+     {
+      "id": "5ae382ee5542992e3233c430",
+      "gold": "Modern thinkers associated with classical realism are Carl von Clausewitz",
+      "left": "classical realism",
+      "right": "classical",
+      "em_change": 0
+     },
+     {
+      "id": "5a791ce955429974737f798e",
+      "gold": "Queensland",
+      "left": "Brisbane, Queensland",
+      "right": "Queensland",
+      "em_change": -1
+     },
+     {
+      "id": "5a90ad595542990a9849368b",
+      "gold": "200,000",
+      "left": "200,000",
+      "right": "2,400",
+      "em_change": 1
+     },
+     {
+      "id": "5a80b8845542992bc0c4a7de",
+      "gold": "Stargate",
+      "left": "Ester Dean, Maureen Anne McDonald and Rihanna",
+      "right": "Ester Dean",
+      "em_change": 0
+     },
+     {
+      "id": "5a77a9df55429967ab10521c",
+      "gold": "Clive Staples Lewis",
+      "left": "C. S. Lewis",
+      "right": "Clive Staples Lewis",
+      "em_change": -1
+     },
+     {
+      "id": "5ae12bcc5542997b2ef7d11a",
+      "gold": "no",
+      "left": "Hungary",
+      "right": "yes",
+      "em_change": 0
+     },
+     {
+      "id": "5ae7922f5542994a481bbdac",
+      "gold": "Prince George's County, Maryland",
+      "left": "Adelphi in Prince George's County, Maryland in the United States",
+      "right": "Adelphi in Prince George's County, Maryland",
+      "em_change": 0
+     }
+    ]
+   ]
+  },
+  "runtime_at_once_weights": {
+   "left": [
+    "selected_one",
+    "selected_two"
+   ],
+   "right": [
+    "selected_one",
+    "selected_one"
+   ],
+   "by_seed": [
+    -0.007936507936507936,
+    -0.001810038919413919
+   ],
+   "interval": [
+    -0.023203528920081654,
+    0.013054069546989509
+   ],
+   "positive": false,
+   "changed": [
+    [
+     {
+      "id": "5a7ee0d05542994959419a88",
+      "gold": "\"Fudge\"",
+      "left": "Bug Hall",
+      "right": "Stuck in the Suburbs",
+      "em_change": 0
+     },
+     {
+      "id": "5a74bdce55429929fddd84e1",
+      "gold": "Vladimir Igorevich Arnold",
+      "left": "Vladimir Arnold",
+      "right": "1918",
+      "em_change": 0
+     },
+     {
+      "id": "5a9068075542990a9849361a",
+      "gold": "Ramsey has also worked with other well-known artists",
+      "left": "not the same",
+      "right": "Sly Stone is an American musician, songwriter, and record producer, most famous for his role as frontman for Sly and",
+      "em_change": 0
+     },
+     {
+      "id": "5ac19eb35542994ab5c67da3",
+      "gold": "a compromise on biblical inerrancy",
+      "left": "anything other than the young earth view",
+      "right": "a compromise on biblical inerrancy",
+      "em_change": -1
+     },
+     {
+      "id": "5a7a030c5542996a35c17077",
+      "gold": "State Street",
+      "left": "Central Avenue",
+      "right": "Albany Schenectady Road",
+      "em_change": 0
+     },
+     {
+      "id": "5ae0ba9055429924de1b715c",
+      "gold": "December 1993",
+      "left": "December",
+      "right": "December 1993",
+      "em_change": -1
+     },
+     {
+      "id": "5a7306a655429901807daf67",
+      "gold": "Umaro Mokhtar Sissoco Embaló",
+      "left": "Umaro Mokhtar Sissoco Embaló",
+      "right": "Umaro Sissoco Embaló",
+      "em_change": 1
+     },
+     {
+      "id": "5a90b43455429916514e7523",
+      "gold": "Sun Valley, Idaho",
+      "left": "Sun Valley",
+      "right": "Sun Valley, Idaho",
+      "em_change": -1
+     },
+     {
+      "id": "5a831af855429954d2e2ec1e",
+      "gold": "no",
+      "left": "yes",
+      "right": "no",
+      "em_change": -1
+     },
+     {
+      "id": "5a7c2819554299683c1c62db",
+      "gold": "Greg Gorman and Helmut Newton",
+      "left": "Greg Gorman",
+      "right": "Greg Gorman and Helmut Newton",
+      "em_change": -1
+     },
+     {
+      "id": "5ae256c35542994d89d5b3e9",
+      "gold": "13 February 2004",
+      "left": "13 February",
+      "right": "13 February 2004",
+      "em_change": -1
+     },
+     {
+      "id": "5a87144155429960ec39b72b",
+      "gold": "Lego",
+      "left": "plastic construction toys",
+      "right": "video games",
+      "em_change": 0
+     },
+     {
+      "id": "5ae5669755429960a22e02ec",
+      "gold": "presidential campaign of Donald Trump",
+      "left": "Donald Trump presidential campaign",
+      "right": "Donald Trump presidential campaign, 2016",
+      "em_change": 0
+     },
+     {
+      "id": "5abe54585542991f66106148",
+      "gold": "James Abram Garfield",
+      "left": "James A. Garfield",
+      "right": "Garfield",
+      "em_change": 0
+     },
+     {
+      "id": "5ac2efd65542990b17b154c7",
+      "gold": "the tenth season",
+      "left": "Bigg Boss 10",
+      "right": "10",
+      "em_change": 0
+     },
+     {
+      "id": "5ae0a5825542993d6555ebdf",
+      "gold": "no",
+      "left": "no",
+      "right": "yes",
+      "em_change": 1
+     },
+     {
+      "id": "5ab5e9865542992aa134a3db",
+      "gold": "Greek mythology",
+      "left": "Greek mythology",
+      "right": "Greek",
+      "em_change": 1
+     },
+     {
+      "id": "5a76fda05542994aec3b71b0",
+      "gold": "novelist",
+      "left": "playwright and novelist",
+      "right": "author and screenwriter",
+      "em_change": 0
+     },
+     {
+      "id": "5a75f0bf5542994ccc91866b",
+      "gold": "Pelle Almqvist",
+      "left": "Pelle Almqvist",
+      "right": "Steve Winwood",
+      "em_change": 1
+     },
+     {
+      "id": "5a7793275542992a6e59df04",
+      "gold": "Australia",
+      "left": "England",
+      "right": "South Australia",
+      "em_change": 0
+     },
+     {
+      "id": "5ae46ebc5542995dadf24331",
+      "gold": "Airbus A380",
+      "left": "RedBoot",
+      "right": "Airbus A380",
+      "em_change": -1
+     },
+     {
+      "id": "5abc36cc55429959677d6a50",
+      "gold": "yes",
+      "left": "no",
+      "right": "yes",
+      "em_change": -1
+     },
+     {
+      "id": "5a8781b65542993e715abf8f",
+      "gold": "no",
+      "left": "no",
+      "right": "yes",
+      "em_change": 1
+     },
+     {
+      "id": "5a82d71555429966c78a6a94",
+      "gold": "yes",
+      "left": "no",
+      "right": "Canada",
+      "em_change": 0
+     },
+     {
+      "id": "5ab7af9d5542993667793fe9",
+      "gold": "yes",
+      "left": "no",
+      "right": "yes",
+      "em_change": -1
+     },
+     {
+      "id": "5ae020f5554299025d62a41b",
+      "gold": "867",
+      "left": "867 feet",
+      "right": "265",
+      "em_change": 0
+     },
+     {
+      "id": "5add24375542992c1e3a2542",
+      "gold": "no",
+      "left": "no",
+      "right": "yes",
+      "em_change": 1
+     },
+     {
+      "id": "5a87ef2f55429938390d3eb9",
+      "gold": "Aberdeen Regional Airport",
+      "left": "Valley International Airport",
+      "right": "Aberdeen Regional Airport",
+      "em_change": -1
+     },
+     {
+      "id": "5a8601f855429960ec39b5fd",
+      "gold": "75th",
+      "left": "2012",
+      "right": "2014",
+      "em_change": 0
+     },
+     {
+      "id": "5ac283f7554299677310254a",
+      "gold": "Xinghua () is a county-level city",
+      "left": "county-level city",
+      "right": "no",
+      "em_change": 0
+     },
+     {
+      "id": "5a77d5b855429949eeb29f77",
+      "gold": "Spanish",
+      "left": "Spain",
+      "right": "Spanish",
+      "em_change": -1
+     },
+     {
+      "id": "5ae1dac95542997283cd229b",
+      "gold": "SEAL Team Six",
+      "left": "United States Naval Special Warfare Development Group",
+      "right": "SEAL Team Six",
+      "em_change": -1
+     },
+     {
+      "id": "5a9042825542990a984935d6",
+      "gold": "the designated hitter rule",
+      "left": "designated hitter",
+      "right": "Designated hitter",
+      "em_change": 0
+     },
+     {
+      "id": "5ae5fb2d554299546bf82ff5",
+      "gold": "Æthelwald Moll",
+      "left": "Æthelred I of Northumbria",
+      "right": "Æthelred I",
+      "em_change": 0
+     },
+     {
+      "id": "5ae72ca35542991e8301cb92",
+      "gold": "Belarus",
+      "left": "Russia",
+      "right": "Belarus",
+      "em_change": -1
+     },
+     {
+      "id": "5a7f18a35542994959419aa6",
+      "gold": "west",
+      "left": "The California Aqueduct and the Lake Washington Ship Canal are found on the **Pacific Coast**. The California Aqueduct is",
+      "right": "Northern and Central California",
+      "em_change": 0
+     },
+     {
+      "id": "5a791ce955429974737f798e",
+      "gold": "Queensland",
+      "left": "Brisbane",
+      "right": "Queensland",
+      "em_change": -1
+     },
+     {
+      "id": "5a90ad595542990a9849368b",
+      "gold": "200,000",
+      "left": "2,400",
+      "right": "200,000",
+      "em_change": -1
+     },
+     {
+      "id": "5a80b8845542992bc0c4a7de",
+      "gold": "Stargate",
+      "left": "Rihanna",
+      "right": "Ester Dean",
+      "em_change": 0
+     },
+     {
+      "id": "5ae12bcc5542997b2ef7d11a",
+      "gold": "no",
+      "left": "no",
+      "right": "yes",
+      "em_change": 1
+     },
+     {
+      "id": "5ac24cc45542996366519963",
+      "gold": "documentary film",
+      "left": "documentary",
+      "right": "documentaries",
+      "em_change": 0
+     },
+     {
+      "id": "5ac079e9554299294b218fff",
+      "gold": "Navy",
+      "left": "United Kingdom's Royal Navy",
+      "right": "Babcock Marine",
+      "em_change": 0
+     },
+     {
+      "id": "5a87f3cb5542994846c1ce03",
+      "gold": "Hampton's hump and Hampton's line",
+      "left": "Walter Reed Army Medical Center",
+      "right": "hump",
+      "em_change": 0
+     },
+     {
+      "id": "5ae1b53b5542997283cd2255",
+      "gold": "Geographical Indication tag",
+      "left": "Government of India",
+      "right": "Geographical Indication",
+      "em_change": 0
+     }
+    ],
+    [
+     {
+      "id": "5a8c06bb5542995e66a47530",
+      "gold": "\"Rich Girl\"",
+      "left": "Rich Girl",
+      "right": "\"Rich Girl\"",
+      "em_change": 0
+     },
+     {
+      "id": "5a7ee0d05542994959419a88",
+      "gold": "\"Fudge\"",
+      "left": "Bug Hall",
+      "right": "Stuck in the Suburbs",
+      "em_change": 0
+     },
+     {
+      "id": "5a74bdce55429929fddd84e1",
+      "gold": "Vladimir Igorevich Arnold",
+      "left": "Vladimir Arnold",
+      "right": "1918",
+      "em_change": 0
+     },
+     {
+      "id": "5ac14d0c5542991316484ae2",
+      "gold": "Jacques Tourneur",
+      "left": "Kelly Reichardt",
+      "right": "Jacques Tourneur",
+      "em_change": -1
+     },
+     {
+      "id": "5a9068075542990a9849361a",
+      "gold": "Ramsey has also worked with other well-known artists",
+      "left": "not a frontman for Sly and the Family Stone",
+      "right": "Sly Stone is an American musician, songwriter, and record producer, most famous for his role as frontman for Sly and",
+      "em_change": 0
+     },
+     {
+      "id": "5adfd30c55429906c02daa53",
+      "gold": "Revolution Studios",
+      "left": "Revolution Studios and Happy Madison Productions",
+      "right": "Revolution Studios",
+      "em_change": -1
+     },
+     {
+      "id": "5ab6dbc15542995eadef00cd",
+      "gold": "genus of plants",
+      "left": "flowering plant",
+      "right": "flowering plants",
+      "em_change": 0
+     },
+     {
+      "id": "5a7a030c5542996a35c17077",
+      "gold": "State Street",
+      "left": "Central Avenue",
+      "right": "Albany Schenectady Road",
+      "em_change": 0
+     },
+     {
+      "id": "5ae1e22a5542997f29b3c160",
+      "gold": "Sarah Kerrigan",
+      "left": "Sarah Kerrigan",
+      "right": "Sarah Kerrigan, the Queen of Blades",
+      "em_change": 1
+     },
+     {
+      "id": "5a778d7855429967ab1051fa",
+      "gold": "Pyotr Ilyich Tchaikovsky",
+      "left": "Pyotr Ilyich Tchaikovsky",
+      "right": "Pushkin, Glinka and Pyotr Ilyich Tchaikovsky",
+      "em_change": 1
+     },
+     {
+      "id": "5a7306a655429901807daf67",
+      "gold": "Umaro Mokhtar Sissoco Embaló",
+      "left": "Umaro Mokhtar Sissoco Embaló",
+      "right": "Umaro Sissoco Embaló",
+      "em_change": 1
+     },
+     {
+      "id": "5a831af855429954d2e2ec1e",
+      "gold": "no",
+      "left": "yes",
+      "right": "no",
+      "em_change": -1
+     },
+     {
+      "id": "5a7c2819554299683c1c62db",
+      "gold": "Greg Gorman and Helmut Newton",
+      "left": "Greg Gorman",
+      "right": "Greg Gorman and Helmut Newton",
+      "em_change": -1
+     },
+     {
+      "id": "5ae256c35542994d89d5b3e9",
+      "gold": "13 February 2004",
+      "left": "13 February 2004",
+      "right": "Friday 13 February 2004",
+      "em_change": 1
+     },
+     {
+      "id": "5a7e31c055429934daa2fbee",
+      "gold": "Kodaline",
+      "left": "Rivermaya",
+      "right": "Kodaline",
+      "em_change": -1
+     },
+     {
+      "id": "5a8fb0be5542997ba9cb32ed",
+      "gold": "the Las Vegas Hilton",
+      "left": "LVH – Las Vegas Hotel and Casino",
+      "right": "LVH",
+      "em_change": 0
+     },
+     {
+      "id": "5a8e42d15542995a26add4a6",
+      "gold": "People's Republic of China",
+      "left": "central Gansu Province",
+      "right": "prefecture-level city",
+      "em_change": 0
+     },
+     {
+      "id": "5a76fda05542994aec3b71b0",
+      "gold": "novelist",
+      "left": "playwright and novelist",
+      "right": "author and screenwriter",
+      "em_change": 0
+     },
+     {
+      "id": "5ab9812d554299753720f821",
+      "gold": "no",
+      "left": "no",
+      "right": "Austrian",
+      "em_change": 1
+     },
+     {
+      "id": "5a75f0bf5542994ccc91866b",
+      "gold": "Pelle Almqvist",
+      "left": "Pelle Almqvist",
+      "right": "Steve Winwood",
+      "em_change": 1
+     },
+     {
+      "id": "5ab52cb2554299637185c4f1",
+      "gold": "Highland Heights",
+      "left": "Highland Heights",
+      "right": "Highland Heights, seven miles (11 km) southeast of downtown Cincinnati, Ohio",
+      "em_change": 1
+     },
+     {
+      "id": "5add10ca5542994ed6169c59",
+      "gold": "yes",
+      "left": "no",
+      "right": "yes",
+      "em_change": -1
+     },
+     {
+      "id": "5ae07b0155429945ae95935d",
+      "gold": "Paul Thomas Mann",
+      "left": "Thomas Mann",
+      "right": "German",
+      "em_change": 0
+     },
+     {
+      "id": "5ae46ebc5542995dadf24331",
+      "gold": "Airbus A380",
+      "left": "RedBoot",
+      "right": "Airbus A380",
+      "em_change": -1
+     },
+     {
+      "id": "5abc36cc55429959677d6a50",
+      "gold": "yes",
+      "left": "no",
+      "right": "yes",
+      "em_change": -1
+     },
+     {
+      "id": "5a8781b65542993e715abf8f",
+      "gold": "no",
+      "left": "no",
+      "right": "France",
+      "em_change": 1
+     },
+     {
+      "id": "5ae09ce855429924de1b7113",
+      "gold": "25",
+      "left": "25",
+      "right": "number 25",
+      "em_change": 1
+     },
+     {
+      "id": "5abcfd7e5542993a06baf9df",
+      "gold": "Las Vegas Strip",
+      "left": "Las Vegas Strip",
+      "right": "Las Vegas Strip in Paradise, Nevada",
+      "em_change": 1
+     },
+     {
+      "id": "5ae020f5554299025d62a41b",
+      "gold": "867",
+      "left": "867 feet",
+      "right": "265",
+      "em_change": 0
+     },
+     {
+      "id": "5a8a1a975542992e4fca8505",
+      "gold": "Preston County",
+      "left": "Preston County",
+      "right": "Preston",
+      "em_change": 1
+     },
+     {
+      "id": "5add24375542992c1e3a2542",
+      "gold": "no",
+      "left": "no",
+      "right": "yes",
+      "em_change": 1
+     },
+     {
+      "id": "5a87ef2f55429938390d3eb9",
+      "gold": "Aberdeen Regional Airport",
+      "left": "Valley International Airport",
+      "right": "Aberdeen Regional Airport",
+      "em_change": -1
+     },
+     {
+      "id": "5a824e0b554299676cceb254",
+      "gold": "Albanian origin",
+      "left": "Albanian",
+      "right": "Albania",
+      "em_change": 0
+     },
+     {
+      "id": "5ae2fffe55429928c423959c",
+      "gold": "Republican Party.",
+      "left": "Republican Party",
+      "right": "Republican",
+      "em_change": 1
+     },
+     {
+      "id": "5a77d5b855429949eeb29f77",
+      "gold": "Spanish",
+      "left": "Spain",
+      "right": "Spanish",
+      "em_change": -1
+     },
+     {
+      "id": "5ae1dac95542997283cd229b",
+      "gold": "SEAL Team Six",
+      "left": "United States Naval Special Warfare Development Group",
+      "right": "SEAL Team Six",
+      "em_change": -1
+     },
+     {
+      "id": "5ae72ca35542991e8301cb92",
+      "gold": "Belarus",
+      "left": "Russia",
+      "right": "Belarus",
+      "em_change": -1
+     },
+     {
+      "id": "5a7f18a35542994959419aa6",
+      "gold": "west",
+      "left": "The California Aqueduct and the Lake Washington Ship Canal are found on the coast of **California**.",
+      "right": "Northern and Central California",
+      "em_change": 0
+     },
+     {
+      "id": "5a791ce955429974737f798e",
+      "gold": "Queensland",
+      "left": "Brisbane",
+      "right": "Queensland",
+      "em_change": -1
+     },
+     {
+      "id": "5a80b8845542992bc0c4a7de",
+      "gold": "Stargate",
+      "left": "Rihanna",
+      "right": "Ester Dean",
+      "em_change": 0
+     },
+     {
+      "id": "5a77a9df55429967ab10521c",
+      "gold": "Clive Staples Lewis",
+      "left": "C. S. Lewis",
+      "right": "Clive Staples Lewis",
+      "em_change": -1
+     },
+     {
+      "id": "5ae12bcc5542997b2ef7d11a",
+      "gold": "no",
+      "left": "no",
+      "right": "yes",
+      "em_change": 1
+     },
+     {
+      "id": "5ac079e9554299294b218fff",
+      "gold": "Navy",
+      "left": "United Kingdom's Royal Navy",
+      "right": "Babcock Marine",
+      "em_change": 0
+     },
+     {
+      "id": "5a87f3cb5542994846c1ce03",
+      "gold": "Hampton's hump and Hampton's line",
+      "left": "Walter Reed Army Medical Center",
+      "right": "Hampton's hump",
+      "em_change": 0
+     }
+    ]
+   ]
+  },
+  "weights_at_twice_runtime": {
+   "left": [
+    "selected_two",
+    "selected_two"
+   ],
+   "right": [
+    "selected_one",
+    "selected_two"
+   ],
+   "by_seed": [
+    -0.005084325396825396,
+    -0.002425426136363637
+   ],
+   "interval": [
+    -0.014645224567099565,
+    0.007149353467712851
+   ],
+   "positive": false,
+   "changed": [
+    [
+     {
+      "id": "5ae0159855429925eb1afc09",
+      "gold": "Odysseas Elytis",
+      "left": "1979",
+      "right": "Anaïs Nin",
+      "em_change": 0
+     },
+     {
+      "id": "5a80cf4c55429938b61421f6",
+      "gold": "to ensure wide visibility and understanding of cases in a region",
+      "left": "circuit courts",
+      "right": "litigation",
+      "em_change": 0
+     },
+     {
+      "id": "5ac19eb35542994ab5c67da3",
+      "gold": "a compromise on biblical inerrancy",
+      "left": "a compromise on biblical inerrancy",
+      "right": "anything other than the young earth view",
+      "em_change": 1
+     },
+     {
+      "id": "5ab611cc5542992aa134a411",
+      "gold": "director and producer",
+      "left": "director and producer",
+      "right": "director",
+      "em_change": 1
+     },
+     {
+      "id": "5abc546b554299700f9d786c",
+      "gold": "Shinjuku",
+      "left": "Shinjuku",
+      "right": "Shinjuku Eastside Square Building",
+      "em_change": 1
+     },
+     {
+      "id": "5a87144155429960ec39b72b",
+      "gold": "Lego",
+      "left": "video games",
+      "right": "plastic construction toys",
+      "em_change": 0
+     },
+     {
+      "id": "5a7e31c055429934daa2fbee",
+      "gold": "Kodaline",
+      "left": "Rivermaya",
+      "right": "Kodaline",
+      "em_change": -1
+     },
+     {
+      "id": "5ae5669755429960a22e02ec",
+      "gold": "presidential campaign of Donald Trump",
+      "left": "Donald Trump presidential campaign, 2016",
+      "right": "Donald Trump presidential campaign",
+      "em_change": 0
+     },
+     {
+      "id": "5a7df1095542990b8f503afe",
+      "gold": "Thomas Carr",
+      "left": "July 4, 1907",
+      "right": "Thomas Carr",
+      "em_change": -1
+     },
+     {
+      "id": "5abe54585542991f66106148",
+      "gold": "James Abram Garfield",
+      "left": "Garfield",
+      "right": "James A. Garfield",
+      "em_change": 0
+     },
+     {
+      "id": "5ac2efd65542990b17b154c7",
+      "gold": "the tenth season",
+      "left": "10",
+      "right": "Bigg Boss 10",
+      "em_change": 0
+     },
+     {
+      "id": "5ae0a5825542993d6555ebdf",
+      "gold": "no",
+      "left": "yes",
+      "right": "no",
+      "em_change": -1
+     },
+     {
+      "id": "5ab925fd554299131ca42281",
+      "gold": "Ecumenical Award",
+      "left": "Little Golden Lion award",
+      "right": "The Little Golden Lion award",
+      "em_change": 0
+     },
+     {
+      "id": "5ae28b76554299495565daa8",
+      "gold": "\"personal earnings\" (such as salary and wages), \"business income\" and \"capital gains\"",
+      "left": "\"personal earnings\" (such as salary and wages), \"business income\" and \"capital gains\"",
+      "right": "personal earnings, business income, capital gains",
+      "em_change": 1
+     },
+     {
+      "id": "5abc36cc55429959677d6a50",
+      "gold": "yes",
+      "left": "yes",
+      "right": "no",
+      "em_change": 1
+     },
+     {
+      "id": "5a8781b65542993e715abf8f",
+      "gold": "no",
+      "left": "yes",
+      "right": "no",
+      "em_change": -1
+     },
+     {
+      "id": "5a82d71555429966c78a6a94",
+      "gold": "yes",
+      "left": "Canada",
+      "right": "no",
+      "em_change": 0
+     },
+     {
+      "id": "5ab7af9d5542993667793fe9",
+      "gold": "yes",
+      "left": "yes",
+      "right": "no",
+      "em_change": 1
+     },
+     {
+      "id": "5a83093c55429966c78a6b01",
+      "gold": "no",
+      "left": "yes",
+      "right": "no",
+      "em_change": -1
+     },
+     {
+      "id": "5add24375542992c1e3a2542",
+      "gold": "no",
+      "left": "yes",
+      "right": "no",
+      "em_change": -1
+     },
+     {
+      "id": "5a824e0b554299676cceb254",
+      "gold": "Albanian origin",
+      "left": "Albanian",
+      "right": "Albania",
+      "em_change": 0
+     },
+     {
+      "id": "5a8601f855429960ec39b5fd",
+      "gold": "75th",
+      "left": "2014",
+      "right": "2012",
+      "em_change": 0
+     },
+     {
+      "id": "5ac283f7554299677310254a",
+      "gold": "Xinghua () is a county-level city",
+      "left": "prefecture-level city",
+      "right": "county-level city",
+      "em_change": 0
+     },
+     {
+      "id": "5ae5fb2d554299546bf82ff5",
+      "gold": "Æthelwald Moll",
+      "left": "Æthelred I",
+      "right": "Æthelred I of Northumbria",
+      "em_change": 0
+     },
+     {
+      "id": "5ae46b615542995dadf24327",
+      "gold": "Otto Ludwig Preminger",
+      "left": "film director",
+      "right": "Edward Dmytryk",
+      "em_change": 0
+     },
+     {
+      "id": "5a7f18a35542994959419aa6",
+      "gold": "west",
+      "left": "The California Aqueduct and the Lake Washington Ship Canal are found on the coast of **California**.",
+      "right": "The California Aqueduct and the Lake Washington Ship Canal are found on the **Pacific Coast**. The California Aqueduct is",
+      "em_change": 0
+     },
+     {
+      "id": "5a8492ab5542992a431d1a5b",
+      "gold": "The Northrop P-61 Black Widow",
+      "left": "the Northrop F-15 Reporter",
+      "right": "Northrop P-61 Black Widow",
+      "em_change": -1
+     },
+     {
+      "id": "5ac24cc45542996366519963",
+      "gold": "documentary film",
+      "left": "documentaries",
+      "right": "documentary",
+      "em_change": 0
+     },
+     {
+      "id": "5ac079e9554299294b218fff",
+      "gold": "Navy",
+      "left": "Babcock Marine",
+      "right": "United Kingdom's Royal Navy",
+      "em_change": 0
+     },
+     {
+      "id": "5ae1b53b5542997283cd2255",
+      "gold": "Geographical Indication tag",
+      "left": "Geographical Indication",
+      "right": "Government of India",
+      "em_change": 0
+     }
+    ],
+    [
+     {
+      "id": "5a8c06bb5542995e66a47530",
+      "gold": "\"Rich Girl\"",
+      "left": "\"Rich Girl\"",
+      "right": "Rich Girl",
+      "em_change": 0
+     },
+     {
+      "id": "5abd81ff5542993062266cb3",
+      "gold": "Greek Eastern Orthodox church",
+      "left": "Eastern Orthodox sanctuary",
+      "right": "both are Eastern Orthodox",
+      "em_change": 0
+     },
+     {
+      "id": "5a80cf4c55429938b61421f6",
+      "gold": "to ensure wide visibility and understanding of cases in a region",
+      "left": "litigation",
+      "right": "circuit courts",
+      "em_change": 0
+     },
+     {
+      "id": "5a7345185542992359bc32cb",
+      "gold": "Europe",
+      "left": "Europe",
+      "right": "Middle East",
+      "em_change": 1
+     },
+     {
+      "id": "5a9068075542990a9849361a",
+      "gold": "Ramsey has also worked with other well-known artists",
+      "left": "not the same",
+      "right": "not a frontman for Sly and the Family Stone",
+      "em_change": 0
+     },
+     {
+      "id": "5ae532e955429908b632656f",
+      "gold": "Chilopsis",
+      "left": "one",
+      "right": "yes",
+      "em_change": 0
+     },
+     {
+      "id": "5ae1e22a5542997f29b3c160",
+      "gold": "Sarah Kerrigan",
+      "left": "Sarah Kerrigan, the Queen of Blades",
+      "right": "Sarah Kerrigan",
+      "em_change": -1
+     },
+     {
+      "id": "5add5f395542990dbb2f7e50",
+      "gold": "is a 2016 science fiction psychological horror",
+      "left": "psychological horror",
+      "right": "horror",
+      "em_change": 0
+     },
+     {
+      "id": "5a81e097554299676cceb129",
+      "gold": "French, English and Spanish",
+      "left": "French, English and Spanish",
+      "right": "French, English, Spanish",
+      "em_change": 1
+     },
+     {
+      "id": "5a7df1095542990b8f503afe",
+      "gold": "Thomas Carr",
+      "left": "July 4, 1907",
+      "right": "June 30, 1930",
+      "em_change": 0
+     },
+     {
+      "id": "5ab5e9865542992aa134a3db",
+      "gold": "Greek mythology",
+      "left": "sacred",
+      "right": "Greek mythology",
+      "em_change": -1
+     },
+     {
+      "id": "5ade51515542992fa25da745",
+      "gold": "report Hess's illegal May 1941 flight to Scotland",
+      "left": "flew solo to Scotland in an attempt to negotiate peace with the United Kingdom during World War II",
+      "right": "he flew solo to Scotland in an attempt to negotiate peace with the United Kingdom during World War II",
+      "em_change": 0
+     },
+     {
+      "id": "5ab9812d554299753720f821",
+      "gold": "no",
+      "left": "Austrian",
+      "right": "no",
+      "em_change": -1
+     },
+     {
+      "id": "5add10ca5542994ed6169c59",
+      "gold": "yes",
+      "left": "yes",
+      "right": "no",
+      "em_change": 1
+     },
+     {
+      "id": "5abc36cc55429959677d6a50",
+      "gold": "yes",
+      "left": "yes",
+      "right": "no",
+      "em_change": 1
+     },
+     {
+      "id": "5ae09ce855429924de1b7113",
+      "gold": "25",
+      "left": "number 25",
+      "right": "25",
+      "em_change": -1
+     },
+     {
+      "id": "5a83093c55429966c78a6b01",
+      "gold": "no",
+      "left": "Brigadier General",
+      "right": "yes",
+      "em_change": 0
+     },
+     {
+      "id": "5add24375542992c1e3a2542",
+      "gold": "no",
+      "left": "yes",
+      "right": "no",
+      "em_change": -1
+     },
+     {
+      "id": "5ae2fffe55429928c423959c",
+      "gold": "Republican Party.",
+      "left": "Republican",
+      "right": "Republican Party",
+      "em_change": -1
+     },
+     {
+      "id": "5a7f18a35542994959419aa6",
+      "gold": "west",
+      "left": "Southern California",
+      "right": "The California Aqueduct and the Lake Washington Ship Canal are found on the coast of **California**.",
+      "em_change": 0
+     },
+     {
+      "id": "5ae382ee5542992e3233c430",
+      "gold": "Modern thinkers associated with classical realism are Carl von Clausewitz",
+      "left": "classical realism",
+      "right": "classical",
+      "em_change": 0
+     },
+     {
+      "id": "5a90ad595542990a9849368b",
+      "gold": "200,000",
+      "left": "Around 200,000",
+      "right": "2,400",
+      "em_change": 0
+     },
+     {
+      "id": "5ab811e95542995dae37ea22",
+      "gold": "Wiz Khalifa",
+      "left": "Meghan Trainor",
+      "right": "Wiz Khalifa",
+      "em_change": -1
+     },
+     {
+      "id": "5ac079e9554299294b218fff",
+      "gold": "Navy",
+      "left": "Babcock Marine",
+      "right": "United Kingdom's Royal Navy",
+      "em_change": 0
+     }
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,61 @@
+{
+  "job": "transformer_matched_011e_probe_1db1f373",
+  "cap": 22,
+  "booking": 24,
+  "records": [
+    {
+      "source": "probe_0.6_F.jsonl",
+      "code": "e9b91afde2",
+      "micro_bs": 8,
+      "eval_bs": 32,
+      "params": 115004160,
+      "layout": "AAAAAAAAAAAA",
+      "shape": {
+        "hidden": 768,
+        "layers": 12,
+        "heads": 6,
+        "ffn": 2246,
+        "square_layers": [],
+        "gdn_ref_params": 115005420
+      },
+      "peak_gib": 16.08,
+      "reserved_gib": 18.94
+    },
+    {
+      "source": "probe_0.6_F.jsonl",
+      "code": "9cdf7f48c9",
+      "micro_bs": 8,
+      "eval_bs": 32,
+      "params": 115004160,
+      "layout": "AAAAAAAAAAAA",
+      "shape": {
+        "hidden": 768,
+        "layers": 12,
+        "heads": 6,
+        "ffn": 2246,
+        "square_layers": [],
+        "gdn_ref_params": 115005420
+      },
+      "peak_gib": 16.08,
+      "reserved_gib": 18.94
+    },
+    {
+      "source": "probe_0.6_G.jsonl",
+      "code": "7e522a248c",
+      "micro_bs": 8,
+      "eval_bs": 32,
+      "params": 115004160,
+      "layout": "AAAAAAAAAAAA",
+      "shape": {
+        "hidden": 768,
+        "layers": 12,
+        "heads": 6,
+        "ffn": 2246,
+        "square_layers": [],
+        "gdn_ref_params": 115005420
+      },
+      "peak_gib": 16.08,
+      "reserved_gib": 18.94
+    }
+  ]
+}

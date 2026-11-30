@@ -1,0 +1,203 @@
+DIST_BINS = ((1, 64), (64, 256), (256, 1024))                   # the per-distance recall loss: distance to the earlier same bigram (tokens)
+
+
+def recall_kinds(last):
+    """{kind: (label, mask)} for the induction positions per distance bin (DIST_BINS, valdist), or None without the per-token files
+    or the validation data here."""
+    m = pos_masks(last)
+    if m is None:
+        return None
+    dist = valdist(m["ind"].shape[0])
+    if dist is None:
+        return None
+    return {f"d{lo}": (f"앞 짝까지 {lo}~{hi - 1} token인 회상 자리", m["ind"] & (dist >= lo) & (dist < hi)) for lo, hi in DIST_BINS}
+
+
+def recall_table(last):
+    """Report (fixed before any result): per pair of PAIRS and seed, the mean per-token loss difference with its chunk-resampled
+    interval at the induction positions of each distance bin, and the share of those positions."""
+    kinds = recall_kinds(last)
+    if kinds is None:
+        print("- 거리별 회상 손실: 아직 (token별 검증 손실 파일이나 검증 글이 이 기계에 없다)")
+        return
+    rows = []
+    for a, b, _ in PAIRS:
+        for s in SEEDS:
+            if (a, s) not in last or (b, s) not in last:
+                continue
+            cells = []
+            for k in kinds:
+                res = masked_pair(last, a, b, s, kinds[k][1])
+                cells.append(f"{res[0]:+.4f} [{res[1]:+.4f}, {res[2]:+.4f}]" if res else "")
+            rows.append([f"{a} − {b}", f"s{s}"] + cells)
+    show("보고(결과 전에 정함, 판정에 넣지 않음): 앞 짝을 잇는 회상 자리를 그 앞 짝까지의 거리로 나눈 token당 검증 손실의 짝지은 차이(nats, "
+         f"앞 − 뒤, 음수면 앞이 낫다)와 조각을 {N_BOOT}번 다시 뽑은 95% 구간. 자리의 몫: "
+         + ", ".join(f"{kinds[k][0]} {100 * float(kinds[k][1].mean()):.2f}%" for k in kinds) + ".\n\n"
+         + mdt(["차이", "seed"] + [kinds[k][0] for k in kinds], rows))
+
+
+def early_report(last):
+    """Report only (note section 3): the rule's pairs on the in-training validation loss (the same 2M held-out tokens every time) at
+    INTERIM_STEP (1001), per seed; before that step the latest step both runs measured. It never stops or starts a run."""
+    for a, b, label in PAIRS[:N_RULE_PAIRS]:
+        per = []
+        for s in SCREEN_SEEDS:
+            x, y = curve_of(last, a, s), curve_of(last, b, s)
+            if INTERIM_STEP in x and INTERIM_STEP in y:
+                per.append(f"s{s} {x[INTERIM_STEP] - y[INTERIM_STEP]:+.4f}")
+                continue
+            both = sorted(st for st in set(x) & set(y) if st <= INTERIM_STEP)
+            per.append(f"s{s} 아직" + (f" (마지막 공통 step {both[-1]}: {x[both[-1]] - y[both[-1]]:+.4f})" if both else ""))
+        print(f"- step {INTERIM_STEP} 보고만 ({label}, {a} − {b}, 학습 중 검증 손실): " + ", ".join(per))
+
+
+def judge_pair(last, a, b):
+    """The pre-registered final rule (note section 3; fixed before any result) for one pair at the last step (2288): d_s = L(a, s) -
+    L(b, s), the final validation loss at seeds 0 and 1 (nats, every held-out validation chunk, the last weights; d_seed). Returns
+    (word, d): "뚜렷한 이득" when every d_s <= CLEAR_GAIN (-0.0202, perplexity at least 2% lower); "작은 이득" when not that and every
+    d_s < 0; "이득 없음" otherwise; None while a run is missing."""
+    d = {s: d_seed(last, a, b, s) for s in SCREEN_SEEDS}
+    d = {s: v for s, v in d.items() if v is not None}
+    if len(d) < len(SCREEN_SEEDS):
+        return None, d
+    if all(v <= CLEAR_GAIN for v in d.values()):
+        return "뚜렷한 이득", d
+    if all(v < 0 for v in d.values()):
+        return "작은 이득", d
+    return "이득 없음", d
+
+
+def gap_of(last, row):
+    """Report (note section 3): {seed: (gap, share)} with gap = L(row, s) - L(gdn, s), the hybrid's gdn (0.8_J, finished_runs' pairing
+    on the same GPU model), and share = (L(gdn_noattn, s) - L(row, s)) / (L(gdn_noattn, s) - L(gdn, s)): the part of what the three
+    attention layers bring that the row takes over (1 = all of it, 0 = none; None when the denominator is about 0)."""
+    out = {}
+    for s in SCREEN_SEEDS:
+        g, den, num = d_seed(last, row, HYB, s), d_seed(last, BASE, HYB, s), d_seed(last, BASE, row, s)
+        if g is None:
+            continue
+        out[s] = (g, num / den if den is not None and num is not None and abs(den) > 1e-6 else None)
+    return out
+
+
+def overlap(last):
+    """Report (note section 3): {seed: (plain_noattn - gdn_noattn) - (plain - gdn)}, the multi-hop read's share without attention
+    minus its share in the hybrid (0.8_J); negative = the read does more without attention (the hypothesis)."""
+    out = {}
+    for s in SCREEN_SEEDS:
+        x, y = d_seed(last, "plain_noattn", BASE, s), d_seed(last, "plain", HYB, s)
+        if x is not None and y is not None:
+            out[s] = x - y
+    return out
+
+
+def gap_report(last):
+    """Prints the gap to the hybrid, the share of attention's job taken over (gap_of) and the overlap (overlap)."""
+    for row in (BASE, *JUDGED):
+        g = gap_of(last, row)
+        txt = ", ".join(f"s{s} {v:+.4f}" + (f" (메운 비율 {m:.2f})" if m is not None and row != BASE else "") for s, (v, m) in sorted(g.items()))
+        print(f"- 보고 (섞은 구조와의 거리, {row} − 0.8_J gdn, 같은 seed): {txt or '아직 (짝 없음: 아래 기록의 출처를 본다)'}")
+    ov = overlap(last)
+    print("- 보고 (어텐션과의 겹침, (plain_noattn − gdn_noattn) − (0.8_J plain − 0.8_J gdn)): "
+          + (", ".join(f"s{s} {v:+.4f}" for s, v in sorted(ov.items())) or "아직") + " (음수면 어텐션이 없을 때 여러 번 읽기의 몫이 더 크다)")
+    for (row, s), v in sorted(REF_SRC.items()):
+        print(f"  - {row} seed {s}의 기록: {v}")
+
+
+WORD_RANK = {"뚜렷한 이득": 0, "작은 이득": 1, "이득 없음": 2, None: 3}
+
+
+def write_result(last, words):
+    """The period's standard result record (the fields of 0.10_E's write_result), one JSON line per judged row with a finished seed
+    pair against gdn_noattn, in RESULT_PATH (one file per server): value = the row's mean final validation loss over those seeds,
+    compare = gdn_noattn's, target = compare + CLEAR_GAIN, better = "lower"; verdict = the rule's word once seeds 0 and 1 of both are
+    done (interim true before); the gap to the hybrid and the share taken over go into setting. A two-seed screen never solves the
+    limit: report_only true, solves_limit false. The row that stands best (by the word, then the lowest mean d) is written last."""
+    recs = []
+    for row in JUDGED:
+        seeds = [s for s in SEEDS if (row, s) in last and (BASE, s) in last]
+        if not seeds:
+            continue
+        w = words.get(row, (None, {}))[0]
+        recs.append((WORD_RANK[w], float(np.mean([d_seed(last, row, BASE, s) for s in seeds])), row, seeds, w))
+    if not recs:
+        return
+    recs.sort(key=lambda x: (x[0], x[1]))
+    t = datetime.now(timezone(timedelta(hours=9))).isoformat(timespec="seconds")
+    lines = []
+    for _, _, row, seeds, w in recs[::-1]:                      # the best-standing row last: the latest line is the candidate's
+        vm = round(float(np.mean([last[(row, s)]["val_loss"] for s in seeds])), 4)
+        cm = round(float(np.mean([last[(BASE, s)]["val_loss"] for s in seeds])), 4)
+        g = gap_of(last, row)
+        gap_txt = ("; 섞은 구조 gdn(0.8_J)과의 거리 " + ", ".join(f"s{s} {v:+.4f}" + (f"(메운 비율 {m:.2f})" if m is not None else "")
+                                                         for s, (v, m) in sorted(g.items()))) if g else ""
+        cost = cost_text(row)
+        mean_txt = f"평균 검증 손실 {vm:.4f} 대 gdn_noattn {cm:.4f} (" + ", ".join(f"s{s} {d_seed(last, row, BASE, s):+.4f}" for s in seeds) + ")"
+        metric = (f"최종 검증 손실(nats, 학습에 쓰지 않은 1,025 token 조각 약 3,900개, step {STEPS})의 seed 평균: {row}({ROW_TEXT[row]}), 비교는 "
+                  f"같은 seed의 어텐션 없는 기존 층(gdn_noattn). 뚜렷한 이득은 두 seed 모두 {CLEAR_GAIN:+.4f} 이하(perplexity 2% 넘게 낮음). 낮을수록 좋다")
+        lines.append(dict(kind="result", version=VERSION, limit="언어 모델 안의 이득", metric=metric,
+                          value=vm, compare=cm, target=round(cm + CLEAR_GAIN, 4), better="lower",
+                          setting=(f"걸러내기(seed 둘, 기간 판정 아님): 1억 파라미터 12층, 어텐션 없음, {ROW_TEXT[row]}, 실제 글 {TRAIN_TOKENS} token(2,288 step), "
+                                   f"사슬 글 {MIX_HOP}, bf16; {mean_txt}; 규칙(두 seed 모두 {CLEAR_GAIN:+.4f} 이하 뚜렷한 이득, 모두 0 미만 작은 이득): "
+                                   f"{w or '아직'}{gap_txt}" + (f"; {cost}" if cost else "")),
+                          seeds=len(seeds), interim=w is None, verdict=w, solves_limit=False, report_only=True, time=t))
+    RESULT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    with open(RESULT_PATH, "a") as f:
+        for rec in lines:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    print(f"- 결과 기록 {len(lines)}줄을 {RESULT_PATH}에 썼다(모두 보고용; 마지막 줄이 가장 나은 행, {recs[0][2]}): "
+          + " / ".join(json.dumps(rec, ensure_ascii=False) for rec in lines))
+
+
+MEANING = {"뚜렷한 이득": "어텐션이 우리 층의 몫을 가렸다는 가설이 맞다. 1.2B에서는 어텐션 층을 줄이는 쪽을 시험하고, 순수 순환 최신 모델(Mamba2, "
+                         "DeltaNet, RWKV-7, GDN)과 같은 학습 token으로 견준다",
+           "작은 이득": "0.8_J의 0.2~0.4%보다 큰지(어텐션과의 겹침)를 본다. seed 둘로는 확정하지 않는다",
+           "이득 없음": "어텐션이 있든 없든 평균 손실을 낮추지 못한다. 우리 층의 가치는 섞은 구조 안에서 회상을 돕는 덧붙임뿐이다. 1.2B는 섞은 구조를 "
+                       "두고 회상 지표로 판정한다"}
+
+
+def verdict(last):
+    """The pre-registered final rule (note section 3) for the rule's pairs (judge_pair), the meaning written before any result
+    (MEANING), the gap to the hybrid (gap_report) and the result record. No run is stopped by this notebook."""
+    words = {}
+    for a, b, label in PAIRS[:N_RULE_PAIRS]:
+        w, d = judge_pair(last, a, b)
+        words[(a, b)] = (w, d)
+        print(f"- 끝의 규칙 ({label}, {a} − {b}, step {STEPS}): " + (", ".join(f"s{s} {v:+.4f}" for s, v in sorted(d.items())) or "끝난 짝 없음")
+              + f"; 두 seed 모두 {CLEAR_GAIN:+.4f} 이하면 뚜렷한 이득, 모두 0 미만이면 작은 이득 -> {w or '아직'}"
+              + (f". 뜻(결과 전에 적음): {MEANING[w]}" if w and b == BASE else ""))
+    clean = words[("clean_noattn", BASE)][0]
+    plain = words[("plain_noattn", BASE)][0]
+    if clean == "뚜렷한 이득" and plain == "이득 없음":
+        print("- 뜻(결과 전에 적음): 정확한 읽기만 이득이다. 긴 기억 + 정확한 읽기라는 이론이 맞다. 1.2B에는 정확한 읽기를 넣고 비용을 1.2배 안으로 줄인다")
+    missing = [f"{r} s{s}" for r in TRAINED for s in SCREEN_SEEDS if (r, s) not in last]
+    if missing:
+        print(f"끝의 규칙: 진행 중 (남은 실행: {', '.join(missing)}). 위 숫자는 끝난 짝만의 값이다. 부담 행({STRESS})은 비용 규칙(측정한 step "
+              f"시간이 {BASE}의 {STRESS_MAX_RATIO}배 이하)이 맞지 않으면 띄우지 않으므로 그 줄은 비어 있을 수 있다")
+    gap_report(last)
+    write_result(last, {a: words[(a, b)] for a, b, _ in PAIRS[:N_RULE_PAIRS] if b == BASE})
+
+
+def secondary_reading(last):
+    """Report only (fixed before any result): the gate branch cut (val_loss_cut - val_loss per run), the learned gates and cleanup tau,
+    the runs' training throughput over gdn_noattn's at the same seeds (cards shared, indicative) and the probe's step-time ratio over
+    gdn_noattn (cost_text)."""
+    for v in (*JUDGED, "plain"):
+        rs = runs_of(last, v)
+        cr = cost_text(v)
+        if not rs and not cr:
+            continue
+        cut = [r["val_loss_cut"] - r["val_loss"] for _, r in rs if r.get("val_loss_cut") is not None]
+        tp = [r["tok_s"] / last[(BASE, s)]["tok_s"] for s, r in rs if (BASE, s) in last and r.get("tok_s") and last[(BASE, s)].get("tok_s")]
+        print(f"- 보고 ({v}): gate 가지를 끊은 검증 손실 − 그대로 = " + (", ".join(f"{c:+.4f}" for c in cut) or "아직")
+              + f"; 학습 token/s의 {BASE} 대비 비(실행, 함께 쓰는 카드라 참고) = " + (f"{np.mean(tp):.3f} (seed {len(tp)}개)" if tp else "아직")
+              + "; " + (cr or "측정 모드의 step 시간 비는 아직")
+              + "".join(f"; s{s} gate {r.get('square_gates')}" + (f", τ {r.get('clean_tau')}" if r.get("clean_tau") else "") for s, r in rs))
+
+
+FIG_ROWS = tuple(ROWS)                                          # the curves of the result figure (gdn, plain: 0.8_J's records)
+FIG_PAIRS = tuple((a, b) for a, b, _ in PAIRS[:N_RULE_PAIRS + 1])   # its paired differences: the rule's four and gdn_noattn - gdn
+FIG_COLOR = {"gdn": "#555b66", "plain": "#f08c00", "gdn_noattn": "#1971c2", "plain_noattn": "#d9480f", "clean_noattn": "#2f9e44",
+             "plain_noattn_all": "#7048e8"}
+FIG_STYLE = {v: ("--" if v in ("gdn", "plain") else "-") for v in ROWS}
+FIG_PATH = RESULTS / "figures" / f"{VERSION}_result.png"        # the result figure, drawn from the run records (results/ is backed up)

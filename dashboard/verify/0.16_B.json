@@ -1,0 +1,8 @@
+{
+ "version": "0.16_B",
+ "notebook": "code/0.16/0.16_B 실제 선형층에서 고정 크기 어휘 상태 두 번 읽기.ipynb",
+ "notebook_sha256": "0bfba36dc2a1c78bc4260d6c0d6b872631ffe90bf8f3451d7df54d989e602d50",
+ "verdict": "PASS",
+ "how": "root 독립 검토: Qwen3.5 8번 실제 GDN out_proj 입력에 투영, 원 LM head 유지. 인과 prefix R/T와 고정 캐시 8448B, 별도 qT와 norm(qR)T 및 한 칸 지연 교란. 영초기화, 미분/비영 출력 검사. 실제 배치1 비패딩, 역전파 비용은 실측.",
+ "recorded": "2026-11-30 05:15 KST"
+}

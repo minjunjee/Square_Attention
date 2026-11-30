@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 932" width="720" height="932" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#868c96"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d9480f"/></marker>
+  </defs>
+  <rect width="720" height="932" fill="#ffffff"/>
+  <!-- legend -->
+  <rect x="16" y="14" width="14" height="14" rx="3" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="38" y="26" font-size="13" fill="#454b55">순환 층 (표에 쓰고 읽는다)</text>
+  <rect x="210.28" y="14" width="14" height="14" rx="3" fill="#e6ecf5" stroke="#5c7cab" stroke-width="1.4"/>
+  <text x="232.28" y="26" font-size="13" fill="#454b55">어텐션 층</text>
+  <rect x="308.88" y="14" width="14" height="14" rx="3" fill="#fff1e6" stroke="#d9480f" stroke-width="1.6"/>
+  <text x="330.88" y="26" font-size="13" fill="#454b55">제안 층 (같은 표를 여러 번 따라간다)</text>
+  <!-- task example -->
+  <text x="16" y="62" font-size="14" fill="#0f1115"><tspan fill="#0f1115" font-weight="700">문제</tspan><tspan fill="#454b55" font-weight="400">: 64줄 프로그램을 읽고 한 이름의 값을 답한다</tspan></text>
+  <rect x="16" y="74" width="150" height="160" rx="10" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="36" y="98" font-size="14" fill="#0f1115">c = b</text>
+  <text x="36" y="117" font-size="14" fill="#0f1115">a = 3</text>
+  <text x="36" y="136" font-size="14" fill="#0f1115">e = 7</text>
+  <text x="36" y="155" font-size="14" fill="#0f1115">d = c</text>
+  <text x="36" y="174" font-size="14" fill="#0f1115">b = a</text>
+  <text x="36" y="193" font-size="14" fill="#868c96">…</text>
+  <text x="36" y="222" font-size="14" font-weight="700" fill="#0f1115">질문: d = ?</text>
+  <text x="196" y="98" font-size="13" fill="#454b55">답을 찾으려면 대입을 거슬러 간다</text>
+  <rect x="196" y="110" width="40" height="30" rx="6" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="216" y="131" font-size="15" font-weight="700" fill="#0f1115" text-anchor="middle">d</text>
+  <path d="M238 125 H258" fill="none" stroke="#868c96" stroke-width="1.6" marker-end="url(#ah)"/>
+  <rect x="262" y="110" width="40" height="30" rx="6" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="282" y="131" font-size="15" font-weight="700" fill="#0f1115" text-anchor="middle">c</text>
+  <path d="M304 125 H324" fill="none" stroke="#868c96" stroke-width="1.6" marker-end="url(#ah)"/>
+  <rect x="328" y="110" width="40" height="30" rx="6" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="348" y="131" font-size="15" font-weight="700" fill="#0f1115" text-anchor="middle">b</text>
+  <path d="M370 125 H390" fill="none" stroke="#868c96" stroke-width="1.6" marker-end="url(#ah)"/>
+  <rect x="394" y="110" width="40" height="30" rx="6" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="414" y="131" font-size="15" font-weight="700" fill="#0f1115" text-anchor="middle">a</text>
+  <path d="M436 125 H456" fill="none" stroke="#868c96" stroke-width="1.6" marker-end="url(#ah)"/>
+  <rect x="460" y="110" width="40" height="30" rx="6" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="480" y="131" font-size="15" font-weight="700" fill="#0f1115" text-anchor="middle">3</text>
+  <text x="512" y="131" font-size="14" font-weight="700" fill="#d9480f">답</text>
+  <text x="196" y="166" font-size="13" fill="#0f1115"><tspan fill="#0f1115" font-weight="700">거슬러 간 횟수 = 깊이</tspan><tspan fill="#454b55" font-weight="400"> (이 예는 4)</tspan></text>
+  <rect x="196" y="184" width="124" height="30" rx="15" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="258" y="204" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">학습: 깊이 1~4</text>
+  <path d="M324 199 H344" fill="none" stroke="#868c96" stroke-width="1.6" marker-end="url(#ah)"/>
+  <rect x="348" y="184" width="210" height="30" rx="15" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="453" y="204" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">시험: 5~8 · 9~16 · 17~32</text>
+  <!-- six models -->
+  <path d="M16 252 H704" fill="none" stroke="#e3e6eb" stroke-width="1.2"/>
+  <text x="16" y="280" font-size="14" fill="#0f1115"><tspan fill="#0f1115" font-weight="700">여섯 모델</tspan><tspan fill="#454b55" font-weight="400">: 같은 문제, 3만 step, 학습률 두 가지 × seed 2개</tspan></text>
+  <text x="626" y="280" font-size="14" font-weight="700" fill="#d9480f" text-anchor="middle">손실은 답에만</text>
+  <text x="16" y="310" font-size="14" font-weight="700" fill="#0f1115"><tspan font-weight="700">제안 모델</tspan></text>
+  <text x="16" y="329" font-size="13" fill="#0f1115"><tspan fill="#454b55" font-weight="400">제안 층 한 개</tspan><tspan fill="#d9480f" font-weight="700" dx="6">· 단계별 감독 없음</tspan></text>
+  <rect x="606" y="296" width="40" height="32" rx="6" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="626" y="317" font-size="14" font-weight="700" fill="#0f1115" text-anchor="middle">답</text>
+  <text x="16" y="360" font-size="14" font-weight="700" fill="#0f1115"><tspan font-weight="700">Gated DeltaNet</tspan></text>
+  <text x="16" y="379" font-size="13" fill="#454b55">두 층</text>
+  <rect x="606" y="346" width="40" height="32" rx="6" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="626" y="367" font-size="14" font-weight="700" fill="#0f1115" text-anchor="middle">답</text>
+  <text x="16" y="410" font-size="14" font-weight="700" fill="#0f1115"><tspan font-weight="700">Gated DeltaProduct</tspan></text>
+  <text x="16" y="429" font-size="13" fill="#454b55">두 층, 토큰마다 두 번 쓰기</text>
+  <rect x="606" y="396" width="40" height="32" rx="6" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="626" y="417" font-size="14" font-weight="700" fill="#0f1115" text-anchor="middle">답</text>
+  <text x="16" y="460" font-size="14" font-weight="700" fill="#0f1115"><tspan font-weight="700">트랜스포머 4층</tspan></text>
+  <text x="16" y="479" font-size="13" fill="#454b55"><tspan fill="#454b55">너비 128</tspan><tspan fill="#5c7cab" font-weight="700" dx="6">· 고침 더함</tspan></text>
+  <rect x="606" y="446" width="40" height="32" rx="6" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="626" y="467" font-size="14" font-weight="700" fill="#0f1115" text-anchor="middle">답</text>
+  <text x="16" y="510" font-size="14" font-weight="700" fill="#0f1115"><tspan font-weight="700">트랜스포머 12층</tspan></text>
+  <text x="16" y="529" font-size="13" fill="#454b55"><tspan fill="#454b55">너비 512, head 8개</tspan><tspan fill="#5c7cab" font-weight="700" dx="6">· 고침 더함</tspan></text>
+  <rect x="606" y="496" width="40" height="32" rx="6" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="626" y="517" font-size="14" font-weight="700" fill="#0f1115" text-anchor="middle">답</text>
+  <text x="16" y="560" font-size="14" font-weight="700" fill="#0f1115"><tspan font-weight="700">되풀이 트랜스포머</tspan></text>
+  <text x="16" y="579" font-size="13" fill="#454b55"><tspan fill="#454b55">2층 묶음, 너비 256</tspan><tspan fill="#5c7cab" font-weight="700" dx="6">· 고침 더함</tspan></text>
+  <rect x="606" y="546" width="40" height="32" rx="6" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="626" y="567" font-size="14" font-weight="700" fill="#0f1115" text-anchor="middle">답</text>
+  <rect x="236" y="296" width="120" height="32" rx="6" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="296" y="317" font-size="14" font-weight="700" fill="#0f1115" text-anchor="middle">제안 층</text>
+  <rect x="236" y="346" width="96" height="32" rx="6" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="284" y="367" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">DeltaNet</text>
+  <rect x="338" y="346" width="96" height="32" rx="6" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="386" y="367" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">DeltaNet</text>
+  <rect x="236" y="396" width="112" height="32" rx="6" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="292" y="417" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">DeltaProduct</text>
+  <rect x="354" y="396" width="112" height="32" rx="6" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="410" y="417" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">DeltaProduct</text>
+  <rect x="236" y="446" width="60" height="32" rx="6" fill="#e6ecf5" stroke="#5c7cab" stroke-width="1.4"/>
+  <text x="266" y="467" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">어텐션</text>
+  <rect x="302" y="446" width="60" height="32" rx="6" fill="#e6ecf5" stroke="#5c7cab" stroke-width="1.4"/>
+  <text x="332" y="467" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">어텐션</text>
+  <rect x="368" y="446" width="60" height="32" rx="6" fill="#e6ecf5" stroke="#5c7cab" stroke-width="1.4"/>
+  <text x="398" y="467" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">어텐션</text>
+  <rect x="434" y="446" width="60" height="32" rx="6" fill="#e6ecf5" stroke="#5c7cab" stroke-width="1.4"/>
+  <text x="464" y="467" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">어텐션</text>
+  <rect x="236" y="496" width="24" height="32" rx="6" fill="#e6ecf5" stroke="#5c7cab" stroke-width="1.4"/>
+  <rect x="265" y="496" width="24" height="32" rx="6" fill="#e6ecf5" stroke="#5c7cab" stroke-width="1.4"/>
+  <rect x="294" y="496" width="24" height="32" rx="6" fill="#e6ecf5" stroke="#5c7cab" stroke-width="1.4"/>
+  <rect x="323" y="496" width="24" height="32" rx="6" fill="#e6ecf5" stroke="#5c7cab" stroke-width="1.4"/>
+  <rect x="352" y="496" width="24" height="32" rx="6" fill="#e6ecf5" stroke="#5c7cab" stroke-width="1.4"/>
+  <rect x="381" y="496" width="24" height="32" rx="6" fill="#e6ecf5" stroke="#5c7cab" stroke-width="1.4"/>
+  <rect x="410" y="496" width="24" height="32" rx="6" fill="#e6ecf5" stroke="#5c7cab" stroke-width="1.4"/>
+  <rect x="439" y="496" width="24" height="32" rx="6" fill="#e6ecf5" stroke="#5c7cab" stroke-width="1.4"/>
+  <rect x="468" y="496" width="24" height="32" rx="6" fill="#e6ecf5" stroke="#5c7cab" stroke-width="1.4"/>
+  <rect x="497" y="496" width="24" height="32" rx="6" fill="#e6ecf5" stroke="#5c7cab" stroke-width="1.4"/>
+  <rect x="526" y="496" width="24" height="32" rx="6" fill="#e6ecf5" stroke="#5c7cab" stroke-width="1.4"/>
+  <rect x="555" y="496" width="24" height="32" rx="6" fill="#e6ecf5" stroke="#5c7cab" stroke-width="1.4"/>
+  <rect x="228" y="540" width="142" height="44" rx="8" fill="#ffffff" stroke="#c9ced6" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <rect x="236" y="546" width="60" height="32" rx="6" fill="#e6ecf5" stroke="#5c7cab" stroke-width="1.4"/>
+  <text x="266" y="567" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">어텐션</text>
+  <rect x="302" y="546" width="60" height="32" rx="6" fill="#e6ecf5" stroke="#5c7cab" stroke-width="1.4"/>
+  <text x="332" y="567" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">어텐션</text>
+  <path d="M340 584 V596 H256 V587" fill="none" stroke="#d9480f" stroke-width="1.6" marker-end="url(#ao)"/>
+  <text x="352" y="601" font-size="13" font-weight="700" fill="#d9480f">8번 되풀이</text>
+  <path d="M360 312 H602" fill="none" stroke="#868c96" stroke-width="1.6" marker-end="url(#ah)"/>
+  <path d="M438 362 H602" fill="none" stroke="#868c96" stroke-width="1.6" marker-end="url(#ah)"/>
+  <path d="M470 412 H602" fill="none" stroke="#868c96" stroke-width="1.6" marker-end="url(#ah)"/>
+  <path d="M498 462 H602" fill="none" stroke="#868c96" stroke-width="1.6" marker-end="url(#ah)"/>
+  <path d="M583 512 H602" fill="none" stroke="#868c96" stroke-width="1.6" marker-end="url(#ah)"/>
+  <path d="M374 562 H602" fill="none" stroke="#868c96" stroke-width="1.6" marker-end="url(#ah)"/>
+  <!-- Transformer fix (2026-11-28) and the pilot that picks it -->
+  <path d="M16 618 H704" fill="none" stroke="#e3e6eb" stroke-width="1.2"/>
+  <text x="16" y="646" font-size="14" fill="#0f1115"><tspan fill="#0f1115" font-weight="700">트랜스포머 세 행의 고침</tspan><tspan fill="#454b55" font-weight="400">: 모양은 그대로 두고, 아래 셋 가운데 파일럿이 고른 하나를 층마다 더한다</tspan></text>
+  <rect x="16" y="664" width="220" height="124" rx="10" fill="#ffffff" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="28" y="688" font-size="14" font-weight="700" fill="#0f1115">① 짧은 합성곱</text>
+  <rect x="28" y="700" width="84" height="32" rx="6" fill="#ffffff" stroke="#868c96" stroke-width="1.4"/>
+  <text x="70" y="721" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">합성곱 폭 4</text>
+  <path d="M116 716 H134" fill="none" stroke="#868c96" stroke-width="1.6" marker-end="url(#ah)"/>
+  <rect x="138" y="700" width="86" height="32" rx="6" fill="#e6ecf5" stroke="#5c7cab" stroke-width="1.4"/>
+  <text x="181" y="721" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">어텐션</text>
+  <text x="126" y="756" font-size="13" fill="#454b55" text-anchor="middle">층마다 앞에, 바로 앞 세 토큰을</text>
+  <text x="126" y="775" font-size="13" fill="#454b55" text-anchor="middle">섞어 더한다</text>
+  <rect x="250" y="664" width="220" height="124" rx="10" fill="#ffffff" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="262" y="688" font-size="14" font-weight="700" fill="#0f1115">② 회전 위치</text>
+  <rect x="262" y="700" width="196" height="32" rx="6" fill="#e6ecf5" stroke="#5c7cab" stroke-width="1.4"/>
+  <text x="360" y="721" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">회전 어텐션</text>
+  <text x="360" y="756" font-size="13" fill="#454b55" text-anchor="middle">질문과 키를 자리만큼 돌린다</text>
+  <text x="360" y="775" font-size="13" fill="#454b55" text-anchor="middle">위치 표는 쓰지 않는다</text>
+  <rect x="484" y="664" width="220" height="124" rx="10" fill="#ffffff" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="496" y="688" font-size="14" font-weight="700" fill="#0f1115">③ 둘 다</text>
+  <rect x="496" y="700" width="84" height="32" rx="6" fill="#ffffff" stroke="#868c96" stroke-width="1.4"/>
+  <text x="538" y="721" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">합성곱 폭 4</text>
+  <path d="M584 716 H602" fill="none" stroke="#868c96" stroke-width="1.6" marker-end="url(#ah)"/>
+  <rect x="606" y="700" width="86" height="32" rx="6" fill="#e6ecf5" stroke="#5c7cab" stroke-width="1.4"/>
+  <text x="649" y="721" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">회전 어텐션</text>
+  <text x="594" y="756" font-size="13" fill="#454b55" text-anchor="middle">①과 ②를 함께 쓴다</text>
+  <rect x="16" y="806" width="206" height="66" rx="10" fill="#e6ecf5" stroke="#5c7cab" stroke-width="1.4"/>
+  <text x="119" y="826" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">파일럿: 트랜스포머 4층</text>
+  <text x="119" y="844" font-size="13" fill="#454b55" text-anchor="middle">세 고침 × 학습률 2 × seed 2</text>
+  <text x="119" y="862" font-size="13" fill="#454b55" text-anchor="middle">1만 step에서 끊는다</text>
+  <path d="M226 839 H246" fill="none" stroke="#868c96" stroke-width="1.6" marker-end="url(#ah)"/>
+  <rect x="250" y="806" width="206" height="66" rx="10" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="353" y="826" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">검증 깊이 1이 95% 이상인</text>
+  <text x="353" y="844" font-size="13" fill="#454b55" text-anchor="middle">고침 가운데 가장 나은 것</text>
+  <text x="353" y="862" font-size="13" fill="#454b55" text-anchor="middle">(시험 문제는 보지 않는다)</text>
+  <path d="M460 839 H480" fill="none" stroke="#868c96" stroke-width="1.6" marker-end="url(#ah)"/>
+  <rect x="484" y="806" width="220" height="66" rx="10" fill="#e6ecf5" stroke="#5c7cab" stroke-width="1.4"/>
+  <text x="594" y="826" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">고른 고침을 트랜스포머</text>
+  <text x="594" y="844" font-size="13" fill="#454b55" text-anchor="middle">4층 · 12층 · 되풀이에 쓴다</text>
+  <text x="594" y="862" font-size="13" fill="#454b55" text-anchor="middle">(임베딩은 표준편차 0.02)</text>
+  <text x="16" y="898" font-size="13" fill="#454b55">학습률은 두 가지 가운데 학습 범위(깊이 1~4)에서 더 나은 쪽을 쓴다. 표를 쓰는 모델의 표는 128×128.</text>
+  <text x="16" y="918" font-size="13" fill="#454b55">처음 계획한 트랜스포머(학습된 위치 표)는 깊이 1을 15.6%만 맞혀 비교에 쓰지 않는다.</text>
+</svg>

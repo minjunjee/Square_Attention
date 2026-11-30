@@ -1,0 +1,8 @@
+{
+ "version": "0.14_Ptransfer",
+ "notebook": "code/0.14/0.14_Ptransfer GB10 실제 문서 읽기의 독립 2Wiki 전이.ipynb",
+ "notebook_sha256": "2a26d36387dbf9867a1babdb2c3580e1d5ea6c67134c9f28ce751aeb6597b302",
+ "verdict": "PASS",
+ "how": "작성자 정적 컴파일. GB10의 두 P 체크포인트·표준의 기존 128개 원답·공식 2Wiki 문항 및 표준 평가 SHA 확인. 각 P의 원 Hotpot 재현, 온도·UUID·메모리 및 12GiB cgroup 검사.",
+ "recorded": "2026-11-30 05:12 KST"
+}

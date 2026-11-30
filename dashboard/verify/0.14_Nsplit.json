@@ -1,0 +1,8 @@
+{
+ "version": "0.14_Nsplit",
+ "notebook": "code/0.14/0.14_Nsplit 실제 문서의 작은 행렬 풀이와 실행 지연 분리.ipynb",
+ "notebook_sha256": "52f1d98edc7114ca95a9d95a139004d10ae8fa6657e48d704df27dbf0c7386a0",
+ "verdict": "PASS",
+ "how": "GB10 480회 실제 측정. 원 출력·상태 수치 일치, 네 실행 조건 모두 통과, 최대 1.740GiB.",
+ "recorded": "2026-11-30 04:07 KST"
+}

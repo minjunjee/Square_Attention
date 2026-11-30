@@ -1,0 +1,336 @@
+{
+ "settings": {
+  "version": "0.10_H items v1",
+  "tokenizer": "fla-hub/transformer-1.3B-100B",
+  "files": {
+   "swde": {
+    "repo": "hazyresearch/based-swde",
+    "rev": "27f0223028a5d1ce174011051d3d22a5fafda830",
+    "file": "data/validation-00000-of-00001.parquet",
+    "sha": "5a23577a07a8318667d0f1d353a46dda7716c7d60af6a1c8e676b2c56397980a"
+   },
+   "fda": {
+    "repo": "hazyresearch/based-fda",
+    "rev": "42569d301e12fbcf8d5a69e04e892aa013e20314",
+    "file": "data/validation-00000-of-00001.parquet",
+    "sha": "8be771261b43c826e39525697ca6b2d84102e5034066781221f171504c1a2542"
+   },
+   "squad": {
+    "repo": "hazyresearch/based-squad",
+    "rev": "d152c14c2d7d8d5114db4cb1306eee547bdbb5a7",
+    "file": "data/validation-00000-of-00001.parquet",
+    "sha": "a97003a58c17f401670ef1f86991a4b64da56ed13096425423d36641370d0248"
+   },
+   "nq": {
+    "repo": "hazyresearch/based_nq_2048",
+    "rev": "d3338c4e6d8ead085e20b880376ff83399f5a0dc",
+    "file": "data/validation-00000-of-00001.parquet",
+    "sha": "6ff0096087092c51068b7608f1779f00a899cc8b8895146d3fca0c131af59d1f"
+   },
+   "triviaqa": {
+    "repo": "hazyresearch/based_triviaqa",
+    "rev": "5c39988c6a2b8d71b39582b469dec5f21d255666",
+    "file": "data/validation-00000-of-00001.parquet",
+    "sha": "660a6c4c9872a6a7bd820d36b1eb189e7a83e3c7a354d3e51f7e703c7cf9cfbe"
+   },
+   "drop": {
+    "repo": "hazyresearch/based_drop",
+    "rev": "ad796806f1b90189fa5728ae8c25830707e47864",
+    "file": "data/validation-00000-of-00001.parquet",
+    "sha": "f8ce7cad13065d838fe7c30736804c308f2585ab5605a102575f4688416ea11f"
+   }
+  },
+  "source": "HazyResearch/prefix-linear-attention main: lm_eval/api/task.py truncate_context, tasks/based_*/task.py doc_to_text",
+  "task": "squad",
+  "kind": "win950",
+  "limit": 20
+ },
+ "items": [
+  {
+   "id": "56be4db0acb8001400a502ec#0",
+   "answer": "Denver Broncos",
+   "labels": [
+    "Denver Broncos"
+   ],
+   "prompt": "Super Bowl 50 was an American football game to determine the champion of the National Football League (NFL) for the 2015 season. The American Football Conference (AFC) champion Denver Broncos defeated the National Football Conference (NFC) champion Carolina Panthers 24–10 to earn their third Super Bowl title. The game was played on February 7, 2016, at Levi's Stadium in the San Francisco Bay Area at Santa Clara, California. As this was the 50th Super Bowl, the league emphasized the \"golden anniversary\" with various gold-themed initiatives, as well as temporarily suspending the tradition of naming each Super Bowl game with Roman numerals (under which the game would have been known as \"Super Bowl L\"), so that the logo could prominently feature the Arabic numerals 50.The NFL team that represented the AFC at Super Bowl 50 was the",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 202,
+   "ans_pos": 43,
+   "n_doc": 202,
+   "ans_in_window": 1
+  },
+  {
+   "id": "56be4db0acb8001400a502ee#1",
+   "answer": "Santa Clara, California",
+   "labels": [
+    "Santa Clara, California"
+   ],
+   "prompt": "Super Bowl 50 was an American football game to determine the champion of the National Football League (NFL) for the 2015 season. The American Football Conference (AFC) champion Denver Broncos defeated the National Football Conference (NFC) champion Carolina Panthers 24–10 to earn their third Super Bowl title. The game was played on February 7, 2016, at Levi's Stadium in the San Francisco Bay Area at Santa Clara, California. As this was the 50th Super Bowl, the league emphasized the \"golden anniversary\" with various gold-themed initiatives, as well as temporarily suspending the tradition of naming each Super Bowl game with Roman numerals (under which the game would have been known as \"Super Bowl L\"), so that the logo could prominently feature the Arabic numerals 50.Super Bowl 50 took place in",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 194,
+   "ans_pos": 101,
+   "n_doc": 194,
+   "ans_in_window": 1
+  },
+  {
+   "id": "56be4db0acb8001400a502ef#2",
+   "answer": "Denver Broncos",
+   "labels": [
+    "Denver Broncos"
+   ],
+   "prompt": "Super Bowl 50 was an American football game to determine the champion of the National Football League (NFL) for the 2015 season. The American Football Conference (AFC) champion Denver Broncos defeated the National Football Conference (NFC) champion Carolina Panthers 24–10 to earn their third Super Bowl title. The game was played on February 7, 2016, at Levi's Stadium in the San Francisco Bay Area at Santa Clara, California. As this was the 50th Super Bowl, the league emphasized the \"golden anniversary\" with various gold-themed initiatives, as well as temporarily suspending the tradition of naming each Super Bowl game with Roman numerals (under which the game would have been known as \"Super Bowl L\"), so that the logo could prominently feature the Arabic numerals 50.The NFL team that won Super Bowl 50 was the",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 198,
+   "ans_pos": 43,
+   "n_doc": 198,
+   "ans_in_window": 1
+  },
+  {
+   "id": "56be8e613aeaaa14008c90d2#3",
+   "answer": "February 7, 2016",
+   "labels": [
+    "February 7, 2016"
+   ],
+   "prompt": "Super Bowl 50 was an American football game to determine the champion of the National Football League (NFL) for the 2015 season. The American Football Conference (AFC) champion Denver Broncos defeated the National Football Conference (NFC) champion Carolina Panthers 24–10 to earn their third Super Bowl title. The game was played on February 7, 2016, at Levi's Stadium in the San Francisco Bay Area at Santa Clara, California. As this was the 50th Super Bowl, the league emphasized the \"golden anniversary\" with various gold-themed initiatives, as well as temporarily suspending the tradition of naming each Super Bowl game with Roman numerals (under which the game would have been known as \"Super Bowl L\"), so that the logo could prominently feature the Arabic numerals 50.The game was played on",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 191,
+   "ans_pos": 78,
+   "n_doc": 191,
+   "ans_in_window": 1
+  },
+  {
+   "id": "56be8e613aeaaa14008c90d3#4",
+   "answer": "American Football Conference",
+   "labels": [
+    "American Football Conference"
+   ],
+   "prompt": "Super Bowl 50 was an American football game to determine the champion of the National Football League (NFL) for the 2015 season. The American Football Conference (AFC) champion Denver Broncos defeated the National Football Conference (NFC) champion Carolina Panthers 24–10 to earn their third Super Bowl title. The game was played on February 7, 2016, at Levi's Stadium in the San Francisco Bay Area at Santa Clara, California. As this was the 50th Super Bowl, the league emphasized the \"golden anniversary\" with various gold-themed initiatives, as well as temporarily suspending the tradition of naming each Super Bowl game with Roman numerals (under which the game would have been known as \"Super Bowl L\"), so that the logo could prominently feature the Arabic numerals 50.The AFC is short for",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 192,
+   "ans_pos": 35,
+   "n_doc": 192,
+   "ans_in_window": 1
+  },
+  {
+   "id": "56bea9923aeaaa14008c91ba#5",
+   "answer": "American Football Conference",
+   "labels": [
+    "American Football Conference"
+   ],
+   "prompt": "Super Bowl 50 was an American football game to determine the champion of the National Football League (NFL) for the 2015 season. The American Football Conference (AFC) champion Denver Broncos defeated the National Football Conference (NFC) champion Carolina Panthers 24–10 to earn their third Super Bowl title. The game was played on February 7, 2016, at Levi's Stadium in the San Francisco Bay Area at Santa Clara, California. As this was the 50th Super Bowl, the league emphasized the \"golden anniversary\" with various gold-themed initiatives, as well as temporarily suspending the tradition of naming each Super Bowl game with Roman numerals (under which the game would have been known as \"Super Bowl L\"), so that the logo could prominently feature the Arabic numerals 50.AFC stands for",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 190,
+   "ans_pos": 35,
+   "n_doc": 190,
+   "ans_in_window": 1
+  },
+  {
+   "id": "56bea9923aeaaa14008c91bb#6",
+   "answer": "February 7, 2016",
+   "labels": [
+    "February 7, 2016"
+   ],
+   "prompt": "Super Bowl 50 was an American football game to determine the champion of the National Football League (NFL) for the 2015 season. The American Football Conference (AFC) champion Denver Broncos defeated the National Football Conference (NFC) champion Carolina Panthers 24–10 to earn their third Super Bowl title. The game was played on February 7, 2016, at Levi's Stadium in the San Francisco Bay Area at Santa Clara, California. As this was the 50th Super Bowl, the league emphasized the \"golden anniversary\" with various gold-themed initiatives, as well as temporarily suspending the tradition of naming each Super Bowl game with Roman numerals (under which the game would have been known as \"Super Bowl L\"), so that the logo could prominently feature the Arabic numerals 50.The Super Bowl was played on",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 192,
+   "ans_pos": 78,
+   "n_doc": 192,
+   "ans_in_window": 1
+  },
+  {
+   "id": "56beace93aeaaa14008c91e0#7",
+   "answer": "Levi's Stadium",
+   "labels": [
+    "Levi's Stadium"
+   ],
+   "prompt": "Super Bowl 50 was an American football game to determine the champion of the National Football League (NFL) for the 2015 season. The American Football Conference (AFC) champion Denver Broncos defeated the National Football Conference (NFC) champion Carolina Panthers 24–10 to earn their third Super Bowl title. The game was played on February 7, 2016, at Levi's Stadium in the San Francisco Bay Area at Santa Clara, California. As this was the 50th Super Bowl, the league emphasized the \"golden anniversary\" with various gold-themed initiatives, as well as temporarily suspending the tradition of naming each Super Bowl game with Roman numerals (under which the game would have been known as \"Super Bowl L\"), so that the logo could prominently feature the Arabic numerals 50.Super Bowl 50 took place in",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 194,
+   "ans_pos": 89,
+   "n_doc": 194,
+   "ans_in_window": 1
+  },
+  {
+   "id": "56beace93aeaaa14008c91e1#8",
+   "answer": "Santa Clara",
+   "labels": [
+    "Santa Clara"
+   ],
+   "prompt": "Super Bowl 50 was an American football game to determine the champion of the National Football League (NFL) for the 2015 season. The American Football Conference (AFC) champion Denver Broncos defeated the National Football Conference (NFC) champion Carolina Panthers 24–10 to earn their third Super Bowl title. The game was played on February 7, 2016, at Levi's Stadium in the San Francisco Bay Area at Santa Clara, California. As this was the 50th Super Bowl, the league emphasized the \"golden anniversary\" with various gold-themed initiatives, as well as temporarily suspending the tradition of naming each Super Bowl game with Roman numerals (under which the game would have been known as \"Super Bowl L\"), so that the logo could prominently feature the Arabic numerals 50.Super Bowl 50 took place in the city of",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 197,
+   "ans_pos": 101,
+   "n_doc": 197,
+   "ans_in_window": 1
+  },
+  {
+   "id": "56beace93aeaaa14008c91e2#9",
+   "answer": "Super Bowl L",
+   "labels": [
+    "Super Bowl L"
+   ],
+   "prompt": "Super Bowl 50 was an American football game to determine the champion of the National Football League (NFL) for the 2015 season. The American Football Conference (AFC) champion Denver Broncos defeated the National Football Conference (NFC) champion Carolina Panthers 24–10 to earn their third Super Bowl title. The game was played on February 7, 2016, at Levi's Stadium in the San Francisco Bay Area at Santa Clara, California. As this was the 50th Super Bowl, the league emphasized the \"golden anniversary\" with various gold-themed initiatives, as well as temporarily suspending the tradition of naming each Super Bowl game with Roman numerals (under which the game would have been known as \"Super Bowl L\"), so that the logo could prominently feature the Arabic numerals 50.If Roman numerals were used, Super Bowl 50 would have been called",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 202,
+   "ans_pos": 164,
+   "n_doc": 202,
+   "ans_in_window": 1
+  },
+  {
+   "id": "56beace93aeaaa14008c91e3#10",
+   "answer": "the 2015 season",
+   "labels": [
+    "the 2015 season"
+   ],
+   "prompt": "Super Bowl 50 was an American football game to determine the champion of the National Football League (NFL) for the 2015 season. The American Football Conference (AFC) champion Denver Broncos defeated the National Football Conference (NFC) champion Carolina Panthers 24–10 to earn their third Super Bowl title. The game was played on February 7, 2016, at Levi's Stadium in the San Francisco Bay Area at Santa Clara, California. As this was the 50th Super Bowl, the league emphasized the \"golden anniversary\" with various gold-themed initiatives, as well as temporarily suspending the tradition of naming each Super Bowl game with Roman numerals (under which the game would have been known as \"Super Bowl L\"), so that the logo could prominently feature the Arabic numerals 50.Super Bowl 50 determined the NFL champion for",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 196,
+   "ans_pos": 26,
+   "n_doc": 196,
+   "ans_in_window": 1
+  },
+  {
+   "id": "56bf10f43aeaaa14008c94fd#11",
+   "answer": "2015",
+   "labels": [
+    "2015"
+   ],
+   "prompt": "Super Bowl 50 was an American football game to determine the champion of the National Football League (NFL) for the 2015 season. The American Football Conference (AFC) champion Denver Broncos defeated the National Football Conference (NFC) champion Carolina Panthers 24–10 to earn their third Super Bowl title. The game was played on February 7, 2016, at Levi's Stadium in the San Francisco Bay Area at Santa Clara, California. As this was the 50th Super Bowl, the league emphasized the \"golden anniversary\" with various gold-themed initiatives, as well as temporarily suspending the tradition of naming each Super Bowl game with Roman numerals (under which the game would have been known as \"Super Bowl L\"), so that the logo could prominently feature the Arabic numerals 50.The Denver Broncos secured a Super Bowl title for the third time in the year",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 202,
+   "ans_pos": 27,
+   "n_doc": 202,
+   "ans_in_window": 1
+  },
+  {
+   "id": "56bf10f43aeaaa14008c94fe#12",
+   "answer": "Santa Clara",
+   "labels": [
+    "Santa Clara"
+   ],
+   "prompt": "Super Bowl 50 was an American football game to determine the champion of the National Football League (NFL) for the 2015 season. The American Football Conference (AFC) champion Denver Broncos defeated the National Football Conference (NFC) champion Carolina Panthers 24–10 to earn their third Super Bowl title. The game was played on February 7, 2016, at Levi's Stadium in the San Francisco Bay Area at Santa Clara, California. As this was the 50th Super Bowl, the league emphasized the \"golden anniversary\" with various gold-themed initiatives, as well as temporarily suspending the tradition of naming each Super Bowl game with Roman numerals (under which the game would have been known as \"Super Bowl L\"), so that the logo could prominently feature the Arabic numerals 50.Super Bowl 50 took place in the city of",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 197,
+   "ans_pos": 101,
+   "n_doc": 197,
+   "ans_in_window": 1
+  },
+  {
+   "id": "56bf10f43aeaaa14008c94ff#13",
+   "answer": "Levi's Stadium",
+   "labels": [
+    "Levi's Stadium"
+   ],
+   "prompt": "Super Bowl 50 was an American football game to determine the champion of the National Football League (NFL) for the 2015 season. The American Football Conference (AFC) champion Denver Broncos defeated the National Football Conference (NFC) champion Carolina Panthers 24–10 to earn their third Super Bowl title. The game was played on February 7, 2016, at Levi's Stadium in the San Francisco Bay Area at Santa Clara, California. As this was the 50th Super Bowl, the league emphasized the \"golden anniversary\" with various gold-themed initiatives, as well as temporarily suspending the tradition of naming each Super Bowl game with Roman numerals (under which the game would have been known as \"Super Bowl L\"), so that the logo could prominently feature the Arabic numerals 50.Super Bowl 50 took place in",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 194,
+   "ans_pos": 89,
+   "n_doc": 194,
+   "ans_in_window": 1
+  },
+  {
+   "id": "56bf10f43aeaaa14008c9500#14",
+   "answer": "24–10",
+   "labels": [
+    "24–10"
+   ],
+   "prompt": "Super Bowl 50 was an American football game to determine the champion of the National Football League (NFL) for the 2015 season. The American Football Conference (AFC) champion Denver Broncos defeated the National Football Conference (NFC) champion Carolina Panthers 24–10 to earn their third Super Bowl title. The game was played on February 7, 2016, at Levi's Stadium in the San Francisco Bay Area at Santa Clara, California. As this was the 50th Super Bowl, the league emphasized the \"golden anniversary\" with various gold-themed initiatives, as well as temporarily suspending the tradition of naming each Super Bowl game with Roman numerals (under which the game would have been known as \"Super Bowl L\"), so that the logo could prominently feature the Arabic numerals 50.The final score of Super Bowl 50 was",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 196,
+   "ans_pos": 59,
+   "n_doc": 196,
+   "ans_in_window": 1
+  },
+  {
+   "id": "56bf10f43aeaaa14008c9501#15",
+   "answer": "February 7, 2016",
+   "labels": [
+    "February 7, 2016"
+   ],
+   "prompt": "Super Bowl 50 was an American football game to determine the champion of the National Football League (NFL) for the 2015 season. The American Football Conference (AFC) champion Denver Broncos defeated the National Football Conference (NFC) champion Carolina Panthers 24–10 to earn their third Super Bowl title. The game was played on February 7, 2016, at Levi's Stadium in the San Francisco Bay Area at Santa Clara, California. As this was the 50th Super Bowl, the league emphasized the \"golden anniversary\" with various gold-themed initiatives, as well as temporarily suspending the tradition of naming each Super Bowl game with Roman numerals (under which the game would have been known as \"Super Bowl L\"), so that the logo could prominently feature the Arabic numerals 50.Super Bowl 50 took place on",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 194,
+   "ans_pos": 78,
+   "n_doc": 194,
+   "ans_in_window": 1
+  },
+  {
+   "id": "56d20362e7d4791d009025e8#16",
+   "answer": "2015",
+   "labels": [
+    "2015"
+   ],
+   "prompt": "Super Bowl 50 was an American football game to determine the champion of the National Football League (NFL) for the 2015 season. The American Football Conference (AFC) champion Denver Broncos defeated the National Football Conference (NFC) champion Carolina Panthers 24–10 to earn their third Super Bowl title. The game was played on February 7, 2016, at Levi's Stadium in the San Francisco Bay Area at Santa Clara, California. As this was the 50th Super Bowl, the league emphasized the \"golden anniversary\" with various gold-themed initiatives, as well as temporarily suspending the tradition of naming each Super Bowl game with Roman numerals (under which the game would have been known as \"Super Bowl L\"), so that the logo could prominently feature the Arabic numerals 50.Super Bowl 50 took place in the year",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 196,
+   "ans_pos": 27,
+   "n_doc": 196,
+   "ans_in_window": 1
+  },
+  {
+   "id": "56d20362e7d4791d009025e9#17",
+   "answer": "Denver Broncos",
+   "labels": [
+    "Denver Broncos"
+   ],
+   "prompt": "Super Bowl 50 was an American football game to determine the champion of the National Football League (NFL) for the 2015 season. The American Football Conference (AFC) champion Denver Broncos defeated the National Football Conference (NFC) champion Carolina Panthers 24–10 to earn their third Super Bowl title. The game was played on February 7, 2016, at Levi's Stadium in the San Francisco Bay Area at Santa Clara, California. As this was the 50th Super Bowl, the league emphasized the \"golden anniversary\" with various gold-themed initiatives, as well as temporarily suspending the tradition of naming each Super Bowl game with Roman numerals (under which the game would have been known as \"Super Bowl L\"), so that the logo could prominently feature the Arabic numerals 50.The team that was the AFC champion was the",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 196,
+   "ans_pos": 43,
+   "n_doc": 196,
+   "ans_in_window": 1
+  },
+  {
+   "id": "56d20362e7d4791d009025ea#18",
+   "answer": "Carolina Panthers",
+   "labels": [
+    "Carolina Panthers"
+   ],
+   "prompt": "Super Bowl 50 was an American football game to determine the champion of the National Football League (NFL) for the 2015 season. The American Football Conference (AFC) champion Denver Broncos defeated the National Football Conference (NFC) champion Carolina Panthers 24–10 to earn their third Super Bowl title. The game was played on February 7, 2016, at Levi's Stadium in the San Francisco Bay Area at Santa Clara, California. As this was the 50th Super Bowl, the league emphasized the \"golden anniversary\" with various gold-themed initiatives, as well as temporarily suspending the tradition of naming each Super Bowl game with Roman numerals (under which the game would have been known as \"Super Bowl L\"), so that the logo could prominently feature the Arabic numerals 50.The team that was the NFC champion is the",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 196,
+   "ans_pos": 56,
+   "n_doc": 196,
+   "ans_in_window": 1
+  },
+  {
+   "id": "56d20362e7d4791d009025eb#19",
+   "answer": "Denver Broncos",
+   "labels": [
+    "Denver Broncos"
+   ],
+   "prompt": "Super Bowl 50 was an American football game to determine the champion of the National Football League (NFL) for the 2015 season. The American Football Conference (AFC) champion Denver Broncos defeated the National Football Conference (NFC) champion Carolina Panthers 24–10 to earn their third Super Bowl title. The game was played on February 7, 2016, at Levi's Stadium in the San Francisco Bay Area at Santa Clara, California. As this was the 50th Super Bowl, the league emphasized the \"golden anniversary\" with various gold-themed initiatives, as well as temporarily suspending the tradition of naming each Super Bowl game with Roman numerals (under which the game would have been known as \"Super Bowl L\"), so that the logo could prominently feature the Arabic numerals 50.Super Bowl 50 was won by the",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 195,
+   "ans_pos": 43,
+   "n_doc": 195,
+   "ans_in_window": 1
+  }
+ ],
+ "dropped": {
+  "no_centre": 0,
+  "not_found": 0
+ },
+ "items_sha256": "4a8e5026179633f73878048dd8ff85868c49e1f6259b250c6f8f867bfcd150d3",
+ "time": "2026-11-30T11:10:22+09:00"
+}

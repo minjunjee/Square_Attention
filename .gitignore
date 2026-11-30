@@ -1,14 +1,40 @@
 # environments and caches
 .venv/
-.venv_tc/
-.venv
-.venv_tc
 __pycache__/
-# trained models and per-run logs stay on the server (results/res_server.jsonl has every run's numbers)
-ckpt/
+.ipynb_checkpoints/
+*.egg-info/
+# on the server: models, resume states, per-run logs and pool locks (big or temporary; results/ keeps every number)
 ckpt
-logs/*/[0-9]*.log
+ckpt/
+logs/
 locks/
-# which GPUs this machine may use: copy gpu_allowlist.example.txt and edit (see README)
-gpu_allowlist.txt
-.worktrees/
+# time-limited GPU grants from the user (see scripts/cs103.sh)
+gpu_grant.txt
+_orig_poc_fair.py
+.obsidian/
+dashboard/status.json
+dashboard/status.json.tmp
+dashboard/research_clock.json
+dashboard/research_clock.tmp
+.venv_dash/
+dashboard/.pids
+dashboard/collect.log
+dashboard/.last_*
+dashboard/.writer.py
+dashboard/problems.txt
+dashboard/.runs_*.json
+dashboard/index.html.tmp
+tmp/
+dashboard/.auth
+dashboard/.public_pids
+dashboard/public_*.log
+# second copy of the servers run logs (see scripts/backup.sh); results under backup/ ARE committed
+backup/*/run_logs/
+# collector state files (rewritten every poll) and page backups
+dashboard/.fetch_*.pid
+dashboard/.mlml_*
+dashboard/.gpus_*
+dashboard/.ok_*
+dashboard/.disk_last
+dashboard/.sync_mismatch_prev
+dashboard/index.html.bak_*

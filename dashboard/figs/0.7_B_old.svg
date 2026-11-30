@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="1000" height="500" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <defs>
+    <marker id="ab" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d9480f"/></marker>
+  </defs>
+  <rect width="1000" height="500" fill="#ffffff"/>
+  <text x="16" y="30" font-size="16" fill="#0f1115" font-weight="700">1억 파라미터 실제 글 모델: 2번째와 6번째 층만 바꾼 네 모델 (6억 token, seed 3개씩)</text>
+  <rect x="16" y="44" width="14" height="14" rx="3" fill="#f2f3f6" stroke="#c9ced6"/>
+  <text x="38" y="56" font-size="13" fill="#454b55">앞선 실험에 있던 모델</text>
+  <rect x="216" y="44" width="14" height="14" rx="3" fill="#fff1e6" stroke="#d9480f" stroke-width="1.6"/>
+  <text x="238" y="56" font-size="13" fill="#454b55">이 후보에서 새로 넣은 모델</text>
+
+  <rect x="16" y="76" width="226" height="200" rx="10" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="30" y="102" font-size="15" fill="#0f1115" font-weight="700">기존 층 (gdn)</text>
+  <text x="30" y="130" font-size="13" fill="#454b55">키·값·질문: 각자의 투영</text>
+  <text x="30" y="152" font-size="13" fill="#454b55">짧은 합성곱 (최근 4 token)</text>
+  <text x="30" y="174" font-size="13" fill="#454b55">상태를 한 번 읽음</text>
+  <text x="30" y="248" font-size="13" fill="#0f1115" font-weight="700">0.6_F seed 0: 3.8387</text>
+  <text x="30" y="266" font-size="13" fill="#454b55">seed 셋의 흔들림 약 0.08</text>
+
+  <rect x="262" y="76" width="226" height="200" rx="10" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="276" y="102" font-size="15" fill="#0f1115" font-weight="700">자리 섞기만 (gdn_shift)</text>
+  <text x="276" y="130" font-size="13" fill="#454b55">키·값·질문: 각자의 투영</text>
+  <text x="276" y="152" font-size="13" fill="#454b55">최근 12 token 섞기</text>
+  <text x="276" y="174" font-size="13" fill="#454b55">(키는 한 token 앞에서 시작)</text>
+  <text x="276" y="196" font-size="13" fill="#454b55">상태를 한 번 읽음</text>
+  <text x="276" y="248" font-size="13" fill="#0f1115" font-weight="700">처음 재는 모델</text>
+
+  <rect x="508" y="76" width="226" height="200" rx="10" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="522" y="102" font-size="15" fill="#0f1115" font-weight="700">같은 코드 (square0)</text>
+  <text x="522" y="130" font-size="13" fill="#454b55">키·값·질문: 투영 하나</text>
+  <text x="522" y="152" font-size="13" fill="#454b55">최근 12 token 섞기</text>
+  <text x="522" y="174" font-size="13" fill="#454b55">(키는 한 token 앞에서 시작)</text>
+  <text x="522" y="196" font-size="13" fill="#454b55">상태를 한 번 읽음</text>
+  <text x="522" y="248" font-size="13" fill="#0f1115" font-weight="700">0.6_F seed 0: 3.7527</text>
+
+  <rect x="754" y="76" width="230" height="200" rx="10" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="768" y="102" font-size="15" fill="#0f1115" font-weight="700">여러 번 따라가기 (square_final)</text>
+  <text x="768" y="130" font-size="13" fill="#454b55">같은 코드 + 같은 섞기</text>
+  <text x="768" y="152" font-size="13" fill="#454b55">읽은 값을 다시 질문으로</text>
+  <text x="768" y="174" font-size="13" fill="#454b55">학습 때 2·4·8번 가운데 뽑음</text>
+  <text x="768" y="196" font-size="13" fill="#454b55">시험은 8번</text>
+  <text x="768" y="248" font-size="13" fill="#0f1115" font-weight="700">0.6_F seed 0: 3.7432</text>
+
+  <path d="M252 300 H498" stroke="#d9480f" stroke-width="1.8" fill="none" marker-start="url(#ab)" marker-end="url(#ab)"/>
+  <path d="M498 330 H744" stroke="#d9480f" stroke-width="1.8" fill="none" marker-start="url(#ab)" marker-end="url(#ab)"/>
+  <path d="M744 360 H990" stroke="#d9480f" stroke-width="1.8" fill="none" marker-start="url(#ab)" marker-end="url(#ab)"/>
+  <text x="270" y="294" font-size="13" fill="#454b55">자리 섞기의 몫</text>
+  <text x="516" y="324" font-size="13" fill="#d9480f" font-weight="700">(b) 같은 코드의 몫</text>
+  <text x="762" y="354" font-size="13" fill="#d9480f" font-weight="700">(a) 여러 번 따라가기의 몫</text>
+
+  <text x="16" y="402" font-size="14" fill="#0f1115" font-weight="700">판정 (결과 전에 정함, 검증 손실만 씀)</text>
+  <text x="16" y="428" font-size="13" fill="#454b55">(a) square_final − square0 &lt; 0, seed 셋 짝 구간이 0 밖, 크기 &gt; 기존 층 seed 표준편차의 절반 → 채택</text>
+  <text x="16" y="452" font-size="13" fill="#454b55">(b) square0 − gdn_shift &lt; 0, 구간이 0 밖  ·  (c) 기존 층과의 차이가 학습 100%에서 50%의 80% 이상</text>
+  <text x="16" y="476" font-size="13" fill="#454b55">(a)가 안 되고 (b)와 (c)가 되면 일부 채택(주장이 같은 코드로 옮겨 감), 그 밖은 기각</text>
+</svg>

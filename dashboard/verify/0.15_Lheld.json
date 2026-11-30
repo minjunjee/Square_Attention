@@ -1,0 +1,8 @@
+{
+ "version": "0.15_Lheld",
+ "notebook": "code/0.15/0.15_Lheld 겹치지 않는 512문항에서 첫 토큰 재평가.ipynb",
+ "notebook_sha256": "dac7ec0248f6f58ef30b0b5992329c1e663dacd9f6d555ed53dd4aa50693a8a5",
+ "verdict": "PASS",
+ "how": "root 독립 점검: Lword/Lheld의 choices, decode, all_text_lora, LoRA, score AST 완전 일치. 고정 salt+ID 순서, 기존 훈련 256·검증 128·과거 독립 512에서 ID 및 정규화 질문 제외, 고유 512와 중복 0 확인.",
+ "recorded": "2026-11-30 05:08 KST"
+}

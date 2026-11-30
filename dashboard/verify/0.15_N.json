@@ -1,0 +1,8 @@
+{
+ "version": "0.15_N",
+ "notebook": "code/0.15/0.15_N 앵커에 저장한 원래 질의로 과거 앵커 다시 읽기.ipynb",
+ "notebook_sha256": "596fd6bfa611dc9ff15614e40ffdbc21419beec5f85fccd680cd25edf4acf536",
+ "verdict": "PASS",
+ "how": "작성자 자가 점검. 격리 pyflakes와 AST 통과, 네 행이 같은 원본/LoRA/마스크·연산량에서 시작. cs103 장부 상한을 첫 GPU 텐서 전에 적용. 독립 코드와 캐시 점검은 probe에서 기록한다. 별도 동료가 W32·stride16 경계, 최대 41위치, 현재 질의 미래 차단, 방향 교란의 범위와 route 변환의 총 질량 보존을 독립 검토했다. 실제 4개 probe에서 캐시 및 독립 기준 상대오차 0.36% 이내.",
+ "recorded": "2026-11-30 05:07 KST"
+}

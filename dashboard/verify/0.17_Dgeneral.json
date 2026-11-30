@@ -1,0 +1,8 @@
+{
+ "version": "0.17_Dgeneral",
+ "notebook": "code/0.17/0.17_Dgeneral 문서 경로 학습 뒤 일반 글과 상식 선택.ipynb",
+ "notebook_sha256": "2edc02bdc89d1adffc3a2822bd6462f186753404b42a72c74b34245d9abdd3f4",
+ "verdict": "PASS",
+ "how": "노트북 2edc02bd. 동료 write_0948이 두 부모 SHA, 정상 입력 답·NLL 재현, PIQA 1838, 문서짝·두 시드·여섯 비교, cap+2 장부와 GPU guard를 별도 검토. AST 통과.",
+ "recorded": "2026-11-30 09:49 KST"
+}

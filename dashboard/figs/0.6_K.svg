@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="1000" height="400" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#868c96"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d9480f"/></marker>
+  </defs>
+  <rect width="1000" height="400" fill="#ffffff"/>
+  <rect x="16" y="14" width="14" height="14" rx="3" fill="#f2f3f6" stroke="#c9ced6"/>
+  <text x="38" y="26" font-size="12.5" fill="#454b55">기존 그대로</text>
+  <rect x="122" y="14" width="14" height="14" rx="3" fill="#fff1e6" stroke="#d9480f" stroke-width="1.6"/>
+  <text x="144" y="26" font-size="12.5" fill="#454b55">이 후보가 줄이려는 곳</text>
+  <text x="16" y="62" font-size="13.5" fill="#0f1115" font-weight="700" text-anchor="start">새 층의 학습 한 번(문맥 4천 토큰, 4번 반복, 58 ms)이 쓰는 시간</text>
+  <rect x="16" y="76" width="285.9" height="56" rx="10" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="158.95" y="109.0" text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">16.8 ms</text>
+  <rect x="304.9" y="76" width="213.6" height="56" rx="10" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="411.7" y="109.0" text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">12.6 ms</text>
+  <rect x="521.5" y="76" width="136.3" height="56" rx="10" fill="#fff1e6" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="589.65" y="109.0" text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">8.1 ms</text>
+  <rect x="660.8" y="76" width="24.5" height="56" rx="10" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="673.05" y="109.0" text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">1.6 ms</text>
+  <rect x="688.3" y="76" width="292.7" height="56" rx="10" fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="834.65" y="109.0" text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">17.2 ms</text>
+  <text x="20" y="152" font-size="12.5" fill="#454b55" text-anchor="start">상태를 만들고</text>
+  <text x="20" y="170" font-size="12.5" fill="#454b55" text-anchor="start">거슬러 가는 계산</text>
+  <text x="308.85257548845476" y="152" font-size="12.5" fill="#454b55" text-anchor="start">더하기, 상수 곱,</text>
+  <text x="308.85257548845476" y="170" font-size="12.5" fill="#454b55" text-anchor="start">16↔32비트 옮기기 14번</text>
+  <text x="525.4920071047957" y="152" font-size="12.5" fill="#454b55" text-anchor="start">역전파 프로그램의</text>
+  <text x="525.4920071047957" y="170" font-size="12.5" fill="#454b55" text-anchor="start">반복과 무관한 몫</text>
+  <text x="692.2699822380107" y="152" font-size="12.5" fill="#454b55" text-anchor="start">반복 한 번에 4.3 ms</text>
+  <text x="692.2699822380107" y="170" font-size="12.5" fill="#454b55" text-anchor="start">(손대지 않는다)</text>
+  <path d="M16 196 H684" stroke="#454b55" stroke-width="1.4" fill="none"/>
+  <text x="16" y="214" font-size="12.5" fill="#0f1115" font-weight="700" text-anchor="start">반복과 무관한 몫 40 ms = 기존 층(20 ms)의 2배</text>
+  <path d="M690 196 H984" stroke="#868c96" stroke-width="1.4" fill="none"/>
+  <text x="984" y="214" font-size="12.5" fill="#454b55" text-anchor="end">반복 몫</text>
+  <text x="16" y="252" font-size="12.5" fill="#d9480f" font-weight="700" text-anchor="start">① 상태 계산 가운데 3.4 ms는 역전파에서 상태를 다시 만드는 데 든다. 순전파에서 만든 것을 들고 있다가 쓴다</text>
+  <text x="16" y="276" font-size="12.5" fill="#d9480f" font-weight="700" text-anchor="start">② 프로그램 밖의 단순 계산 12.6 ms를 GPU 프로그램 안으로 넣는다 (출력을 바로 쓰고, 기울기를 받은 그대로 읽는다)</text>
+  <text x="16" y="300" font-size="12.5" fill="#d9480f" font-weight="700" text-anchor="start">③ 역전파 프로그램이 누적 버퍼를 0으로 채우고 다시 읽는 일을 없앤다 (첫 반복에서 그냥 쓴다)</text>
+  <text x="16" y="336" font-size="12.5" fill="#454b55" text-anchor="start">계산하는 값은 그대로다. 세 가지를 차례로 쌓고, 쌓을 때마다 출력과 기울기가 같은지 확인한 뒤 시간을 잰다</text>
+  <text x="16" y="360" font-size="12.5" fill="#454b55" text-anchor="start">기준: 반복과 무관한 몫이 기존 층의 1.3배 이하, 4번 반복에서 층 전체가 2.0배 이하</text>
+  <text x="16" y="384" font-size="12.5" fill="#454b55" text-anchor="start">함께 재는 싼 설정: 반복 4·2번, 뒤쪽 절반만 미분, head의 절반만 여러 번 읽기, head 차원 64</text>
+</svg>

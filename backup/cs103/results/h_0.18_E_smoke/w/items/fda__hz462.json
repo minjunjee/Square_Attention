@@ -1,0 +1,336 @@
+{
+ "settings": {
+  "version": "0.10_H items v1",
+  "tokenizer": "fla-hub/transformer-1.3B-100B",
+  "files": {
+   "swde": {
+    "repo": "hazyresearch/based-swde",
+    "rev": "27f0223028a5d1ce174011051d3d22a5fafda830",
+    "file": "data/validation-00000-of-00001.parquet",
+    "sha": "5a23577a07a8318667d0f1d353a46dda7716c7d60af6a1c8e676b2c56397980a"
+   },
+   "fda": {
+    "repo": "hazyresearch/based-fda",
+    "rev": "42569d301e12fbcf8d5a69e04e892aa013e20314",
+    "file": "data/validation-00000-of-00001.parquet",
+    "sha": "8be771261b43c826e39525697ca6b2d84102e5034066781221f171504c1a2542"
+   },
+   "squad": {
+    "repo": "hazyresearch/based-squad",
+    "rev": "d152c14c2d7d8d5114db4cb1306eee547bdbb5a7",
+    "file": "data/validation-00000-of-00001.parquet",
+    "sha": "a97003a58c17f401670ef1f86991a4b64da56ed13096425423d36641370d0248"
+   },
+   "nq": {
+    "repo": "hazyresearch/based_nq_2048",
+    "rev": "d3338c4e6d8ead085e20b880376ff83399f5a0dc",
+    "file": "data/validation-00000-of-00001.parquet",
+    "sha": "6ff0096087092c51068b7608f1779f00a899cc8b8895146d3fca0c131af59d1f"
+   },
+   "triviaqa": {
+    "repo": "hazyresearch/based_triviaqa",
+    "rev": "5c39988c6a2b8d71b39582b469dec5f21d255666",
+    "file": "data/validation-00000-of-00001.parquet",
+    "sha": "660a6c4c9872a6a7bd820d36b1eb189e7a83e3c7a354d3e51f7e703c7cf9cfbe"
+   },
+   "drop": {
+    "repo": "hazyresearch/based_drop",
+    "rev": "ad796806f1b90189fa5728ae8c25830707e47864",
+    "file": "data/validation-00000-of-00001.parquet",
+    "sha": "f8ce7cad13065d838fe7c30736804c308f2585ab5605a102575f4688416ea11f"
+   }
+  },
+  "source": "HazyResearch/prefix-linear-attention main: lm_eval/api/task.py truncate_context, tasks/based_*/task.py doc_to_text",
+  "task": "fda",
+  "kind": "hz462",
+  "limit": 20
+ },
+ "items": [
+  {
+   "id": "idK153137_s0_e2000#0",
+   "answer": "Clearance of a new device",
+   "labels": [
+    "Clearance of a new device"
+   ],
+   "prompt": "STANTIAL EQUIVALENCE DETERMINATION DECISION SUMMARY A. 510(k) Number: K153137 B. Purpose for Submission: Clearance of a new device C. Measurand: Anti-PF4/Heparin Total Antibodies D. Type of Test: Automated, latex enhanced immuno-turbidimetric assay E. Applicant: Instrumentation Laboratory (IL) Co. F. Proprietary and Established Names: HemosIL HIT‐Ab(PF4‐H) HemosIL HIT‐Ab(PF4‐H) Controls G. Regulatory Information: 1. Regulation section: 21 CFR 864.7695, Platelet factor 4 radioimmunoassay 21 CFR 864.5425, Multipurpose system for in vitro coagulation studies 2. Classification: Class II 3. Product code: 2 LCO, Platelet factor 4 radioimmunoassay GGN, Plasma, Coagulation Control 4. Panel: Hematology (81) H. Intended Use: 1. Intended use(s): HemosIL HIT-Ab(PF4-H) is a qualitative, fully automated, latex enhanced immunoassay for the detection of anti-platelet factor 4/heparin (PF4/H) antibodies. The assay is for use in human 3.2% or 3.8% citrated plasma on the ACL TOP® Family of instruments in a laboratory setting. The result provided by the assay should be interpreted as either positive or negative based on the assay cut-off (1.0 U/mL). The positive or negative result aids in determining the risk for heparin induced thrombocytopenia (HIT) when used in conjunction with other laboratory and clinical findings. Anti-PF4/Heparin antibodies are commonly. Purpose for submission:",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 462,
+   "ans_pos": 44,
+   "n_doc": 2357,
+   "ans_in_window": 1
+  },
+  {
+   "id": "idK153137_s0_e2000#1",
+   "answer": "Anti-PF4/Heparin Total Antibodies",
+   "labels": [
+    "Anti-PF4/Heparin Total Antibodies"
+   ],
+   "prompt": "STANTIAL EQUIVALENCE DETERMINATION DECISION SUMMARY A. 510(k) Number: K153137 B. Purpose for Submission: Clearance of a new device C. Measurand: Anti-PF4/Heparin Total Antibodies D. Type of Test: Automated, latex enhanced immuno-turbidimetric assay E. Applicant: Instrumentation Laboratory (IL) Co. F. Proprietary and Established Names: HemosIL HIT‐Ab(PF4‐H) HemosIL HIT‐Ab(PF4‐H) Controls G. Regulatory Information: 1. Regulation section: 21 CFR 864.7695, Platelet factor 4 radioimmunoassay 21 CFR 864.5425, Multipurpose system for in vitro coagulation studies 2. Classification: Class II 3. Product code: 2 LCO, Platelet factor 4 radioimmunoassay GGN, Plasma, Coagulation Control 4. Panel: Hematology (81) H. Intended Use: 1. Intended use(s): HemosIL HIT-Ab(PF4-H) is a qualitative, fully automated, latex enhanced immunoassay for the detection of anti-platelet factor 4/heparin (PF4/H) antibodies. The assay is for use in human 3.2% or 3.8% citrated plasma on the ACL TOP® Family of instruments in a laboratory setting. The result provided by the assay should be interpreted as either positive or negative based on the assay cut-off (1.0 U/mL). The positive or negative result aids in determining the risk for heparin induced thrombocytopenia (HIT) when used in conjunction with other laboratory and clinical findings. Anti-PF4/Heparin antibodies are commonly. Measurand:",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 462,
+   "ans_pos": 58,
+   "n_doc": 2356,
+   "ans_in_window": 1
+  },
+  {
+   "id": "idK153137_s0_e2000#2",
+   "answer": "Automated, latex enhanced immuno-turbidimetric assay",
+   "labels": [
+    "Automated, latex enhanced immuno-turbidimetric assay"
+   ],
+   "prompt": "SUBSTANTIAL EQUIVALENCE DETERMINATION DECISION SUMMARY A. 510(k) Number: K153137 B. Purpose for Submission: Clearance of a new device C. Measurand: Anti-PF4/Heparin Total Antibodies D. Type of Test: Automated, latex enhanced immuno-turbidimetric assay E. Applicant: Instrumentation Laboratory (IL) Co. F. Proprietary and Established Names: HemosIL HIT‐Ab(PF4‐H) HemosIL HIT‐Ab(PF4‐H) Controls G. Regulatory Information: 1. Regulation section: 21 CFR 864.7695, Platelet factor 4 radioimmunoassay 21 CFR 864.5425, Multipurpose system for in vitro coagulation studies 2. Classification: Class II 3. Product code: 2 LCO, Platelet factor 4 radioimmunoassay GGN, Plasma, Coagulation Control 4. Panel: Hematology (81) H. Intended Use: 1. Intended use(s): HemosIL HIT-Ab(PF4-H) is a qualitative, fully automated, latex enhanced immunoassay for the detection of anti-platelet factor 4/heparin (PF4/H) antibodies. The assay is for use in human 3.2% or 3.8% citrated plasma on the ACL TOP® Family of instruments in a laboratory setting. The result provided by the assay should be interpreted as either positive or negative based on the assay cut-off (1.0 U/mL). The positive or negative result aids in determining the risk for heparin induced thrombocytopenia (HIT) when used in conjunction with other laboratory and clinical findings. Anti-PF4/Heparin antibodies are. Type of test:",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 462,
+   "ans_pos": 79,
+   "n_doc": 2356,
+   "ans_in_window": 1
+  },
+  {
+   "id": "idK153137_s0_e2000#3",
+   "answer": "Class II",
+   "labels": [
+    "Class II"
+   ],
+   "prompt": ") SUBSTANTIAL EQUIVALENCE DETERMINATION DECISION SUMMARY A. 510(k) Number: K153137 B. Purpose for Submission: Clearance of a new device C. Measurand: Anti-PF4/Heparin Total Antibodies D. Type of Test: Automated, latex enhanced immuno-turbidimetric assay E. Applicant: Instrumentation Laboratory (IL) Co. F. Proprietary and Established Names: HemosIL HIT‐Ab(PF4‐H) HemosIL HIT‐Ab(PF4‐H) Controls G. Regulatory Information: 1. Regulation section: 21 CFR 864.7695, Platelet factor 4 radioimmunoassay 21 CFR 864.5425, Multipurpose system for in vitro coagulation studies 2. Classification: Class II 3. Product code: 2 LCO, Platelet factor 4 radioimmunoassay GGN, Plasma, Coagulation Control 4. Panel: Hematology (81) H. Intended Use: 1. Intended use(s): HemosIL HIT-Ab(PF4-H) is a qualitative, fully automated, latex enhanced immunoassay for the detection of anti-platelet factor 4/heparin (PF4/H) antibodies. The assay is for use in human 3.2% or 3.8% citrated plasma on the ACL TOP® Family of instruments in a laboratory setting. The result provided by the assay should be interpreted as either positive or negative based on the assay cut-off (1.0 U/mL). The positive or negative result aids in determining the risk for heparin induced thrombocytopenia (HIT) when used in conjunction with other laboratory and clinical findings. Anti-PF4/Heparin antibodies. Classification:",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 462,
+   "ans_pos": 226,
+   "n_doc": 2356,
+   "ans_in_window": 1
+  },
+  {
+   "id": "idK153137_s0_e2000#4",
+   "answer": "Hematology (81)",
+   "labels": [
+    "Hematology (81)"
+   ],
+   "prompt": ": K153137 B. Purpose for Submission: Clearance of a new device C. Measurand: Anti-PF4/Heparin Total Antibodies D. Type of Test: Automated, latex enhanced immuno-turbidimetric assay E. Applicant: Instrumentation Laboratory (IL) Co. F. Proprietary and Established Names: HemosIL HIT‐Ab(PF4‐H) HemosIL HIT‐Ab(PF4‐H) Controls G. Regulatory Information: 1. Regulation section: 21 CFR 864.7695, Platelet factor 4 radioimmunoassay 21 CFR 864.5425, Multipurpose system for in vitro coagulation studies 2. Classification: Class II 3. Product code: 2 LCO, Platelet factor 4 radioimmunoassay GGN, Plasma, Coagulation Control 4. Panel: Hematology (81) H. Intended Use: 1. Intended use(s): HemosIL HIT-Ab(PF4-H) is a qualitative, fully automated, latex enhanced immunoassay for the detection of anti-platelet factor 4/heparin (PF4/H) antibodies. The assay is for use in human 3.2% or 3.8% citrated plasma on the ACL TOP® Family of instruments in a laboratory setting. The result provided by the assay should be interpreted as either positive or negative based on the assay cut-off (1.0 U/mL). The positive or negative result aids in determining the risk for heparin induced thrombocytopenia (HIT) when used in conjunction with other laboratory and clinical findings. Anti-PF4/Heparin antibodies are commonly found in patients with HIT. For use in adult population suspected of HIT. Not for use in isolation to exclude HIT. HemoslL HIT. Panel:",
+   "found": 1,
+   "start": 36,
+   "win_tokens": 462,
+   "ans_pos": 231,
+   "n_doc": 2356,
+   "ans_in_window": 1
+  },
+  {
+   "id": "idK153137_s0_e2000#5",
+   "answer": "Asserachrom HPIA Test kit from Diagnostica Stago",
+   "labels": [
+    "Asserachrom HPIA Test kit from Diagnostica Stago"
+   ],
+   "prompt": "-PVS complex (PF4 from human platelets complexed to PVS), in PBS buffer containing bovine serum albumin, stabilizers and preservative. Contains 0.02% Bronidox™ as a preservative. Calibrator: Lyophilized solution of a monoclonal anti- PF4-Heparin antibody in Tris buffer containing bovine serum albumin, stabilizers and preservative. Controls: The Low and High HIT‐Ab(PF4‐H) Controls are prepared by means of a dedicated process and contain different concentrations of humanized monoclonal anti‐PF4‐Heparin human IgG. • Low HIT Control: Control intended for the assessment of precision and accuracy of the assay at PF4/H antibody levels at or below the cut‐off. • High HIT Control: Control intended for the assessment of precision and accuracy of the assay at abnormal PF4/H antibody levels. J. Substantial Equivalence Information: 1. Predicate device name(s): Asserachrom HPIA Test kit from Diagnostica Stago 2. Predicate 510(k) number(s): K003767 3. Comparison with predicate: 4 Similarities Item Device Predicate Trade Names HemosIL HIT-Ab(PF4-H) HemosIL HIT-Ab(PF4-H) Controls (K153137) Asserachrom HPIA Test Kit (kit includes two control levels) (K003767) Measurand Anti-PF4/Heparin Total Antibodies Anti‐PF4/Heparin Total Antibodies Detection Method Absorbance (Turbimetric) Absorbance (Colorimetric) Intended Use HemosIL HIT-Ab(PF4-H) is a qualitative, fully automated, latex enhanced immunoassay for the detection of anti-platelet factor 4/heparin (PF4/H) antibodies. Predicate device name:",
+   "found": 1,
+   "start": 775,
+   "win_tokens": 462,
+   "ans_pos": 231,
+   "n_doc": 2356,
+   "ans_in_window": 1
+  },
+  {
+   "id": "idK153137_s0_e2000#6",
+   "answer": "Instrumentation Laboratory (IL) Co.",
+   "labels": [
+    "Instrumentation Laboratory (IL) Co."
+   ],
+   "prompt": ") SUBSTANTIAL EQUIVALENCE DETERMINATION DECISION SUMMARY A. 510(k) Number: K153137 B. Purpose for Submission: Clearance of a new device C. Measurand: Anti-PF4/Heparin Total Antibodies D. Type of Test: Automated, latex enhanced immuno-turbidimetric assay E. Applicant: Instrumentation Laboratory (IL) Co. F. Proprietary and Established Names: HemosIL HIT‐Ab(PF4‐H) HemosIL HIT‐Ab(PF4‐H) Controls G. Regulatory Information: 1. Regulation section: 21 CFR 864.7695, Platelet factor 4 radioimmunoassay 21 CFR 864.5425, Multipurpose system for in vitro coagulation studies 2. Classification: Class II 3. Product code: 2 LCO, Platelet factor 4 radioimmunoassay GGN, Plasma, Coagulation Control 4. Panel: Hematology (81) H. Intended Use: 1. Intended use(s): HemosIL HIT-Ab(PF4-H) is a qualitative, fully automated, latex enhanced immunoassay for the detection of anti-platelet factor 4/heparin (PF4/H) antibodies. The assay is for use in human 3.2% or 3.8% citrated plasma on the ACL TOP® Family of instruments in a laboratory setting. The result provided by the assay should be interpreted as either positive or negative based on the assay cut-off (1.0 U/mL). The positive or negative result aids in determining the risk for heparin induced thrombocytopenia (HIT) when used in conjunction with other laboratory and clinical findings. Anti-PF4/Heparin antibodies. Applicant:",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 462,
+   "ans_pos": 102,
+   "n_doc": 2357,
+   "ans_in_window": 1
+  },
+  {
+   "id": "idK153137_s8000_e10000#7",
+   "answer": "The labeling is sufficient and it satisfies the requirements of 21 CFR Part 809.10.",
+   "labels": [
+    "The labeling is sufficient and it satisfies the requirements of 21 CFR Part 809.10."
+   ],
+   "prompt": ": Bar code; manual entry 4. Specimen Sampling and Handling: Automated 5. Calibration: Automated, the calibrator is a component of the assay kit. 6. Quality Control: Two levels of control are recommended for a complete quality control program. HemosIL HIT-Ab(PF4-H) Controls Low and High are designed for this program. Each laboratory should establish its own mean and standard deviation, and should establish a quality control program to monitor laboratory testing. Controls should be analyzed at least once every 8 hour shift, in accordance with good laboratory practice. Refer to the instrument’s Operator’s Manual for additional information. P. Other Supportive Instrument Performance Characteristics Data Not Covered In The “Performance Characteristics” Section above: Q. Proposed Labeling: The labeling is sufficient and it satisfies the requirements of 21 CFR Part 809.10. R. Conclusion: The submitted information in this premarket notification is complete and supports a substantial equivalence decision. . Proposed labeling:",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 233,
+   "ans_pos": 174,
+   "n_doc": 233,
+   "ans_in_window": 1
+  },
+  {
+   "id": "idK153137_s8000_e10000#8",
+   "answer": "The submitted information in this premarket notification is complete and supports a substantial equivalence decision.",
+   "labels": [
+    "The submitted information in this premarket notification is complete and supports a substantial equivalence decision."
+   ],
+   "prompt": "imen Identification: Bar code; manual entry 4. Specimen Sampling and Handling: Automated 5. Calibration: Automated, the calibrator is a component of the assay kit. 6. Quality Control: Two levels of control are recommended for a complete quality control program. HemosIL HIT-Ab(PF4-H) Controls Low and High are designed for this program. Each laboratory should establish its own mean and standard deviation, and should establish a quality control program to monitor laboratory testing. Controls should be analyzed at least once every 8 hour shift, in accordance with good laboratory practice. Refer to the instrument’s Operator’s Manual for additional information. P. Other Supportive Instrument Performance Characteristics Data Not Covered In The “Performance Characteristics” Section above: Q. Proposed Labeling: The labeling is sufficient and it satisfies the requirements of 21 CFR Part 809.10. R. Conclusion: The submitted information in this premarket notification is complete and supports a substantial equivalence decision. . Conclusion:",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 235,
+   "ans_pos": 210,
+   "n_doc": 235,
+   "ans_in_window": 1
+  },
+  {
+   "id": "idK150041_s0_e2000#9",
+   "answer": "Clearance of a new device",
+   "labels": [
+    "Clearance of a new device"
+   ],
+   "prompt": "STANTIAL EQUIVALENCE DETERMINATION DECISION MEMORANDUM A. 510(k) Number: K150041 B. Purpose for Submission: Clearance of a new device C. Measurand: Coagulation factors (intrinsic and extrinsic pathway) and platelet aggregation D. Type of Test: Whole blood hemostasis E. Applicant: Coramed Technologies, LLC F. Proprietary and Established Names: CORA® (Coagulation Resonance Analysis) System The system includes the CORA instrument and the following reagents: CK (Citrated Kaolin), CRT (Citrated RapidTEG), CKH (Citrated Kaolin with Heparinase), and CFF (Citrated Functional Fibrinogen). G. Regulatory Information: 1. Regulation section: 21 CFR 864.5425, Multipurpose system for in vitro coagulation studies 21 CFR 864.5700, Automated platelet aggregation system 2. Classification: Class II 3. Product code: 2 JPA, System, Multipurpose For In Vitro Coagulation Control GGN, Plasma, Coagulation Control 4. Panel: Hematology (81) H. Intended Use: 1. Intended use(s): CORA Hemostasis System: The CORA System is intended for in vitro diagnostic use to provide semi-quantitative indications of the hemostasis state of a blood sample. The CORA System records the kinetic changes in a venous sample of 3.2% citrated whole blood as the sample clots, and retracts in real time. The system output consists of a table of numerical values for parameters R, K, Angle, MA, and FLEV. The CORA System provides specific blood modifiers, in the form of reagents dried-in-place within CORA Car. Purpose for submission:",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 462,
+   "ans_pos": 45,
+   "n_doc": 2281,
+   "ans_in_window": 1
+  },
+  {
+   "id": "idK150041_s0_e2000#10",
+   "answer": "Coagulation factors (intrinsic and extrinsic pathway) and platelet aggregation",
+   "labels": [
+    "Coagulation factors (intrinsic and extrinsic pathway) and platelet aggregation"
+   ],
+   "prompt": "STANTIAL EQUIVALENCE DETERMINATION DECISION MEMORANDUM A. 510(k) Number: K150041 B. Purpose for Submission: Clearance of a new device C. Measurand: Coagulation factors (intrinsic and extrinsic pathway) and platelet aggregation D. Type of Test: Whole blood hemostasis E. Applicant: Coramed Technologies, LLC F. Proprietary and Established Names: CORA® (Coagulation Resonance Analysis) System The system includes the CORA instrument and the following reagents: CK (Citrated Kaolin), CRT (Citrated RapidTEG), CKH (Citrated Kaolin with Heparinase), and CFF (Citrated Functional Fibrinogen). G. Regulatory Information: 1. Regulation section: 21 CFR 864.5425, Multipurpose system for in vitro coagulation studies 21 CFR 864.5700, Automated platelet aggregation system 2. Classification: Class II 3. Product code: 2 JPA, System, Multipurpose For In Vitro Coagulation Control GGN, Plasma, Coagulation Control 4. Panel: Hematology (81) H. Intended Use: 1. Intended use(s): CORA Hemostasis System: The CORA System is intended for in vitro diagnostic use to provide semi-quantitative indications of the hemostasis state of a blood sample. The CORA System records the kinetic changes in a venous sample of 3.2% citrated whole blood as the sample clots, and retracts in real time. The system output consists of a table of numerical values for parameters R, K, Angle, MA, and FLEV. The CORA System provides specific blood modifiers, in the form of reagents dried-in-place within CORA Car. Measurand:",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 462,
+   "ans_pos": 59,
+   "n_doc": 2280,
+   "ans_in_window": 1
+  },
+  {
+   "id": "idK150041_s0_e2000#11",
+   "answer": "Whole blood hemostasis",
+   "labels": [
+    "Whole blood hemostasis"
+   ],
+   "prompt": "SUBSTANTIAL EQUIVALENCE DETERMINATION DECISION MEMORANDUM A. 510(k) Number: K150041 B. Purpose for Submission: Clearance of a new device C. Measurand: Coagulation factors (intrinsic and extrinsic pathway) and platelet aggregation D. Type of Test: Whole blood hemostasis E. Applicant: Coramed Technologies, LLC F. Proprietary and Established Names: CORA® (Coagulation Resonance Analysis) System The system includes the CORA instrument and the following reagents: CK (Citrated Kaolin), CRT (Citrated RapidTEG), CKH (Citrated Kaolin with Heparinase), and CFF (Citrated Functional Fibrinogen). G. Regulatory Information: 1. Regulation section: 21 CFR 864.5425, Multipurpose system for in vitro coagulation studies 21 CFR 864.5700, Automated platelet aggregation system 2. Classification: Class II 3. Product code: 2 JPA, System, Multipurpose For In Vitro Coagulation Control GGN, Plasma, Coagulation Control 4. Panel: Hematology (81) H. Intended Use: 1. Intended use(s): CORA Hemostasis System: The CORA System is intended for in vitro diagnostic use to provide semi-quantitative indications of the hemostasis state of a blood sample. The CORA System records the kinetic changes in a venous sample of 3.2% citrated whole blood as the sample clots, and retracts in real time. The system output consists of a table of numerical values for parameters R, K, Angle, MA, and FLEV. The CORA System provides specific blood modifiers, in the form of reagents dried-in-place within CORA. Type of test:",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 462,
+   "ans_pos": 85,
+   "n_doc": 2280,
+   "ans_in_window": 1
+  },
+  {
+   "id": "idK150041_s0_e2000#12",
+   "answer": "Class II",
+   "labels": [
+    "Class II"
+   ],
+   "prompt": "k) Number: K150041 B. Purpose for Submission: Clearance of a new device C. Measurand: Coagulation factors (intrinsic and extrinsic pathway) and platelet aggregation D. Type of Test: Whole blood hemostasis E. Applicant: Coramed Technologies, LLC F. Proprietary and Established Names: CORA® (Coagulation Resonance Analysis) System The system includes the CORA instrument and the following reagents: CK (Citrated Kaolin), CRT (Citrated RapidTEG), CKH (Citrated Kaolin with Heparinase), and CFF (Citrated Functional Fibrinogen). G. Regulatory Information: 1. Regulation section: 21 CFR 864.5425, Multipurpose system for in vitro coagulation studies 21 CFR 864.5700, Automated platelet aggregation system 2. Classification: Class II 3. Product code: 2 JPA, System, Multipurpose For In Vitro Coagulation Control GGN, Plasma, Coagulation Control 4. Panel: Hematology (81) H. Intended Use: 1. Intended use(s): CORA Hemostasis System: The CORA System is intended for in vitro diagnostic use to provide semi-quantitative indications of the hemostasis state of a blood sample. The CORA System records the kinetic changes in a venous sample of 3.2% citrated whole blood as the sample clots, and retracts in real time. The system output consists of a table of numerical values for parameters R, K, Angle, MA, and FLEV. The CORA System provides specific blood modifiers, in the form of reagents dried-in-place within CORA Cartridges. Results from the CORA analysis should not be the sole basis for a patient diagnosis, but should be evaluated together with the patient's. Classification:",
+   "found": 1,
+   "start": 33,
+   "win_tokens": 462,
+   "ans_pos": 231,
+   "n_doc": 2280,
+   "ans_in_window": 1
+  },
+  {
+   "id": "idK150041_s0_e2000#13",
+   "answer": "Hematology (81)",
+   "labels": [
+    "Hematology (81)"
+   ],
+   "prompt": "way) and platelet aggregation D. Type of Test: Whole blood hemostasis E. Applicant: Coramed Technologies, LLC F. Proprietary and Established Names: CORA® (Coagulation Resonance Analysis) System The system includes the CORA instrument and the following reagents: CK (Citrated Kaolin), CRT (Citrated RapidTEG), CKH (Citrated Kaolin with Heparinase), and CFF (Citrated Functional Fibrinogen). G. Regulatory Information: 1. Regulation section: 21 CFR 864.5425, Multipurpose system for in vitro coagulation studies 21 CFR 864.5700, Automated platelet aggregation system 2. Classification: Class II 3. Product code: 2 JPA, System, Multipurpose For In Vitro Coagulation Control GGN, Plasma, Coagulation Control 4. Panel: Hematology (81) H. Intended Use: 1. Intended use(s): CORA Hemostasis System: The CORA System is intended for in vitro diagnostic use to provide semi-quantitative indications of the hemostasis state of a blood sample. The CORA System records the kinetic changes in a venous sample of 3.2% citrated whole blood as the sample clots, and retracts in real time. The system output consists of a table of numerical values for parameters R, K, Angle, MA, and FLEV. The CORA System provides specific blood modifiers, in the form of reagents dried-in-place within CORA Cartridges. Results from the CORA analysis should not be the sole basis for a patient diagnosis, but should be evaluated together with the patient's medical history, the clinical picture and, if necessary, further hemostasis tests. Citrated Multichannel Cartridge: The CORA System is intended for in vitro diagnostic use to provide semi-. Panel:",
+   "found": 1,
+   "start": 77,
+   "win_tokens": 462,
+   "ans_pos": 231,
+   "n_doc": 2280,
+   "ans_in_window": 1
+  },
+  {
+   "id": "idK150041_s0_e2000#14",
+   "answer": "Thromboelastograph® Coagualtion Analyzer (TEG)-5000 Series, Haemoscope Corporation",
+   "labels": [
+    "Thromboelastograph® Coagualtion Analyzer (TEG)-5000 Series, Haemoscope Corporation"
+   ],
+   "prompt": "extrinsic pathway is measured, and clotting characteristics are described by the functional parameter Maximum Clot Strength (MA), 3) Citrated Functional Fibrinogen (CFF); where the hemostasis process, in conjunction with the CK reagent, is monitored after blocking platelet contributions to clot strength, and clotting characteristics are described by the functional parameter Maximum Clot Strength (MA) and the Estimated Functional Fibrinogen Level (FLEV), 4) Citrated Kaolin Heparinase (CKH); where the effects of heparin in the blood stream, in conjunction with the CKH reagent, and heparin influence is determined by comparing Clotting Times (R) between the two tests. Reagents are dried-in-place within the cartridges during manufacturing. Abnormal Quality Control material is lyophilized and can be reconstituted with water as needed for WQC testing with reagent cartridges. J. Substantial Equivalence Information: 1. Predicate device name(s): Thromboelastograph® Coagualtion Analyzer (TEG)-5000 Series, Haemoscope Corporation 2. Predicate 510(k) number(s): K002177 3. Comparison with predicate: Similarities Item CORA System TEG 5000 Predicate Intended Use The CORA System is intended for in vitro diagnostic use to provide semi-\nquantitative indications of the hemostasis state of a blood sample. The CORA System records the kinetic changes in a venous sample of 3.2% citrated whole blood as the sample clots, and retracts in real time. The system output consists of a table of numerical values for parameters R, K, Angle, MA, and FLEV. The CORA System provides specific blood modifiers, in the form of reagents dried-in-place within CORA Cartridges. Results from the CORA analysis should not be the sole basis for a. Predicate device name:",
+   "found": 1,
+   "start": 1340,
+   "win_tokens": 462,
+   "ans_pos": 231,
+   "n_doc": 2280,
+   "ans_in_window": 1
+  },
+  {
+   "id": "idK150041_s0_e2000#15",
+   "answer": "Coramed Technologies, LLC",
+   "labels": [
+    "Coramed Technologies, LLC"
+   ],
+   "prompt": ") SUBSTANTIAL EQUIVALENCE DETERMINATION DECISION MEMORANDUM A. 510(k) Number: K150041 B. Purpose for Submission: Clearance of a new device C. Measurand: Coagulation factors (intrinsic and extrinsic pathway) and platelet aggregation D. Type of Test: Whole blood hemostasis E. Applicant: Coramed Technologies, LLC F. Proprietary and Established Names: CORA® (Coagulation Resonance Analysis) System The system includes the CORA instrument and the following reagents: CK (Citrated Kaolin), CRT (Citrated RapidTEG), CKH (Citrated Kaolin with Heparinase), and CFF (Citrated Functional Fibrinogen). G. Regulatory Information: 1. Regulation section: 21 CFR 864.5425, Multipurpose system for in vitro coagulation studies 21 CFR 864.5700, Automated platelet aggregation system 2. Classification: Class II 3. Product code: 2 JPA, System, Multipurpose For In Vitro Coagulation Control GGN, Plasma, Coagulation Control 4. Panel: Hematology (81) H. Intended Use: 1. Intended use(s): CORA Hemostasis System: The CORA System is intended for in vitro diagnostic use to provide semi-quantitative indications of the hemostasis state of a blood sample. The CORA System records the kinetic changes in a venous sample of 3.2% citrated whole blood as the sample clots, and retracts in real time. The system output consists of a table of numerical values for parameters R, K, Angle, MA, and FLEV. The CORA System provides specific blood modifiers, in the form of reagents dried-in-place within COR. Applicant:",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 462,
+   "ans_pos": 98,
+   "n_doc": 2281,
+   "ans_in_window": 1
+  },
+  {
+   "id": "idK150041_s8000_e10000#16",
+   "answer": "The labeling is sufficient and it satisfies the requirements of 21 CFR Part 809.10.",
+   "labels": [
+    "The labeling is sufficient and it satisfies the requirements of 21 CFR Part 809.10."
+   ],
+   "prompt": "rated whole blood from a healthy individual should be tested in conjunction with the WQC. Laboratories should establish their own normal donor control for reagents and may consider the following: 1) Establish a normal donor control group for normal values using blood drawn from healthy adults, not exposed to medication affecting blood coagulation or platelet function. 2) If the results of donor control assays do not fall within the expected range, a second normal donor should be tested. If the second donor control assay results are also outside the expected range, the assay should be considered out of control and no further testing should be performed. Coramed recommends that, as a minimum, a normal donor control and the abnormal quality control material check be performed for each new lot of assay cartridges. Additional quality control checks on a monthly, weekly, daily or shift basis may be utilized based on the laboratory’s quality control policies. The end user should follow the recommendations of the applicable local and state regulatory guidelines and is advised to call technical support for assistance. 18 Q. Proposed Labeling: The labeling is sufficient and it satisfies the requirements of 21 CFR Part 809.10. R. Conclusion: The submitted information in this premarket notification is complete and supports a substantial equivalence decision. . Proposed labeling:",
+   "found": 1,
+   "start": 466,
+   "win_tokens": 290,
+   "ans_pos": 231,
+   "n_doc": 756,
+   "ans_in_window": 1
+  },
+  {
+   "id": "idK150041_s8000_e10000#17",
+   "answer": "The submitted information in this premarket notification is complete and supports a substantial equivalence decision.",
+   "labels": [
+    "The submitted information in this premarket notification is complete and supports a substantial equivalence decision."
+   ],
+   "prompt": "agents and may consider the following: 1) Establish a normal donor control group for normal values using blood drawn from healthy adults, not exposed to medication affecting blood coagulation or platelet function. 2) If the results of donor control assays do not fall within the expected range, a second normal donor should be tested. If the second donor control assay results are also outside the expected range, the assay should be considered out of control and no further testing should be performed. Coramed recommends that, as a minimum, a normal donor control and the abnormal quality control material check be performed for each new lot of assay cartridges. Additional quality control checks on a monthly, weekly, daily or shift basis may be utilized based on the laboratory’s quality control policies. The end user should follow the recommendations of the applicable local and state regulatory guidelines and is advised to call technical support for assistance. 18 Q. Proposed Labeling: The labeling is sufficient and it satisfies the requirements of 21 CFR Part 809.10. R. Conclusion: The submitted information in this premarket notification is complete and supports a substantial equivalence decision. . Conclusion:",
+   "found": 1,
+   "start": 501,
+   "win_tokens": 256,
+   "ans_pos": 231,
+   "n_doc": 757,
+   "ans_in_window": 1
+  },
+  {
+   "id": "idK143329_s0_e2000#18",
+   "answer": "To obtain clearance for a new device, Amplivue® Trichomonas Assay",
+   "labels": [
+    "To obtain clearance for a new device, Amplivue® Trichomonas Assay"
+   ],
+   "prompt": "STANTIAL EQUIVALENCE DETERMINATION DECISION SUMMARY A. 510(k) Number: K143329 B. Purpose for Submission: To obtain clearance for a new device, Amplivue® Trichomonas Assay C. Measurand: A conserved multi-copy sequence of Trichomonas vaginalis genomic DNA D. Type of Test: Nucleic acid amplification assay (Helicase-dependent Amplification, HDA) E. Applicant: Quidel Corporation F. Proprietary and Established Names: Amplivue® Trichomonas Assay G. Regulatory Information: 1. Regulation section: 21 CFR 866.3860 2. Classification: Class II 3. Product code: OUY - Trichomonas vaginalis nucleic acid amplification test system 4. Panel: 83 - Microbiology 2 H. Intended Use: 1. Intended use(s): The AmpliVue® Trichomonas Assay is an in vitro diagnostic test, uses isothermal amplification technology (helicase-dependent amplification, HDA) for the qualitative detection of Trichomonas vaginalis nucleic acids isolated from clinician-collected vaginal swab specimens obtained from symptomatic or asymptomatic females to aid in the diagnosis of trichomoniasis. 2. Indication(s) for use: Same as Intended Use 3. Special conditions for use statement(s): For prescription use only 4. Special instrument requirements: None I. Device Description: The AmpliVue® Trichomonas Assay is a self-contained disposable amplicon detection device that uses an isothermal amplification technology named Helicase-Dependent Amplification (HDA) for the detection of Trichomonas vaginalis in clinician-collected vaginal swabs from symptomatic and asymptomatic women. The assay. Purpose for submission:",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 462,
+   "ans_pos": 44,
+   "n_doc": 2329,
+   "ans_in_window": 1
+  },
+  {
+   "id": "idK143329_s0_e2000#19",
+   "answer": "A conserved multi-copy sequence of Trichomonas vaginalis genomic DNA",
+   "labels": [
+    "A conserved multi-copy sequence of Trichomonas vaginalis genomic DNA"
+   ],
+   "prompt": "STANTIAL EQUIVALENCE DETERMINATION DECISION SUMMARY A. 510(k) Number: K143329 B. Purpose for Submission: To obtain clearance for a new device, Amplivue® Trichomonas Assay C. Measurand: A conserved multi-copy sequence of Trichomonas vaginalis genomic DNA D. Type of Test: Nucleic acid amplification assay (Helicase-dependent Amplification, HDA) E. Applicant: Quidel Corporation F. Proprietary and Established Names: Amplivue® Trichomonas Assay G. Regulatory Information: 1. Regulation section: 21 CFR 866.3860 2. Classification: Class II 3. Product code: OUY - Trichomonas vaginalis nucleic acid amplification test system 4. Panel: 83 - Microbiology 2 H. Intended Use: 1. Intended use(s): The AmpliVue® Trichomonas Assay is an in vitro diagnostic test, uses isothermal amplification technology (helicase-dependent amplification, HDA) for the qualitative detection of Trichomonas vaginalis nucleic acids isolated from clinician-collected vaginal swab specimens obtained from symptomatic or asymptomatic females to aid in the diagnosis of trichomoniasis. 2. Indication(s) for use: Same as Intended Use 3. Special conditions for use statement(s): For prescription use only 4. Special instrument requirements: None I. Device Description: The AmpliVue® Trichomonas Assay is a self-contained disposable amplicon detection device that uses an isothermal amplification technology named Helicase-Dependent Amplification (HDA) for the detection of Trichomonas vaginalis in clinician-collected vaginal swabs from symptomatic and asymptomatic women. The assay. Measurand:",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 462,
+   "ans_pos": 72,
+   "n_doc": 2328,
+   "ans_in_window": 1
+  }
+ ],
+ "dropped": {
+  "no_centre": 0,
+  "not_found": 0
+ },
+ "items_sha256": "d6391abe806e360d40b6e39da6096ad12776054d5e0acc0b8711b6e0d3d8b367",
+ "time": "2026-11-30T11:10:21+09:00"
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 247" role="img" aria-labelledby="title desc"><title id="title">두 번 읽기의 자유 생성 F1 차이</title><desc id="desc">문항짝 98.75% 구간, 전체 128문항 두 시드.</desc><rect width="820" height="247" rx="8" fill="#f8fafb"/><g font-family="sans-serif" fill="#173244"><text x="24" y="30" font-size="21" font-weight="bold">두 번 읽기의 자유 생성 F1 차이</text><text x="24" y="52" font-size="13">128문항 · 시드 0, 1 · 문항짝 98.75% 구간 · 단위 %p</text>
+<line x1="397.50" x2="397.50" y1="68" y2="201" stroke="#929da5" stroke-dasharray="4 4"/>
+<text x="24" y="91" font-size="15">표준 Qwen3 LoRA 대비</text><line x1="285.4" x2="512.2" y1="86" y2="86" stroke="#397688" stroke-width="4"/><circle cx="400.0" cy="86" r="5" fill="#123e54"/><text x="601" y="91" font-size="14">+0.08 [-3.49, +3.57]</text>
+<text x="24" y="124" font-size="15">한 번 · 올바른 감독 대비</text><line x1="274.0" x2="464.3" y1="119" y2="119" stroke="#397688" stroke-width="4"/><circle cx="378.4" cy="119" r="5" fill="#123e54"/><text x="601" y="124" font-size="14">-0.60 [-3.85, +2.08]</text>
+<text x="24" y="157" font-size="15">두 번 · 교란 감독 대비</text><line x1="388.8" x2="553.3" y1="152" y2="152" stroke="#397688" stroke-width="4"/><circle cx="455.7" cy="152" r="5" fill="#123e54"/><text x="601" y="157" font-size="14">+1.81 [-0.27, +4.85]</text>
+<text x="24" y="190" font-size="15">두 번 학습 · 추론 한 번 대비</text><line x1="255.5" x2="489.1" y1="185" y2="185" stroke="#397688" stroke-width="4"/><circle cx="370.0" cy="185" r="5" fill="#123e54"/><text x="601" y="190" font-size="14">-0.86 [-4.43, +2.86]</text>
+<text x="205.0" y="226" text-anchor="middle" font-size="13">-6</text>
+<text x="397.5" y="226" text-anchor="middle" font-size="13">+0</text>
+<text x="590.0" y="226" text-anchor="middle" font-size="13">+6</text>
+</g></svg>

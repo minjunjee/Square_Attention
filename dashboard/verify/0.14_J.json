@@ -1,0 +1,8 @@
+{
+ "version": "0.14_J",
+ "notebook": "code/0.14/0.14_J 섞인 역할 대신 한 낱말에 쓰고 묻기.ipynb",
+ "notebook_sha256": "94b08bcef95fdb8dc77075120dabf79e8f9c6fbfa23bd6b0a8e6f0923c07c7bc",
+ "verdict": "PASS",
+ "how": "고정·부드러운 선택기 대조와 같은 가중치 1/2회, 연속 보조손실 기울기, 주소표 지문, 최장 문항 실제 측정.",
+ "recorded": "2026-11-30 03:24 KST"
+}

@@ -1,0 +1,8 @@
+{
+ "version": "0.16_Aheld",
+ "notebook": "code/0.16/0.16_Aheld 겹치지 않는 512문항에서 한 층 두 번 읽기 재현.ipynb",
+ "notebook_sha256": "edf0f0f4b1172dd2cc6a892cbaa23e709f67e284df0eb129e21dd3eb0444024c",
+ "verdict": "PASS",
+ "how": "자가 점검: 격리 pyflakes·AST 및 6개 기존 체크포인트의 실제 SHA 고정. train/dev/Lheld/legacy 질문 중복 제거, 기존 답 재생, 512문항 입력·정답 manifest 고정.",
+ "recorded": "2026-11-30 05:17 KST"
+}

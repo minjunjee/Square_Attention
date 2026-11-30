@@ -1,0 +1,8 @@
+{
+ "version": "0.7_U",
+ "notebook": "code/0.7/0.7_U 0.7_N 모델의 자리별 손실.ipynb",
+ "notebook_sha256": "85f745a1655537b590b64bf3b64eeaa8a07286f0519707509e76d86f8ad58199",
+ "verdict": "PASS",
+ "how": "독립 검증 1회차(정적): sha 85f745a1. 칸 3~18은 0.7_N(12f0af3e)과 바이트 동일, 칸 2는 VERSION/NOTEBOOK 두 줄, 칸 19는 gpu_smi의 nvidia-smi 한 줄에 --id={uuid}만(그 GPU의 줄만 나오고 파싱은 그대로; nvidia-smi 호출은 이것 하나뿐). 칸 20은 0.7_J 칸 11, 칸 22는 0.7_J 칸 13에서 바꾼 코드 줄 모두 0.7_U 표시; ar_two_loop/ar_two_fast/position_masks/paired_kind/reading/result_tables 글자 그대로. 플래그가 0.7_N 실행 기록(backup res_server.jsonl: preset 45M, sq_heads 2, impl fast, hops_sample 2,4,8, hop_aux 0.3 rand 0.05, tap_attn 0, eval_bs 32, val 4e6, save ckpt/0.7/0.7_N_tok1.5e8/<run>.pt)과 일치, EVAL_KEYS에 sq_heads/impl, 엄격 로드+모양 자체 시험, set_impl slow(0.7_N --valtok과 같음)+모든 gated mixer slow/loop 확인, 기록 대비 0.002. slow=fast 시험은 0.7_N 규칙(max(0.1,1.5s))과 같음. 검증 글만, 두 모델 같은 조각·자리(모양 assert). 손으로 푼 AR 예시 직접 다시 풀어 일치(AR t=3,6,7,9; 두 번 t=8). 판정 규칙 칸 0·노트 4절에 결과 전 기록, seed 3쌍 전 중간(verdict None, report_only), 2단계 bootstrap, solves_limit 늘 거짓, 한계 현황 목표 불변(대시보드 lm 칸은 std 기록으로 해결 판정 안 함). 짝 없는 seed 제외, 잰 모델 건너뜀. admit_gpu 상한·잠금·장부, NB_GPU_LIMIT_GB<=90, 상한<=60, 최대 85% 감시. ast 통과, pyflakes 새 이름 오류 없음. 사소: 기록 metric·그림 꼬리말의 '4,529만 파라미터'는 gdn 값(base_fast는 44,760,772).",
+ "recorded": "2026-11-29 07:16 KST"
+}

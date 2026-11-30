@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="330" viewBox="0 0 640 330" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<rect width="640" height="330" fill="#ffffff"/>
+<text x="16" y="24" font-size="14" font-weight="700" fill="#1b1f24">같은 프롬프트를 두 모델에 넣고 짝지어 채점한다 (학습 없음)</text>
+<g font-size="12.5" fill="#1b1f24">
+<rect x="16" y="44" width="200" height="58" fill="none" stroke="#868c96" stroke-width="0.75"/>
+<text x="26" y="64" font-weight="700">추출 (판정)</text>
+<text x="26" y="82" font-size="11.5" fill="#555b66">SWDE · FDA · SQuAD</text>
+<text x="26" y="96" font-size="11" fill="#868c96">문서 … "속성:" (앞을 잘라 976 token)</text>
+<rect x="16" y="114" width="200" height="58" fill="none" stroke="#868c96" stroke-width="0.75"/>
+<text x="26" y="134" font-weight="700">객관식 (보고만)</text>
+<text x="26" y="152" font-size="11.5" fill="#555b66">HellaSwag · ARC-E · ARC-C · PIQA</text>
+<text x="26" y="166" font-size="11" fill="#868c96">문맥 + 선택지 하나씩</text>
+</g>
+<g font-size="12.5" text-anchor="middle">
+<rect x="270" y="50" width="140" height="40" fill="none" stroke="#6f7680" stroke-width="0.9"/>
+<text x="340" y="68" fill="#1b1f24">gdn</text><text x="340" y="83" font-size="10.5" fill="#868c96">기존 층만</text>
+<rect x="270" y="122" width="140" height="40" fill="#fff4e6" stroke="#d9480f" stroke-width="0.9"/>
+<text x="340" y="140" fill="#d9480f">base_fast</text><text x="340" y="155" font-size="10.5" fill="#868c96">2·6번 층 head 2개 Square</text>
+</g>
+<g stroke="#a3a9b2" stroke-width="0.9" fill="none">
+<path d="M 216 73 L 270 70"/><path d="M 216 73 L 270 142"/>
+<path d="M 216 143 L 270 70"/><path d="M 216 143 L 270 142"/>
+<path d="M 410 70 L 446 106"/><path d="M 410 142 L 446 106"/>
+</g>
+<g font-size="12" fill="#1b1f24">
+<rect x="446" y="76" width="178" height="60" fill="none" stroke="#868c96" stroke-width="0.75"/>
+<text x="456" y="96">추출: 탐욕 생성 48 token 이하</text>
+<text x="456" y="111" font-size="11" fill="#555b66">답이 생성에 들어 있으면 정답</text>
+<text x="456" y="128" font-size="11" fill="#555b66">객관식: 정답의 −log2 p ÷ byte</text>
+</g>
+<line x1="16" x2="624" y1="190" y2="190" stroke="#eceef1" stroke-width="0.75"/>
+<text x="16" y="214" font-size="12.5" fill="#1b1f24">D_s = 세 추출 과제 평균 [ 정답률(base_fast) − 정답률(gdn) ]  (점, seed s = 0, 1, 2)</text>
+<text x="16" y="238" font-size="12" fill="#555b66">"실제 과제에서 기존 층보다 낫다": 모든 seed에서 D_s &gt; 0이고</text>
+<text x="16" y="256" font-size="12" fill="#555b66">seed 평균의 95% 구간(seed와 예시를 다시 뽑기 2,000번) 아래 끝 &gt; 0</text>
+<text x="16" y="280" font-size="12" fill="#555b66">seed 짝이 셋보다 적으면 중간 · 세 과제 모두 두 모델이 2% 미만이면 판정할 수 없음</text>
+<text x="16" y="306" font-size="11" fill="#868c96">0.7_N의 최종 모델(4,529만 파라미터, 1억 5천만 token), 문맥 1,024 token, 느린 구현</text>
+<text x="16" y="322" font-size="11" fill="#868c96">학습에 쓰지 않은 검증·시험 split, zero-shot</text>
+</svg>

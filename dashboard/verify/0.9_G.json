@@ -1,0 +1,8 @@
+{
+ "version": "0.9_G",
+ "notebook": "code/0.9/0.9_G 층이 적은 모델에서의 이득.ipynb",
+ "notebook_sha256": "62af1f46af67169e63e5402a48b8d3ac7d83ea33a0f5c732f5e6b477c1deb709",
+ "verdict": "PASS",
+ "how": "독립 검증(정적, 1회): sha 62af1f46 직접 계산 일치. 이전(5d4e55b6) 대비 셀 12 source만, run_all 측정 모드 penguin(UNIFIED) 분기의 marker 경로 1줄+주석 3줄과 subprocess.run env에 NB_GPU_MARKER 추가만 바뀜(outputs/metadata/다른 셀 동일). penguin에서 admit_gpu는 shared=False라 marker 파일을 쓰지 않고, 런처는 subprocess.run으로 종료만 기다려 marker 대기 루프가 없음(멈춤 없음). marker는 NB_PROBE_BUSY_OK=1 허용 조건에만 쓰이고, 상한은 machine_room(115-used)-8 GiB, 최대 --probe_mem_gb 60, 바쁠 때 38 GiB 미만이면 시작 안 함, cap_memory(set_per_process_memory_fraction)가 첫 GPU tensor 전에 걸림. cs103 start_on_gpu와 학습 경로는 바뀌지 않음. penguin 바쁜 측정은 4,8,16을 모두 재지만 설정마다 프로세스 상한 안에서 순서대로 돌고 사이에 해제되며 OOM은 기록만 되어(cap_needed가 그 설정을 빠진 것으로 봄) 메모리상 안전, 막는 문제 아님(측정 시간 약 3배, 이전 조용한 기록의 시간이 not quiet로 덮임, 주석의 'NB_MICRO_BS 하나만'과 다름). ast 통과, pyflakes 결과 이전과 같고 undefined name 없음.",
+ "recorded": "2026-11-29 15:41 KST"
+}

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 384" width="1000" height="384" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#868c96"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d9480f"/></marker>
+  </defs>
+  <rect width="1000" height="384" fill="#ffffff"/>
+  <!-- legend -->
+  <rect x="16" y="14" width="14" height="14" rx="3" fill="#f2f3f6" stroke="#c9ced6"/>
+  <text x="38" y="26" font-size="12.5" fill="#454b55">기존 그대로</text>
+  <rect x="122" y="14" width="14" height="14" rx="3" fill="#fff1e6" stroke="#d9480f" stroke-width="1.6"/>
+  <text x="144" y="26" font-size="12.5" fill="#454b55">이 후보가 바꾼 곳 (번호는 표의 ①~④)</text>
+  <!-- arrows -->
+  <g fill="none" stroke="#868c96" stroke-width="1.6" marker-end="url(#ah)">
+    <path d="M100 185 H122"/>
+    <path d="M228 185 H250"/>
+    <path d="M416 185 H438"/>
+    <path d="M590 170 H615 V96 H638"/>
+    <path d="M590 200 H615 V274 H638"/>
+    <path d="M790 96 H940 V166"/>
+    <path d="M810 274 H838"/>
+    <path d="M904 274 H940 V204"/>
+    <path d="M958 185 H990"/>
+  </g>
+  <path d="M700 304 V334" fill="none" stroke="#d9480f" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ao)"/>
+  <!-- unchanged boxes -->
+  <g fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2">
+    <rect x="16" y="160" width="84" height="50" rx="10"/>
+    <rect x="124" y="160" width="104" height="50" rx="10"/>
+    <rect x="440" y="150" width="150" height="70" rx="10"/>
+    <rect x="640" y="244" width="170" height="60" rx="10"/>
+    <circle cx="940" cy="185" r="17"/>
+  </g>
+  <!-- changed boxes -->
+  <g fill="#fff1e6" stroke="#d9480f" stroke-width="1.8">
+    <rect x="252" y="150" width="164" height="70" rx="10"/>
+    <rect x="640" y="66" width="150" height="60" rx="10"/>
+    <rect x="840" y="248" width="64" height="52" rx="10"/>
+    <rect x="566" y="336" width="268" height="34" rx="10" stroke-dasharray="5 4"/>
+  </g>
+  <!-- box text -->
+  <g text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">
+    <text x="58" y="190">입력 토큰</text>
+    <text x="176" y="181">공유 코드</text>
+    <text x="334" y="180">키·값·질문 만들기</text>
+    <text x="515" y="180">상태 S에 쓰기</text>
+    <text x="715" y="91">한 번 읽기</text>
+    <text x="725" y="269">여러 걸음 읽기</text>
+    <text x="872" y="270">게이트</text>
+    <text x="940" y="191" font-size="18">+</text>
+  </g>
+  <g text-anchor="middle" fill="#454b55" font-size="12">
+    <text x="176" y="199">c = W·x</text>
+    <text x="334" y="200">최근 12개 토큰에서 가져온다</text>
+    <text x="515" y="200">"키 → 값" 연결을 표에 저장</text>
+    <text x="715" y="111">o⁰ = S·q</text>
+    <text x="725" y="289">y ← unit(y + S·y) 를 8번</text>
+    <text x="872" y="288">g (0~1)</text>
+    <text x="700" y="358" fill="#0f1115" font-weight="700">이 경로만으로 낸 예측에도 손실</text>
+    <text x="975" y="212">출력</text>
+  </g>
+  <!-- callouts -->
+  <g fill="#d9480f" font-size="12.5" font-weight="700">
+    <text x="640" y="56">① 학습 중 일부 문장에서 끈다</text>
+    <text x="252" y="240">④ 고정된 거리 대신 내용을 보고 고른다</text>
+    <text x="872" y="320" text-anchor="middle">③ 시작값 0.12 → 0.88</text>
+    <text x="546" y="358" text-anchor="end">②</text>
+  </g>
+</svg>

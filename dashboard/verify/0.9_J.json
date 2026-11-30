@@ -1,0 +1,8 @@
+{
+ "version": "0.9_J",
+ "notebook": "code/0.9/0.9_J 문헌의 고침을 쌓은 새 층 선별.ipynb",
+ "notebook_sha256": "8729a7e9445e9fb6a7b2dc7c061be3fc20244347de6e8114047b6e4da28c8818",
+ "verdict": "PASS",
+ "how": "93 GiB 한도 수정 검증: 수정 전 사본 sha = 기존 PASS 기록, 바이트·셀 비교로 assert 한 줄과 메시지 한 줄만 바뀜(메타데이터·출력 동일), 다른 곳은 GPU_GB_LIMIT 변수만 써서 90 숫자에 기대는 곳 없음(설명 주석 '90 이하'만 남음), 프로세스 상한·장부 규칙·MLML 80% 그대로, ast 통과, pyflakes 정의 안 된 이름 0",
+ "recorded": "2026-11-29 19:27 KST"
+}

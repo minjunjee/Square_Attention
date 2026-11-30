@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 404" width="1000" height="404" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#868c96"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d9480f"/></marker>
+  </defs>
+  <rect width="1000" height="404" fill="#ffffff"/>
+  <!-- legend -->
+  <rect x="16" y="14" width="14" height="14" rx="3" fill="#f2f3f6" stroke="#c9ced6"/>
+  <text x="38" y="26" font-size="12.5" fill="#454b55">기존 그대로</text>
+  <rect x="122" y="14" width="14" height="14" rx="3" fill="#fff1e6" stroke="#d9480f" stroke-width="1.6"/>
+  <text x="144" y="26" font-size="12.5" fill="#454b55">이 후보가 바꾼 곳 (번호는 위 표에서 바뀐 줄 차례)</text>
+
+  <!-- pipeline arrows -->
+  <g fill="none" stroke="#868c96" stroke-width="1.6" marker-end="url(#ah)">
+    <path d="M100 150 H120"/>
+    <path d="M252 150 H272"/>
+    <path d="M444 150 H464"/>
+    <path d="M626 140 H643 V91 H658"/>
+    <path d="M626 160 H643 V209 H658"/>
+    <path d="M808 91 H930 V131"/>
+    <path d="M808 209 H830"/>
+    <path d="M896 209 H930 V169"/>
+    <path d="M947 150 H988"/>
+  </g>
+  <!-- unchanged boxes -->
+  <g fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2">
+    <rect x="16" y="125" width="84" height="50" rx="10"/>
+    <rect x="466" y="115" width="160" height="70" rx="10"/>
+    <rect x="660" y="64" width="148" height="54" rx="10"/>
+    <circle cx="930" cy="150" r="17"/>
+  </g>
+  <!-- changed boxes -->
+  <g fill="#fff1e6" stroke="#d9480f" stroke-width="1.8">
+    <rect x="122" y="115" width="130" height="70" rx="10"/>
+    <rect x="274" y="115" width="170" height="70" rx="10"/>
+    <rect x="660" y="182" width="148" height="54" rx="10"/>
+    <rect x="832" y="182" width="64" height="54" rx="10"/>
+  </g>
+  <g text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">
+    <text x="58" y="155">입력 토큰</text>
+    <text x="187" y="145">공유 코드</text>
+    <text x="359" y="145">키·값·질문 고르기</text>
+    <text x="546" y="145">상태 S에 쓰기</text>
+    <text x="734" y="87">한 번 읽기</text>
+    <text x="734" y="205">여러 걸음 읽기</text>
+    <text x="864" y="205">게이트</text>
+    <text x="930" y="156" font-size="18">+</text>
+  </g>
+  <g text-anchor="middle" fill="#454b55" font-size="12">
+    <text x="187" y="165">사영 하나로 만든다</text>
+    <text x="359" y="165">최근 12토큰을 섞는다</text>
+    <text x="546" y="165">방향 있는 연결을 적는다</text>
+    <text x="734" y="106">연결 하나</text>
+    <text x="734" y="224">찾은 값을 키로 8번</text>
+    <text x="864" y="224">0~1</text>
+    <text x="968" y="176">출력</text>
+  </g>
+  <!-- callouts -->
+  <g fill="#d9480f" font-size="12.5" font-weight="700">
+    <text x="122" y="104">① 키·값·질문이 같은 코드를 쓴다</text>
+    <text x="274" y="205">② 처음 위치: 키는 앞 토큰,</text>
+    <text x="290" y="223">값·질문은 지금 토큰</text>
+    <text x="660" y="256">③ 한 번 읽기에 게이트로 섞는다</text>
+  </g>
+
+  <!-- inset: why one shared code -->
+  <rect x="16" y="282" width="476" height="108" rx="10" fill="#ffffff" stroke="#d9480f" stroke-width="1.8"/>
+  <rect x="508" y="282" width="476" height="108" rx="10" fill="#ffffff" stroke="#c9ced6" stroke-width="1.2"/>
+  <text x="32" y="306" font-size="13.5" font-weight="700" fill="#0f1115">같은 코드: 찾은 값이 그대로 다음 키</text>
+  <text x="524" y="306" font-size="13.5" font-weight="700" fill="#0f1115">기존처럼 키와 값을 따로 만들면</text>
+  <g fill="none" stroke="#d9480f" stroke-width="1.6" marker-end="url(#ao)">
+    <path d="M96 340 H140"/>
+    <path d="M206 340 H250"/>
+  </g>
+  <g fill="#fff1e6" stroke="#d9480f" stroke-width="1.4">
+    <rect x="32" y="326" width="64" height="28" rx="14"/>
+    <rect x="142" y="326" width="64" height="28" rx="14"/>
+    <rect x="252" y="326" width="64" height="28" rx="14"/>
+  </g>
+  <text x="174" y="374" text-anchor="middle" font-size="12" font-weight="700" fill="#d9480f">값 = 다음 키</text>
+  <text x="334" y="345" font-size="12" fill="#454b55">이렇게 8번까지 잇는다</text>
+  <path d="M588 340 H630" fill="none" stroke="#868c96" stroke-width="1.6" marker-end="url(#ah)"/>
+  <path d="M818 340 H862" fill="none" stroke="#c9ced6" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#ah)"/>
+  <g fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2">
+    <rect x="524" y="326" width="64" height="28" rx="14"/>
+    <rect x="632" y="326" width="80" height="28" rx="14"/>
+    <rect x="738" y="326" width="80" height="28" rx="14"/>
+  </g>
+  <rect x="864" y="326" width="64" height="28" rx="14" fill="#ffffff" stroke="#c9ced6" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="725" y="345" text-anchor="middle" font-size="15" font-weight="700" fill="#454b55">≠</text>
+  <text x="725" y="374" text-anchor="middle" font-size="12" fill="#454b55">찾은 값을 다음 키로 쓸 수 없다</text>
+  <g text-anchor="middle" fill="#0f1115" font-size="12.5" font-weight="700">
+    <text x="64" y="345">Eve</text>
+    <text x="174" y="345">Alice</text>
+    <text x="284" y="345">1971</text>
+    <text x="556" y="345">Eve</text>
+    <text x="672" y="345">Alice 값</text>
+    <text x="778" y="345">Alice 키</text>
+  </g>
+  <text x="896" y="345" text-anchor="middle" font-size="12.5" font-weight="700" fill="#adb3bc">1971</text>
+</svg>

@@ -1,0 +1,8 @@
+{
+ "version": "0.15_D",
+ "notebook": "code/0.15/0.15_D 일곱 교체층의 원래 출력 복원.ipynb",
+ "notebook_sha256": "c7261365248f6d869fae541ff1afb1c8c8692868a8e58dacf9b74333318f639e",
+ "verdict": "PASS",
+ "how": "작성자 자가 점검. 독립 환경 pyflakes 0, 노트북 SHA 확인. 같은 7층과 두 시드, 원본 교사·채널 교란 동형 연산, 원본 자료 및 64걸음 검증. UUID 한정 장부·상한 후 첫 GPU 텐서. 양쪽 실측 EXIT 0, 최대 2.5078125 GiB, 학습 상한 2.8 GiB.",
+ "recorded": "2026-11-30 04:25 KST"
+}

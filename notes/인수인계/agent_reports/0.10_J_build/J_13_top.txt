@@ -1,0 +1,193 @@
+import math
+import os
+import signal
+
+# ---- 실험: 이 노트북 하나가 이 후보의 모든 실행이다. 노트북을 스크립트로 한 번 돌리면(scripts/nbrun.sh, cs103에서는 scripts/cs103.sh 안에서)
+# MODE가 정한 일을 하고 결과 칸의 분석을 한다. 런처는 0.10_E의 것(0.9_J의 것, 0.6_F에서 옮긴 것, MLML 경로 포함)을 그대로 쓰고 메모리, 잠금,
+# 장부, 예산, 측정(0.10 측정 고침 포함)의 규칙이 같다. GPU 한 장의 한도는 NB_GPU_LIMIT_GB(기본 74.5, 93 이하)로 받는다(학습 칸의 GPU_GB_LIMIT).
+# 모드와 설정은 환경 변수로 받는다(노트북 파일은 고치지 않는다): NB_MODE, NB_GROUP, NB_TRAIN_TOKENS, NB_MICRO_BS, NB_GRAD_CKPT,
+# NB_MEM_CAP_GB, NB_PARALLEL, NB_HOPS_SAMPLE, NB_TAP_ATTN, NB_MIX_HOP, NB_ROWS, NB_SEEDS, NB_GPU_LIMIT_GB, NB_PROBE_BUSY_OK, NB_PROBE_MBS,
+# NB_PROBE_CAP_MAX, NB_PROBE_BUSY_MIN_GB, NB_HOST. 읽은 값은 바로 아래(NB_GPU_LIMIT_GB는 학습 칸)에서 검사하고, 맞지 않으면 아무것도 돌리지
+# 않고 멈춘다. NB_HOPS_SAMPLE과 NB_TAP_ATTN은 이 노트북에서 기본값(2,4,8과 0)만 받는다(행의 플래그를 노트 2절과 한 글자씩 같게 둔다).
+# 0.10_J (0.10_E sha256 f60bce32를 복사; 모델 설정만 바꿈): 어텐션 없는 12층 모델(--attn_every 0: 12층이 모두 GDN 계열)에서 기존 층과
+#   우리 층을 견준다(main의 원인 분석: 섞은 구조의 전체 어텐션 층이 정확한 찾기를 이미 해서 우리 층의 몫을 가린다). 행(cell 0, 노트 2절):
+#   gdn, plain(0.8_J의 섞은 구조 기록, 참고), gdn_noattn(어텐션 없는 기존 층), plain_noattn(+ 2·6번 층 여러 번 읽기, 0.8_J plain_hs2-4-8의
+#   플래그), clean_noattn(+ 2·6번 층 0.10_B의 정확한 읽기, square_clean_noaux의 플래그; main 22:3x), plain_noattn_all(부담 행: 12층 모두
+#   여러 번 읽기; 측정한 step 시간이 gdn_noattn의 STRESS_MAX_RATIO배 이하일 때만 학습, stress_drop). 기준 행은 gdn_noattn이다.
+# MODE = "probe" (NB_MODE가 없을 때의 기본값): 측정 모드. 학습하지 않고 여섯 행을 실제 크기(125M, 1024 token)로 NB_PROBE_MBS의 micro-batch(기본
+#   4, 8, 16)마다 20 step씩 잰다. 최대 메모리에는 평가 forward(batch 8)와 비용 측정의 가장 긴 forward(같은 micro-batch, 4,096 token)도 들어간다.
+#   조용한 한 장에서 잰다(다른 계산 프로세스가 없고, 쓰인 메모리가 1 GiB 이하이고, 장부에 실행이 없음). NB_PROBE_BUSY_OK=1이면 바쁜 GPU에서도
+#   잰다(그 시간 값은 조용하지 않음으로 남는다). 측정 프로세스의 상한은 min(NB_PROBE_CAP_MAX(기본 60), 장부 여유 − 2) GiB이고, 바쁜 GPU에서
+#   그 상한이 NB_PROBE_BUSY_MIN_GB(기본 20)보다 작으면 시작하지 않는다. 결과는 results/probe_0.10_J.jsonl, 로그는 logs/probe_0.10_J.log.
+# MODE = "train": 학습. 묶음은 하나(NB_GROUP=1)이고, 기본은 네 행(gdn_noattn, plain_noattn, clean_noattn, plain_noattn_all) × NB_SEEDS의
+#   실행이다. 부담 행은 stress_drop이 맞을 때만 뜬다(아니면 이유를 찍고 뺀다). gdn과 plain(섞은 구조)은 NB_ROWS가 적을 때만 여기서 학습한다.
+#   측정 결과로 NB_MICRO_BS, NB_MEM_CAP_GB, NB_PARALLEL을 정해 띄울 때만 시작한다(행마다 맞는 측정 기록이 없거나 NB_MEM_CAP_GB가 잰 최대 예약
+#   메모리 x 1.1보다 작으면 시작하지 않고, 학습과 비용 측정의 프로세스도 저마다 자기 행으로 다시 확인한다). 데이터를 한 번 만들고, 행마다
+#   seed 0을 먼저, 이어서 seed 1을 띄운다. 실행 하나는 GPU 한 장의 프로세스 하나이고, GPU마다 NB_PARALLEL개를 함께 돌린다. cs103에서는
+#   실행을 띄울 때마다 GPU의 잠금과 장부로 자리를 본다(0.10_E와 같다). 끝난 실행(done.json)은 건너뛰고, 멈춘 실행은 last.pt에서 이어 간다.
+#   token 예산은 6억(6e8)으로 고정이고 첫 실행을 띄울 때 ckpt/0.10/0.10_J_budget.json에 적힌다. 묶음의 실행이 모두 끝나면 gdn_noattn과 이
+#   런처가 띄운 행의 모델마다 비용 측정(--bench 1)을 하고, 끝난 실행마다 검증 token별 손실을 한 번 잰다(--valtok 1, 파일이 있으면 건너뜀).
+#   이 노트북은 어떤 실행도 스스로 멈추지 않는다. step 1001의 숫자는 보고만 하고, 멈추거나 seed를 더 띄우는 것은 main이다.
+# MODE = "analyze": 아무것도 띄우지 않고 결과 칸만 돈다(CUDA_VISIBLE_DEVICES=''로 돌린다). 끝난 실행은 실행 기록에서, 아직 도는 실행의
+#   학습 중 검증 손실은 학습 로그(logs/0.10/0.10_J_tok6e8/<실행 이름>.log)에서 읽는다.
+# NB_MIX_HOP (기본 0.05): 학습 글을 사슬 글로 바꾸는 비율(--mix_hop). 0.05가 아니면 실행 이름에 _mx<값>이 붙고 규칙을 보지 않는다(0.10_E와 같다).
+# NB_SEEDS (기본 0,1): 이 런처가 띄우는 seed의 쉼표 목록(0~9의 정수). 규칙은 seed 0·1을 쓰고, 결과 칸의 표는 seed 0~5의 끝난 실행을 모두 읽는다.
+# NB_ROWS (기본 비어 있음 = 네 행): 쉼표로 적은 행 이름. 학습 모드는 그 행의 실행만 띄운다. gdn과 plain은 여기에 적을 때만 학습한다.
+# Jupyter에서 열면 RUN_HERE = True로 바꿀 때만 돈다.
+TAG = VERSION
+MODE = os.environ.get("NB_MODE", "probe")                       # "probe" (측정 모드, 기본) | "train" (학습) | "analyze" (결과 칸만)
+GROUP = os.environ.get("NB_GROUP", "1")                         # train: 묶음은 하나(1: 어텐션 없는 네 행; gdn, plain은 NB_ROWS로만)
+TRAIN_TOKENS = os.environ.get("NB_TRAIN_TOKENS", "6e8")         # 실행마다의 token 예산: 0.8_J의 gdn과 같은 6억으로 고정(다른 값은 받지 않는다)
+HOPS_SAMPLE = os.environ.get("NB_HOPS_SAMPLE", "2,4,8").strip()  # Square 행: 학습 step마다 뽑는 따라가는 횟수의 목록 (이 노트북은 2,4,8만)
+TAP_ATTN = os.environ.get("NB_TAP_ATTN", "0").strip()           # Square 행: 1 = 키·값·질문의 자리를 내용으로 고른다 (이 노트북은 0만)
+MIX_HOP = os.environ.get("NB_MIX_HOP", "0.05").strip()          # 모든 행: 학습 글을 사슬 글로 바꾸는 비율 (--mix_hop; 0.05가 이 후보의 설정)
+ROWS_PICK = os.environ.get("NB_ROWS", "").strip()               # train: 띄울 행의 쉼표 목록 ("" = 그 묶음의 모든 행)
+SEEDS_PICK = os.environ.get("NB_SEEDS", "0,1").strip()          # 이 런처가 띄우는 seed의 쉼표 목록 (모든 행); 이 후보: 0,1
+SQUARE_LAYERS = "2,6"                                           # Square 층을 넣는 층 (0부터 셈): 0.8_J와 같은 자리(노트 1절: 2 x 2 표)
+MICRO_BS, GRAD_CKPT = int(os.environ.get("NB_MICRO_BS", "16")), int(os.environ.get("NB_GRAD_CKPT", "0"))   # 측정 결과에서 고른다
+MEM_CAP_GB = float(os.environ.get("NB_MEM_CAP_GB", "0"))       # 학습 프로세스 하나의 GPU 메모리 상한 (GB): 측정한 최대 예약 메모리에서 정한다. 0이면 train은 시작하지 않는다
+PARALLEL = int(os.environ.get("NB_PARALLEL", "1"))              # GPU 한 장에 함께 돌리는 실행 수 (1 또는 2): 측정한 메모리로 정한다
+HOP_AUX, HOP_AUX_FRAC = 0.3, 0.05                               # 따로 주는 점수의 가중치, 그 점수를 거는 글의 비율(이 노트북의 행은 쓰지 않는다: clean_noattn은 가중치 0.0)
+# the environment values, checked before anything runs
+assert MODE in ("probe", "train", "analyze"), f"{TAG}: NB_MODE must be 'probe', 'train' or 'analyze', not {MODE!r}"
+assert GROUP == "1", f"{TAG}: NB_GROUP must be 1 (one group: the rows without attention), not {GROUP!r}"
+GROUP = int(GROUP)
+_tt = float(TRAIN_TOKENS)
+assert math.isfinite(_tt) and _tt >= 262_144, f"{TAG}: NB_TRAIN_TOKENS = {TRAIN_TOKENS!r} must be a finite budget of at least one step (262144 tokens)"
+_m, _e = f"{_tt:.16e}".split("e")                               # one spelling per budget: "1.5e8", "150000000", "1.50e8" -> "1.5e8",
+TRAIN_TOKENS = f"{_m.rstrip('0').rstrip('.')}e{int(_e)}"        # so the same budget always names the same RUN_DIR (17 digits: exact)
+assert float(TRAIN_TOKENS) == _tt, (TRAIN_TOKENS, _tt)
+assert TRAIN_TOKENS == "6e8", (f"{TAG}: NB_TRAIN_TOKENS = {TRAIN_TOKENS}: the budget is fixed at 6e8 tokens (2,288 steps), the budget of 0.8_J's runs "
+                               f"this notebook compares with; another budget is another notebook")
+DATA_TOKENS = int(round(1.02 * _tt))                            # 2% above the budget (0.8_J's build; 6e8 -> 612000000)
+STEPS = int(_tt // 262_144)                                     # optimizer steps of a run (main: train_tokens // tokens_per_step; 6e8 -> 2288)
+EVAL_EVERY = max(1, STEPS // 16)                                # validation during training every 1/16 of the steps, the quarters included (6e8: 143)
+INTERIM_STEP = EVAL_EVERY * math.ceil(0.4 * STEPS / EVAL_EVERY)   # the early report step: the first evaluation at or after 40% of the steps (1001)
+assert STEPS == 2288 and EVAL_EVERY == 143 and INTERIM_STEP == 1001, (STEPS, EVAL_EVERY, INTERIM_STEP)
+assert HOPS_SAMPLE == "2,4,8" and TAP_ATTN == "0", \
+    f"{TAG}: NB_HOPS_SAMPLE = {HOPS_SAMPLE!r}, NB_TAP_ATTN = {TAP_ATTN!r}: this notebook fixes 2,4,8 and 0 (the flags of the note's row table)"
+TAP_ATTN = int(TAP_ATTN)
+assert re.fullmatch(r"(\d+(\.\d+)?|\.\d+)", MIX_HOP) and 0.05 <= float(MIX_HOP) <= 0.9, \
+    f"{TAG}: NB_MIX_HOP = {MIX_HOP!r} must be a number between 0.05 and 0.9 (the share of training sequences replaced by chain episodes; default 0.05)"
+MIX_HOP_F = float(MIX_HOP)
+MIX_HOP = repr(MIX_HOP_F)                                       # one spelling per value ("0.50", ".5" -> "0.5"; "0.05" stays "0.05"): flags and names
+MIX_SET = MIX_HOP != "0.05"                                     # another chain share than this candidate's 0.05: other run names and records
+MX_NAME = f"_mx{MIX_HOP}" if MIX_SET else ""                    # run names: another chain share is a new run
+MIX_TXT = f", NB_MIX_HOP={MIX_HOP}" if MIX_SET else ""          # said with the switches in messages
+assert re.fullmatch(r"([\w.-]+(,[\w.-]+)*)?", ROWS_PICK), \
+    f"{TAG}: NB_ROWS = {ROWS_PICK!r} must be empty or a comma list of row names without spaces (e.g. gdn_noattn,plain_noattn)"
+ROWS_PICK = ROWS_PICK.split(",") if ROWS_PICK else []
+assert re.fullmatch(r"\d(,\d)*", SEEDS_PICK) and len(set(SEEDS_PICK.split(","))) == len(SEEDS_PICK.split(",")), \
+    f"{TAG}: NB_SEEDS = {SEEDS_PICK!r} must be a comma list of distinct whole numbers 0 to 9 (e.g. 0,1,2 or 3,4,5)"
+LAUNCH_SEEDS = tuple(sorted(int(x) for x in SEEDS_PICK.split(",")))   # the seeds of every row in this launch
+assert MICRO_BS >= 1 and 256 % MICRO_BS == 0, f"{TAG}: NB_MICRO_BS = {MICRO_BS} must be a positive divisor of 256 (sequences per step)"
+assert GRAD_CKPT in (0, 1), f"{TAG}: NB_GRAD_CKPT = {GRAD_CKPT} must be 0 or 1"
+assert math.isfinite(MEM_CAP_GB) and MEM_CAP_GB >= 0, f"{TAG}: NB_MEM_CAP_GB = {MEM_CAP_GB} must be a finite number of GB, at least 0"
+assert PARALLEL in (1, 2) or ON_LAB, f"{TAG}: NB_PARALLEL = {PARALLEL} must be 1 or 2"
+if ON_LAB:                                                      # lab job: up to 4 runs on its one GPU; the memory rules decide how many fit
+    assert PARALLEL in (1, 2, 3, 4), f"{TAG}: NB_PARALLEL = {PARALLEL} must be 1, 2, 3 or 4 on {LAB_HOST} (one Slurm job, one GPU)"
+PROBE_MEM_GB = PROBE_CAP_MAX                                    # the probe's cap at most (NB_PROBE_CAP_MAX, default 60; start_on_gpu lowers it to the ledger room - 2)
+PROBE_MBS = os.environ.get("NB_PROBE_MBS", "4,8,16").strip()    # 0.10 probe fix: the micro-batches the probe measures (comma list)
+assert re.fullmatch(r"\d+(,\d+)*", PROBE_MBS) and all(int(m) >= 1 and 256 % int(m) == 0 for m in PROBE_MBS.split(",")), \
+    f"{TAG}: NB_PROBE_MBS = {PROBE_MBS!r} must be a comma list of positive divisors of 256 (e.g. 8,4)"
+PROBE_FLAGS = f"--probe 20 --probe_micro_bs {PROBE_MBS} --probe_grad_ckpt 0 --probe_mem_gb {PROBE_MEM_GB}"
+FLAGS = (f"--preset 125M --train_tokens {TRAIN_TOKENS} --data_tokens {DATA_TOKENS} --fw_subset sample/10BT/ --seq_len 1024 "
+         f"--tokens_per_step 262144 --micro_bs {MICRO_BS} --grad_ckpt {GRAD_CKPT} --mem_cap_gb {MEM_CAP_GB} --mix_hop {MIX_HOP} "
+         f"--mix_depth_max 2 --eval_every {EVAL_EVERY} --ckpt_minutes 30 --milestone_every 2000 --eval_bs 8")   # 0.10_E's FLAGS (0.8_J's + evaluation batch 8)
+# the layer fixed for 0.6: shared code with scalar taps over 12 tokens, (I + S) applied 2^3 = 8 times, extra hops in the model
+# dtype, gate logit 2 (sigmoid 0.88: open at the start). Every row gets these flags; a row without a square layer ignores them.
+DESIGN_FLAGS = f"--square_layers {SQUARE_LAYERS} --hops_r 3 --tie_kv 1 --square_identity 1 --hop_fp32 0 --tap_w 12 --gate_init 2.0"
+DESIGN = dict(preset="125M", seq_len=1024, hops_r=3, tie_kv=1, square_identity=1, hop_fp32=0, tap_w=12, gate_init=2.0,
+              hops_sample="", tap_attn=0)                       # the design of the rows without a square layer (switches always off)
+assert set(DESIGN) == set(DESIGN_KEYS), "DESIGN must name the flags DESIGN_KEYS (training cell) names: the workers check the same ones"
+SWITCH_FLAGS = (f"--hops_sample {HOPS_SAMPLE} " if HOPS_SAMPLE else "") + f"--tap_attn {TAP_ATTN}"   # square rows: --hops_sample 2,4,8 --tap_attn 0
+SW_NAME = (f"_hs{HOPS_SAMPLE.replace(',', '-')}" if HOPS_SAMPLE else "") + ("_ta" if TAP_ATTN else "")   # run names of the square rows: _hs2-4-8
+PLAIN = f"--tie_kv 0 {SWITCH_FLAGS}"                            # 0.8_J's plain: the gdn layer's q, k, v (projections and short convs), no aux pass
+NOATTN = "--attn_every 0"                                       # 0.10_J: no attention layer, all 12 layers GDN-type (model cell, attn_layers)
+# 0.10_B's square_clean_noaux flags character for character (0.10_B sha256 c55e3379): the pure-S read with the per-hop cleanup, tied codes
+CLEAN_B = "--variant square --square_identity 0 --hop_aux 0.0 --hop_aux_on rand --hop_aux_frac 0.05 --hops_sample 2,4,8 --tap_attn 0 --hop_clean 20.0"
+# the rows (cell 0; note section 2): group (0 = the 0.8_J reference rows, trained here only when NB_ROWS names them), seeds, flags over
+# FLAGS + DESIGN_FLAGS (a later flag wins), the probe row whose measured memory covers the row (each row is its own model), design = the
+# DESIGN values the row's flags override, and attn = the row's --attn_every (checked in every record this notebook reads as its own)
+BASE = "gdn_noattn"                                             # the row every judged row is compared with (trained here)
+HYB = "gdn"                                                     # the hybrid's existing layer (0.8_J's records): the gap to the hybrid (report)
+STRESS = "plain_noattn_all"                                     # the stress row: trained only when stress_drop allows it (note section 2)
+STRESS_MAX_RATIO = 2.5                                          # its probe step time at most this x gdn_noattn's (pre-registered, note section 2)
+ROWS = {
+    "gdn":              dict(group=1, seeds=LAUNCH_SEEDS, mem="gdn", flags="--variant gdn", design={}, attn=4),
+    "plain":            dict(group=1, seeds=LAUNCH_SEEDS, mem="plain", flags=f"--variant square {PLAIN}", design=dict(tie_kv=0), attn=4),
+    "gdn_noattn":       dict(group=1, seeds=LAUNCH_SEEDS, mem="gdn_noattn", flags=f"--variant gdn {NOATTN}", design={}, attn=0),
+    "plain_noattn":     dict(group=1, seeds=LAUNCH_SEEDS, mem="plain_noattn", flags=f"--variant square {PLAIN} {NOATTN}", design=dict(tie_kv=0), attn=0),
+    "clean_noattn":     dict(group=1, seeds=LAUNCH_SEEDS, mem="clean_noattn", flags=f"{CLEAN_B} {NOATTN}", design=dict(square_identity=0), attn=0),
+    "plain_noattn_all": dict(group=1, seeds=LAUNCH_SEEDS, mem="plain_noattn_all", flags=f"--variant square {PLAIN} {NOATTN} --square_layers all",
+                             design=dict(tie_kv=0), attn=0),
+}
+# the note's row table (section 2), character for character
+NOTE_FLAGS = {"gdn": "--variant gdn",
+              "plain": "--variant square --tie_kv 0 --hops_sample 2,4,8 --tap_attn 0",
+              "gdn_noattn": "--variant gdn --attn_every 0",
+              "plain_noattn": "--variant square --tie_kv 0 --hops_sample 2,4,8 --tap_attn 0 --attn_every 0",
+              "clean_noattn": ("--variant square --square_identity 0 --hop_aux 0.0 --hop_aux_on rand --hop_aux_frac 0.05 --hops_sample 2,4,8 "
+                               "--tap_attn 0 --hop_clean 20.0 --attn_every 0"),
+              "plain_noattn_all": "--variant square --tie_kv 0 --hops_sample 2,4,8 --tap_attn 0 --attn_every 0 --square_layers all"}
+assert {r: v["flags"] for r, v in ROWS.items()} == NOTE_FLAGS, f"{TAG}: the row flags differ from the note's table"
+REF_TRAINED = ("gdn", "plain")                                  # rows whose runs come from 0.8_J: trained here only when NB_ROWS names them
+assert all(set(v["design"]) <= set(DESIGN) for v in ROWS.values()), "a row's design names a flag DESIGN does not have"
+ROW_VARIANT = {r: v["flags"].split()[v["flags"].split().index("--variant") + 1] for r, v in ROWS.items()}   # row -> model variant
+HAS_SQ = {r: ROW_VARIANT[r] in SQ_VARIANTS for r in ROWS}       # rows with square (gated) layers
+SAMPLED = {r: HAS_SQ[r] and not ROWS[r].get("fixed_reads", False) for r in ROWS}   # square rows with the --hops_sample 2,4,8 draw: all of them
+PROBE_ROWS = tuple(ROWS)                                        # the measured models (every row its own model; gdn_noattn is the cost base)
+assert all(ROWS[r]["mem"] in PROBE_ROWS for r in ROWS) and all(ROWS[r]["mem"] == r for r in PROBE_ROWS)
+assert [r for r in ROWS if HAS_SQ[r]] == ["plain", "plain_noattn", "clean_noattn", "plain_noattn_all"]
+
+
+def forced_mix(row):
+    """The chain share a row fixes in its own flags (--mix_hop after FLAGS'), None for the others (no row here fixes one)."""
+    f = ROWS[row]["flags"].split()
+    return float(f[f.index("--mix_hop") + 1]) if "--mix_hop" in f else None
+
+
+# a row and the probe row of its model have the same switches, and no probe row fixes its own chain share: the probe and
+# cost records of a model carry NB_MIX_HOP (FLAGS), and the memory check of a row is the one of its model (check_train_ready)
+assert all(HAS_SQ[r] == HAS_SQ[ROWS[r]["mem"]] for r in ROWS) and all(forced_mix(r) is None for r in PROBE_ROWS)
+
+
+def order_of(group):
+    """The runs of one group: seed 0 of every row first (in table order), then seed 1, then seed 2."""
+    rows = [r for r in ROWS if ROWS[r]["group"] == group]
+    return [(r, s) for s in sorted({s for r in rows for s in ROWS[r]["seeds"]}) for r in rows if s in ROWS[r]["seeds"]]
+
+
+ORDER_ALL = order_of(1)                                         # every run of the experiment, gdn and plain included (0.8_J's: not in the note's runs_planned)
+JUDGED = ("plain_noattn", "clean_noattn", STRESS)               # the rows of the pre-registered rule against BASE (note section 3)
+TRAINED = (BASE, *JUDGED)                                       # the rows this notebook trains by default
+SCREEN_SEEDS = (0, 1)                                           # the seeds of the rule
+assert set(TRAINED) | set(REF_TRAINED) == set(ROWS) and HYB in REF_TRAINED
+_unknown = [r for r in ROWS_PICK if r not in ROWS or ROWS[r]["group"] != GROUP]
+if ON_LAB and ROWS_PICK:                                        # lab job (0.9_J): NB_ROWS may name trained rows of several groups,
+    _unknown = [r for r in ROWS_PICK if r not in ROWS or ROWS[r]["group"] == 0]   # so one Slurm job carries runs of several groups
+assert not _unknown, (f"{TAG}: NB_ROWS names {_unknown}, which are not rows of group {GROUP} "
+                      f"({', '.join(r for r in ROWS if ROWS[r]['group'] == GROUP)}); nothing started")
+ORDER = [(r, s) for r, s in order_of(GROUP)                      # the runs of this launch: NB_ROWS's rows, else every row but 0.8_J's gdn, plain
+         if (r in ROWS_PICK if ROWS_PICK else r not in REF_TRAINED)]
+if ON_LAB and ROWS_PICK:                                        # lab job (0.9_J): those rows of any group (NB_GROUP not used), seed 0 of
+    ORDER = [(r, s) for s in LAUNCH_SEEDS for r in ROWS if r in ROWS_PICK and s in ROWS[r]["seeds"]]   # every row first
+MIX_OFF = list(dict.fromkeys(r for r, _ in ORDER if MIX_SET and forced_mix(r) is not None))   # rows with their own --mix_hop: not
+ORDER = [(r, s) for r, s in ORDER if r not in MIX_OFF]          # launched under another NB_MIX_HOP (run_all says so)
+assert len(ORDER_ALL) == len(ROWS) * len(LAUNCH_SEEDS), len(ORDER_ALL)
+SEEDS = tuple(range(6))                                         # the seeds the analysis reads, 0-5, whatever this launch's NB_SEEDS (pre-registered)
+RUN_DIR = f"{VERSION}_tok{TRAIN_TOKENS}"                        # checkpoints ckpt/0.10/<RUN_DIR>/, logs logs/0.10/<RUN_DIR>/
+HOST_OF = os.environ.get("NB_HOST", "cs103")                    # the server these runs belong to (NB_HOST=penguin moves the GRID)
+GRID = [dict(row=r, variant=ROW_VARIANT[r], seed=s, host=HOST_OF,
+             flags=f"{DESIGN_FLAGS} {ROWS[r]['flags']} --row {r} --mem_row {ROWS[r]['mem']}") for r, s in ORDER]
+HOST = host_name()                                              # NB_HOST, else penguin by node name, else cs103 (training cell): picks the runs
+UNIFIED = unified_memory()                                      # the penguin memory rules: HOST penguin and node name penguin (training cell)
+GPUS_PER_RUN = 1                                                # one GPU per run, one process without torchrun; NB_PARALLEL runs per GPU
+HOST_GB_PER_RUN = 6                                             # memory of one run outside its GPU cap (Python, CUDA context, data, evaluation)
+PENGUIN_RUNS_GB = 100                                           # penguin: CPU and GPU share 121 GiB; the whole machine stays under PENGUIN_MACHINE_GB (115, training cell)
+# GPU_GB_LIMIT (NB_GPU_LIMIT_GB, default 74.5 GiB = 80 GB on one GPU, other processes included), GPU_GB_PER_RUN (2 GiB per process
+# outside its cap), the GPU locks and ledgers (gpu_lock, gpu_room, gpu_quiet; files shared with the 0.6 notebooks): training cell
+BUDGET_LOCK = CKPT / TAG.split("_")[0] / f"{VERSION}_budget.json"   # the token budget, fixed when the first run starts
+RUN_HERE = False
+
+

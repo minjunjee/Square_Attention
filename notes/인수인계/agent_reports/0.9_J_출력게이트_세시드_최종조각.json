@@ -1,0 +1,40 @@
+{
+  "basis": "같은 최종 검증 3906조각. 시드와 조각을 함께 재표집. 1단계는 0·1, 축 판정은 0·1·2.",
+  "files": {
+    "backup/cs103/results/valchunks_0.8_J/gdn_s0.npy": "644bc22e9ffdc75556d71377270dfa9ae98251beffa7de17ee3da69d6686fe6b",
+    "backup/cs103/results/valchunks_0.8_J/gdn_s1.npy": "b05847966873c9f8b8a3b2db9286f3cf3ea7ac825b85e406539dabc6fe3a32dd",
+    "backup/cs103/results/valchunks_0.8_J/gdn_s2.npy": "d0e2ca382559d4e46327feee5c9a79285d0393e5246e7d9fb1287e9a96152f5c",
+    "backup/cs103/results/valchunks_0.9_J/sg_s0.npy": "5de57f50630b37a6c52f298b56011398b154ab2f948769683d5090cc8b80d089",
+    "backup/cs103/results/valchunks_0.9_J/sg_s1.npy": "50a9a4652989e44a10a667a9dc449a2be9ec6896b1b0097975339187cbd551b1",
+    "backup/cs103/results/valchunks_0.9_J/sg_s2.npy": "1ccbd60c960627e74fa31331ceece299466ab6294effbe09d8dd0230c1dd68f1"
+  },
+  "loss": {
+    "gdn": [
+      3.061934719666175,
+      3.0569993275071314,
+      3.0656390709109145
+    ],
+    "sg": [
+      3.0423000785581773,
+      3.040230606527617,
+      3.088502039664596
+    ]
+  },
+  "delta_by_seed": [
+    -0.01963464110799771,
+    -0.01676872097951476,
+    0.022862968753681875
+  ],
+  "ppl_relative_pct_by_seed": [
+    -1.9443136962106053,
+    -1.662890856051391,
+    2.312632966477455
+  ],
+  "s01_mean_nats": -0.018201681043756236,
+  "all_mean_nats": -0.004513464444610198,
+  "all_ppl_pct": -0.450329407092388,
+  "ci95_delta_nats": [
+    -0.01949967709043303,
+    0.022753238882077885
+  ]
+}

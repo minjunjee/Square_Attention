@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 612" width="720" height="612" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <rect width="720" height="612" fill="#ffffff"/>
+  <!-- legend -->
+  <line x1="16" y1="21" x2="34" y2="21" stroke="#868c96" stroke-width="3"/>
+  <text x="40" y="26" font-size="13" fill="#454b55">지금의 최종 층</text>
+  <line x1="170" y1="21" x2="188" y2="21" stroke="#d9480f" stroke-width="5"/>
+  <text x="194" y="26" font-size="13" fill="#454b55">이 후보가 시험하는 범위</text>
+  <rect x="370" y="14" width="14" height="14" rx="3" fill="#e8f0fe" stroke="#3b6fd8" stroke-width="1.4"/>
+  <text x="390" y="26" font-size="13" fill="#454b55">잰 값에서 계산한 비용</text>
+  <text x="16" y="62" font-size="15" font-weight="700" fill="#0f1115">비용을 줄이는 세 손잡이를 처음으로 함께 돌린다</text>
+  <path d="M58.0 178.0 A62 62 0 0 1 182.0 178.0" fill="none" stroke="#e3e6eb" stroke-width="12" stroke-linecap="round"/>
+  <path d="M58.0 178.0 A62 62 0 0 1 182.0 178.0" fill="none" stroke="#d9480f" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="58.0" cy="178.0" r="5" fill="#ffffff" stroke="#d9480f" stroke-width="2"/>
+  <text x="44.0" y="183.0" font-size="13" fill="#0f1115" text-anchor="end">넷</text>
+  <circle cx="120.0" cy="116.0" r="5" fill="#ffffff" stroke="#d9480f" stroke-width="2"/>
+  <text x="120.0" y="98.0" font-size="13" fill="#0f1115" text-anchor="middle">둘</text>
+  <circle cx="182.0" cy="178.0" r="5" fill="#ffffff" stroke="#d9480f" stroke-width="2"/>
+  <text x="196.0" y="183.0" font-size="13" fill="#0f1115" text-anchor="start">하나</text>
+  <line x1="120" y1="178" x2="72.0" y2="178.0" stroke="#868c96" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="120" cy="178" r="5" fill="#868c96"/>
+  <text x="120" y="208" font-size="14" font-weight="700" fill="#0f1115" text-anchor="middle">여러 번 읽는 head</text>
+  <text x="120" y="228" font-size="13" fill="#454b55" text-anchor="middle">반복의 비용이 head 수만큼 준다</text>
+  <path d="M298.0 178.0 A62 62 0 0 1 422.0 178.0" fill="none" stroke="#e3e6eb" stroke-width="12" stroke-linecap="round"/>
+  <path d="M298.0 178.0 A62 62 0 0 1 422.0 178.0" fill="none" stroke="#d9480f" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="298.0" cy="178.0" r="5" fill="#ffffff" stroke="#d9480f" stroke-width="2"/>
+  <text x="284.0" y="183.0" font-size="13" fill="#0f1115" text-anchor="end">늘 8번</text>
+  <circle cx="360.0" cy="116.0" r="5" fill="#ffffff" stroke="#d9480f" stroke-width="2"/>
+  <text x="360.0" y="98.0" font-size="13" fill="#0f1115" text-anchor="middle">2·4·8번 가운데</text>
+  <circle cx="422.0" cy="178.0" r="5" fill="#ffffff" stroke="#d9480f" stroke-width="2"/>
+  <text x="436.0" y="183.0" font-size="13" fill="#0f1115" text-anchor="start">2·4번</text>
+  <line x1="360" y1="178" x2="312.0" y2="178.0" stroke="#868c96" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="360" cy="178" r="5" fill="#868c96"/>
+  <text x="360" y="208" font-size="14" font-weight="700" fill="#0f1115" text-anchor="middle">학습 때 반복 횟수</text>
+  <text x="360" y="228" font-size="13" fill="#454b55" text-anchor="middle">평균 반복이 4.7번이나 3번으로</text>
+  <path d="M518.0 178.0 A62 62 0 0 1 642.0 178.0" fill="none" stroke="#e3e6eb" stroke-width="12" stroke-linecap="round"/>
+  <path d="M526.3 147.0 A62 62 0 0 1 633.7 147.0" fill="none" stroke="#d9480f" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="526.3" cy="147.0" r="5" fill="#ffffff" stroke="#d9480f" stroke-width="2"/>
+  <text x="514.2" y="138.0" font-size="13" fill="#0f1115" text-anchor="end">모두</text>
+  <circle cx="633.7" cy="147.0" r="5" fill="#ffffff" stroke="#d9480f" stroke-width="2"/>
+  <text x="645.8" y="138.0" font-size="13" fill="#0f1115" text-anchor="start">뒤쪽 절반</text>
+  <line x1="580" y1="178" x2="538.4" y2="154.0" stroke="#868c96" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="580" cy="178" r="5" fill="#868c96"/>
+  <text x="580" y="208" font-size="14" font-weight="700" fill="#0f1115" text-anchor="middle">기울기를 받는 반복</text>
+  <text x="580" y="228" font-size="13" fill="#454b55" text-anchor="middle">앞쪽 절반의 역전파가 빠진다</text>
+  <line x1="16" y1="262" x2="704" y2="262" stroke="#e3e6eb" stroke-width="1.2"/>
+  <text x="16" y="292" font-size="15" font-weight="700" fill="#0f1115">층 하나의 학습 비용 (기존 층 = 1배)</text>
+  <text x="16" y="312" font-size="13" fill="#454b55">합친 계산은 반복과 무관하게 드는 몫을 줄인 새 구현이다. 정답률이 그대로인지는 이 실험이 잰다</text>
+  <text x="252" y="352" font-size="13" fill="#0f1115" text-anchor="end">지금의 최종 층, 지금 구현</text>
+  <rect x="262" y="334" width="364.8" height="26" rx="5" fill="#f2f3f6" stroke="#868c96" stroke-width="1.4"/>
+  <text x="634.8" y="352" font-size="13" font-weight="700" fill="#0f1115">3.84배 <tspan font-weight="400" fill="#454b55">잰 값</tspan></text>
+  <text x="252" y="392" font-size="13" fill="#0f1115" text-anchor="end">같은 층, 합친 계산</text>
+  <rect x="262" y="374" width="283.1" height="26" rx="5" fill="#e8f0fe" stroke="#3b6fd8" stroke-width="1.4"/>
+  <text x="553.1" y="392" font-size="13" font-weight="700" fill="#0f1115">2.98배 <tspan font-weight="400" fill="#454b55">계산</tspan></text>
+  <text x="252" y="432" font-size="13" fill="#0f1115" text-anchor="end">+ 횟수를 2·4·8번 가운데 뽑기</text>
+  <rect x="262" y="414" width="209.9" height="26" rx="5" fill="#e8f0fe" stroke="#3b6fd8" stroke-width="1.4"/>
+  <text x="479.9" y="432" font-size="13" font-weight="700" fill="#0f1115">2.21배 <tspan font-weight="400" fill="#454b55">계산</tspan></text>
+  <text x="252" y="472" font-size="13" fill="#0f1115" text-anchor="end">+ head 둘만 여러 번 읽기</text>
+  <rect x="262" y="454" width="158.7" height="26" rx="5" fill="#e8f0fe" stroke="#3b6fd8" stroke-width="1.4"/>
+  <text x="460.0" y="472" font-size="13" font-weight="700" fill="#0f1115">1.67배 <tspan font-weight="400" fill="#454b55">계산</tspan></text>
+  <text x="252" y="512" font-size="13" fill="#0f1115" text-anchor="end">+ 뒤쪽 절반만 미분</text>
+  <rect x="262" y="494" width="139.7" height="26" rx="5" fill="#e8f0fe" stroke="#3b6fd8" stroke-width="1.4"/>
+  <text x="460.0" y="512" font-size="13" font-weight="700" fill="#0f1115">1.47배 <tspan font-weight="400" fill="#454b55">계산</tspan></text>
+  <line x1="452.0" y1="326" x2="452.0" y2="528" stroke="#d9480f" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="452.0" y="546" font-size="13" font-weight="700" fill="#d9480f" text-anchor="middle">목표 2배</text>
+  <line x1="357.0" y1="326" x2="357.0" y2="528" stroke="#868c96" stroke-width="1.4" stroke-dasharray="3 4"/>
+  <text x="357.0" y="546" font-size="13" fill="#454b55" text-anchor="middle">기존 층 1배</text>
+  <text x="16" y="574" font-size="13" fill="#454b55">아래 네 막대는 다른 실험에서 잰 층 하나의 시간으로 계산한 값이다.</text>
+  <text x="16" y="594" font-size="13" fill="#454b55">이 실험은 다섯 가지 조합 가운데 정답률을 지키는 가장 싼 것을 고른다.</text>
+</svg>

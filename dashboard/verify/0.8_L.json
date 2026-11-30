@@ -1,0 +1,8 @@
+{
+ "version": "0.8_L",
+ "notebook": "code/0.8/0.8_L 짧은 창 어텐션 구조에서 여러 번 읽기의 언어 모델 이득.ipynb",
+ "notebook_sha256": "c9870db3e1666e47629f9f17b60fd8164ca48290d94985958ae41407c3d5ae58",
+ "verdict": "PASS",
+ "how": "fresh static verification of sha c9870db3: cell-by-cell diff vs 0.8_J v2 (e1f69e94) shows only builder build_L.py changes (cells 0, 2, 7, 12, 14; metadata identical, outputs empty); cell 7 banded mask (j<=t & j>t-128, True=attend, [T,T] bool broadcast to [B,H,T,T]) equals flash window_size=(127,0), built per call from T so every path (val_loss, valtok, probe eval, bench T=1024/4096, gen, chain/mqar, lm_eval) gets the same window, diagonal always kept (no NaN), all calls under bf16 autocast, no SDPA backend forcing, torch 2.14.1 on cs103 (fused mask kernel; probe measures real memory with the window flag); cell 12 rows gdn_w/plain_w/plain_all_w carry --attn_window 128 into probe/train/bench/valtok commands, ORDER_ALL 9, groups 1/2/3, JUDGED/PROBE_ROWS consistent; attn_window outside DESIGN/MODEL_KEYS cannot mix records (tag 0.8_L, new row names, all rows windowed; ref_over keeps attn_window, no window params); cell 14 every replaced gdn is the reference row, PAIRS/EQ_PAIRS, verdict rule = note, write_result value plain_w/compare gdn_w/target -0.02/solves_limit only non-interim 채택; paths 0.8_L only (ckpt/0.8/0.8_L_tok6e8, budget, probe/cost/result/valchunks/valpos), shared data dir read-only; pyflakes no undefined names (same 9 warnings as 0.8_J); NB_GPU_LIMIT_GB<=90 and nvidia-smi --id unchanged. Cosmetic only: labels 'gdn 대비'/'gdn − v', stale --attn_window help text.",
+ "recorded": "2026-11-29 13:55 KST"
+}

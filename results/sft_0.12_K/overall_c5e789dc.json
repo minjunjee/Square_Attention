@@ -1,0 +1,11 @@
+{
+ "notebook_sha": "c5e789dc55335eb1289ee06a59b5361a2663de9df803c5118ec537f25cd54a52",
+ "question_text_tradeoff_resolved": false,
+ "beats_fixed_extremes": true,
+ "twowiki": true,
+ "source": {
+  "hotpot": "2f65ebd13def59deb149dbe0ea12cc057b76e174f25b7179f1bbcbf3ededf413",
+  "twowiki": "87c95e5f73de7f0dbd97ed7bba9b556d8bb48697a0a579050eb4e545b5898697",
+  "wikitext": "11bcd70d7dd331fab8f7c734241dbe179a5d2635249c0ce218e195af48ea7fe8"
+ }
+}

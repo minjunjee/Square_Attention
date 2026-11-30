@@ -1,0 +1,8 @@
+{
+ "version": "0.9_F",
+ "notebook": "code/0.9/0.9_F 학습을 마친 기존 층 모델에 덧붙여 이어 학습.ipynb",
+ "notebook_sha256": "51789cf3a9b3f3ae6ace794bb7be2e58c0c9b1ffb61bfb0334a7258436b942d9",
+ "verdict": "PASS",
+ "how": "v2 sha 51789cf3 독립 검증(정적): v1(2eed59dc) 대비 바뀐 곳은 0번 칸(v2 문단)과 10번 칸 cont_prefix_check의 한 줄뿐(메타데이터·출력 동일). 고친 비교는 tr[i:min(i+step,n)] 대 tb[i:i+step]으로 모든 조각에서 길이가 같고, range(0,n,2^26)의 10조각(마지막 603,979,776..612,000,000)이 [0,n)을 빈틈·겹침 없이 덮는다. tokenizer·eos·vocab·n==cont_skip_tokens·len(tr)>n·검증 조각 동일 검사는 v1과 글자 그대로 같다. ast 통과, pyflakes 정의 안 된 이름 0(경고 9개는 v1과 동일). 남은 실패 상태는 build 폴더의 prefix_612000000.json 하나뿐(검사가 lock_budget·.run 폴더 생성보다 앞서 SystemExit)",
+ "recorded": "2026-11-29 15:59 KST"
+}

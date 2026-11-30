@@ -1,0 +1,51 @@
+{
+  "prior": "notes/인수인계/agent_reports/0.14_N_Qwen_실제비용.json",
+  "prompt_lengths": [
+    74,
+    110,
+    128,
+    154,
+    278
+  ],
+  "scope": "Qwen3.5 all-LoRA; one of two identical native GDN mixers in prior. Leading fp operations, no hardware timings.",
+  "terms": {
+    "address_projection": 65536,
+    "code_projection_E": 65536,
+    "out_projection": 131072,
+    "two_outer_products_accumulated_and_two_reads": 8192
+  },
+  "rows": {
+    "B": {
+      "prefill": {
+        "extra_flops": 152371200,
+        "single_mixer_native": 18305460224,
+        "whole_native": 796475772928,
+        "layer_ratio": 1.008323811482228,
+        "whole_ratio": 1.0001913067605808
+      },
+      "decode": {
+        "extra_flops": 1024000,
+        "single_mixer_native": 115467520,
+        "whole_native": 7756569088,
+        "layer_ratio": 1.0088682947377756,
+        "whole_ratio": 1.000132017131335
+      }
+    },
+    "E": {
+      "prefill": {
+        "extra_flops": 201129984,
+        "single_mixer_native": 18305460224,
+        "whole_native": 796475772928,
+        "layer_ratio": 1.010987431156541,
+        "whole_ratio": 1.0002525249239667
+      },
+      "decode": {
+        "extra_flops": 1351680,
+        "single_mixer_native": 115467520,
+        "whole_native": 7756569088,
+        "layer_ratio": 1.011706149053864,
+        "whole_ratio": 1.0001742626133623
+      }
+    }
+  }
+}

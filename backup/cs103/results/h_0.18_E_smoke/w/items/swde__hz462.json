@@ -1,0 +1,322 @@
+{
+ "settings": {
+  "version": "0.10_H items v1",
+  "tokenizer": "fla-hub/transformer-1.3B-100B",
+  "files": {
+   "swde": {
+    "repo": "hazyresearch/based-swde",
+    "rev": "27f0223028a5d1ce174011051d3d22a5fafda830",
+    "file": "data/validation-00000-of-00001.parquet",
+    "sha": "5a23577a07a8318667d0f1d353a46dda7716c7d60af6a1c8e676b2c56397980a"
+   },
+   "fda": {
+    "repo": "hazyresearch/based-fda",
+    "rev": "42569d301e12fbcf8d5a69e04e892aa013e20314",
+    "file": "data/validation-00000-of-00001.parquet",
+    "sha": "8be771261b43c826e39525697ca6b2d84102e5034066781221f171504c1a2542"
+   },
+   "squad": {
+    "repo": "hazyresearch/based-squad",
+    "rev": "d152c14c2d7d8d5114db4cb1306eee547bdbb5a7",
+    "file": "data/validation-00000-of-00001.parquet",
+    "sha": "a97003a58c17f401670ef1f86991a4b64da56ed13096425423d36641370d0248"
+   },
+   "nq": {
+    "repo": "hazyresearch/based_nq_2048",
+    "rev": "d3338c4e6d8ead085e20b880376ff83399f5a0dc",
+    "file": "data/validation-00000-of-00001.parquet",
+    "sha": "6ff0096087092c51068b7608f1779f00a899cc8b8895146d3fca0c131af59d1f"
+   },
+   "triviaqa": {
+    "repo": "hazyresearch/based_triviaqa",
+    "rev": "5c39988c6a2b8d71b39582b469dec5f21d255666",
+    "file": "data/validation-00000-of-00001.parquet",
+    "sha": "660a6c4c9872a6a7bd820d36b1eb189e7a83e3c7a354d3e51f7e703c7cf9cfbe"
+   },
+   "drop": {
+    "repo": "hazyresearch/based_drop",
+    "rev": "ad796806f1b90189fa5728ae8c25830707e47864",
+    "file": "data/validation-00000-of-00001.parquet",
+    "sha": "f8ce7cad13065d838fe7c30736804c308f2585ab5605a102575f4688416ea11f"
+   }
+  },
+  "source": "HazyResearch/prefix-linear-attention main: lm_eval/api/task.py truncate_context, tasks/based_*/task.py doc_to_text",
+  "task": "swde",
+  "kind": "hz462",
+  "limit": 20
+ },
+ "items": [
+  {
+   "id": "id0484#0",
+   "answer": "1983",
+   "labels": [
+    "1983"
+   ],
+   "prompt": "﻿ The Evil Dead Movie Facts and Details click here amc home | movie guide Genres\nLists\nRatings amctv.com>movie guide>The Evil Dead>details The Evil Dead details\nOverall Rating Total Ratings: 1 Overview\nDetails\nCast & Credits\nAwards\nReview Movie Details: Director: Sam Raimi\nProduced By: New Line Cinema, Renaissance Pictures\nYear: 1983\nRun Time: 85 minutes\nCountry: USA\nLanguage: English MPAA Rating: R\nCategory: Feature\nGenre/Type: Horror\nFilmed In: Color Key Cast: Bruce Campbell, Ellen Sandweiss, Betsy Baker, Hal Delrich, Sarah York, Sam Raimi, John Cameron, Scott Spiegel, Full Credits This auspicious feature debut from Sam Raimi -- shot on 16mm in the woods of Tennesse for around $350,000 -- secured the young director's cult status as a creative force to be reckoned with. The nominal plot involves five vacationing college kids -- Ash (Bruce Campbell), his girlfriend Linda (Betsy Baker), and their classmates Cheryl (Ellen Sandweiss), Scott (Hal Delrich) and Shelly (Sarah York) -- making an unplanned stopover in an abandoned mountain cabin surrounded by impenetrable woods. Before settling in for the night, they come across an ancient-looking occult tome filled with dense hieroglyphics and macabre illustrations, a dagger fashioned from human bones, and a reel-to-reel tape recorder. The taped message, dictated by a professor of archaeology, describes the contents of the Sumerian \"Book of the Dead,\" filled with incantations used to bring otherworldly demons to life, giving them license to possess the living. The message goes on to explain that those possessed by these demons can only be stopped by total bodily dismemberment. When played among the group later that evening, the professor's recorded transl. Year:",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 462,
+   "ans_pos": 98,
+   "n_doc": 1348,
+   "ans_in_window": 1
+  },
+  {
+   "id": "id0748#1",
+   "answer": "Paris, France",
+   "labels": [
+    "Paris, France"
+   ],
+   "prompt": "﻿ The Moderns Movie Facts and Details click here amc home | movie guide Genres\nLists\nRatings amctv.com>movie guide>The Moderns>details The Moderns details\nOverall Rating Total Ratings: 1 Overview\nDetails\nCast & Credits\nAwards\nReview Movie Details: Director: Alan Rudolph\nProduced By: Alive Enterprises, Nelson Entertainment, Franco London Films\nYear: 1988\nRun Time: 126 minutes\nCountry: USA\nLanguage: English\nSet in: Paris, France MPAA Rating: R\nCategory: Feature\nGenre/Type: Comedy Drama\nFilmed In: Color\nRelease: 1988 04 15 (USA) Key Cast: Keith Carradine, Linda Fiorentino, John Lone, Wallace Shawn, Geneviève Bujold, Geraldine Chaplin, Kevin J. O'Connor, Charlie Couture, Full Credits In the expatriate-littered Paris of the 1920s, painter Nick Hart (Keith Carradine) mingles with Ernest Hemingway (Kevin O'Connor) and other leading lights of the Lost Generation while palling around with gossip columnist Oiseau (Wallace Shawn), whose reportage has helped establish the international reputation of the writers and artists who fled America for France after WWI. Older and less successful than many of his fellow painters, Hart relies on gallery owner Libby Valentin (Genevieve Bujold) to sell what she can of his work while he supports himself drawing cartoons for Oiseau's weekly column. In a café one day, Hart spies Rachel Stone (Linda Fiorentino) on the arm of her husband, Bertram (John Lone), a condom magnate and art patron who's trying to buy his way into society. It seems Hart and Rachel share a romantic past of which Stone is completely unaware. At the salon of writers Gertrude Stein (Elsa Raven) and Alice B. Tolk. Set in:",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 462,
+   "ans_pos": 122,
+   "n_doc": 962,
+   "ans_in_window": 1
+  },
+  {
+   "id": "id1449#2",
+   "answer": "Paramount",
+   "labels": [
+    "Paramount"
+   ],
+   "prompt": "﻿ Fire in the Sky Movie Facts and Details click here amc home | movie guide Genres\nLists\nRatings amctv.com>movie guide>Fire in the Sky>details Fire in the Sky details\nOverall Rating Total Ratings: 1 Overview\nDetails\nCast & Credits\nAwards\nReview Movie Details: Director: Robert H. Lieberman\nProduced By: Paramount\nYear: 1993\nRun Time: 98 minutes\nCountry: USA MPAA Rating: PG13 (for sci-fi violence)\nCategory: Feature\nGenre/Type: Mystery, Science Fiction\nFilmed In: Color Key Cast: D.B. Sweeney, Robert Patrick, Craig Sheffer, Peter Berg, James Garner, Henry Thomas, Bradley Gregg, Noble Willingham, Full Credits One of the most famous real-life UFO abduction cases on record becomes this character-driven drama from sci-fi screenwriter Tracy Torme. D.B. Sweeney stars as Travis Walton, a forestry worker who disappears one night during an encounter with a flying saucer. Authorities treat with skepticism the outrageous story related by the only witnesses to the event, Travis' five co-workers, who include his best friend and future brother-in-law, Mike Rogers (Robert Patrick). A state lawman (James Garner) finds a tabloid newspaper in the crew's pickup truck and quickly ascertains that tensions had arisen between Walton and a surly fellow logger (Craig Sheffer), leading him to conclude that a murder cover-up is underway. However, all of the men pass lie detector tests and the case becomes stalled until the shocking last-minute reappearance of Travis, who tells a literally fantastic story involving his whereabouts for the past week. by Karl Williams, Rovi Keywords: alien [not human]\nexperiment\nfriendship\nkidnapping\nkilling\nlogger UFO (Unidentified Flying Object). Produced by:",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 462,
+   "ans_pos": 87,
+   "n_doc": 753,
+   "ans_in_window": 1
+  },
+  {
+   "id": "id1789#3",
+   "answer": "Peter O'Fallon",
+   "labels": [
+    "Peter O'Fallon"
+   ],
+   "prompt": "﻿ Suicide Kings Movie Facts and Details click here amc home | movie guide Genres\nLists\nRatings amctv.com>movie guide>Suicide Kings>details Suicide Kings details\nOverall Rating Total Ratings: 1 Overview\nDetails\nCast & Credits\nAwards\nReview Movie Details: Director: Peter O'Fallon\nProduced By: Eyes 'n Rice, Live Entertainment\nYear: 1997\nRun Time: 106 minutes\nCountry: USA\nLanguage: English MPAA Rating: R (for strong violence and language, and for some nudity and drug use)\nCategory: Feature\nGenre/Type: Thriller, Crime\nFilmed In: Color Key Cast: Christopher Walken, Denis Leary, Henry Thomas, Sean Patrick Flanery, Jay Mohr, Jeremy Sisto, Johnny Galecki, Laura San Giacomo, Full Credits Television director Peter O'Fallon made his feature film debut with this independent film that pays obvious homage to the style of Quentin Tarantino, with plenty of violence and funny, talkative hit men. Suave gangster Charlie Barrett (Christopher Walken) meets four young men who have taken over his regular booth at a popular bistro. Charmed by the swaggering kids, he agrees to take a ride with them, but they give him a sedative and he awakens in a deserted mansion, taped to a chair with one of his fingers missing. One of his abductors, Avery (Henry Thomas), says that he has a sister who has been kidnapped and they need two million dollars to get her back, as well as a finger to exchange for her severed digit. Charlie phones his lawyer Marty (Cliff De Young), who calls a henchman, Lono (Denis Leary), who investigates the kidnappings and gives Charlie enough information to start playing each of his inexperienced abductors against the others. by Michael Betzold, Rovi Keywords: betrayal\ngangster\nkidnapping ransom\ncollege-. Director:",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 462,
+   "ans_pos": 76,
+   "n_doc": 732,
+   "ans_in_window": 1
+  },
+  {
+   "id": "id0957#4",
+   "answer": "English",
+   "labels": [
+    "English"
+   ],
+   "prompt": "﻿ Great Expectations Movie Facts and Details click here amc home | movie guide Genres\nLists\nRatings amctv.com>movie guide>Great Expectations>details Great Expectations details\nOverall Rating Total Ratings: 1 Overview\nDetails\nCast & Credits\nAwards\nReview Movie Details: Director: Alfonso Cuarón\nProduced By: 20th Century Fox\nYear: 1998\nRun Time: 111 minutes\nCountry: USA\nLanguage: English MPAA Rating: R (for language and some sexuality)\nCategory: Feature\nGenre/Type: Drama, Romance\nFilmed In: Color Key Cast: Ethan Hawke, Gwyneth Paltrow, Hank Azaria, Chris Cooper, Anne Bancroft, Robert De Niro, Josh Mostel, Kim Dickens, Full Credits Alfonso Cuaron (The Little Princess) directed this Mitch Glazer screenplay, a modernization of the 1860-61 classic by Charles Dickens. Some situations in the film are presented as memories -- the way the central figure, Finnegan Bell (Ethan Hawke) recalls events many years later. At a Florida fishing village, eight-year-old orphan Finn Bell (Jeremy James Kissner), talented at art, is left in the care of his sister and her husband, Joe (Chris Cooper). One day, Finn helps a chained, escaped convict who appears in the surf. On other days, he visits Paradiso Perduto, where he plays with young Estella (Raquel Beaudene), niece of the mansion's colorful, flamboyant, and extremely wealthy owner, Ms. Dinsmoor (Anne Bancroft), who parallels the novel's tragic Miss Havisham, a woman jilted at the altar and left emotionally scarred and mentally imbalanced. As Ms. Dinsmoor watches Finn draw a portrait of Estella, she plots to mold Estella into a hard woman capable of destroying men. In. Language:",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 462,
+   "ans_pos": 115,
+   "n_doc": 1059,
+   "ans_in_window": 1
+  },
+  {
+   "id": "id0330#5",
+   "answer": "135 minutes",
+   "labels": [
+    "135 minutes"
+   ],
+   "prompt": "﻿ They Were Expendable Movie Facts and Details click here amc home | movie guide Genres\nLists\nRatings amctv.com>movie guide>They Were Expendable>details They Were Expendable details\nOverall Rating Total Ratings: 1 Overview\nDetails\nCast & Credits\nAwards\nReview Movie Details: Director: John Ford\nProduced By: MGM\nYear: 1945\nRun Time: 135 minutes\nCountry: USA\nLanguage: English MPAA Rating: NR\nCategory: Feature\nGenre/Type: War\nFilmed In: Available in Colorized Version, B&W Key Cast: Robert Montgomery, John Wayne, Donna Reed, Cameron Mitchell, Ward Bond, Marshall Thompson, Leon Ames, Paul Langton, Full Credits John Brickley (Robert Montgomery) believes in PT boats, and as a lowly U.S. Navy lieutenant stationed in the Philippines, that makes him a radical thinker. \"Your boats maneuver beautifully,\" an admiral (Charles Trowbridge) tells him, \"but if I'm going into combat, I prefer something a little more substantial.\" The gently delivered but stinging dismissal stirs the resentment of Lt. \"Rusty\" Ryan (John Wayne), who tartly tells Brickley that he wants to be transferred to destroyers. The Pearl Harbor bombing makes transfer impossible, especially with the Japanese preparing to invade the islands. So Brickley and Ryan go to work, first as message carriers between the Philippines and Corregidor, then, finally, as ship hunters. They record some successes, but it's a doomed effort: The Americans are hopelessly outnumbered by the Japanese, and with almost all of the Pacific Fleet destroyed at Pearl Harbor, they know help won't arrive to save them. As the Japanese push the U.S. forces back, Brickley and Ryan and their crews hop from island to island, scrounging supplies and taking casualties but keeping up the fight. Just as it appears that they will be. Run time:",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 462,
+   "ans_pos": 101,
+   "n_doc": 854,
+   "ans_in_window": 1
+  },
+  {
+   "id": "id0341#7",
+   "answer": "Columbia Pictures",
+   "labels": [
+    "Columbia Pictures"
+   ],
+   "prompt": "﻿ Switching Channels Movie Facts and Details click here amc home | movie guide Genres\nLists\nRatings amctv.com>movie guide>Switching Channels>details Switching Channels details\nOverall Rating Total Ratings: 1 Overview\nDetails\nCast & Credits\nAwards\nReview Movie Details: Director: Ted Kotcheff\nProduced By: Columbia Pictures\nYear: 1988\nRun Time: 108 minutes\nCountry: USA MPAA Rating: PG\nCategory: Feature\nGenre/Type: Comedy\nFilmed In: Color\nRelease: 1988 03 04 (USA) Key Cast: Kathleen Turner, Burt Reynolds, Christopher Reeve, Ned Beatty, Henry Gibson, Al Waxman, George Newbern, Ken James, Full Credits The 1920s-era play The Front Page was about a Chicago reporter who wants to retire and get married but is tricked by his editor into doing one last story -- which proves to be complicated. It was made into a classic film in 1931 and inspired the 1940 hit movie His Girl Friday, in which the reporter was changed into a woman. Billy Wilder also remade the original film in 1974. Switching Channels is a 1988 remake of His Girl Friday, with Kathleen Turner in the starring role, which has now morphed into that of a cable television network news anchor, Christy Colleran. She wants to marry a rich and handsome sporting goods manufacturer, Blaine Bingham (Christopher Reeve) and move out of town. But her ex-husband, John L. Sullivan IV (Burt Reynolds), who is also her producer and boss, gives her one final assignment to try to keep her around. Her reporting leads her into an investigation of a jail escape that follows a botched-up execution. Writer Jonathan Reynolds updated the original material. by Michael Betzold, Rovi Keywords: anchorperson\nex-husband\nlove-triangle\nmar. Produced by:",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 462,
+   "ans_pos": 85,
+   "n_doc": 725,
+   "ans_in_window": 1
+  },
+  {
+   "id": "id1969#8",
+   "answer": "B&W",
+   "labels": [
+    "B&W"
+   ],
+   "prompt": "﻿ December 7th Movie Facts and Details click here amc home | movie guide Genres\nLists\nRatings amctv.com>movie guide>December 7th>details December 7th details\nOverall Rating Total Ratings: 1 Overview\nDetails\nCast & Credits\nAwards\nReview Movie Details: Director: John Ford, Gregg Toland Year: 1943\nRun Time: 34 minutes\nCountry: USA\nLanguage: English MPAA Rating: PG\nCategory: Documentary\nGenre/Type: History\nFilmed In: B&W Key Cast: Walter Huston, Harry Davenport, Dana Andrews, Full Credits Produced on behalf of the U.S. government, December 7th is just as slick and professional as any of director John Ford's \"civilian\" films. With the not inconsiderable contribution of cinematographer Gregg Toland, Ford literally recreates the sneak attack on Pearl Harbor, and even manages to build up suspense by filming several scenes of the unsuspecting military personnel at work, play, and worship. So convincing were many of the attack scenes that they have since been excerpted in several documentaries, leading the more impressionable viewers to ponder why the film's cameramen were foresighted enough to have set up their equipment at the precise moment of the bombing! As originally intended, the film, narrated by Walter Huston, was a stern criticism of America's lack of preparedness at Pearl Harbor (the entire fleet were lined up like sitting ducks). The government didn't like this aspect of December 7th and ordered it removed; still, the remaining 34-minute docudrama (pared down from feature length) ended up winning an Academy Award. by Hal Erickson, Rovi Keywords: attack\nbombing war Themes: Great Battles ﻿﻿﻿﻿ click here Currently 3/5\n1\n2\n3\n4\n5 write your review Enter your review: Log In or Register to\nwrite. Filmed in:",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 462,
+   "ans_pos": 129,
+   "n_doc": 655,
+   "ans_in_window": 1
+  },
+  {
+   "id": "id0563#9",
+   "answer": "Japan",
+   "labels": [
+    "Japan"
+   ],
+   "prompt": "﻿ Kagemusha Movie Facts and Details click here amc home | movie guide Genres\nLists\nRatings amctv.com>movie guide>Kagemusha>details Kagemusha details\nOverall Rating Total Ratings: 1 Overview\nDetails\nCast & Credits\nAwards\nReview Movie Details: Director: Akira Kurosawa\nProduced By: Kurosawa Productions, 20th Century Fox, Toho\nYear: 1980\nRun Time: 179 minutes\nCountry: Japan\nLanguage: Japanese MPAA Rating: PG\nCategory: Feature\nGenre/Type: Epic\nFilmed In: Color Alternate Titles: The Double, The Shadow Warrior\nKey Cast: Tatsuya Nakadai, Tsutomu Yamazaki, Kenichi Hagiwara, Kota Yui, Shuji Otake, Daisuke Ryu, Takashi Shimura, Mitsuko Baisho, Full Credits Just as many American studio-era directors found acclaim abroad that was denied them in their home country, by 1980 Akira Kurosawa's reputation outside Japan exceeded his esteem at home. As uncompromising as ever, he found considerable difficulty securing backing for his ambitious projects. Unsure he would be able to film it, the director, an aspiring artist before he entered filmmaking, converted Kagemusha into a series of paintings, and it was partly on the basis of these that he won the financial support of longtime admirers Francis Ford Coppola and George Lucas. Set in the 16th century, when powerful warlords competed for control of Japan, it offers an examination of the nature of political power and the slipperiness of identity. For some time, Shingen Takeda Tatsuya Nakadai has been able to stay removed from the heat of battle by using his brother Nobukado Tsutomu Yamazaki as a double. As the film opens, Nobukado offers another option, having discovered a condemned thief (also. Country:",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 462,
+   "ans_pos": 124,
+   "n_doc": 875,
+   "ans_in_window": 1
+  },
+  {
+   "id": "id1513#10",
+   "answer": "Underground Films",
+   "labels": [
+    "Underground Films"
+   ],
+   "prompt": "﻿ Remember Me Movie Facts and Details click here amc home | movie guide Genres\nLists\nRatings amctv.com>movie guide>Remember Me>details Remember Me details\nOverall Rating Total Ratings: 0 Overview\nDetails\nCast & Credits\nAwards\nReview Movie Details: Director: Allen Coulter\nProduced By: Underground Films\nYear: 2010\nRun Time: 113 minutes\nCountry: USA\nLanguage: English MPAA Rating: PG13 (for violence, sexual content, language and smoking)\nCategory: Feature\nGenre/Type: Drama\nFilmed In: Color\nRelease: 2010 03 12 (USA) Key Cast: Robert Pattinson, Emilie de Ravin, Chris Cooper, Pierce Brosnan, Lena Olin, Tate Ellington, Ruby Jerins, Gregory Jbara, Full Credits His relationship with his father strained in the wake of a family tragedy, rebellious New Yorker Tyler (Robert Pattinson) finds love with the one girl who understands him. Tyler wasn't looking for love, but that's exactly what he found when he met Ally (Emilie de Ravin). Enchanted by her beauty and inspired by her spirit, Tyler finds that his strange life suddenly makes sense when he's around Ally. As their relationship grows, Tyler learns to live his life with passion, and value the little things. When buried secrets threaten to tear the young couple apart, Tyler realizes that sometimes love is worth fighting for. Chris Cooper, Pierce Brosnan, and Lena Olin co-star. by Jason Buchanan, Rovi Keywords: love\nrebel\nrelationship romance\nfamily-tragedy Themes: Haunted By the Past\nFathers and Daughters\nFathers and Sons ﻿﻿﻿﻿ click here Currently 0/5\n1\n2\n3\n4\n5 write your review Enter your review: Log In or Register to\nwrite your review username\npassword Similar Movies Atonement. Produced by:",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 462,
+   "ans_pos": 80,
+   "n_doc": 590,
+   "ans_in_window": 1
+  },
+  {
+   "id": "id1420#11",
+   "answer": "2005",
+   "labels": [
+    "2005"
+   ],
+   "prompt": "﻿ Tim Burton's Corpse Bride Movie Facts and Details click here amc home | movie guide Genres\nLists\nRatings amctv.com>movie guide>Tim Burton's Corpse Bride>details Tim Burton's Corpse Bride details\nOverall Rating Total Ratings: 1 Overview\nDetails\nCast & Credits\nAwards\nReview Movie Details: Director: Tim Burton, Mike Johnson\nProduced By: Will Vinton Studios, Warner Brothers Feature Animation, Tim Burton Animation Co\nYear: 2005\nRun Time: 76 minutes\nCountry: UK, USA\nLanguage: English MPAA Rating: PG (for some scary images and action and brief mild language)\nCategory: Animated\nGenre/Type: Fantasy\nFilmed In: Stop-Motion, Color\nRelease: 2005 09 23 (USA), 2005 09 16 (USA - Limited) Alternate Titles: Corpse Bride\nKey Cast: Johnny Depp, Helena Bonham Carter, Emily Watson, Tracey Ullman, Albert Finney, Danny Elfman, Christopher Lee, Joanna Lumley, Full Credits Tim Burton returns to the dark but fanciful animated style of The Nightmare Before Christmas with this stop-motion black comedy. Victor (voice of Johnny Depp) lives in a small European village in the 19th century, where he is pledged to marry Victoria (voice of Emily Watson), a partnership arranged by their parents. The two only meet the day before their scheduled nuptials, and Victor performs disastrously in the wedding rehearsal. Later that evening, while he is walking through the woods and hopelessly practicing his vows, he puts Victoria's wedding band on what looks like a branch. Victor quickly discovers this was a big mistake; as it happens, he has put the ring on the skeletal finger of the enchanted Corpse Bride (voice of Helena Bonham Carter), who then whisks him off to a dark and. Year:",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 462,
+   "ans_pos": 124,
+   "n_doc": 1074,
+   "ans_in_window": 1
+  },
+  {
+   "id": "id1769#12",
+   "answer": "UK",
+   "labels": [
+    "UK"
+   ],
+   "prompt": "﻿ Women in Love Movie Facts and Details click here amc home | movie guide Genres\nLists\nRatings amctv.com>movie guide>Women in Love>details Women in Love details\nOverall Rating Total Ratings: 1 Overview\nDetails\nCast & Credits\nAwards\nReview Movie Details: Director: Ken Russell\nProduced By: United Artists\nYear: 1969\nRun Time: 129 minutes\nCountry: UK\nLanguage: English MPAA Rating: R\nCategory: Feature\nGenre/Type: Drama\nFilmed In: Color Key Cast: Alan Bates, Oliver Reed, Glenda Jackson, Jennie Linden, Eleanor Bron, Alan Webb, Vladek Sheybal, Catherine Willmer, Full Credits Women in Love is set in 1920s England, where free-spirited artist Gudrun (Glenda Jackson) and her schoolteacher sister Ursula (Jennie Linden) make the acquaintance of lifelong friends Gerald (Oliver Reed) and Rupert (Alan Bates). The foursome attends a picnic in honor of a pair of newlyweds, who put a damper on the proceedings (literally!) by drowning in a nearby lake. Evidently unscathed by this tragedy, Gerald and Rupert participate in a nude wrestling match later that evening (this was the sequence that got the most press, thanks to fleeting glimpses of the male stars' privates). Gerald marries Gudrun, Rupert weds Ursula, and the foursome embarks upon a Swiss honeymoon. The holiday is marred by infidelity and sudden death, leaving Rupert to wonder aloud just what it is that makes men and women \"tick.\" An Academy Award went to Glenda Jackson, while nominations were bestowed upon screenwriter Larry Kramer and cinematographer Billy Williams (who received an uncredited assist from director Ken Russell). by Hal Erickson, Rovi Keywords: artist\nbisexuality. Country:",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 462,
+   "ans_pos": 106,
+   "n_doc": 750,
+   "ans_in_window": 1
+  },
+  {
+   "id": "id0112#13",
+   "answer": "Sweden",
+   "labels": [
+    "Sweden"
+   ],
+   "prompt": "﻿ Cries and Whispers Movie Facts and Details click here amc home | movie guide Genres\nLists\nRatings amctv.com>movie guide>Cries and Whispers>details Cries and Whispers details\nOverall Rating Total Ratings: 1 Overview\nDetails\nCast & Credits\nAwards\nReview Movie Details: Director: Ingmar Bergman\nProduced By: New World, Swedish Film Production\nYear: 1972\nRun Time: 95 minutes\nCountry: Sweden\nLanguage: Swedish MPAA Rating: R\nCategory: Feature\nGenre/Type: Drama\nFilmed In: Color Alternate Titles: Viskningar och Rop\nKey Cast: Harriet Andersson, Kari Sylwan, Ingrid Thulin, Liv Ullmann, Erland Josephson, Henning Moritzen, George Arlin, Linn Ullmann, Full Credits Cries and Whispers stars Liv Ullman and Ingrid Thulin as the sisters of dying cancer patient Harriet Andersson. Both sisters have already had brushes with death: Ullman has had an affair which prompted her husband's suicide, while Thulin has long wanted to do away with herself, at one point mutilating her own vagina out of self-hatred. As for Andersson, she has been in pain so long that she feels as though she's in the midst of death-in-life. With her two sisters wrapped up in their own problems, Harriet turns to her housekeeper Kari Sylwan for comfort; Sylwan has herself suffered the death of a child, and has developed a philosophical attitude towards impending doom. One of the most influential moments of the film -- when two of the sisters share the innermost thoughts that they'd kept from one another for so many years -- is filmed without benefit of dialogue, with the music of Chopin (enhanced by cinematographer Sven Nykvist's carefully selected camera angles) \"speaking\" for the ladies. While Cries and Whispers only won the Oscar for. Country:",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 462,
+   "ans_pos": 118,
+   "n_doc": 796,
+   "ans_in_window": 1
+  },
+  {
+   "id": "id0948#14",
+   "answer": "2004",
+   "labels": [
+    "2004"
+   ],
+   "prompt": "﻿ Hotel Rwanda Movie Facts and Details click here amc home | movie guide Genres\nLists\nRatings amctv.com>movie guide>Hotel Rwanda>details Hotel Rwanda details\nOverall Rating Total Ratings: 1 Overview\nDetails\nCast & Credits\nAwards\nReview Movie Details: Director: Terry George\nProduced By: Seamus, Miracle Pictures, Inside Track, Gauteng Film Office, United Artists, Lions Gate Entertainment\nYear: 2004\nRun Time: 121 minutes\nCountry: Italy, UK, South Africa\nLanguage: English MPAA Rating: PG13 (for violence, disturbing images and brief strong language)\nCategory: Feature\nGenre/Type: Drama\nFilmed In: Color\nRelease: 2004 12 22 (USA - Limited) Key Cast: Don Cheadle, Sophie Okonedo, Joaquin Phoenix, Nick Nolte, Jean Reno, Desmond Dube, Mothusi Magano, Leleti Khumalo, Full Credits Hotel Rwanda tackles one of the most horrifically ugly events in recent history, when the Hutu extremists of Rwanda initiated a terrifying campaign of genocide, massacring hundreds of thousands of minority Tutsis (who had been given power by the departed Belgian colonists), while the rest of the world looked on and did nothing. Don Cheadle stars as Paul Rusesabagina, the hotel manager at the fancy Les Milles Collines hotel in Kigali. Paul is a Hutu, and a very successful businessman who smoothly greases the wheels, making powerful connections in all strata of Rwandan life. His wife, Tatiana (Sophie Okonedo of Aeon Flux), is a Tutsi. She urges Paul to use his influence to help local Tutsis, who are being harassed and beaten with increasing frequency, but Paul will only use the political capital he's built up to help his own family, if and when. Year:",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 462,
+   "ans_pos": 114,
+   "n_doc": 1080,
+   "ans_in_window": 1
+  },
+  {
+   "id": "id0053#15",
+   "answer": "122 minutes",
+   "labels": [
+    "122 minutes"
+   ],
+   "prompt": "﻿ Almost Famous Movie Facts and Details click here amc home | movie guide Genres\nLists\nRatings amctv.com>movie guide>Almost Famous>details Almost Famous details\nOverall Rating Total Ratings: 1 Overview\nDetails\nCast & Credits\nAwards\nReview Movie Details: Director: Cameron Crowe\nProduced By: Vinyl Films\nYear: 2000\nRun Time: 122 minutes\nCountry: USA\nLanguage: English\nSet in: San Diego, CA, Rolling Stone magazine office, San Fransisco, CA, Los Angeles, CA, Hyatt House, Sunset Strip, Los Angeles, CA, New York City, NY MPAA Rating: R (for language, drug content and brief nudity)\nCategory: Feature\nGenre/Type: Comedy Drama\nFilmed In: Color\nRelease: 2000 09 29 (USA), 2000 09 15 (USA - Limited) Key Cast: Patrick Fugit, Billy Crudup, Frances McDormand, Kate Hudson, Jason Lee, Philip Seymour Hoffman, Zooey Deschanel, Anna Paquin, Full Credits Writer and director Cameron Crowe's experiences as a teenage rock journalist -- he was a regular contributor to Rolling Stone while still in high school -- inspired this coming-of-age story about a 15-year-old boy hitting the road with an up-and-coming rock band in the early 1970s. Elaine Miller (Frances McDormand) is a bright, loving, but strict single parent whose distrust of rock music and fears about drug use have helped to drive a wedge between herself and her two children, Anita (Zooey Deschanel) and William (Patrick Fugit). Anita rebels by dropping out of school and becoming a stewardess, but William makes something of his love of rock & roll by writing album reviews for a local underground newspaper. William's work attracts the attention of Lester Bangs. Run time:",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 462,
+   "ans_pos": 98,
+   "n_doc": 1139,
+   "ans_in_window": 1
+  },
+  {
+   "id": "id1439#16",
+   "answer": "Feature",
+   "labels": [
+    "Feature"
+   ],
+   "prompt": "﻿ Piranha 3-D Movie Facts and Details click here amc home | movie guide Genres\nLists\nRatings amctv.com>movie guide>Piranha 3-D>details Piranha 3-D details\nOverall Rating Total Ratings: 0 Overview\nDetails\nCast & Credits\nAwards\nReview Movie Details: Director: Alexandre Aja\nProduced By: The Weinstein Company, Intellectual Properties Worldwide (lpw), Atmosphere Entertainment Mm Llc., Atmosphere Pictures, Atmosphere\nYear: 2010\nRun Time: 89 minutes\nCountry: USA\nLanguage: English MPAA Rating: R (for sequences of strong bloody horror violence and gore, graphic nudity, sexual content, language and some drug use)\nCategory: Feature\nGenre/Type: Horror, Comedy\nFilmed In: Color, Stereoscopic/3D\nRelease: 2010 08 20 (USA), 2010 08 27 (USA - 3D) Key Cast: Elisabeth Shue, Adam Scott, Jerry O'Connell, Ving Rhames, Jessica Szohr, Steven R. McQueen, Christopher Lloyd, Richard Dreyfuss, Full Credits Haute Tension and Hills Have Eyes director Alexandre Aja pays homage to the films that made him fall in love with the horror genre by helming this comedic remake of director Joe Dante's 1978 Jaws parody. Lake Victoria may look peaceful, but beneath the placid waters of this painterly lake lurks a deadly menace. A powerful underwater tremor has released scores of man-eating prehistoric fish into the waters, and now it's up to a group of unlikely heroes to band together and defeat the razor-toothed predators. With time running out and the aquatic carnivores taking over, one brave heroine (Elisabeth Shue) will risk everything to save the lake and. Category:",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 462,
+   "ans_pos": 188,
+   "n_doc": 984,
+   "ans_in_window": 1
+  },
+  {
+   "id": "id1766#17",
+   "answer": "1994",
+   "labels": [
+    "1994"
+   ],
+   "prompt": "﻿ Queen Margot Movie Facts and Details click here amc home | movie guide Genres\nLists\nRatings amctv.com>movie guide>Queen Margot>details Queen Margot details\nOverall Rating Total Ratings: 1 Overview\nDetails\nCast & Credits\nAwards\nReview Movie Details: Director: Patrice Chéreau\nProduced By: Degeto Film, D.A. Films, France 2 Cinema, Nouvelle Edition Francaise, Renn Productions, RCS Films & TV\nYear: 1994\nRun Time: 161 minutes\nCountry: Germany, Italy, France\nLanguage: French MPAA Rating: R (for nudity, strong sexuality, and for graphic scenes of massacre)\nCategory: Feature\nGenre/Type: Epic, Historical Film\nFilmed In: Color Alternate Titles: La Reine Margot\nKey Cast: Isabelle Adjani, Daniel Auteuil, Jean-Hugues Anglade, Vincent Perez, Virna Lisi, Dominique Blanc, Pascal Greggory, Claudio Amendola, Full Credits The historical novel by Alexandre Dumas was adapted for the screen with this lavish French epic, winner of 5 Césars and a pair of awards at the Cannes Film Festival. Isabelle Adjani stars as Marguerite de Valois, better known as Margot, daughter of scheming Catholic power player Catherine de Medici (Virna Lisi). Margot is an heiress to the throne during the late 16th century reign of the neurotic, hypochondriac King Charles IX (Jean-Hugues Anglade), a time when Protestants and Catholics are vying for political control of France. Catherine decides to make an overture of good will by offering up Margot in marriage to prominent Protestant Huguenot Henri of Navarre (Daniel Auteuil), although she also schemes to bring about the notorious St. Bartholomew's Day massacre of 15. Year:",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 462,
+   "ans_pos": 122,
+   "n_doc": 912,
+   "ans_in_window": 1
+  },
+  {
+   "id": "id1421#18",
+   "answer": "Children's/Family",
+   "labels": [
+    "Children's/Family"
+   ],
+   "prompt": "﻿ James and the Giant Peach Movie Facts and Details click here amc home | movie guide Genres\nLists\nRatings amctv.com>movie guide>James and the Giant Peach>details James and the Giant Peach details\nOverall Rating Total Ratings: 1 Overview\nDetails\nCast & Credits\nAwards\nReview Movie Details: Director: Henry Selick\nProduced By: Buena Vista, Walt Disney Productions, Allied Film Makers\nYear: 1996\nRun Time: 80 minutes\nCountry: USA\nLanguage: English MPAA Rating: PG (for some frightening images)\nCategory: Animated\nGenre/Type: Children's/Family\nFilmed In: Stop-Motion, Computer Animation, Color Key Cast: Simon Callow, Joanna Lumley, Richard Dreyfuss, Pete Postlethwaite, Jane Leeves, Miriam Margolyes, Paul Terry, Susan Sarandon, Full Credits A young boy's discovery of a gigantic peach triggers an eventful journey across the sea in this strikingly designed and surprisingly twisted animated adventure. A live-action framing device establishes the dark yet fanciful mood one might expect from an adaptation of a Roald Dahl story, as young British lad James (Paul Terry) is orphaned by the death of his parents and forced to live with two cruel, repulsive aunts (played by noted British character actors Miriam Margolyes and Joanna Lumley of British TV hit Absolutely Fabulous). The visit of a mysterious stranger provides a means of escape, however, through a magic bag of \"crocodile tongues\" that bring about the appearance of the giant peach. The curious James soon winds up inside the fruit, at which point his body changes, and the film switches to a combination of stop-motion and digital animation. The new James meets up with a group of talking, oversized insects, including a vampish spider (voiced by Susan Sarandon), a sarcastic centipede (vo. Genre/type:",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 462,
+   "ans_pos": 155,
+   "n_doc": 1028,
+   "ans_in_window": 1
+  },
+  {
+   "id": "id0358#19",
+   "answer": "Feature",
+   "labels": [
+    "Feature"
+   ],
+   "prompt": "﻿ Miller's Crossing Movie Facts and Details click here amc home | movie guide Genres\nLists\nRatings amctv.com>movie guide>Miller's Crossing>details Miller's Crossing details\nOverall Rating Total Ratings: 1 Overview\nDetails\nCast & Credits\nAwards\nReview Movie Details: Director: Joel Coen\nProduced By: Circle Films, 20th Century Fox\nYear: 1990\nRun Time: 120 minutes\nCountry: USA\nLanguage: English MPAA Rating: R\nCategory: Feature\nGenre/Type: Crime\nFilmed In: Color\nRelease: 1990 09 22 (USA) Key Cast: Gabriel Byrne, Albert Finney, Marcia Gay Harden, Jon Polito, John Turturro, J.E. Freeman, Frances McDormand, Steve Buscemi, Full Credits Joel and Ethan Coen's third collaboration, the gangster film Miller's Crossing, stars Gabriel Byrne as Tom Reagan, the right-hand man of big-city Irish mob boss Leo (Albert Finney). The film opens with Italian mobster Johnny Caspar (Jon Polito) and his second in command Eddie Dane (J.E. Freeman) informing Leo and Tom that they are going to kill bookie Bernie Bernbaum (John Turturro) because he has been revealing Caspar's fixed fights to other gamblers. Leo informs Caspar that Bernie pays for protection and is not to be touched. After the Italians leave in a huff, Tom informs Leo that he should give up Bernie. Tom and Leo are both involved with Verna (Marcia Gay Harden), Bernie's sister. After a failed hit on Leo starts a full-scale mob war, Tom reveals to Leo the truth about his relationship with Verna. This leads to a falling-out between the pair. Tom goes to work for Caspar, but in truth, he is still loyal to Leo. Tom figures out how to manipulate all of. Category:",
+   "found": 1,
+   "start": 0,
+   "win_tokens": 462,
+   "ans_pos": 132,
+   "n_doc": 876,
+   "ans_in_window": 1
+  }
+ ],
+ "dropped": {
+  "no_centre": 1,
+  "not_found": 0
+ },
+ "items_sha256": "57d7ff18562b33d2423b910cdf216d05f48a9de06838af1add773b41fb6b2c84",
+ "time": "2026-11-30T11:10:21+09:00"
+}

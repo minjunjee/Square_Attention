@@ -1,0 +1,312 @@
+[
+  {
+    "task": "hotpot",
+    "reference": [
+      "C",
+      "plain"
+    ],
+    "candidate": [
+      "C",
+      "square"
+    ],
+    "question_count": 128,
+    "seeds": [
+      0,
+      1
+    ],
+    "sources": [
+      [
+        "3cd7957a089c1e4dfd41fb50dbf8203598d1353f8bd6047b71e7a3acbf11b673",
+        "f8011dab3859afcab63372a87324cdeb45e2e0c769bf1ca21d6fa41d29961b91"
+      ],
+      [
+        "00a7cfb182a5542f467368dac86e4b7f5f8714778635222c01d993913fb9a423",
+        "22ef03ab1fff1fc77a546bc938d33375604b26cb2cbc0207ee68183649c64483"
+      ]
+    ],
+    "scores": {
+      "reference": {
+        "em": 0.203125,
+        "f1": 0.27194376803751796,
+        "bpb": 0.5184102357077975,
+        "gold_in_first_line": 0.26171875,
+        "gold_anywhere_24tokens": 0.28515625,
+        "first_line_words": 2.20703125
+      },
+      "candidate": {
+        "em": 0.23046875,
+        "f1": 0.3136260874542125,
+        "bpb": 0.708517902362173,
+        "gold_in_first_line": 0.29296875,
+        "gold_anywhere_24tokens": 0.32421875,
+        "first_line_words": 1.7734375
+      }
+    },
+    "transitions": {
+      "new_gold": {
+        "pairs": 24,
+        "f1_pp": 7.8602430555555545
+      },
+      "lost_gold": {
+        "pairs": 16,
+        "f1_pp": -5.1767676767676765
+      },
+      "kept_gold": {
+        "pairs": 51,
+        "f1_pp": 0.5654761904761906
+      },
+      "neither_gold": {
+        "pairs": 165,
+        "f1_pp": 0.9192803724053724
+      }
+    }
+  },
+  {
+    "task": "hotpot",
+    "reference": [
+      "C",
+      "all_lora"
+    ],
+    "candidate": [
+      "D",
+      "square"
+    ],
+    "question_count": 128,
+    "seeds": [
+      0,
+      1
+    ],
+    "sources": [
+      [
+        "15a7a0c64724e4b6a2504ae6f3c1fdad67adc372ad62f851670a2686daafe112",
+        "1ff95919d0c32f535d9b256d52b136742540eecddf3a011afae937400e2eab16"
+      ],
+      [
+        "ec35090aba8cb70704544c372f1b920b2726776c3458efd224485770f348985a",
+        "8e6ead736940aec02e0e217ec6c29359746bce5b55cedee9c79b8ddc220f9bdd"
+      ]
+    ],
+    "scores": {
+      "reference": {
+        "em": 0.58984375,
+        "f1": 0.714453125,
+        "bpb": 0.21772472892952205,
+        "gold_in_first_line": 0.62890625,
+        "gold_anywhere_24tokens": 0.62890625,
+        "first_line_words": 2.0703125
+      },
+      "candidate": {
+        "em": 0.59375,
+        "f1": 0.7144903273809524,
+        "bpb": 0.21744590909308112,
+        "gold_in_first_line": 0.62890625,
+        "gold_anywhere_24tokens": 0.62890625,
+        "first_line_words": 2.06640625
+      }
+    },
+    "transitions": {
+      "new_gold": {
+        "pairs": 4,
+        "f1_pp": 1.0714285714285714
+      },
+      "lost_gold": {
+        "pairs": 4,
+        "f1_pp": -0.8072916666666665
+      },
+      "kept_gold": {
+        "pairs": 157,
+        "f1_pp": 0.0
+      },
+      "neither_gold": {
+        "pairs": 91,
+        "f1_pp": -0.26041666666666663
+      }
+    }
+  },
+  {
+    "task": "hotpot",
+    "reference": [
+      "D",
+      "plain"
+    ],
+    "candidate": [
+      "D",
+      "square"
+    ],
+    "question_count": 128,
+    "seeds": [
+      0,
+      1
+    ],
+    "sources": [
+      [
+        "cbbcb0cebd8e152192dec25d2882d306cde741d76b8efa715d57ee196e7edb7b",
+        "1ff95919d0c32f535d9b256d52b136742540eecddf3a011afae937400e2eab16"
+      ],
+      [
+        "9c0d1b1a1d784a84ee761f141102d6c44ab10819756a43b37a28c8df11668eb8",
+        "8e6ead736940aec02e0e217ec6c29359746bce5b55cedee9c79b8ddc220f9bdd"
+      ]
+    ],
+    "scores": {
+      "reference": {
+        "em": 0.5859375,
+        "f1": 0.7046130952380953,
+        "bpb": 0.22233015859893052,
+        "gold_in_first_line": 0.6328125,
+        "gold_anywhere_24tokens": 0.6328125,
+        "first_line_words": 2.125
+      },
+      "candidate": {
+        "em": 0.59375,
+        "f1": 0.7144903273809524,
+        "bpb": 0.21744590909308112,
+        "gold_in_first_line": 0.62890625,
+        "gold_anywhere_24tokens": 0.62890625,
+        "first_line_words": 2.06640625
+      }
+    },
+    "transitions": {
+      "new_gold": {
+        "pairs": 4,
+        "f1_pp": 1.5625
+      },
+      "lost_gold": {
+        "pairs": 5,
+        "f1_pp": -0.8630952380952381
+      },
+      "kept_gold": {
+        "pairs": 157,
+        "f1_pp": 0.0
+      },
+      "neither_gold": {
+        "pairs": 90,
+        "f1_pp": 0.28831845238095233
+      }
+    }
+  },
+  {
+    "task": "twowiki",
+    "reference": [
+      "C",
+      "all_lora"
+    ],
+    "candidate": [
+      "D",
+      "square"
+    ],
+    "question_count": 128,
+    "seeds": [
+      0,
+      1
+    ],
+    "sources": [
+      [
+        "0fc4ac60c36afcbc1742faa751acf7fd7365575df8c03ee501002c44ca815665",
+        "cd0beb218bd16b818e7afbc570657005bedd862bf8e3cbf57fbe705b1a180ca0"
+      ],
+      [
+        "a0b0d9ae84259c6d5a9fe85d154667a036d8f6fe2a5dd0ea462f2a6c983e7fa0",
+        "e0e7f97ef262eb80e44c5f3fd6f702f06988f9850b6ef580927aa07c535a57a1"
+      ]
+    ],
+    "scores": {
+      "reference": {
+        "em": 0.54296875,
+        "f1": 0.6193734217171718,
+        "bpb": 0.24810494376109188,
+        "gold_in_first_line": 0.62109375,
+        "gold_anywhere_24tokens": 0.62109375,
+        "first_line_words": 2.4765625
+      },
+      "candidate": {
+        "em": 0.55078125,
+        "f1": 0.6332034068362193,
+        "bpb": 0.25099037230154875,
+        "gold_in_first_line": 0.62890625,
+        "gold_anywhere_24tokens": 0.62890625,
+        "first_line_words": 2.4296875
+      }
+    },
+    "transitions": {
+      "new_gold": {
+        "pairs": 4,
+        "f1_pp": 1.5066964285714286
+      },
+      "lost_gold": {
+        "pairs": 2,
+        "f1_pp": -0.5208333333333334
+      },
+      "kept_gold": {
+        "pairs": 157,
+        "f1_pp": 0.234375
+      },
+      "neither_gold": {
+        "pairs": 93,
+        "f1_pp": 0.16276041666666666
+      }
+    }
+  },
+  {
+    "task": "twowiki",
+    "reference": [
+      "D",
+      "plain"
+    ],
+    "candidate": [
+      "D",
+      "square"
+    ],
+    "question_count": 128,
+    "seeds": [
+      0,
+      1
+    ],
+    "sources": [
+      [
+        "72565ffda4c8091fcb87b2d7c8b99559a467cb8001175f3d41c70a29fd600d65",
+        "cd0beb218bd16b818e7afbc570657005bedd862bf8e3cbf57fbe705b1a180ca0"
+      ],
+      [
+        "7f0a8c886fee205bf7581d293b01f6a45d01b1df318d9c29505d29b5e0b18eff",
+        "e0e7f97ef262eb80e44c5f3fd6f702f06988f9850b6ef580927aa07c535a57a1"
+      ]
+    ],
+    "scores": {
+      "reference": {
+        "em": 0.5390625,
+        "f1": 0.62960689484127,
+        "bpb": 0.24993478775730663,
+        "gold_in_first_line": 0.62109375,
+        "gold_anywhere_24tokens": 0.62109375,
+        "first_line_words": 2.4140625
+      },
+      "candidate": {
+        "em": 0.55078125,
+        "f1": 0.6332034068362193,
+        "bpb": 0.25099037230154875,
+        "gold_in_first_line": 0.62890625,
+        "gold_anywhere_24tokens": 0.62890625,
+        "first_line_words": 2.4296875
+      }
+    },
+    "transitions": {
+      "new_gold": {
+        "pairs": 7,
+        "f1_pp": 2.0833333333333335
+      },
+      "lost_gold": {
+        "pairs": 5,
+        "f1_pp": -1.4756944444444444
+      },
+      "kept_gold": {
+        "pairs": 154,
+        "f1_pp": -0.08522727272727271
+      },
+      "neither_gold": {
+        "pairs": 90,
+        "f1_pp": -0.16276041666666666
+      }
+    }
+  }
+]

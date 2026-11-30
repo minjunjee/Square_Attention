@@ -1,0 +1,81 @@
+{
+  "sha": "edf0f0f4b1172dd2cc6a892cbaa23e709f67e284df0eb129e21dd3eb0444024c",
+  "metrics": {
+    "selected_two/s0": {
+      "replay": 128,
+      "f1": 0.6912097808875153,
+      "em": 0.5625
+    },
+    "selected_two/s1": {
+      "replay": 128,
+      "f1": 0.6868963339178182,
+      "em": 0.560546875
+    },
+    "standard/s0": {
+      "replay": 128,
+      "f1": 0.7058778569520756,
+      "em": 0.583984375
+    },
+    "standard/s1": {
+      "replay": 128,
+      "f1": 0.7078485099969475,
+      "em": 0.58203125
+    },
+    "selected_one/s0": {
+      "replay": 128,
+      "f1": 0.7042306142208486,
+      "em": 0.580078125
+    },
+    "selected_one/s1": {
+      "replay": 128,
+      "f1": 0.6911317989735959,
+      "em": 0.56640625
+    }
+  },
+  "comparisons": {
+    "standard": {
+      "by_seed": [
+        -0.014668076064560437,
+        -0.020952176079129206
+      ],
+      "interval": [
+        -0.043999937582762286,
+        0.007271018877769368
+      ],
+      "exact_match_changes": [
+        {
+          "gained": 19,
+          "lost": 30
+        },
+        {
+          "gained": 19,
+          "lost": 30
+        }
+      ],
+      "positive": false
+    },
+    "selected_one": {
+      "by_seed": [
+        -0.013020833333333332,
+        -0.004235465055777556
+      ],
+      "interval": [
+        -0.02556640503051636,
+        0.007543819705684944
+      ],
+      "exact_match_changes": [
+        {
+          "gained": 7,
+          "lost": 16
+        },
+        {
+          "gained": 11,
+          "lost": 14
+        }
+      ],
+      "positive": false
+    }
+  },
+  "complete_replay": true,
+  "both_contrasts_positive": false
+}

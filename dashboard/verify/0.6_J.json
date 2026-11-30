@@ -1,0 +1,8 @@
+{
+ "version": "0.6_J",
+ "notebook": "code/0.6/0.6_J 합친 구현을 언어 모델 층에 넣기.ipynb",
+ "notebook_sha256": "0508af632681b23b10452122f8448fb37da26a7586cd2be5811fc4e837825c22",
+ "verdict": "PASS",
+ "how": "static re-check of watchdog fix vs v5: json+difflib diff = cell 1 phrase, cell 4 constant removed, cell 5 watchdog (pidfd/getppid watcher, try/finally _exit(75)); block identical to 0.6_K; code_hash/licence untouched; ast.parse cells 4,5 + _WATCH_SRC ok; no new undefined names",
+ "recorded": "2026-11-28 21:48 KST"
+}

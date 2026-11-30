@@ -1,0 +1,8 @@
+{
+ "version": "0.15_A",
+ "notebook": "code/0.15/0.15_A 전체 어텐션과 Square의 비율과 위치.ipynb",
+ "notebook_sha256": "ac14f091a51c812ccf6e4f1683cedfd151a00bb7975dbbf74a8700606f5ec7c1",
+ "verdict": "PASS",
+ "how": "자가 점검. 전체 28층 중 4/7/14 실제 교체, 일곱 층 같은 개수에서 위치만 변경, 동일 공개 원본·토큰·일정과 1회 대조. 각 구성 최장 GPU와 cache 검증 후 학습.",
+ "recorded": "2026-11-30 04:04 KST"
+}

@@ -1,0 +1,1643 @@
+{
+ "identity": {
+  "family": "0.10_C",
+  "row": "stack_nowin",
+  "run": "stack_nowin_s0",
+  "step": 1001,
+  "seed": 0,
+  "best_loss": 3.310082063635862,
+  "weights_sha": "043c746a876be20a1d81e4d6631689054752c41e5bae505c598af35fdd212384",
+  "args_sha": "ce1a1334efed8cca674574ee6dc65478b0bc68efb352eae1c3b189ddc6a74cdb",
+  "best_sha": "445edc2e904986c2a1a5a116cc6d5d8a5585e5b78373507c9792e2d3c2b83861",
+  "notebook": "15781509312e648e2d87f0a425bde4c6c56509ea1225946acc0141b845d03fbe",
+  "training": {
+   "preset": "125M",
+   "seq_len": 1024,
+   "tokenizer": "fla-hub/transformer-1.3B-100B",
+   "data_tokens": 612000000,
+   "fw_subset": "sample/10BT/",
+   "val_eval_tokens": 2000000,
+   "train_tokens": 600000000.0,
+   "tokens_per_step": 262144,
+   "mix_hop": 0.05
+  }
+ },
+ "validation": {
+  "identity": {
+   "family": "0.10_C",
+   "row": "stack_nowin",
+   "run": "stack_nowin_s0",
+   "step": 1001,
+   "seed": 0,
+   "best_loss": 3.310082063635862,
+   "weights_sha": "043c746a876be20a1d81e4d6631689054752c41e5bae505c598af35fdd212384",
+   "args_sha": "ce1a1334efed8cca674574ee6dc65478b0bc68efb352eae1c3b189ddc6a74cdb",
+   "best_sha": "445edc2e904986c2a1a5a116cc6d5d8a5585e5b78373507c9792e2d3c2b83861",
+   "notebook": "15781509312e648e2d87f0a425bde4c6c56509ea1225946acc0141b845d03fbe",
+   "training": {
+    "preset": "125M",
+    "seq_len": 1024,
+    "tokenizer": "fla-hub/transformer-1.3B-100B",
+    "data_tokens": 612000000,
+    "fw_subset": "sample/10BT/",
+    "val_eval_tokens": 2000000,
+    "train_tokens": 600000000.0,
+    "tokens_per_step": 262144,
+    "mix_hop": 0.05
+   }
+  },
+  "anchor": 3.9392127990722656,
+  "measured": 3.31007728220192,
+  "method": "full original training validation positions"
+ },
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "limit": 32,
+ "task": "piqa",
+ "split": "validation",
+ "n": 32,
+ "harness": "0.4.12",
+ "task_version": 1.0,
+ "num_fewshot": 0,
+ "batch_size": 1,
+ "max_context": 1024,
+ "probe": false,
+ "selection": "first",
+ "items": [
+  [
+   0,
+   "ab177c9b9ad0fd48149e873e3d4804752991338a90c2072f52b975f86a7ca78e",
+   "14e2e90bdc64add59c76a88c2efb217a132b459947f9f2e3bbe8580b71beb533",
+   "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+  ],
+  [
+   1,
+   "efca48ba31552995499f4b6dd5d2a0cf39296941ffad6e951b7840b6a3b01795",
+   "83ed1685df44e1de246dd58e93f1a55805949f19f2ad435bcaa59038262f877c",
+   "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+  ],
+  [
+   2,
+   "4abd7fecc2810cf1a912698be93697ef8d0930074475a6f07cf541e934cda3aa",
+   "31c59e4fa20c69ae99d6dd53675910c792b3486675e5a5ffac293569819fa6ca",
+   "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+  ],
+  [
+   3,
+   "96feb64b66ada8ee9b5e62a227494c70d7b18a5f1298cff287aad79a0fffbc91",
+   "479df7fd3298379c1801efc235650d355dc67e78a8d94485d432ba9d56b8dc97",
+   "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+  ],
+  [
+   4,
+   "8a5898846c3d77b7f1ef86092792adf8f142407667766e215cd9d318a494638b",
+   "31b0de661145252c0dfc6bcec8a9e315e763b787a17f1c44665ae6bea0317a8a",
+   "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+  ],
+  [
+   5,
+   "4ce36c3721b0c07f932fa8a9b410e2bfec5eaf62fb6285638ea53f6808e20fe7",
+   "3ce2c9aeb4ab9be042309c72cb5c48e3bdd02373f0c19e397e9ba86256f232b9",
+   "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+  ],
+  [
+   6,
+   "8b4a4f7dfb6035e649303df3237b70eee56386cb6a9a46fed3558bcd938aa1e6",
+   "36ff22ee2423015cf2aaa5e657a19b53563bf6dfc6fd284d548655c81539c312",
+   "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+  ],
+  [
+   7,
+   "90a1a24dcba318e7ae192de2710f4c245600425e7e4009ab5d192153667bc5e4",
+   "b8929987a61e8e5b607375fc7466bd37c1a5134bb7cf30fdd3cf9f6c3e5d6927",
+   "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+  ],
+  [
+   8,
+   "f3d2ad257b6663c4cd75fa70d41f8dc5a335ee1c9dfd8d2ca8d011f05c8bc3d5",
+   "30d9543ecd27ee1ee3e254e9a0b72e9bde0f15656fefea7e0d98bf9c75df21ad",
+   "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+  ],
+  [
+   9,
+   "0c9eca023fb1e56eee4666f8d1f88b040a27fe1354c6a54fbcd1eab5769a3432",
+   "66965c79359ecf4bda282a567aa3e3c81b856dff695ffc4ba2a18d94ac7bc918",
+   "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+  ],
+  [
+   10,
+   "c06efded47018519082e4d3554e9fb9f78a9f016971d64b62d7d4bc1d1fc4529",
+   "03d172f4ba2335b45837defb17f8e2a399fc8be5c2ba6fb7073909aa24799cf6",
+   "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+  ],
+  [
+   11,
+   "46fdb2eaea91dbf9626ba0771a221b0f8f46bac75055fc75b8e066b9b2bc87bc",
+   "c6cc3ead1c074c78e55d1233df501dc653c391c1dafd0e8cd445f51ab72094dd",
+   "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+  ],
+  [
+   12,
+   "edeb8b5ed13fe9d8fab88c71533c7d06a240e8b43a3a9e6bdb35056a4ff97dab",
+   "aea7b6f056018f34b7b44f0b6e1f23c250b6a13ff1632edd84676ba04ce6fb87",
+   "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+  ],
+  [
+   13,
+   "cd86d1f7dfd4655a359eeb128588343db3f02466938e54ddb77ab0d8404386cb",
+   "185609984dfb83733622b29c04775d70851a1bdcef256c020ef33e9f26a39b40",
+   "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+  ],
+  [
+   14,
+   "8fbe666ce7651f81fabc1ebe6baf75bdc29c1e5202072b4317b1ee3ba350f6c3",
+   "19c09760bd3108b9e203748e922d9cfb2431d504103ad571f2feba8280135209",
+   "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+  ],
+  [
+   15,
+   "b976c004e4010d6652b425f8fa97280ad46115671501b84d013248fd5c60597a",
+   "35143160c4b2b139bf103e72ed4156f444f21f2d3d4e8d7850811e0bc95881aa",
+   "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+  ],
+  [
+   16,
+   "35b1a7c289b1eca3203f71a1b3f78a53834d803ce0552881c53c5c7f5b0aed0d",
+   "bc0c85fc06a6aecdf6569475ea7ce7f23c2433feae5c92fd7e521b8bc5f50dab",
+   "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+  ],
+  [
+   17,
+   "f09e4029bdc34f57788af600e6437b1171e41b2dbfdcd43daca32d701f7b2908",
+   "bc3e7c9fefb80b4201934b2ff06f37da43e51096fbc7947cda6482ea98dc21dd",
+   "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+  ],
+  [
+   18,
+   "8a74c68d917f7129f924801f923235a7049416ac826bfed88406951a2f69191a",
+   "f77c578296e519b1911072d28c5074cd8517a4d0e95212f2c1a7ff165553f1f6",
+   "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+  ],
+  [
+   19,
+   "45b660951a4ba21ba3acd5b0ff7bf793fe23347f3c5a979a1ce2421cb091eec3",
+   "de5d4eb1b6897f44263b8263caa43229cb160f1ddb0c61eee529f7eb4f7c7526",
+   "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+  ],
+  [
+   20,
+   "13ccd5d3c228e9d81bc837774c94b4da44f00a41f577ab57a689c8de0c9bb24a",
+   "698deebe73a12ed9b3cca3506c1e6c1c00d396a3fd9ee499fd94ad22a1143e77",
+   "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+  ],
+  [
+   21,
+   "64b49df7a662ffba12a7c0feba2e4f0e65695ec3cde3be6f5cc4ed2bef25b526",
+   "d095116c8214878ca1aa7a21d76e3a6eaaad2ea07482e035761de6e4b33832c2",
+   "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+  ],
+  [
+   22,
+   "859787744f536c352767334c98d5ea47ac73413a9b876256b709716d20c2e274",
+   "7db28a1360048cb49ef1c790bbdd7700091561d5540dd33970a93d7cdb4cef6f",
+   "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+  ],
+  [
+   23,
+   "074accf4c2a23af65bfe84e92ac543fb31d44c8461034d71374f08924bc7798d",
+   "f484f20c6b6dad7c4d51eb2c46b1e971c674e960a14f6d5c7084ccece1204543",
+   "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+  ],
+  [
+   24,
+   "6317bedaa4f60729b2f3ec5313f73e896f8cc1e8b39dfb0b29ef057989c64c25",
+   "a0759ddf3bd267fac1e559d26cd41072ace6c225d03b649fc786f162537bf05b",
+   "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+  ],
+  [
+   25,
+   "3e6c919d535456adfca395687de90b2cc7e5641c2e56c0ed71b909e595a9d4a8",
+   "6bf04f8558d6671c697904fc9d4710186c0a226e9dcf9d92f8be48ab67e045ea",
+   "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+  ],
+  [
+   26,
+   "28ac870ea8c3230bccd3844737b4642fe1aa85ff0390561b81b83e5592c066ea",
+   "74813df17aeb2c2d435b5624d059961d8ba7bb86ca6cc83b3f5be56a28e095aa",
+   "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+  ],
+  [
+   27,
+   "87d8b4a015c5121010228b622250d25bfd2faad490f0fb60fe37ede92fa6c8b3",
+   "4cdf130582857fb76621a100434ba61118e7a92e70cdb04cf2d77460bf255e0f",
+   "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+  ],
+  [
+   28,
+   "60e839d274449ad6852bf871b140b460dcb81d9e33e412876148ef53b43056c0",
+   "cb87953917532a578dbf2faedef0b8892c028a55d27608d8cc949bdfabd2fc24",
+   "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+  ],
+  [
+   29,
+   "de5fd9591391f1cbae77f5b773c8176a1666abecbfbcfa31a1bd322f5f25f056",
+   "8543b06eea27eb502b48e4ca4d1882241c5e793a56277fc10429dd14adca104f",
+   "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+  ],
+  [
+   30,
+   "525c09d73ba99434b60920cc2099a643e891f2a675db8a907b853388c44421d1",
+   "2f4dc88d552c2c1065d715443796805f4e7fa57a593f4826ed6dabe59790f684",
+   "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+  ],
+  [
+   31,
+   "fae48603c61050ebe63e7014c257061e2bb91d3cd2aabe3a0593519ea37ca7c8",
+   "9de9b96bc0dcd0d34f71b972a930e4c7868733ec3008e1ebf27036f9cff1cd64",
+   "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+  ]
+ ],
+ "items_sha256": "283b45ff1a94e85729993b1e83a2d3991661ef7864ee3fbb8e5a383035370052",
+ "chance": 0.5,
+ "metrics": {
+  "acc": 0.625,
+  "acc_norm": 0.5625
+ },
+ "samples": [
+  {
+   "doc_id": 0,
+   "doc_hash": "ab177c9b9ad0fd48149e873e3d4804752991338a90c2072f52b975f86a7ca78e",
+   "prompt_hash": "14e2e90bdc64add59c76a88c2efb217a132b459947f9f2e3bbe8580b71beb533",
+   "target_hash": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+   "target": 0,
+   "arguments": [
+    [
+     "Question: How do I ready a guinea pig cage for it's new occupants?\nAnswer:",
+     " Provide the guinea pig with a cage full of a few inches of bedding made of ripped paper strips, you will also need to supply it with a water bottle and a food dish."
+    ],
+    [
+     "Question: How do I ready a guinea pig cage for it's new occupants?\nAnswer:",
+     " Provide the guinea pig with a cage full of a few inches of bedding made of ripped jeans material, you will also need to supply it with a water bottle and a food dish."
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -134.19390869140625,
+      false
+     ]
+    ],
+    [
+     [
+      -142.93234252929688,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -134.19390869140625,
+     false
+    ],
+    [
+     -142.93234252929688,
+     false
+    ]
+   ],
+   "acc": 1,
+   "acc_norm": 1
+  },
+  {
+   "doc_id": 1,
+   "doc_hash": "efca48ba31552995499f4b6dd5d2a0cf39296941ffad6e951b7840b6a3b01795",
+   "prompt_hash": "83ed1685df44e1de246dd58e93f1a55805949f19f2ad435bcaa59038262f877c",
+   "target_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+   "target": 1,
+   "arguments": [
+    [
+     "Question: dresser\nAnswer:",
+     " replace drawer with bobby pin "
+    ],
+    [
+     "Question: dresser\nAnswer:",
+     " finish, woodgrain with  bobby pin "
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -57.17212677001953,
+      false
+     ]
+    ],
+    [
+     [
+      -79.88544464111328,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -57.17212677001953,
+     false
+    ],
+    [
+     -79.88544464111328,
+     false
+    ]
+   ],
+   "acc": 0,
+   "acc_norm": 0
+  },
+  {
+   "doc_id": 2,
+   "doc_hash": "4abd7fecc2810cf1a912698be93697ef8d0930074475a6f07cf541e934cda3aa",
+   "prompt_hash": "31c59e4fa20c69ae99d6dd53675910c792b3486675e5a5ffac293569819fa6ca",
+   "target_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+   "target": 1,
+   "arguments": [
+    [
+     "Question: To fight Ivan Drago in Rocky for sega master system.\nAnswer:",
+     " Drago isn't in this game because it was released before Rocky IV."
+    ],
+    [
+     "Question: To fight Ivan Drago in Rocky for sega master system.\nAnswer:",
+     " You have to defeat Apollo Creed and Clubber Lang first."
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -67.01956176757812,
+      false
+     ]
+    ],
+    [
+     [
+      -95.3638916015625,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -67.01956176757812,
+     false
+    ],
+    [
+     -95.3638916015625,
+     false
+    ]
+   ],
+   "acc": 0,
+   "acc_norm": 0
+  },
+  {
+   "doc_id": 3,
+   "doc_hash": "96feb64b66ada8ee9b5e62a227494c70d7b18a5f1298cff287aad79a0fffbc91",
+   "prompt_hash": "479df7fd3298379c1801efc235650d355dc67e78a8d94485d432ba9d56b8dc97",
+   "target_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+   "target": 1,
+   "arguments": [
+    [
+     "Question: Make outdoor pillow.\nAnswer:",
+     " Blow into tin can and tie with rubber band."
+    ],
+    [
+     "Question: Make outdoor pillow.\nAnswer:",
+     " Blow into trash bag and tie with rubber band."
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -60.27970504760742,
+      false
+     ]
+    ],
+    [
+     [
+      -59.40043258666992,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -60.27970504760742,
+     false
+    ],
+    [
+     -59.40043258666992,
+     false
+    ]
+   ],
+   "acc": 1,
+   "acc_norm": 1
+  },
+  {
+   "doc_id": 4,
+   "doc_hash": "8a5898846c3d77b7f1ef86092792adf8f142407667766e215cd9d318a494638b",
+   "prompt_hash": "31b0de661145252c0dfc6bcec8a9e315e763b787a17f1c44665ae6bea0317a8a",
+   "target_hash": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+   "target": 0,
+   "arguments": [
+    [
+     "Question: ice box\nAnswer:",
+     " will turn into a cooler if you add water to it"
+    ],
+    [
+     "Question: ice box\nAnswer:",
+     " will turn into a cooler if you add soda to it"
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -48.432823181152344,
+      false
+     ]
+    ],
+    [
+     [
+      -54.33116912841797,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -48.432823181152344,
+     false
+    ],
+    [
+     -54.33116912841797,
+     false
+    ]
+   ],
+   "acc": 1,
+   "acc_norm": 1
+  },
+  {
+   "doc_id": 5,
+   "doc_hash": "4ce36c3721b0c07f932fa8a9b410e2bfec5eaf62fb6285638ea53f6808e20fe7",
+   "prompt_hash": "3ce2c9aeb4ab9be042309c72cb5c48e3bdd02373f0c19e397e9ba86256f232b9",
+   "target_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+   "target": 1,
+   "arguments": [
+    [
+     "Question: Remove soap scum from shower door.\nAnswer:",
+     " Rub hard with bed sheets, then rinse."
+    ],
+    [
+     "Question: Remove soap scum from shower door.\nAnswer:",
+     " Rub hard with dryer sheets, then rinse."
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -51.337642669677734,
+      false
+     ]
+    ],
+    [
+     [
+      -51.51333999633789,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -51.337642669677734,
+     false
+    ],
+    [
+     -51.51333999633789,
+     false
+    ]
+   ],
+   "acc": 0,
+   "acc_norm": 1
+  },
+  {
+   "doc_id": 6,
+   "doc_hash": "8b4a4f7dfb6035e649303df3237b70eee56386cb6a9a46fed3558bcd938aa1e6",
+   "prompt_hash": "36ff22ee2423015cf2aaa5e657a19b53563bf6dfc6fd284d548655c81539c312",
+   "target_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+   "target": 1,
+   "arguments": [
+    [
+     "Question: Recycle a spray bottle for a new cleaner.\nAnswer:",
+     " Open the top of the empty spray bottle and check for damage. Rinse the bottle then fill halfway with warm water. Replace the spray nozzle and pump a few times to clear the hose. Empty sparrow bottle and allow to dry before using with a new cleaner."
+    ],
+    [
+     "Question: Recycle a spray bottle for a new cleaner.\nAnswer:",
+     " Open the top of the empty spray bottle and check for damage. Rinse the bottle then fill halfway with warm water. Replace the spray nozzle and pump a few times to clear the hose. Empty spray bottle and allow to dry before using with a new cleaner."
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -207.57830810546875,
+      false
+     ]
+    ],
+    [
+     [
+      -186.8524169921875,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -207.57830810546875,
+     false
+    ],
+    [
+     -186.8524169921875,
+     false
+    ]
+   ],
+   "acc": 1,
+   "acc_norm": 1
+  },
+  {
+   "doc_id": 7,
+   "doc_hash": "90a1a24dcba318e7ae192de2710f4c245600425e7e4009ab5d192153667bc5e4",
+   "prompt_hash": "b8929987a61e8e5b607375fc7466bd37c1a5134bb7cf30fdd3cf9f6c3e5d6927",
+   "target_hash": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+   "target": 0,
+   "arguments": [
+    [
+     "Question: How do you attach toilet paper to a glass jar?\nAnswer:",
+     " Press a piece of double-sided tape to the glass jar and then press the toilet paper onto the tape."
+    ],
+    [
+     "Question: How do you attach toilet paper to a glass jar?\nAnswer:",
+     " Spread mayonnaise all over the jar with your palms and then roll the jar in toilet paper."
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -60.545997619628906,
+      false
+     ]
+    ],
+    [
+     [
+      -82.04560852050781,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -60.545997619628906,
+     false
+    ],
+    [
+     -82.04560852050781,
+     false
+    ]
+   ],
+   "acc": 1,
+   "acc_norm": 1
+  },
+  {
+   "doc_id": 8,
+   "doc_hash": "f3d2ad257b6663c4cd75fa70d41f8dc5a335ee1c9dfd8d2ca8d011f05c8bc3d5",
+   "prompt_hash": "30d9543ecd27ee1ee3e254e9a0b72e9bde0f15656fefea7e0d98bf9c75df21ad",
+   "target_hash": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+   "target": 0,
+   "arguments": [
+    [
+     "Question: How to make tissue paper window decorations?\nAnswer:",
+     " Find tissue paper and fold it in half. Take scissors and cut out pieces of the paper in the middle. When you are done tape it to your window."
+    ],
+    [
+     "Question: How to make tissue paper window decorations?\nAnswer:",
+     " Find tissue paper and fold it in half. Take scissors and tear out pieces of the paper in the middle. When you are done tape it to your window."
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -109.9483642578125,
+      false
+     ]
+    ],
+    [
+     [
+      -115.35579681396484,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -109.9483642578125,
+     false
+    ],
+    [
+     -115.35579681396484,
+     false
+    ]
+   ],
+   "acc": 1,
+   "acc_norm": 1
+  },
+  {
+   "doc_id": 9,
+   "doc_hash": "0c9eca023fb1e56eee4666f8d1f88b040a27fe1354c6a54fbcd1eab5769a3432",
+   "prompt_hash": "66965c79359ecf4bda282a567aa3e3c81b856dff695ffc4ba2a18d94ac7bc918",
+   "target_hash": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+   "target": 0,
+   "arguments": [
+    [
+     "Question: Neatly wrap up an extension cord.\nAnswer:",
+     " Wrap the cord around your hand and elbow."
+    ],
+    [
+     "Question: Neatly wrap up an extension cord.\nAnswer:",
+     " Wrap the cord around your hand and knee."
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -34.05522918701172,
+      false
+     ]
+    ],
+    [
+     [
+      -34.394859313964844,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -34.05522918701172,
+     false
+    ],
+    [
+     -34.394859313964844,
+     false
+    ]
+   ],
+   "acc": 1,
+   "acc_norm": 1
+  },
+  {
+   "doc_id": 10,
+   "doc_hash": "c06efded47018519082e4d3554e9fb9f78a9f016971d64b62d7d4bc1d1fc4529",
+   "prompt_hash": "03d172f4ba2335b45837defb17f8e2a399fc8be5c2ba6fb7073909aa24799cf6",
+   "target_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+   "target": 1,
+   "arguments": [
+    [
+     "Question: Extend life of flowers in vase.\nAnswer:",
+     " Add small amount of coffee in vase."
+    ],
+    [
+     "Question: Extend life of flowers in vase.\nAnswer:",
+     " Add small amount of 7UP in vase."
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -32.31809997558594,
+      false
+     ]
+    ],
+    [
+     [
+      -49.427555084228516,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -32.31809997558594,
+     false
+    ],
+    [
+     -49.427555084228516,
+     false
+    ]
+   ],
+   "acc": 0,
+   "acc_norm": 0
+  },
+  {
+   "doc_id": 11,
+   "doc_hash": "46fdb2eaea91dbf9626ba0771a221b0f8f46bac75055fc75b8e066b9b2bc87bc",
+   "prompt_hash": "c6cc3ead1c074c78e55d1233df501dc653c391c1dafd0e8cd445f51ab72094dd",
+   "target_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+   "target": 1,
+   "arguments": [
+    [
+     "Question: how do you put eyelashes on?\nAnswer:",
+     " glue them on with mascara."
+    ],
+    [
+     "Question: how do you put eyelashes on?\nAnswer:",
+     " put eyelash glue on the fake eyelashes and then let it get tacky. then, place it on top of your actual eyelashes and let it dry on."
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -45.688316345214844,
+      false
+     ]
+    ],
+    [
+     [
+      -118.18983459472656,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -45.688316345214844,
+     false
+    ],
+    [
+     -118.18983459472656,
+     false
+    ]
+   ],
+   "acc": 0,
+   "acc_norm": 1
+  },
+  {
+   "doc_id": 12,
+   "doc_hash": "edeb8b5ed13fe9d8fab88c71533c7d06a240e8b43a3a9e6bdb35056a4ff97dab",
+   "prompt_hash": "aea7b6f056018f34b7b44f0b6e1f23c250b6a13ff1632edd84676ba04ce6fb87",
+   "target_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+   "target": 1,
+   "arguments": [
+    [
+     "Question: Find spices easily in the kitchen.\nAnswer:",
+     " Arrange spices from hot to mild in the kitchen in order to find them by taste."
+    ],
+    [
+     "Question: Find spices easily in the kitchen.\nAnswer:",
+     " Arrange your spices alphabetically to make finding them easy."
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -64.13525390625,
+      false
+     ]
+    ],
+    [
+     [
+      -46.32135009765625,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -64.13525390625,
+     false
+    ],
+    [
+     -46.32135009765625,
+     false
+    ]
+   ],
+   "acc": 1,
+   "acc_norm": 1
+  },
+  {
+   "doc_id": 13,
+   "doc_hash": "cd86d1f7dfd4655a359eeb128588343db3f02466938e54ddb77ab0d8404386cb",
+   "prompt_hash": "185609984dfb83733622b29c04775d70851a1bdcef256c020ef33e9f26a39b40",
+   "target_hash": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+   "target": 0,
+   "arguments": [
+    [
+     "Question: peeler\nAnswer:",
+     " can be used as a decoration on a television "
+    ],
+    [
+     "Question: peeler\nAnswer:",
+     " can be used as a decoration on a sock "
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -46.777549743652344,
+      false
+     ]
+    ],
+    [
+     [
+      -49.30029296875,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -46.777549743652344,
+     false
+    ],
+    [
+     -49.30029296875,
+     false
+    ]
+   ],
+   "acc": 1,
+   "acc_norm": 1
+  },
+  {
+   "doc_id": 14,
+   "doc_hash": "8fbe666ce7651f81fabc1ebe6baf75bdc29c1e5202072b4317b1ee3ba350f6c3",
+   "prompt_hash": "19c09760bd3108b9e203748e922d9cfb2431d504103ad571f2feba8280135209",
+   "target_hash": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+   "target": 0,
+   "arguments": [
+    [
+     "Question: How to clean blinds without tearing them up\nAnswer:",
+     " Place a cloth on each side of a pair of tongs."
+    ],
+    [
+     "Question: How to clean blinds without tearing them up\nAnswer:",
+     " Find a feather duster, and cut the feathers off every two inches."
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -40.17375946044922,
+      false
+     ]
+    ],
+    [
+     [
+      -68.1024169921875,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -40.17375946044922,
+     false
+    ],
+    [
+     -68.1024169921875,
+     false
+    ]
+   ],
+   "acc": 1,
+   "acc_norm": 1
+  },
+  {
+   "doc_id": 15,
+   "doc_hash": "b976c004e4010d6652b425f8fa97280ad46115671501b84d013248fd5c60597a",
+   "prompt_hash": "35143160c4b2b139bf103e72ed4156f444f21f2d3d4e8d7850811e0bc95881aa",
+   "target_hash": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+   "target": 0,
+   "arguments": [
+    [
+     "Question: What material is a steel rocking chair made out of?\nAnswer:",
+     " The frame is steel and then fabric can be added if you wish."
+    ],
+    [
+     "Question: What material is a steel rocking chair made out of?\nAnswer:",
+     " The frame is plastic and fabric can be added if you wish"
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -56.933040618896484,
+      false
+     ]
+    ],
+    [
+     [
+      -51.29193115234375,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -56.933040618896484,
+     false
+    ],
+    [
+     -51.29193115234375,
+     false
+    ]
+   ],
+   "acc": 0,
+   "acc_norm": 0
+  },
+  {
+   "doc_id": 16,
+   "doc_hash": "35b1a7c289b1eca3203f71a1b3f78a53834d803ce0552881c53c5c7f5b0aed0d",
+   "prompt_hash": "bc0c85fc06a6aecdf6569475ea7ce7f23c2433feae5c92fd7e521b8bc5f50dab",
+   "target_hash": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+   "target": 0,
+   "arguments": [
+    [
+     "Question: To get a video game console for a cheap price,\nAnswer:",
+     " look for the console on a website that sells used goods."
+    ],
+    [
+     "Question: To get a video game console for a cheap price,\nAnswer:",
+     " look up which console is the cheapest one in store."
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -50.672096252441406,
+      false
+     ]
+    ],
+    [
+     [
+      -47.10370635986328,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -50.672096252441406,
+     false
+    ],
+    [
+     -47.10370635986328,
+     false
+    ]
+   ],
+   "acc": 0,
+   "acc_norm": 1
+  },
+  {
+   "doc_id": 17,
+   "doc_hash": "f09e4029bdc34f57788af600e6437b1171e41b2dbfdcd43daca32d701f7b2908",
+   "prompt_hash": "bc3e7c9fefb80b4201934b2ff06f37da43e51096fbc7947cda6482ea98dc21dd",
+   "target_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+   "target": 1,
+   "arguments": [
+    [
+     "Question: How do you properly prepare a steak.\nAnswer:",
+     " Take the steak out of warm storage and let come to room temperature, generously add salt and pepper to both sides and let sit for 10 minutes."
+    ],
+    [
+     "Question: How do you properly prepare a steak.\nAnswer:",
+     " Take the steak out of cold storage and let come to room temperature, generously add salt and pepper to both sides and let sit for 10 minutes."
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -111.64602661132812,
+      false
+     ]
+    ],
+    [
+     [
+      -108.33733367919922,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -111.64602661132812,
+     false
+    ],
+    [
+     -108.33733367919922,
+     false
+    ]
+   ],
+   "acc": 1,
+   "acc_norm": 1
+  },
+  {
+   "doc_id": 18,
+   "doc_hash": "8a74c68d917f7129f924801f923235a7049416ac826bfed88406951a2f69191a",
+   "prompt_hash": "f77c578296e519b1911072d28c5074cd8517a4d0e95212f2c1a7ff165553f1f6",
+   "target_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+   "target": 1,
+   "arguments": [
+    [
+     "Question: To cream butter and sugar together, you can\nAnswer:",
+     " Place it in a bowl and use a hand warmer"
+    ],
+    [
+     "Question: To cream butter and sugar together, you can\nAnswer:",
+     " Place in a bowl and use a hand mixer"
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -41.05979919433594,
+      false
+     ]
+    ],
+    [
+     [
+      -38.43185806274414,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -41.05979919433594,
+     false
+    ],
+    [
+     -38.43185806274414,
+     false
+    ]
+   ],
+   "acc": 1,
+   "acc_norm": 0
+  },
+  {
+   "doc_id": 19,
+   "doc_hash": "45b660951a4ba21ba3acd5b0ff7bf793fe23347f3c5a979a1ce2421cb091eec3",
+   "prompt_hash": "de5d4eb1b6897f44263b8263caa43229cb160f1ddb0c61eee529f7eb4f7c7526",
+   "target_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+   "target": 1,
+   "arguments": [
+    [
+     "Question: How to best cut the meat to place on a grill?\nAnswer:",
+     " Place a knife on the grill for around 15 minutes for the blade to be red hot. Gently push the knife through the meat to get a perfect cut."
+    ],
+    [
+     "Question: How to best cut the meat to place on a grill?\nAnswer:",
+     " Use a sharp knife or scissor and cut the meat properly as per the required size."
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -104.82752990722656,
+      false
+     ]
+    ],
+    [
+     [
+      -56.528953552246094,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -104.82752990722656,
+     false
+    ],
+    [
+     -56.528953552246094,
+     false
+    ]
+   ],
+   "acc": 1,
+   "acc_norm": 1
+  },
+  {
+   "doc_id": 20,
+   "doc_hash": "13ccd5d3c228e9d81bc837774c94b4da44f00a41f577ab57a689c8de0c9bb24a",
+   "prompt_hash": "698deebe73a12ed9b3cca3506c1e6c1c00d396a3fd9ee499fd94ad22a1143e77",
+   "target_hash": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+   "target": 0,
+   "arguments": [
+    [
+     "Question: What alcohol do you pour for a mojito?\nAnswer:",
+     " Fill the glass with ice cubes so it’s half full. Pour in 2 shots of white rum & 1-2 shots of freshly squeezed orange juice."
+    ],
+    [
+     "Question: What alcohol do you pour for a mojito?\nAnswer:",
+     " Fill the glass with ice cubes so it’s all full. Pour in 2 shots of white rum & 1-2 shots of freshly squeezed orange juice."
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -120.44187927246094,
+      false
+     ]
+    ],
+    [
+     [
+      -125.25253295898438,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -120.44187927246094,
+     false
+    ],
+    [
+     -125.25253295898438,
+     false
+    ]
+   ],
+   "acc": 1,
+   "acc_norm": 1
+  },
+  {
+   "doc_id": 21,
+   "doc_hash": "64b49df7a662ffba12a7c0feba2e4f0e65695ec3cde3be6f5cc4ed2bef25b526",
+   "prompt_hash": "d095116c8214878ca1aa7a21d76e3a6eaaad2ea07482e035761de6e4b33832c2",
+   "target_hash": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+   "target": 0,
+   "arguments": [
+    [
+     "Question: How to start an automatic transmission car.\nAnswer:",
+     " Be sure it is in park, insert key into ignition, twist ignition key to start the car, release the key right after, car is now running."
+    ],
+    [
+     "Question: How to start an automatic transmission car.\nAnswer:",
+     " Be sure it is in park, insert key into ignition, twist ignition key to start the car, do not release the key right after, car is now running."
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -157.5929412841797,
+      false
+     ]
+    ],
+    [
+     [
+      -163.3299560546875,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -157.5929412841797,
+     false
+    ],
+    [
+     -163.3299560546875,
+     false
+    ]
+   ],
+   "acc": 1,
+   "acc_norm": 0
+  },
+  {
+   "doc_id": 22,
+   "doc_hash": "859787744f536c352767334c98d5ea47ac73413a9b876256b709716d20c2e274",
+   "prompt_hash": "7db28a1360048cb49ef1c790bbdd7700091561d5540dd33970a93d7cdb4cef6f",
+   "target_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+   "target": 1,
+   "arguments": [
+    [
+     "Question: How to make sure all the clocks in the house are set accurately?\nAnswer:",
+     " Get a solar clock for a reference and place it just outside a window that gets lots of sun. Use a system of call and response once a month, having one person stationed at the solar clock who yells out the correct time and have another person move to each of the indoor clocks to check if they are showing the right time. Adjust as necessary."
+    ],
+    [
+     "Question: How to make sure all the clocks in the house are set accurately?\nAnswer:",
+     " Replace all wind-ups with digital clocks. That way, you set them once, and that's it. Check the batteries once a year or if you notice anything looks a little off."
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -304.08935546875,
+      false
+     ]
+    ],
+    [
+     [
+      -156.44122314453125,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -304.08935546875,
+     false
+    ],
+    [
+     -156.44122314453125,
+     false
+    ]
+   ],
+   "acc": 1,
+   "acc_norm": 0
+  },
+  {
+   "doc_id": 23,
+   "doc_hash": "074accf4c2a23af65bfe84e92ac543fb31d44c8461034d71374f08924bc7798d",
+   "prompt_hash": "f484f20c6b6dad7c4d51eb2c46b1e971c674e960a14f6d5c7084ccece1204543",
+   "target_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+   "target": 1,
+   "arguments": [
+    [
+     "Question: How do you make plain toast?\nAnswer:",
+     " Gather a slice of bread and a toaster, place the bread on the top of the toaster and push the button down, when the button pops up your toast is ready."
+    ],
+    [
+     "Question: How do you make plain toast?\nAnswer:",
+     " Gather a slice of bread and a toaster, place the bread into the toaster and push the button down, when the button pops up your toast is ready."
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -125.44921875,
+      false
+     ]
+    ],
+    [
+     [
+      -123.35042572021484,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -125.44921875,
+     false
+    ],
+    [
+     -123.35042572021484,
+     false
+    ]
+   ],
+   "acc": 1,
+   "acc_norm": 0
+  },
+  {
+   "doc_id": 24,
+   "doc_hash": "6317bedaa4f60729b2f3ec5313f73e896f8cc1e8b39dfb0b29ef057989c64c25",
+   "prompt_hash": "a0759ddf3bd267fac1e559d26cd41072ace6c225d03b649fc786f162537bf05b",
+   "target_hash": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+   "target": 0,
+   "arguments": [
+    [
+     "Question: Make a bulletin board.\nAnswer:",
+     " Glue wine corks into a picture frame."
+    ],
+    [
+     "Question: Make a bulletin board.\nAnswer:",
+     " Glue wine bottles into a picture frame."
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -49.08403015136719,
+      false
+     ]
+    ],
+    [
+     [
+      -44.07130432128906,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -49.08403015136719,
+     false
+    ],
+    [
+     -44.07130432128906,
+     false
+    ]
+   ],
+   "acc": 0,
+   "acc_norm": 0
+  },
+  {
+   "doc_id": 25,
+   "doc_hash": "3e6c919d535456adfca395687de90b2cc7e5641c2e56c0ed71b909e595a9d4a8",
+   "prompt_hash": "6bf04f8558d6671c697904fc9d4710186c0a226e9dcf9d92f8be48ab67e045ea",
+   "target_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+   "target": 1,
+   "arguments": [
+    [
+     "Question: How do you make raw nuts have more flavor.\nAnswer:",
+     " Boil the nuts in milk for about 20 minutes while stirring constantly."
+    ],
+    [
+     "Question: How do you make raw nuts have more flavor.\nAnswer:",
+     " Toast the nuts in a skillet for a few minutes while stirring constantly."
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -49.23349380493164,
+      false
+     ]
+    ],
+    [
+     [
+      -57.980812072753906,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -49.23349380493164,
+     false
+    ],
+    [
+     -57.980812072753906,
+     false
+    ]
+   ],
+   "acc": 0,
+   "acc_norm": 0
+  },
+  {
+   "doc_id": 26,
+   "doc_hash": "28ac870ea8c3230bccd3844737b4642fe1aa85ff0390561b81b83e5592c066ea",
+   "prompt_hash": "74813df17aeb2c2d435b5624d059961d8ba7bb86ca6cc83b3f5be56a28e095aa",
+   "target_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+   "target": 1,
+   "arguments": [
+    [
+     "Question: To prepare carrots before cooking with them, you can\nAnswer:",
+     " Run them in the sink under boiling water"
+    ],
+    [
+     "Question: To prepare carrots before cooking with them, you can\nAnswer:",
+     " Run them in the sink under cold water"
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -38.43865203857422,
+      false
+     ]
+    ],
+    [
+     [
+      -39.35255813598633,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -38.43865203857422,
+     false
+    ],
+    [
+     -39.35255813598633,
+     false
+    ]
+   ],
+   "acc": 0,
+   "acc_norm": 0
+  },
+  {
+   "doc_id": 27,
+   "doc_hash": "87d8b4a015c5121010228b622250d25bfd2faad490f0fb60fe37ede92fa6c8b3",
+   "prompt_hash": "4cdf130582857fb76621a100434ba61118e7a92e70cdb04cf2d77460bf255e0f",
+   "target_hash": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+   "target": 0,
+   "arguments": [
+    [
+     "Question: plastic bag\nAnswer:",
+     " can carry foil "
+    ],
+    [
+     "Question: plastic bag\nAnswer:",
+     " can carry pole "
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -30.47853660583496,
+      false
+     ]
+    ],
+    [
+     [
+      -31.259109497070312,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -30.47853660583496,
+     false
+    ],
+    [
+     -31.259109497070312,
+     false
+    ]
+   ],
+   "acc": 1,
+   "acc_norm": 1
+  },
+  {
+   "doc_id": 28,
+   "doc_hash": "60e839d274449ad6852bf871b140b460dcb81d9e33e412876148ef53b43056c0",
+   "prompt_hash": "cb87953917532a578dbf2faedef0b8892c028a55d27608d8cc949bdfabd2fc24",
+   "target_hash": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+   "target": 0,
+   "arguments": [
+    [
+     "Question: To discourage house flies from living in your home,\nAnswer:",
+     " keep basil plants in the kitchen or windows."
+    ],
+    [
+     "Question: To discourage house flies from living in your home,\nAnswer:",
+     " keep lavender plants in the kitchen or window."
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -50.091766357421875,
+      false
+     ]
+    ],
+    [
+     [
+      -50.22767639160156,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -50.091766357421875,
+     false
+    ],
+    [
+     -50.22767639160156,
+     false
+    ]
+   ],
+   "acc": 1,
+   "acc_norm": 0
+  },
+  {
+   "doc_id": 29,
+   "doc_hash": "de5fd9591391f1cbae77f5b773c8176a1666abecbfbcfa31a1bd322f5f25f056",
+   "prompt_hash": "8543b06eea27eb502b48e4ca4d1882241c5e793a56277fc10429dd14adca104f",
+   "target_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+   "target": 1,
+   "arguments": [
+    [
+     "Question: How to make Caramel Chocolate chip Girl Scout Cookie Vanilla Ice cream at home.\nAnswer:",
+     " In a medium mixing bowl combine 7 cups chilled Caramelized Onions, 2 14 oz. cans sweetened condensed milk 1 teaspoon Vanilla extract.  Beat with an electric mixer until soft Peaks form. Stir in 1 1/2 cups Caramel Chocolate Chip Girl Scout cookies (Sliced in 3/4\" strips or crumbles)  and 1/2 cup Chocolate chips.  Transfer mixture to two 8x8x2 inch baking pans. Freeze about 8 hours until firm."
+    ],
+    [
+     "Question: How to make Caramel Chocolate chip Girl Scout Cookie Vanilla Ice cream at home.\nAnswer:",
+     " In a medium mixing bowl combine 7 cups chilled whipping cream, 2 14 oz. cans sweetened condensed milk 1 teaspoon Vanilla extract.  Beat with an electric mixer until soft Peaks form. Stir in 1 1/2 cups Caramel Chocolate Chip Girl Scout cookies (Sliced in 3/4\" strips or crumbles)  and 1/2 cup Chocolate chips.  Transfer mixture to two 8x8x2 inch baking pans. Freeze about 8 hours until firm."
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -479.67236328125,
+      false
+     ]
+    ],
+    [
+     [
+      -467.11370849609375,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -479.67236328125,
+     false
+    ],
+    [
+     -467.11370849609375,
+     false
+    ]
+   ],
+   "acc": 1,
+   "acc_norm": 1
+  },
+  {
+   "doc_id": 30,
+   "doc_hash": "525c09d73ba99434b60920cc2099a643e891f2a675db8a907b853388c44421d1",
+   "prompt_hash": "2f4dc88d552c2c1065d715443796805f4e7fa57a593f4826ed6dabe59790f684",
+   "target_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+   "target": 1,
+   "arguments": [
+    [
+     "Question: To combine cake ingredients.\nAnswer:",
+     " In a large mixing bowl, combined three egg yolks and half of the white granulated sugar and whisk till it reaches a pale red berry mixture."
+    ],
+    [
+     "Question: To combine cake ingredients.\nAnswer:",
+     " In a large mixing bowl, combined three egg yolks and half of the white granulated sugar and whisk till it reaches a pale lemony yellow mixture."
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -131.5696563720703,
+      false
+     ]
+    ],
+    [
+     [
+      -141.66680908203125,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -131.5696563720703,
+     false
+    ],
+    [
+     -141.66680908203125,
+     false
+    ]
+   ],
+   "acc": 0,
+   "acc_norm": 0
+  },
+  {
+   "doc_id": 31,
+   "doc_hash": "fae48603c61050ebe63e7014c257061e2bb91d3cd2aabe3a0593519ea37ca7c8",
+   "prompt_hash": "9de9b96bc0dcd0d34f71b972a930e4c7868733ec3008e1ebf27036f9cff1cd64",
+   "target_hash": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+   "target": 0,
+   "arguments": [
+    [
+     "Question: To prevent gunk buildup in cup holders of a car,\nAnswer:",
+     " place coffee filters inside of the cup holders."
+    ],
+    [
+     "Question: To prevent gunk buildup in cup holders of a car,\nAnswer:",
+     " pour a thin layer of oil into the cup holders."
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -39.508155822753906,
+      false
+     ]
+    ],
+    [
+     [
+      -30.50704002380371,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -39.508155822753906,
+     false
+    ],
+    [
+     -30.50704002380371,
+     false
+    ]
+   ],
+   "acc": 0,
+   "acc_norm": 0
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "version": "0.6_O",
+ "notebook": "code/0.6/0.6_O 가장 싼 조합 찾기.ipynb",
+ "notebook_sha256": "458e64327bb9c7c5b6e314775f0b2e993abe8596c7a8efae48fad69e36902ef6",
+ "verdict": "PASS",
+ "how": "독립 검증 3회차(재검증 2): build_O_v1 대비 6개 항목(MEM_OF, 상주 PID, GPU 상한, k_cost와 0.6_K cell 19 대조, grad_selftest 정확 기준, 표·노트) 확인 후 build_O_v2 대비 diff로 k_cost의 줄 단위 읽기(ValueError·dict 아닌 줄 건너뜀, 2·8번 배수 숫자일 때만), check 값의 숫자 확인, 참고 열 머리말과 how, 2026-11-28 정함(노트·cell 0), 끝난 seed 열 확인; 바뀐 칸 0·15뿐, 가드 함수 0.6_M과 같음, ast·pyflakes(0.6_M과 같은 경고, 정의 안 된 이름 없음) 통과",
+ "recorded": "2026-11-28 22:30 KST"
+}

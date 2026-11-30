@@ -1,0 +1,8 @@
+{
+ "version": "0.8_D",
+ "notebook": "code/0.8/0.8_D 같은 처방의 기존 층과 트랜스포머.ipynb",
+ "notebook_sha256": "a5ed62037aeab646fabfbd7d4439207ca80b03cb950d8e37608482ed50227fff",
+ "verdict": "PASS",
+ "how": "독립 검증 1회(정적 검사만, sha256 a5ed6203…): 3~12번·14번 칸이 0.8_A(0ad361e4)와 바이트 단위로 같음, 2번 칸은 VERSION·NOTEBOOK만 다름; 13번 칸의 diff는 행 두 개·주석·명령뿐이고 층 플래그가 0.7_C(ccf25e74) 13번 칸 gdn_many·tf_many와 글자 그대로, assert _MERGED == _FINAL + _RECIPE 참; 처방 플래그(frames many, gen_maxgap 5, frame_curr succ, bridge 1)는 글·점검 코드에만 있고 variant로 갈리지 않음, hidden 512·lr 1e-3·4,000 step이 FLAGS로 세 층 모두에 걸림, 트랜스포머만 warmup 0.25(0.7_C 행 그대로); parameter 수를 모델 코드로 손계산(vocab 512): square 12,883,936, gdn 15,004,480, tf 15,004,160(ffn 1,716), 0.7_C hidden 256 값도 맞음; build_model 트랜스포머 맞추기는 0.7_C와 같음; 비-Square 경로(set_branch, has_square, cut None, hop_gates 등) 문제없음; finished가 태그 0.8_A·행 merged·노트북 이름(바이트 일치)으로만 읽고 comparable이 step 4,000·문제 200·gen을 확인, paired_gain은 seed 짝, 9개 실행이 모두 있을 때까지 진행 중·중간 기록; 판정 기준(10:22)이 0번 칸·노트 3절·verdict docstring에 결과 전 명시, 10점·95% 구간 아래 끝>0, 60% 미만 덧붙임, limit_solved 언제나 False, 목표 이동 없음; 판정 키는 sets.unseen_proc·seen(학습용 이름)만; nvidia-smi 호출 모두 --id, 측정 한도 20 GB, NB_GPU_LIMIT_GB=90(≤90 검사); 전체 코드 pyflakes 깨끗. 참고(숫자 영향 없음): gdn은 0.7_C의 lr 3e-3 대신 처방의 1e-3을 씀(노트 6절 '처방은 새 층에서 정한 것'에 해당), 트랜스포머의 1,000 step warmup이 처음 세 번의 틀 순서 점검과 겹침.",
+ "recorded": "2026-11-29 10:34 KST"
+}

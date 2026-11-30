@@ -1,0 +1,8 @@
+{
+ "version": "0.6_K",
+ "notebook": "code/0.6/0.6_K 반복과 무관하게 드는 시간 줄이기.ipynb",
+ "notebook_sha256": "9f8423822d2542170c0c358eb28f5b701641c37fa640b85c787bb9c48dd15464",
+ "verdict": "PASS",
+ "how": "static re-check of watchdog fix vs v3: json+difflib diff = cell 5 only (pidfd/getppid watcher, try/finally _exit(75), PENGUIN_RESIDENT_PIDS removed); watchdog block identical to 0.6_J; ast.parse cell + _WATCH_SRC ok; no new undefined names",
+ "recorded": "2026-11-28 21:48 KST"
+}

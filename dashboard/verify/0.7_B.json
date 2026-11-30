@@ -1,0 +1,8 @@
+{
+ "version": "0.7_B",
+ "notebook": "code/0.7/0.7_B 실제 글 모델의 이득은 어디서 나오는가.ipynb",
+ "notebook_sha256": "5f176efddd2d276a66f252e04f72b54f8ca6782f1e4167e67440c9f6cbc96843",
+ "verdict": "PASS",
+ "how": "v4 (sha 5f176efddd2d) narrow independent static re-verification after the live square_half init-fairness failure (02:48): only cell 10 changed vs v3 6cb03a77 (ref_over for square/square0 adds square_heads 0, so the reference is the plain gdn model as for square_final). Checked: diff exact; no replaced layers for square variants, so every shared name incl. square_half's kept q/v projections and convs is compared and equal by construction (same global RNG stream, taps on their own generator); other rows unchanged (square_heads already 0); no other build_model call mixes square_heads>0 with another variant (probe uses per-row flags over base args, bench and valtok build the run's own model, selftest builds layers directly, analysis builds none); sliced path handles cut, hops_n and capture. Earlier rounds: v2 b538e2d1 FAIL -> v2 44144111 PASS -> v3 73002ab0 FAIL -> v3 6cb03a77 PASS -> v4 5f176efd PASS. Repo note differs from the v3 scratch note only in seed counts (runs_planned 27, 6 seeds per judged row), consistent with the pre-registered seed 3-5 extension.",
+ "recorded": "2026-11-29 02:51 KST"
+}

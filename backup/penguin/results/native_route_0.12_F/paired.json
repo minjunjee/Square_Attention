@@ -1,0 +1,350 @@
+{
+ "notebook_sha": "c4877e5c8b373f8b68ea0473f450acbf52a6da7a05cf5c95abe22768e653fee5",
+ "sample_sha": "66fdac96f5cd7666641dd51eff4777584a49f7c3eb8945592da3a29aefb370da",
+ "source": "76d3bb3048a7cc73c1958107c0c5872a00d7e7d00c105b81e92f6769e7822e68",
+ "revision": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+ "weights_sha": "c2b1e5a17d9c1e27685d92ed9b382911ebb99955ecd89052d1721241adfbab6c",
+ "adapter_shas": [
+  "b49104a7d9760520f1041bf762e65c73368f1ae8da2dfde2e28f60369de36bdc",
+  "3bd7a21d1c9045337539df755ecc438e156275d2c4aed04b7eda2b7ab1d7fefc"
+ ],
+ "raw_sha": {
+  "base": "29f316f1a87d8d04d541e489f85df1a1c32149c7e2b1a72a95e773b41b148677",
+  "all_lora_s0": "3418e984c419be973b77143bb6aa6cffc6e482887cbaeacff92bff1e56cd6693",
+  "all_lora_s1": "69e8a6fc7052399333690e202c046014db6259507cfcb20b3c1e55723b01b958"
+ },
+ "primary": {
+  "point": -0.078125,
+  "ci95": [
+   -0.171875,
+   0.015625
+  ],
+  "per_layer": [
+   -0.078125,
+   -0.078125
+  ]
+ },
+ "lexical_pass": true,
+ "summary": {
+  "base": {
+   "n": 64,
+   "lexical_correct": 62,
+   "hits": {
+    "question": {
+     "8": {
+      "native_q": 19,
+      "first_read": 12,
+      "projected": 7,
+      "scrambled": 12
+     },
+     "20": {
+      "native_q": 20,
+      "first_read": 19,
+      "projected": 14,
+      "scrambled": 19
+     }
+    },
+    "support": {
+     "8": {
+      "native_q": 10,
+      "first_read": 19,
+      "projected": 18,
+      "scrambled": 12
+     },
+     "20": {
+      "native_q": 18,
+      "first_read": 20,
+      "projected": 20,
+      "scrambled": 17
+     }
+    }
+   },
+   "projected_minus": {
+    "question": {
+     "scrambled": {
+      "point": -0.078125,
+      "ci95": [
+       -0.171875,
+       0.015625
+      ],
+      "per_layer": [
+       -0.078125,
+       -0.078125
+      ]
+     },
+     "native_q": {
+      "point": -0.140625,
+      "ci95": [
+       -0.25,
+       -0.0390625
+      ],
+      "per_layer": [
+       -0.1875,
+       -0.09375
+      ]
+     },
+     "first_read": {
+      "point": -0.078125,
+      "ci95": [
+       -0.15625,
+       0.0
+      ],
+      "per_layer": [
+       -0.078125,
+       -0.078125
+      ]
+     }
+    },
+    "support": {
+     "scrambled": {
+      "point": 0.0703125,
+      "ci95": [
+       -0.03125,
+       0.171875
+      ],
+      "per_layer": [
+       0.09375,
+       0.046875
+      ]
+     },
+     "native_q": {
+      "point": 0.078125,
+      "ci95": [
+       -0.0234375,
+       0.1796875
+      ],
+      "per_layer": [
+       0.125,
+       0.03125
+      ]
+     },
+     "first_read": {
+      "point": -0.0078125,
+      "ci95": [
+       -0.125,
+       0.109375
+      ],
+      "per_layer": [
+       -0.015625,
+       0.0
+      ]
+     }
+    }
+   }
+  },
+  "all_lora_s0": {
+   "n": 64,
+   "lexical_correct": 62,
+   "hits": {
+    "question": {
+     "8": {
+      "native_q": 17,
+      "first_read": 13,
+      "projected": 7,
+      "scrambled": 13
+     },
+     "20": {
+      "native_q": 20,
+      "first_read": 16,
+      "projected": 6,
+      "scrambled": 18
+     }
+    },
+    "support": {
+     "8": {
+      "native_q": 12,
+      "first_read": 19,
+      "projected": 17,
+      "scrambled": 12
+     },
+     "20": {
+      "native_q": 17,
+      "first_read": 20,
+      "projected": 20,
+      "scrambled": 16
+     }
+    }
+   },
+   "projected_minus": {
+    "question": {
+     "scrambled": {
+      "point": -0.140625,
+      "ci95": [
+       -0.2265625,
+       -0.0625
+      ],
+      "per_layer": [
+       -0.09375,
+       -0.1875
+      ]
+     },
+     "native_q": {
+      "point": -0.1875,
+      "ci95": [
+       -0.2890625,
+       -0.0859375
+      ],
+      "per_layer": [
+       -0.15625,
+       -0.21875
+      ]
+     },
+     "first_read": {
+      "point": -0.125,
+      "ci95": [
+       -0.2109375,
+       -0.04667968750000284
+      ],
+      "per_layer": [
+       -0.09375,
+       -0.15625
+      ]
+     }
+    },
+    "support": {
+     "scrambled": {
+      "point": 0.0703125,
+      "ci95": [
+       -0.03125,
+       0.171875
+      ],
+      "per_layer": [
+       0.078125,
+       0.0625
+      ]
+     },
+     "native_q": {
+      "point": 0.0625,
+      "ci95": [
+       -0.0390625,
+       0.1640625
+      ],
+      "per_layer": [
+       0.078125,
+       0.046875
+      ]
+     },
+     "first_read": {
+      "point": -0.015625,
+      "ci95": [
+       -0.125,
+       0.09394531249999716
+      ],
+      "per_layer": [
+       -0.03125,
+       0.0
+      ]
+     }
+    }
+   }
+  },
+  "all_lora_s1": {
+   "n": 64,
+   "lexical_correct": 62,
+   "hits": {
+    "question": {
+     "8": {
+      "native_q": 16,
+      "first_read": 13,
+      "projected": 7,
+      "scrambled": 13
+     },
+     "20": {
+      "native_q": 20,
+      "first_read": 17,
+      "projected": 7,
+      "scrambled": 18
+     }
+    },
+    "support": {
+     "8": {
+      "native_q": 12,
+      "first_read": 19,
+      "projected": 18,
+      "scrambled": 12
+     },
+     "20": {
+      "native_q": 18,
+      "first_read": 20,
+      "projected": 20,
+      "scrambled": 15
+     }
+    }
+   },
+   "projected_minus": {
+    "question": {
+     "scrambled": {
+      "point": -0.1328125,
+      "ci95": [
+       -0.21875,
+       -0.046875
+      ],
+      "per_layer": [
+       -0.09375,
+       -0.171875
+      ]
+     },
+     "native_q": {
+      "point": -0.171875,
+      "ci95": [
+       -0.2734375,
+       -0.07792968750000284
+      ],
+      "per_layer": [
+       -0.140625,
+       -0.203125
+      ]
+     },
+     "first_read": {
+      "point": -0.125,
+      "ci95": [
+       -0.2109375,
+       -0.0390625
+      ],
+      "per_layer": [
+       -0.09375,
+       -0.15625
+      ]
+     }
+    },
+    "support": {
+     "scrambled": {
+      "point": 0.0859375,
+      "ci95": [
+       -0.015625,
+       0.1875
+      ],
+      "per_layer": [
+       0.09375,
+       0.078125
+      ]
+     },
+     "native_q": {
+      "point": 0.0625,
+      "ci95": [
+       -0.0390625,
+       0.1640625
+      ],
+      "per_layer": [
+       0.09375,
+       0.03125
+      ]
+     },
+     "first_read": {
+      "point": -0.0078125,
+      "ci95": [
+       -0.125,
+       0.109375
+      ],
+      "per_layer": [
+       -0.015625,
+       0.0
+      ]
+     }
+    }
+   }
+  }
+ },
+ "sft_eligible": false,
+ "verdict": "이 경로 SFT 보류"
+}

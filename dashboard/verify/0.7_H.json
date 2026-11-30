@@ -1,0 +1,8 @@
+{
+ "version": "0.7_H",
+ "notebook": "code/0.7/0.7_H 넓힌 구조 비교.ipynb",
+ "notebook_sha256": "d7470b5ced00718a2d2819df42ebd7fda37bfddb979569593c3a08c7f53ae52e",
+ "verdict": "PASS",
+ "how": "2 rounds, static only. Round 1 FAIL (d7a369e7): resume could mix run lengths (label without steps/batch); RWKV-7 x_*/r_k got weight decay; note facts. Round 2 (d7470b5c): label carries _st{H_STEPS}_b{H_BATCH}; RWKV7Mix marks x_*/r_k _no_weight_decay and main_tokens' optimizer (cell 15 line 481) reads it; only cells 0,1,8,18 changed vs round 1; copied cells 3-7,9-12,17 = 0.7_D, 13-14 = 0.6_E byte-identical, cell 18 tail from BUDGET_GB identical; mamba2_mixer checked line by line against fla 0.6.0 torch_forward and chunk_simple_gla; RWKV7/PaTH against fla source; task depths <=4 in training, held-out seeds, 1000+ per depth; rule, lr-by-validation, steps/batch filter, cap before first tensor, limit <=90, probe-batch check; ast/json ok, pyflakes only 2 benign new warnings (documented); note matches cell 0.",
+ "recorded": "2026-11-29 04:19 KST"
+}

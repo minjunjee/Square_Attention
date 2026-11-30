@@ -1,0 +1,263 @@
+{
+  "sha": "f182e378341c97af7537ace8404aa97fd7948f14a65eac05b72f7037ad642da6",
+  "accepted": false,
+  "questions": 128,
+  "seeds": 2,
+  "bootstrap_draws": 10000,
+  "arms": {
+    "standard": {
+      "scores": {
+        "f1": 74.22619047619048,
+        "em": 61.328125
+      },
+      "counts": [
+        {
+          "seed": 0,
+          "changed": 0,
+          "first_changed": 0,
+          "recovered": 0,
+          "lost": 0
+        },
+        {
+          "seed": 1,
+          "changed": 0,
+          "first_changed": 0,
+          "recovered": 0,
+          "lost": 0
+        }
+      ]
+    },
+    "vocabulary": {
+      "scores": {
+        "f1": 72.40327380952381,
+        "em": 59.765625
+      },
+      "counts": [
+        {
+          "seed": 0,
+          "changed": 5,
+          "first_changed": 5,
+          "recovered": 0,
+          "lost": 2
+        },
+        {
+          "seed": 1,
+          "changed": 5,
+          "first_changed": 5,
+          "recovered": 0,
+          "lost": 2
+        }
+      ]
+    },
+    "one": {
+      "scores": {
+        "f1": 72.03729538690476,
+        "em": 58.59375
+      },
+      "counts": [
+        {
+          "seed": 0,
+          "changed": 21,
+          "first_changed": 21,
+          "recovered": 4,
+          "lost": 9
+        },
+        {
+          "seed": 1,
+          "changed": 17,
+          "first_changed": 17,
+          "recovered": 2,
+          "lost": 4
+        }
+      ]
+    },
+    "two": {
+      "scores": {
+        "f1": 59.374285972401786,
+        "em": 41.40625
+      },
+      "counts": [
+        {
+          "seed": 0,
+          "changed": 57,
+          "first_changed": 60,
+          "recovered": 3,
+          "lost": 26
+        },
+        {
+          "seed": 1,
+          "changed": 59,
+          "first_changed": 62,
+          "recovered": 2,
+          "lost": 30
+        }
+      ]
+    },
+    "scrambled": {
+      "scores": {
+        "f1": 54.49345576298701,
+        "em": 44.140625
+      },
+      "counts": [
+        {
+          "seed": 0,
+          "changed": 53,
+          "first_changed": 53,
+          "recovered": 0,
+          "lost": 20
+        },
+        {
+          "seed": 1,
+          "changed": 54,
+          "first_changed": 54,
+          "recovered": 1,
+          "lost": 25
+        }
+      ]
+    }
+  },
+  "two_minus": {
+    "standard": {
+      "f1": {
+        "seed_pp": [
+          -13.845033005189254,
+          -15.858776002388133
+        ],
+        "mean_pp": -14.851904503788694,
+        "ci95_pp": [
+          -21.57197208811409,
+          -8.475976197770787
+        ]
+      },
+      "em": {
+        "seed_pp": [
+          -17.96875,
+          -21.875
+        ],
+        "mean_pp": -19.921875,
+        "ci95_pp": [
+          -27.353515624999993,
+          -12.5
+        ]
+      }
+    },
+    "vocabulary": {
+      "f1": {
+        "seed_pp": [
+          -12.022116338522586,
+          -14.035859335721469
+        ],
+        "mean_pp": -13.028987837122028,
+        "ci95_pp": [
+          -19.662434895833336,
+          -6.70479833560027
+        ]
+      },
+      "em": {
+        "seed_pp": [
+          -16.40625,
+          -20.3125
+        ],
+        "mean_pp": -18.359375,
+        "ci95_pp": [
+          -26.171875,
+          -10.9375
+        ]
+      }
+    },
+    "one": {
+      "f1": {
+        "seed_pp": [
+          -10.811178838522588,
+          -14.514839990483374
+        ],
+        "mean_pp": -12.66300941450298,
+        "ci95_pp": [
+          -18.6766619132629,
+          -6.933395726579896
+        ]
+      },
+      "em": {
+        "seed_pp": [
+          -14.0625,
+          -20.3125
+        ],
+        "mean_pp": -17.1875,
+        "ci95_pp": [
+          -24.609375,
+          -9.765625
+        ]
+      }
+    },
+    "scrambled": {
+      "f1": {
+        "seed_pp": [
+          4.520655126123875,
+          5.24100529270566
+        ],
+        "mean_pp": 4.880830209414768,
+        "ci95_pp": [
+          -2.129949018506004,
+          12.087828911157265
+        ]
+      },
+      "em": {
+        "seed_pp": [
+          -2.34375,
+          -3.125
+        ],
+        "mean_pp": -2.734375,
+        "ci95_pp": [
+          -10.546875,
+          4.6875
+        ]
+      }
+    }
+  },
+  "costs": [
+    {
+      "seed": 0,
+      "process_s": 172.85715205967426,
+      "reserved_gib": 1.6953125,
+      "median_read_ms": 142.85293966531754,
+      "median_memory_bytes": 754400.0,
+      "median_standard_decode_ms": 443.49970296025276,
+      "training_copy_coverage": [
+        235,
+        256
+      ]
+    },
+    {
+      "seed": 1,
+      "process_s": 99.74576692283154,
+      "reserved_gib": 1.6953125,
+      "median_read_ms": 81.92515932023525,
+      "median_memory_bytes": 754400.0,
+      "median_standard_decode_ms": 265.6768709421158,
+      "training_copy_coverage": [
+        235,
+        256
+      ]
+    }
+  ],
+  "exploratory_reach": [
+    {
+      "seed": 0,
+      "one_vs_two_first": 63,
+      "one_vs_two_pred": 59,
+      "one_vs_two_f1": 42,
+      "any_memory_change": 70,
+      "standard_errors": 50,
+      "oracle_recovered": 6
+    },
+    {
+      "seed": 1,
+      "one_vs_two_first": 64,
+      "one_vs_two_pred": 60,
+      "one_vs_two_f1": 44,
+      "any_memory_change": 72,
+      "standard_errors": 49,
+      "oracle_recovered": 5
+    }
+  ]
+}

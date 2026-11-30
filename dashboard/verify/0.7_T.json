@@ -1,0 +1,8 @@
+{
+ "version": "0.7_T",
+ "notebook": "code/0.7/0.7_T 성공해야 넘어가는 문장 틀 순서.ipynb",
+ "notebook_sha256": "269d101ab1e6bdf0aed617576256004f4ada288bdcefab5c3f034ee66b20818f",
+ "verdict": "PASS",
+ "how": "2차 독립 검증(정적), sha 269d101a. 1차 FAIL(d5f16eed)의 지적 6개 확인: succ_selftest의 mid=min(250,steps-1)로 60/100/5000/6000 step에서 assert 성립; 노트·0번 칸에 여러 번 비교, 5000 대 6000 step 양방향 교란, 고정 묶음 문장 정정, 기록의 verdict/others/limit_solved; write_result extra와 SET_TITLES seen. 3-7,9,10,12,14번 칸 0.7_G와 동일, 바뀐 칸은 0·8·15번뿐, ast·pyflakes 0.7_G와 같음. 비차단: 1번 칸 변경 목록에 SET_TITLES[seen]와 write_result extra가 빠짐.",
+ "recorded": "2026-11-29 06:21 KST"
+}

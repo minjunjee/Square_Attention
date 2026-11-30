@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" width="1000" height="440" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#868c96"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d9480f"/></marker>
+  </defs>
+  <rect width="1000" height="440" fill="#ffffff"/>
+  <!-- legend -->
+  <rect x="16" y="14" width="14" height="14" rx="3" fill="#f2f3f6" stroke="#c9ced6"/>
+  <text x="38" y="26" font-size="12.5" fill="#454b55">앞선 비교 그대로</text>
+  <rect x="160" y="14" width="14" height="14" rx="3" fill="#fff1e6" stroke="#d9480f" stroke-width="1.6"/>
+  <text x="182" y="26" font-size="12.5" fill="#454b55">이 후보가 더한 대조 실험 (번호는 표의 ①~④)</text>
+  <!-- column headers -->
+  <g text-anchor="middle" fill="#454b55" font-size="12.5" font-weight="700">
+    <text x="158" y="60">모델</text>
+    <text x="455" y="60">받는 학습 신호</text>
+    <text x="812" y="60">시험</text>
+  </g>
+  <!-- arrows -->
+  <g fill="none" stroke="#868c96" stroke-width="1.6" marker-end="url(#ah)">
+    <path d="M268 96 H328"/>
+    <path d="M268 150 H328"/>
+    <path d="M268 258 H328"/>
+    <path d="M268 312 H328"/>
+    <path d="M268 366 H328"/>
+    <path d="M580 123 H638"/>
+    <path d="M580 285 H610 V140 H638"/>
+  </g>
+  <path d="M268 204 H328" fill="none" stroke="#d9480f" stroke-width="1.6" marker-end="url(#ao)"/>
+  <path d="M158 388 V424 H812 V378" fill="none" stroke="#d9480f" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ao)"/>
+  <!-- unchanged boxes -->
+  <g fill="#f2f3f6" stroke="#c9ced6" stroke-width="1.2">
+    <rect x="48" y="74" width="220" height="44" rx="10"/>
+    <rect x="48" y="236" width="220" height="44" rx="10"/>
+    <rect x="48" y="290" width="220" height="44" rx="10"/>
+    <rect x="48" y="344" width="220" height="44" rx="10"/>
+    <rect x="330" y="74" width="250" height="98" rx="10"/>
+    <rect x="330" y="182" width="250" height="206" rx="10"/>
+    <rect x="640" y="74" width="344" height="150" rx="10"/>
+  </g>
+  <!-- changed boxes -->
+  <g fill="#fff1e6" stroke="#d9480f" stroke-width="1.8">
+    <rect x="48" y="128" width="220" height="44" rx="10"/>
+    <rect x="48" y="182" width="220" height="44" rx="10"/>
+    <rect x="660" y="152" width="304" height="58" rx="10"/>
+    <rect x="640" y="290" width="344" height="86" rx="10"/>
+  </g>
+  <!-- box titles -->
+  <g text-anchor="middle" fill="#0f1115" font-size="13.5" font-weight="700">
+    <text x="158" y="93">제안 모델</text>
+    <text x="158" y="147">제안 모델</text>
+    <text x="158" y="201">제안 모델, 보조 감독 없음</text>
+    <text x="158" y="255">DeltaNet 3가지</text>
+    <text x="158" y="309">LSTM 2층</text>
+    <text x="158" y="363">트랜스포머 3가지</text>
+    <text x="455" y="114">최종 답 손실 + 보조 감독</text>
+    <text x="455" y="280">최종 답 손실만</text>
+    <text x="812" y="100">주 시험 (앞선 비교와 같다)</text>
+    <text x="812" y="176" font-size="13"><tspan fill="#d9480f">④</tspan> 정답률 옆에 찍기 기준 두 가지</text>
+    <text x="812" y="316"><tspan fill="#d9480f">③</tspan> 쉬운 시험: 16줄, 깊이 1~2만</text>
+  </g>
+  <!-- box details -->
+  <g text-anchor="middle" fill="#454b55" font-size="12">
+    <text x="158" y="110">seed 0, 1 · 앞선 결과를 읽음</text>
+    <text x="158" y="164">seed 2, 3, 4, 5 · 새로 학습</text>
+    <text x="158" y="218">seed 0, 1 · 새로 학습</text>
+    <text x="158" y="272">1층, 1층 단위행렬 시작, 2층</text>
+    <text x="158" y="326">줄 순서대로만 읽는 대조군</text>
+    <text x="158" y="380">4층, 8층, 2층 묶음 8번 반복</text>
+    <text x="455" y="136">보조 감독: 표를 제곱할 때마다</text>
+    <text x="455" y="153">중간 읽기에도 정답을 준다</text>
+    <text x="455" y="300">비교 대상 모두와 같다</text>
+    <text x="812" y="120">64줄 프로그램, 이름 512개</text>
+    <text x="812" y="138">깊이 1~4로 학습 → 5~8, 9~16, 17~32로 시험</text>
+    <text x="812" y="196">고르게 찍기 · 다수 찍기</text>
+    <text x="812" y="338">트랜스포머 4층, 학습률 세 가지</text>
+    <text x="812" y="356">깊이 1을 95% 넘게 맞히는가</text>
+  </g>
+  <!-- callouts -->
+  <g fill="#d9480f" font-size="13" font-weight="700" text-anchor="middle">
+    <text x="32" y="155">②</text>
+    <text x="32" y="209">①</text>
+    <text x="485" y="414" font-size="12">같은 트랜스포머 4층을 쉬운 조건으로 따로 학습</text>
+  </g>
+</svg>

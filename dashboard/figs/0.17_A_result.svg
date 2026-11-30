@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 275" role="img" aria-labelledby="t d"><title id="t">8번 층의 강한 방향을 누른 결과</title><desc id="d">세 대조군과의 문항짝 F1 차이 및 일반 글의 다음 토큰 예측</desc><rect width="820" height="275" rx="8" fill="#f8fafb"/><g font-family="sans-serif" fill="#173244">
+<text x="24" y="32" font-size="21" font-weight="bold">8번 층의 강한 방향을 누른 결과</text><text x="24" y="55" font-size="14">열 문단 질문 256개 · 두 시드 · F1 차이와 문항짝 98.33% 구간 (%p)</text><line x1="410" x2="410" y1="70" y2="182" stroke="#929da5" stroke-dasharray="4 4"/>
+<text x="24" y="95" font-size="15">원래 GDN 대비</text><line x1="328.70" x2="466.78" y1="90" y2="90" stroke="#397688" stroke-width="4"/><circle cx="398.17" cy="90" r="5" fill="#123e54"/><text x="595" y="95" font-size="14">-0.22 [-1.48, +1.03]</text>
+<text x="24" y="130" font-size="15">같은 방향 강화 대비</text><line x1="281.28" x2="536.07" y1="125" y2="125" stroke="#397688" stroke-width="4"/><circle cx="407.63" cy="125" r="5" fill="#123e54"/><text x="595" y="130" font-size="14">-0.04 [-2.34, +2.29]</text>
+<text x="24" y="165" font-size="15">방향 회전 대비</text><line x1="308.25" x2="565.18" y1="160" y2="160" stroke="#397688" stroke-width="4"/><circle cx="434.90" cy="160" r="5" fill="#123e54"/><text x="595" y="165" font-size="14">+0.45 [-1.85, +2.82]</text>
+<text x="245" y="195" text-anchor="middle" font-size="12">-3</text>
+<text x="410" y="195" text-anchor="middle" font-size="12">+0</text>
+<text x="575" y="195" text-anchor="middle" font-size="12">+3</text>
+<line x1="24" x2="796" y1="207" y2="207" stroke="#cad3d7"/>
+<text x="24" y="230" font-size="15">일반 글 60문서 · 시드당 3,840토큰에서 PPL 19.067 → 19.325 (1.356% 악화)</text>
+<text x="24" y="253" font-size="14">다음 토큰 정답률은 44.375% → 44.440%. QA와 일반 글의 사전 기준 모두 기각.</text></g></svg>
