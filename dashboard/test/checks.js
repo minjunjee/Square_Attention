@@ -59,7 +59,11 @@
        if (c.hasData && !c.aside && !c.unpaired && !/data-(val|ref)="[^"]+"/.test(f)) fail("PERF shows no number for a candidate that has results", c.v);
        // main-screen table cells are short labels, not sentences
        for (const m of b.matchAll(/<td data-l="([^"]+)">([\s\S]*?)<\/td>/g)) { const t = strip(m[2]);
-         if (m[1] === "아이디어와 실험") { for(const field of ["idea_s","exp_s"]) if(c.n[field] && !m[2].includes(esc(c.n[field])))fail("BOARD authored summary missing", c.v,field); continue; }
+         if (m[1] === "아이디어와 실험") { const ls = [...m[2].matchAll(/<div class="bl[12]">([\s\S]*?)<\/div>/g)].map(x => strip(x[1]));   // exactly two short lines: idea_short / exp_short (user 2026-11-30 10:47)
+           if (ls.length !== 2 || ls[0].length > 25 || ls[1].length > 34 || ls.some(x => /다\.|다$/.test(x))) fail("BOARD idea/experiment is not two short lines", c.v, "|", ls.join(" / "));
+           if (c.n.idea_short && !ls[0].includes(strip(esc(c.n.idea_short)).slice(0, 20))) fail("BOARD ignores the note's idea_short", c.v);
+           if (c.n.exp_short && !ls[1].includes(strip(esc(c.n.exp_short)).slice(0, 20))) fail("BOARD ignores the note's exp_short", c.v);
+           if (c.gdnMain && !ls[1].includes(gdnSign(c.gdnMain.mean))) fail("BOARD lacks the % vs GDN", c.v); continue; }
          if (/다\.|다$/.test(t) || t.length > 45 || /\(\d+\.\d+_[A-Z]/.test(t)) fail("MAIN cell is a sentence, too long or refers to a candidate", c.v, m[1], "|", t); }
        for (const m of f.matchAll(/<td[^>]*data-col="(\w+)"[^>]*>([\s\S]*?)<\/td>/g)) { const t = strip(m[2]); if (/다\.|다$/.test(t) || t.length > 70) fail("PERF cell is a sentence or too long", c.v, m[1], "|", t);
          if ((m[2].match(/<small>/g) || []).length > 2) fail("PERF cell lists more than one comparison", c.v, m[1], "|", t); }
@@ -265,7 +269,8 @@
  // ---- detail windows of every candidate and every limit
  const vs = C.map(n => n.version).concat(limItems().map((_, i) => "lim" + i));
  for (const v of vs) { try { document.getElementById("mbody")._h = null; openModal(v); const h = String(document.getElementById("mbody")._h || "");
-     if (genBad(h)) fail("WINDOW undefined/NaN", v);
+     { const nn = C.find(x => x.version === v) || {}, own = [nn.idea, nn.exp, nn.result, nn.analysis, nn.next, nn.note_markdown, nn.headline].join(" ");   // "NaN" written in the note itself (a divergence rule) is text, not a failed number
+       if (genBad(/NaN/.test(own) ? h.replace(/NaN/g, "") : h)) fail("WINDOW undefined/NaN", v); }
      const n = C.find(x => x.version === v); if (!n) continue; const c = candState(n);
      if (chip(h.split('<div class="mt">')[0]) !== c.stage[0]) fail("WINDOW stage differs", v);
      if (hasResult(c) && !/class="chart rfig"[\s\S]*?<svg/.test(h) && !(c.aside && /class="md nofig"/.test(h))) fail("WINDOW without a results figure", v);
@@ -279,7 +284,7 @@
      try { const body = fs.readFileSync(n.file, "utf8"), plain = t => String(t).replace(/\*\*|`|\$/g, "").replace(/\[\[|\]\]/g, "").trim(), wt = strip(h);   // every ### heading of the note is in the rendered window
        for (const m of body.matchAll(/^### (.+)$/gm)) { const hd = plain(m[1]); if (hd && !wt.replace(/\s+/g, "").includes(strip(mdInline(hd)).replace(/\s+/g, ""))) fail("WINDOW drops a part of the note", v, "|", hd); } /* spaces ignored: inline code tags become spaces in strip() */ } catch (e) {}
      { const txt = String(h).replace(/<[^>]+>/g, " "), txtNoCode = String(h).replace(/<code[^>]*>[\s\S]*?<\/code>/g, " ").replace(/<[^>]+>/g, " ");   // rendered document: no raw markdown or markup left in the visible text
-       for (const [re, what] of [[/\*\*/, "**"], [/\|\s*:?-{3,}/, "|---|"], [/!\[[^\]]*\]\(/, "![...]("], [/\$[^$\s]/, "$...$"], [/^#{1,4} |\n#{1,4} /, "# heading"]]) if (re.test(txt)) fail("WINDOW shows raw markup", v, what, "|", (txt.match(re) || [""])[0]);
+       for (const [re, what] of [[/\*\*/, "**"], [/\|\s*:?-{3,}/, "|---|"], [/!\[[^\]]*\]\(/, "![...]("], [/\$[^$\s]/, "$...$"], [/^#{1,4} |\n#{1,4} /, "# heading"]]) { const t = what === "$...$" ? txtNoCode : txt; if (re.test(t)) fail("WINDOW shows raw markup", v, what, "|", (t.match(re) || [""])[0]); }
        { const re = /&lt;\/?(?:br|sub|sup|b|i|u|s|span|div|p|img|a|em|strong|code|pre|table|tr|td|th|small|details|summary|font|hr|li|ul|ol|h[1-6])(?:\s[^&]*)?\/?&gt;/i; if (re.test(txtNoCode)) fail("WINDOW shows raw markup", v, "raw <tag>", "|", (txtNoCode.match(re) || [""])[0]); } }   // an HTML tag written in a note shows as text; a placeholder in code (<UUID 하나>) or a comparison in a formula (j<i≤t) is text by intent
    } catch (e) { fail("MODAL ERROR", v, e.stack.split("\n").slice(0, 3).join(" | ")); } }
  // ---- runs: a run shown as running has a fresh log; a run counts once (no stale copy from another server); a paused launcher is never "측정 중"
@@ -433,5 +438,20 @@
      for (const [re, what] of [[/\*\*/, "**"], [/\|\s*:?-{3,}/, "|---|"], [/(^|\s)#{1,4}\s/, "# heading"]]) if (re.test(strip(String(document.getElementById("mbody").innerHTML)))) fail("SITUATION window shows raw markup", what);
      OPEN = null; } }
  catch (e) { fail("SITUATION check error", String(e && e.stack || e).split("\n").slice(0, 3).join(" | ")); }
+// ---- critic prompt panel (user 2026-11-30 10:35): collapsed, with its period, file time and a copy button; the leaderboard title word (user 10:5x)
+try { OVP = null; TAB = "overview"; render();
+  if (D.critic_md && D.critic_md.text) { if (!/외부 크리틱 프롬프트 \(\d+\.\d+\)/.test(strip(H("criticSum"))) || !/복사/.test(H("criticSum")) || !H("criticBody")) fail("CRITIC panel missing title, period, copy button or body"); }
+  if (/우선순위/.test(H("tabs"))) fail("TAB still says 우선순위 instead of 리더보드");
+} catch (e) { fail("CRITIC check error", String(e.stack || e).split("\n").slice(0, 3).join(" | ")); }
+// ---- audit 11:25: the leaderboard title line comes from its note, row names keep the row, secondary values stay; old or held candidates are never "실행 대기"
+try { OVP = null; TAB = "priority"; render();
+  if (/원 GDN 대비 검증된 언어 성능 우위 없음/.test(H("limConc") + (document.getElementById("limConc").textContent || "")) && !/원 GDN 대비 검증된 언어 성능 우위 없음/.test(String(D.top_comparison?.intro || ""))) fail("LEADERBOARD title line is hard-coded, not the note's intro");
+  if (/연구 중단/.test(String(document.getElementById("researchClock").textContent || ""))) fail("LEADERBOARD shows the stopped research clock");
+  for (const row of (D.top_comparison?.rows || [])) { const m = row[0].replace(/^\d+위\s*·\s*/, "").match(/^(\d+\.\d+_[A-Z])\s+([^·]+?)\s*(?:·|$)/); if (m && !H("limits").includes(`<span class="ver">${esc(m[1] + " " + m[2].trim())}</span>`)) fail("LEADERBOARD row name without its row", m[1], m[2]); }
+  const curP = (C.find(n => n.type === "period" && n.status === "running") || {}).version;
+  for (const n of C.filter(n => n.type === "candidate")) { const c = candState(n);
+    if (["stopped", "dropped", "hold", "on_hold"].includes(n.status) && /실행 대기/.test(c.stage[0])) fail("STAGE: a stopped, dropped or held note shows 실행 대기", n.version);
+    if (curP && vcmp(n.version.split("_")[0], curP) < 0 && c.stage[0] === "실행 대기") fail("STAGE: a candidate of an older period shows 실행 대기", n.version); }
+  OVP = null; TAB = "overview"; render(); } catch (e) { fail("AUDIT 11:25 check error", String(e.stack || e).split("\n").slice(0, 3).join(" | ")); }
  console.log(bad ? `TEST FAILED (${bad} failures, ${warn} warnings)` : `TEST PASSED (${warn} warnings)`, vs.length, "windows,", periods.length, "periods");
 })();

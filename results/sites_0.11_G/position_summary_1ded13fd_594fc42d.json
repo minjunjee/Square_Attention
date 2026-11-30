@@ -1,0 +1,72 @@
+{
+ "G_sha": "594fc42d2afed669d552882ab976a1be8d71fe0d70ec251b1f97067c9f5d12f8",
+ "C_sha": "feb734fa5d4a4cd1e89fce8897d034cfa6348d52cbb2d1758c7d7e536878bc39",
+ "host": "penguin",
+ "gpu": "NVIDIA GB10",
+ "seeds": [
+  {
+   "seed": 1,
+   "metrics": {
+    "f1": {
+     "scores": {
+      "both": 31.231398809523814,
+      "only8": 29.082961309523814,
+      "only20": 27.42745535714286,
+      "neither": 26.739211309523814
+     },
+     "unit": "points",
+     "only20_minus_only8": -1.6555059523809523,
+     "only20_vs_only8_relative_improvement_pct": -5.692356891589389,
+     "paired_95": [
+      -3.999255952380952,
+      0.0
+     ],
+     "improved_questions": 0,
+     "worsened_questions": 3,
+     "unchanged_questions": 125
+    },
+    "em": {
+     "scores": {
+      "both": 23.4375,
+      "only8": 21.875,
+      "only20": 20.3125,
+      "neither": 19.53125
+     },
+     "unit": "points",
+     "only20_minus_only8": -1.5625,
+     "only20_vs_only8_relative_improvement_pct": -7.14285714285714,
+     "paired_95": [
+      -3.90625,
+      0.0
+     ],
+     "improved_questions": 0,
+     "worsened_questions": 2,
+     "unchanged_questions": 126
+    },
+    "bpb": {
+     "scores": {
+      "both": 0.7189849897910923,
+      "only8": 0.7226743312430537,
+      "only20": 0.7674431962725646,
+      "neither": 0.7729918941033891
+     },
+     "unit": "bits/byte",
+     "only20_minus_only8": 0.04476886502951086,
+     "only20_vs_only8_relative_improvement_pct": -6.194887945238792,
+     "paired_95": [
+      0.03245025550666361,
+      0.059541706700887535
+     ],
+     "improved_questions": 21,
+     "worsened_questions": 107,
+     "unchanged_questions": 0
+    }
+   },
+   "raw": "results/sites_0.11_G/square_s1_1ded13fd_feb734fa_594fc42d_audited_raw.json",
+   "raw_sha256": "17424d1cf1846e733254d57a3435d0d3c0a3e83837af2ea97b0b9e48eadb2af5"
+  }
+ ],
+ "decision": "두 시드 대기",
+ "interpretation": "같은 장치 기종·같은 시드 안에서 학습된 두 LoRA를 유지한 128문항의 계수 소거 효과. 위치 판정은 생성 F1만 사용.",
+ "pooled": {}
+}

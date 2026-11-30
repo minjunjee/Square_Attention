@@ -1,0 +1,124 @@
+{
+ "notebook_sha": "d7149a5c9bae456d2ba497c3bccfeac165ad70bfa303e8f32073aac249d36a85",
+ "sample_sha": "a4610da5f1e237c3b0a7da409eff8087a459e8b93d23c8cd3ede1cbba8f35a53",
+ "raw_scores_sha": "cf956ea45dccb73c2457a61a1785936f7e7749a79ec8cc6cc35daa586e96a5ab",
+ "revision": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+ "weight_sha": "c2b1e5a17d9c1e27685d92ed9b382911ebb99955ecd89052d1721241adfbab6c",
+ "map_sha": "b106e60b32ba07ba01fe18074e0b52d85316d605487ae5154472700a5554beeb",
+ "n": 64,
+ "by_direction": {
+  "later_mentions_earlier": 32,
+  "earlier_mentions_later": 32
+ },
+ "balanced_slots": {
+  "0": 16,
+  "1": 16,
+  "2": 16,
+  "3": 16
+ },
+ "input_tokens": [
+  144,
+  384
+ ],
+ "chance": 0.25,
+ "per_layer": {
+  "8": {
+   "native_q": {
+    "correct": 18,
+    "n": 64,
+    "acc": 0.28125,
+    "mrr": 0.5208333333333333
+   },
+   "first_read": {
+    "correct": 7,
+    "n": 64,
+    "acc": 0.109375,
+    "mrr": 0.4140625
+   },
+   "matched": {
+    "correct": 10,
+    "n": 64,
+    "acc": 0.15625,
+    "mrr": 0.46614583333333337
+   },
+   "shifted": {
+    "correct": 16,
+    "n": 64,
+    "acc": 0.25,
+    "mrr": 0.51953125
+   }
+  },
+  "20": {
+   "native_q": {
+    "correct": 16,
+    "n": 64,
+    "acc": 0.25,
+    "mrr": 0.5325520833333333
+   },
+   "first_read": {
+    "correct": 21,
+    "n": 64,
+    "acc": 0.328125,
+    "mrr": 0.5703125
+   },
+   "matched": {
+    "correct": 17,
+    "n": 64,
+    "acc": 0.265625,
+    "mrr": 0.5481770833333333
+   },
+   "shifted": {
+    "correct": 14,
+    "n": 64,
+    "acc": 0.21875,
+    "mrr": 0.52734375
+   }
+  }
+ },
+ "matched_minus": {
+  "shifted": {
+   "accuracy_difference": -0.0234375,
+   "paired_ci95": [
+    -0.1328125,
+    0.0859375
+   ],
+   "per_layer": [
+    -0.09375,
+    0.046875
+   ]
+  },
+  "first_read": {
+   "accuracy_difference": -0.0078125,
+   "paired_ci95": [
+    -0.109375,
+    0.09375
+   ],
+   "per_layer": [
+    0.046875,
+    -0.0625
+   ]
+  },
+  "native_q": {
+   "accuracy_difference": -0.0546875,
+   "paired_ci95": [
+    -0.1640625,
+    0.0546875
+   ],
+   "per_layer": [
+    -0.125,
+    0.015625
+   ]
+  }
+ },
+ "verdict": "이전 근거 검색 개선 미확인. 같은 좌표 SFT 추가 없음",
+ "matching_seconds": 0.8133494891226292,
+ "model_load_seconds": 0.1678663268685341,
+ "shared_model_forward_seconds": 43.12740424275398,
+ "route_scoring_seconds": {
+  "native_q": 0.025508128106594086,
+  "first_read": 0.010570935904979706,
+  "matched": 0.011640593409538269,
+  "shifted": 0.010304253548383713
+ },
+ "total_measure_seconds": 43.24722194671631
+}

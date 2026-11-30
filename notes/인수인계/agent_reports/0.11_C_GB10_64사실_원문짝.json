@@ -1,0 +1,334 @@
+{
+  "sources": {
+    "all_lora": {
+      "file": "results/recall_0.11_Cgb/recall_all_lora_s1_1ded13fd_06511e4c.json",
+      "sha256": "71b4fbf2adaf65351494c9aaa20ca4d6a27458e38b1cfdc173b19f69b3918b55",
+      "seed": 1,
+      "checkpoint": "2e732998af5bc5e52050035f7f34407c5cb9dfc6755281bc0925aa8fddde64b0",
+      "training_sha": "feb734fa5d4a4cd1e89fce8897d034cfa6348d52cbb2d1758c7d7e536878bc39"
+    },
+    "plain": {
+      "file": "results/recall_0.11_Cgb/recall_plain_s1_1ded13fd_06511e4c.json",
+      "sha256": "aad53900e4a66c4dcfa648c3ad006e8142d49e728fc00f7898f93218294a58fb",
+      "seed": 1,
+      "checkpoint": "219cf7a43fc05be06dd904487db6af9793b85b043b38b4cb23cb9a2d71b9c092",
+      "training_sha": "feb734fa5d4a4cd1e89fce8897d034cfa6348d52cbb2d1758c7d7e536878bc39"
+    },
+    "square": {
+      "file": "results/recall_0.11_Cgb/recall_square_s1_1ded13fd_06511e4c.json",
+      "sha256": "07f807a0d8c981a80f1b1b84d76af5cbd9d37832c94411877f58b66c44333655",
+      "seed": 1,
+      "checkpoint": "cc8690e26a951e1f09c3c4c49248242a7aef12ed012a920e6c174b0bf5f5463f",
+      "training_sha": "feb734fa5d4a4cd1e89fce8897d034cfa6348d52cbb2d1758c7d7e536878bc39"
+    },
+    "zero_shot": {
+      "file": "results/recall_0.11_Cgb/recall_zero_shot_s0_1ded13fd_06511e4c.json",
+      "sha256": "a7cf3a2dd2251952308b938babe3e9ff925800adbe00f6e995fadb3b00a02322",
+      "seed": 0,
+      "checkpoint": null,
+      "training_sha": "feb734fa5d4a4cd1e89fce8897d034cfa6348d52cbb2d1758c7d7e536878bc39"
+    }
+  },
+  "manifest": [
+    "06511e4cbac737ecaa10ffb789ed60618568936960259068b96c7bde029dfc59",
+    "9fe24aa0930db13906c8cfa1dd6fe7dd3dd4166a43c9059b9910063e6bccbedc",
+    "68f13cad2d6574e8391bad6ccd0e3444a99a36d69342109044f2b92c3f17e64f",
+    "NVIDIA GB10",
+    "c2b1e5a17d9c1e27685d92ed9b382911ebb99955ecd89052d1721241adfbab6c",
+    "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68"
+  ],
+  "measures": {
+    "all_lora": {
+      "16facts_1hop": {
+        "closed_correct": {
+          "correct": 119,
+          "questions": 128,
+          "both_correct": 58,
+          "graphs": 64
+        },
+        "open_correct": {
+          "correct": 111,
+          "questions": 128,
+          "both_correct": 51,
+          "graphs": 64
+        }
+      },
+      "16facts_2hop": {
+        "closed_correct": {
+          "correct": 71,
+          "questions": 128,
+          "both_correct": 28,
+          "graphs": 64
+        },
+        "open_correct": {
+          "correct": 15,
+          "questions": 128,
+          "both_correct": 4,
+          "graphs": 64
+        }
+      },
+      "64facts_1hop": {
+        "closed_correct": {
+          "correct": 116,
+          "questions": 128,
+          "both_correct": 56,
+          "graphs": 64
+        },
+        "open_correct": {
+          "correct": 108,
+          "questions": 128,
+          "both_correct": 50,
+          "graphs": 64
+        }
+      },
+      "64facts_2hop": {
+        "closed_correct": {
+          "correct": 43,
+          "questions": 128,
+          "both_correct": 15,
+          "graphs": 64
+        },
+        "open_correct": {
+          "correct": 2,
+          "questions": 128,
+          "both_correct": 1,
+          "graphs": 64
+        }
+      }
+    },
+    "plain": {
+      "16facts_1hop": {
+        "closed_correct": {
+          "correct": 119,
+          "questions": 128,
+          "both_correct": 58,
+          "graphs": 64
+        },
+        "open_correct": {
+          "correct": 24,
+          "questions": 128,
+          "both_correct": 3,
+          "graphs": 64
+        }
+      },
+      "16facts_2hop": {
+        "closed_correct": {
+          "correct": 68,
+          "questions": 128,
+          "both_correct": 23,
+          "graphs": 64
+        },
+        "open_correct": {
+          "correct": 0,
+          "questions": 128,
+          "both_correct": 0,
+          "graphs": 64
+        }
+      },
+      "64facts_1hop": {
+        "closed_correct": {
+          "correct": 116,
+          "questions": 128,
+          "both_correct": 57,
+          "graphs": 64
+        },
+        "open_correct": {
+          "correct": 51,
+          "questions": 128,
+          "both_correct": 17,
+          "graphs": 64
+        }
+      },
+      "64facts_2hop": {
+        "closed_correct": {
+          "correct": 39,
+          "questions": 128,
+          "both_correct": 13,
+          "graphs": 64
+        },
+        "open_correct": {
+          "correct": 0,
+          "questions": 128,
+          "both_correct": 0,
+          "graphs": 64
+        }
+      }
+    },
+    "square": {
+      "16facts_1hop": {
+        "closed_correct": {
+          "correct": 116,
+          "questions": 128,
+          "both_correct": 55,
+          "graphs": 64
+        },
+        "open_correct": {
+          "correct": 9,
+          "questions": 128,
+          "both_correct": 0,
+          "graphs": 64
+        }
+      },
+      "16facts_2hop": {
+        "closed_correct": {
+          "correct": 63,
+          "questions": 128,
+          "both_correct": 23,
+          "graphs": 64
+        },
+        "open_correct": {
+          "correct": 0,
+          "questions": 128,
+          "both_correct": 0,
+          "graphs": 64
+        }
+      },
+      "64facts_1hop": {
+        "closed_correct": {
+          "correct": 112,
+          "questions": 128,
+          "both_correct": 53,
+          "graphs": 64
+        },
+        "open_correct": {
+          "correct": 14,
+          "questions": 128,
+          "both_correct": 3,
+          "graphs": 64
+        }
+      },
+      "64facts_2hop": {
+        "closed_correct": {
+          "correct": 31,
+          "questions": 128,
+          "both_correct": 8,
+          "graphs": 64
+        },
+        "open_correct": {
+          "correct": 0,
+          "questions": 128,
+          "both_correct": 0,
+          "graphs": 64
+        }
+      }
+    },
+    "square_off": {
+      "16facts_1hop": {
+        "closed_correct": {
+          "correct": 116,
+          "questions": 128,
+          "both_correct": 55,
+          "graphs": 64
+        },
+        "open_correct": {
+          "correct": 8,
+          "questions": 128,
+          "both_correct": 0,
+          "graphs": 64
+        }
+      },
+      "16facts_2hop": {
+        "closed_correct": {
+          "correct": 62,
+          "questions": 128,
+          "both_correct": 22,
+          "graphs": 64
+        },
+        "open_correct": {
+          "correct": 0,
+          "questions": 128,
+          "both_correct": 0,
+          "graphs": 64
+        }
+      },
+      "64facts_1hop": {
+        "closed_correct": {
+          "correct": 113,
+          "questions": 128,
+          "both_correct": 53,
+          "graphs": 64
+        },
+        "open_correct": {
+          "correct": 14,
+          "questions": 128,
+          "both_correct": 2,
+          "graphs": 64
+        }
+      },
+      "64facts_2hop": {
+        "closed_correct": {
+          "correct": 33,
+          "questions": 128,
+          "both_correct": 9,
+          "graphs": 64
+        },
+        "open_correct": {
+          "correct": 0,
+          "questions": 128,
+          "both_correct": 0,
+          "graphs": 64
+        }
+      }
+    },
+    "zero_shot": {
+      "16facts_1hop": {
+        "closed_correct": {
+          "correct": 116,
+          "questions": 128,
+          "both_correct": 55,
+          "graphs": 64
+        },
+        "open_correct": {
+          "correct": 5,
+          "questions": 128,
+          "both_correct": 0,
+          "graphs": 64
+        }
+      },
+      "16facts_2hop": {
+        "closed_correct": {
+          "correct": 60,
+          "questions": 128,
+          "both_correct": 21,
+          "graphs": 64
+        },
+        "open_correct": {
+          "correct": 0,
+          "questions": 128,
+          "both_correct": 0,
+          "graphs": 64
+        }
+      },
+      "64facts_1hop": {
+        "closed_correct": {
+          "correct": 112,
+          "questions": 128,
+          "both_correct": 53,
+          "graphs": 64
+        },
+        "open_correct": {
+          "correct": 5,
+          "questions": 128,
+          "both_correct": 2,
+          "graphs": 64
+        }
+      },
+      "64facts_2hop": {
+        "closed_correct": {
+          "correct": 31,
+          "questions": 128,
+          "both_correct": 8,
+          "graphs": 64
+        },
+        "open_correct": {
+          "correct": 0,
+          "questions": 128,
+          "both_correct": 0,
+          "graphs": 64
+        }
+      }
+    }
+  },
+  "device": "GB10",
+  "paired": "same 64 graphs, both endpoint swaps, same token IDs and target bytes. Training rows have one fixed seed 1. Native model seed 0 repeated deterministically."
+}

@@ -1,0 +1,8 @@
+{
+ "version": "0.13_G",
+ "notebook": "code/0.13/0.13_G 같은 낱말 코드로 쓰고 두 번 따라가기.ipynb",
+ "notebook_sha256": "73caef29aea72f888479f50ea207e8d35ef82907fac4d841818985aeed98fbca",
+ "verdict": "PASS",
+ "how": "원 SHA 73caef29, 공통 어휘 ID 23735개, 항등 끝점·조각/토큰 일치. cs103 최장 4조건 실측과 8개 학습 완료. 회전 조건의 0 동점은 별도 동일 토큰 검사 4dfb90d1에서 원 BF16 오차 범위를 확인했다.",
+ "recorded": "2026-11-30 03:23 KST"
+}

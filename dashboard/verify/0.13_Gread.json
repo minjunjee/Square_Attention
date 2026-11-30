@@ -1,0 +1,8 @@
+{
+ "version": "0.13_Gread",
+ "notebook": "code/0.13/0.13_Gread 학습한 기억에 정확한 어휘 주소로 묻기.ipynb",
+ "notebook_sha256": "aad0f8358b008f1ed0b8ebfdb28a9f59bacea9e5a6f943a39ffcfaeb22accfa0",
+ "verdict": "PASS",
+ "how": "실제 GB10 두 시드 원 가중치 SHA 일치, 원본 G와 동일한 복구 코드·공백 분절·원그래프/교환 검증. 최장 문항 probe 성공을 실제 확인.",
+ "recorded": "2026-11-30 03:23 KST"
+}

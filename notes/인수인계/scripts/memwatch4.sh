@@ -1,7 +1,7 @@
 #!/bin/bash
 # Mac-side memory watch with the safety action (bash 3.2 safe). Every 20 s, memory.used of our seven cs103 GPUs (1,2,3,4,5,6,7) (by
-# UUID only). Prints a line when a GPU's level changes: ok (<=85 GiB), WARN85 (>85), OVER88 (>88). While a GPU is
-# above 88 GiB it TERMs the newest training run of this project on that GPU (cs103 /data/daehan/tmp/dbg/newest_term.py,
+# UUID only). Prints a line when a GPU level changes: EMPTY (<1), UNDER80 (<80, idle by the user rule), ok, WARN85 (>85), OVER94 (>94). While a GPU is
+# above 94 GiB (user rule 2026-11-30: peak sum per card up to 94) it TERMs the newest training run of this project on that GPU (cs103 /data/daehan/tmp/dbg/newest_term.py,
 # the run saves last.pt), at most once per 60 s per GPU, and prints what it did. Two failed reads in a row: one line.
 cd /Users/daehan/KAIST/courses/2026F/AIC330_llm/Introduction_LLM/Square_Attention || exit 1
 p1=ok; p2=ok; p3=ok; p4=ok; p5=ok; p6=ok; p7=ok; a1=0; a2=0; a3=0; a4=0; a5=0; a6=0; a7=0; nf=0
@@ -15,14 +15,15 @@ while :; do
       case "$m" in ''|*[!0-9]*) continue ;; esac
       l=ok
       [ "$m" -lt $((80 * 1024)) ] && l=UNDER80
+      [ "$m" -lt 1024 ] && l=EMPTY
       [ "$m" -gt $((85 * 1024)) ] && l=WARN85
-      [ "$m" -gt $((88 * 1024)) ] && l=OVER88
+      [ "$m" -gt $((94 * 1024)) ] && l=OVER94
       eval "pv=\$p$g; la=\$a$g"
       if [ "$pv" != "$l" ]; then echo "$(TZ=Asia/Seoul date +%H:%M:%S) GPU$g $l: ${gib} GiB used"; eval "p$g=$l"; fi
       now=$(date +%s)
-      if [ "$l" = OVER88 ] && [ $((now - la)) -ge 60 ]; then
+      if [ "$l" = OVER94 ] && [ $((now - la)) -ge 60 ]; then
         r=$(scripts/cs103.sh run "python /data/daehan/tmp/dbg/newest_term.py $u" 2>&1 | tail -1)
-        echo "$(TZ=Asia/Seoul date +%H:%M:%S) GPU$g over 88 GiB (${gib}): $r"
+        echo "$(TZ=Asia/Seoul date +%H:%M:%S) GPU$g over 94 GiB (${gib}): $r"
         eval "a$g=$now"
       fi
     done <<< "$o"

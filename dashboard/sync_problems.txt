@@ -1,3 +1,22 @@
-DOC 0.8_A: 판정(일부 채택)이 났는데 노트의 결과 칸이 아직 비어 있다.
-DOC 0.8_B: 판정(기각)이 났는데 노트의 결과 칸이 아직 비어 있다.
-DOC 0.8_D: 판정(새 층 덕분)이 났는데 노트의 결과 칸이 아직 비어 있다.
+DOC 0.18_A: 판정(멈춤)은 노트에만 있고 그림을 그릴 끝난 실행 기록이 없다.
+DOC 0.18_F: 판정(측정 끝)이 났는데 상세 창에 기록에서 그린 결과 그림이 없다.
+DOC 0.18_J: 판정(뺌)은 노트에만 있고 그림을 그릴 끝난 실행 기록이 없다.
+DOC 0.18_L: 판정(보류)은 노트에만 있고 그림을 그릴 끝난 실행 기록이 없다.
+DOC 0.18_A: 노트북은 있는데 구조 그림 파일 dashboard/figs/0.18_A.svg가 없다.
+DOC 0.18_B: 노트북은 있는데 구조 그림 파일 dashboard/figs/0.18_B.svg가 없다.
+DOC 0.18_C: 노트북은 있는데 구조 그림 파일 dashboard/figs/0.18_C.svg가 없다.
+DOC 0.18_D: 노트북은 있는데 구조 그림 파일 dashboard/figs/0.18_D.svg가 없다.
+DOC 0.18_E: 노트북은 있는데 구조 그림 파일 dashboard/figs/0.18_E.svg가 없다.
+DOC 0.18_F: 노트북은 있는데 구조 그림 파일 dashboard/figs/0.18_F.svg가 없다.
+DOC 0.18_F: 판정(측정 끝)이 났는데 노트의 결과 칸이 아직 비어 있다.
+DOC 0.18_G: 노트북은 있는데 구조 그림 파일 dashboard/figs/0.18_G.svg가 없다.
+DOC 0.18_H: 노트북은 있는데 구조 그림 파일 dashboard/figs/0.18_H.svg가 없다.
+DOC 0.18_I: 노트북은 있는데 구조 그림 파일 dashboard/figs/0.18_I.svg가 없다.
+DOC 0.18_J: 노트북은 있는데 구조 그림 파일 dashboard/figs/0.18_J.svg가 없다.
+DOC 0.18_J: 판정(뺌)이 났는데 노트의 결과 칸이 아직 비어 있다.
+DOC 0.18_K: 노트북은 있는데 구조 그림 파일 dashboard/figs/0.18_K.svg가 없다.
+DOC 0.18_L: 노트북은 있는데 구조 그림 파일 dashboard/figs/0.18_L.svg가 없다.
+DOC 0.19_A: 노트북은 있는데 구조 그림 파일 dashboard/figs/0.19_A.svg가 없다.
+DOC 0.19_B: 노트북은 있는데 구조 그림 파일 dashboard/figs/0.19_B.svg가 없다.
+DOC 0.19_C: 노트북은 있는데 구조 그림 파일 dashboard/figs/0.19_C.svg가 없다.
+SYNC DISK cs103: project filesystem /data has 30.1G free (2%), under 100 GB or 10%

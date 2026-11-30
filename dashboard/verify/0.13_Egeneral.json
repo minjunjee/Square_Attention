@@ -1,0 +1,8 @@
+{
+ "version": "0.13_Egeneral",
+ "notebook": "code/0.13/0.13_Egeneral 무작위 사실 학습 뒤 새 질문과 일반 글.ipynb",
+ "notebook_sha256": "5e4ca832c1e75113533c6c511d120d2d816ff0bb67e43a43e69c5275e465851f",
+ "verdict": "PASS",
+ "how": "두 고정 시드 중 표준 LoRA의 실제 cs103 2Wiki probe가 최종 체크포인트·초기 LoRA·Hotpot 첫 자유 답·정답 NLL을 재현했다. 시드1 최대 예약 1.693359375 GiB. CPU에서 2Wiki 128문항·WikiText 261409표적 지문을 다시 확인했다. 원자료 results/general_0.13_E/probe_twowiki_all_lora_s1_e00f3ace_5e4ca832.json.",
+ "recorded": "2026-11-30 03:23 KST"
+}

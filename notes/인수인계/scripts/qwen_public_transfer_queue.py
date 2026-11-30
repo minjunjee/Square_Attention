@@ -20,7 +20,7 @@ if LATENT_PROFILE:
     NOTEBOOK='0.14_Lgeneral'
     EVA='c741dad279f5f0712a0bca62d1bdf2923a73ae4f12ddcde4889453d9ecb2ad3d'
     SOURCES={'0.14_L':'387de1bccbca41611b9ae3beda46e4a6a7d77f2ce8cffe2654098b01a91ee912'}
-    ARMS={'0.14_L':{'roles':('learned','one')}}
+    ARMS={}  # Hotpot primary failed; preserve any evaluation that already started.
 HOTPOT_PROFILE=os.environ.get('NB_TRANSFER_PROFILE')=='hotpot'
 if HOTPOT_PROFILE:
     NOTEBOOK='0.14_Pgeneral'

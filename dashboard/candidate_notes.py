@@ -22,6 +22,18 @@ def paragraphs(text):
             yield cleaned
 
 
+VERDICT_PAR = re.compile(r'^(?:\*\*)?(?:결과 전|대표 판정|판정|최종 판정|결과)[.:：\s*]')
+
+
+def description(body):
+    """Paragraphs between the '# title' line and the first '## ' section, without verdict or result paragraphs."""
+    m = re.search(r'^# [^\n]*\n(.*?)(?=^## |\Z)', body, re.S | re.M)
+    if not m:
+        return ''
+    keep = [b.strip() for b in re.split(r'\n\s*\n', m.group(1).strip()) if b.strip() and not VERDICT_PAR.match(b.strip())]
+    return '\n\n'.join(keep)
+
+
 def summary(text):
     paragraph = next(paragraphs(text), '')
     paragraph = re.sub(r'\[([^\]]+)\]\((?:<[^>]+>|[^)]+)\)', r'\1', paragraph)
@@ -71,7 +83,9 @@ def enrich_notes(notes, root):
                            ('analysis','analysis_s'), ('next','next_s')):
             primary = next(iter(sections[key]), '')
             if key == 'idea':
-                primary = primary or (intro[0] if intro else '') or note.get('headline', '')
+                # the note's own description (under the title, before the first '## ' section): which layer loses what, the one change,
+                # the control and the kill rule; never the verdict or result text, never the headline (user 2026-11-30 10:50)
+                primary = primary or description(body) or (intro[0] if intro else '')
             elif key == 'exp':
                 primary = primary or (intro[1] if len(intro) > 1 else '')
                 if not primary and note.get('notebook_only') and intro:

@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="300" viewBox="0 0 860 300" font-family="Pretendard, Noto Sans KR, sans-serif">
+<rect width="860" height="300" fill="#ffffff"/>
+<text x="12" y="24" font-size="14" font-weight="600" fill="#1b1f24">12층의 섞는 층 배치 (0번 층부터 11번 층, 왼쪽에서 오른쪽)</text>
+<text x="315.0" y="40" font-size="10" fill="#868c96" text-anchor="middle">0</text>
+<text x="349.0" y="40" font-size="10" fill="#868c96" text-anchor="middle">1</text>
+<text x="383.0" y="40" font-size="10" fill="#868c96" text-anchor="middle">2</text>
+<text x="417.0" y="40" font-size="10" fill="#868c96" text-anchor="middle">3</text>
+<text x="451.0" y="40" font-size="10" fill="#868c96" text-anchor="middle">4</text>
+<text x="485.0" y="40" font-size="10" fill="#868c96" text-anchor="middle">5</text>
+<text x="519.0" y="40" font-size="10" fill="#868c96" text-anchor="middle">6</text>
+<text x="553.0" y="40" font-size="10" fill="#868c96" text-anchor="middle">7</text>
+<text x="587.0" y="40" font-size="10" fill="#868c96" text-anchor="middle">8</text>
+<text x="621.0" y="40" font-size="10" fill="#868c96" text-anchor="middle">9</text>
+<text x="655.0" y="40" font-size="10" fill="#868c96" text-anchor="middle">10</text>
+<text x="689.0" y="40" font-size="10" fill="#868c96" text-anchor="middle">11</text>
+<text x="12" y="66" font-size="12" fill="#1b1f24">Transformer++ (이 노트북, 학습)</text>
+<rect x="300" y="46" width="30" height="28" rx="3" fill="#fdede4" stroke="#d9480f" stroke-width="1"/>
+<text x="315.0" y="64" font-size="12" fill="#d9480f" text-anchor="middle">A</text>
+<rect x="334" y="46" width="30" height="28" rx="3" fill="#fdede4" stroke="#d9480f" stroke-width="1"/>
+<text x="349.0" y="64" font-size="12" fill="#d9480f" text-anchor="middle">A</text>
+<rect x="368" y="46" width="30" height="28" rx="3" fill="#fdede4" stroke="#d9480f" stroke-width="1"/>
+<text x="383.0" y="64" font-size="12" fill="#d9480f" text-anchor="middle">A</text>
+<rect x="402" y="46" width="30" height="28" rx="3" fill="#fdede4" stroke="#d9480f" stroke-width="1"/>
+<text x="417.0" y="64" font-size="12" fill="#d9480f" text-anchor="middle">A</text>
+<rect x="436" y="46" width="30" height="28" rx="3" fill="#fdede4" stroke="#d9480f" stroke-width="1"/>
+<text x="451.0" y="64" font-size="12" fill="#d9480f" text-anchor="middle">A</text>
+<rect x="470" y="46" width="30" height="28" rx="3" fill="#fdede4" stroke="#d9480f" stroke-width="1"/>
+<text x="485.0" y="64" font-size="12" fill="#d9480f" text-anchor="middle">A</text>
+<rect x="504" y="46" width="30" height="28" rx="3" fill="#fdede4" stroke="#d9480f" stroke-width="1"/>
+<text x="519.0" y="64" font-size="12" fill="#d9480f" text-anchor="middle">A</text>
+<rect x="538" y="46" width="30" height="28" rx="3" fill="#fdede4" stroke="#d9480f" stroke-width="1"/>
+<text x="553.0" y="64" font-size="12" fill="#d9480f" text-anchor="middle">A</text>
+<rect x="572" y="46" width="30" height="28" rx="3" fill="#fdede4" stroke="#d9480f" stroke-width="1"/>
+<text x="587.0" y="64" font-size="12" fill="#d9480f" text-anchor="middle">A</text>
+<rect x="606" y="46" width="30" height="28" rx="3" fill="#fdede4" stroke="#d9480f" stroke-width="1"/>
+<text x="621.0" y="64" font-size="12" fill="#d9480f" text-anchor="middle">A</text>
+<rect x="640" y="46" width="30" height="28" rx="3" fill="#fdede4" stroke="#d9480f" stroke-width="1"/>
+<text x="655.0" y="64" font-size="12" fill="#d9480f" text-anchor="middle">A</text>
+<rect x="674" y="46" width="30" height="28" rx="3" fill="#fdede4" stroke="#d9480f" stroke-width="1"/>
+<text x="689.0" y="64" font-size="12" fill="#d9480f" text-anchor="middle">A</text>
+<text x="716" y="65" font-size="11" fill="#495057">MLP 2,246 · 115,004,160</text>
+<text x="12" y="110" font-size="12" fill="#1b1f24">기존 층 gdn (0.8_J 기록)</text>
+<rect x="300" y="90" width="30" height="28" rx="3" fill="#ffffff" stroke="#1b1f24" stroke-width="1"/>
+<text x="315.0" y="108" font-size="12" fill="#1b1f24" text-anchor="middle">G</text>
+<rect x="334" y="90" width="30" height="28" rx="3" fill="#ffffff" stroke="#1b1f24" stroke-width="1"/>
+<text x="349.0" y="108" font-size="12" fill="#1b1f24" text-anchor="middle">G</text>
+<rect x="368" y="90" width="30" height="28" rx="3" fill="#ffffff" stroke="#1b1f24" stroke-width="1"/>
+<text x="383.0" y="108" font-size="12" fill="#1b1f24" text-anchor="middle">G</text>
+<rect x="402" y="90" width="30" height="28" rx="3" fill="#fdede4" stroke="#d9480f" stroke-width="1"/>
+<text x="417.0" y="108" font-size="12" fill="#d9480f" text-anchor="middle">A</text>
+<rect x="436" y="90" width="30" height="28" rx="3" fill="#ffffff" stroke="#1b1f24" stroke-width="1"/>
+<text x="451.0" y="108" font-size="12" fill="#1b1f24" text-anchor="middle">G</text>
+<rect x="470" y="90" width="30" height="28" rx="3" fill="#ffffff" stroke="#1b1f24" stroke-width="1"/>
+<text x="485.0" y="108" font-size="12" fill="#1b1f24" text-anchor="middle">G</text>
+<rect x="504" y="90" width="30" height="28" rx="3" fill="#ffffff" stroke="#1b1f24" stroke-width="1"/>
+<text x="519.0" y="108" font-size="12" fill="#1b1f24" text-anchor="middle">G</text>
+<rect x="538" y="90" width="30" height="28" rx="3" fill="#fdede4" stroke="#d9480f" stroke-width="1"/>
+<text x="553.0" y="108" font-size="12" fill="#d9480f" text-anchor="middle">A</text>
+<rect x="572" y="90" width="30" height="28" rx="3" fill="#ffffff" stroke="#1b1f24" stroke-width="1"/>
+<text x="587.0" y="108" font-size="12" fill="#1b1f24" text-anchor="middle">G</text>
+<rect x="606" y="90" width="30" height="28" rx="3" fill="#ffffff" stroke="#1b1f24" stroke-width="1"/>
+<text x="621.0" y="108" font-size="12" fill="#1b1f24" text-anchor="middle">G</text>
+<rect x="640" y="90" width="30" height="28" rx="3" fill="#ffffff" stroke="#1b1f24" stroke-width="1"/>
+<text x="655.0" y="108" font-size="12" fill="#1b1f24" text-anchor="middle">G</text>
+<rect x="674" y="90" width="30" height="28" rx="3" fill="#fdede4" stroke="#d9480f" stroke-width="1"/>
+<text x="689.0" y="108" font-size="12" fill="#d9480f" text-anchor="middle">A</text>
+<text x="716" y="109" font-size="11" fill="#495057">MLP 2,048 · 115,005,420</text>
+<text x="12" y="154" font-size="12" fill="#1b1f24">쌓은 몸체 stack_nowin (0.10_C 기록)</text>
+<rect x="300" y="134" width="30" height="28" rx="3" fill="#e6f4ea" stroke="#2f9e44" stroke-width="1"/>
+<text x="315.0" y="152" font-size="12" fill="#2f9e44" text-anchor="middle">S</text>
+<rect x="334" y="134" width="30" height="28" rx="3" fill="#e6f4ea" stroke="#2f9e44" stroke-width="1"/>
+<text x="349.0" y="152" font-size="12" fill="#2f9e44" text-anchor="middle">S</text>
+<rect x="368" y="134" width="30" height="28" rx="3" fill="#e6f4ea" stroke="#2f9e44" stroke-width="1"/>
+<text x="383.0" y="152" font-size="12" fill="#2f9e44" text-anchor="middle">S</text>
+<rect x="402" y="134" width="30" height="28" rx="3" fill="#fdede4" stroke="#d9480f" stroke-width="1"/>
+<text x="417.0" y="152" font-size="12" fill="#d9480f" text-anchor="middle">A</text>
+<rect x="436" y="134" width="30" height="28" rx="3" fill="#e6f4ea" stroke="#2f9e44" stroke-width="1"/>
+<text x="451.0" y="152" font-size="12" fill="#2f9e44" text-anchor="middle">S</text>
+<rect x="470" y="134" width="30" height="28" rx="3" fill="#e6f4ea" stroke="#2f9e44" stroke-width="1"/>
+<text x="485.0" y="152" font-size="12" fill="#2f9e44" text-anchor="middle">S</text>
+<rect x="504" y="134" width="30" height="28" rx="3" fill="#e6f4ea" stroke="#2f9e44" stroke-width="1"/>
+<text x="519.0" y="152" font-size="12" fill="#2f9e44" text-anchor="middle">S</text>
+<rect x="538" y="134" width="30" height="28" rx="3" fill="#fdede4" stroke="#d9480f" stroke-width="1"/>
+<text x="553.0" y="152" font-size="12" fill="#d9480f" text-anchor="middle">A</text>
+<rect x="572" y="134" width="30" height="28" rx="3" fill="#e6f4ea" stroke="#2f9e44" stroke-width="1"/>
+<text x="587.0" y="152" font-size="12" fill="#2f9e44" text-anchor="middle">S</text>
+<rect x="606" y="134" width="30" height="28" rx="3" fill="#e6f4ea" stroke="#2f9e44" stroke-width="1"/>
+<text x="621.0" y="152" font-size="12" fill="#2f9e44" text-anchor="middle">S</text>
+<rect x="640" y="134" width="30" height="28" rx="3" fill="#e6f4ea" stroke="#2f9e44" stroke-width="1"/>
+<text x="655.0" y="152" font-size="12" fill="#2f9e44" text-anchor="middle">S</text>
+<rect x="674" y="134" width="30" height="28" rx="3" fill="#fdede4" stroke="#d9480f" stroke-width="1"/>
+<text x="689.0" y="152" font-size="12" fill="#d9480f" text-anchor="middle">A</text>
+<text x="716" y="153" font-size="11" fill="#495057">MLP 2,048 · 116,740,428</text>
+<text x="12" y="198" font-size="12" fill="#1b1f24">gate+값 잔차 sg_vres (0.10_C·0.18_D 기록)</text>
+<rect x="300" y="178" width="30" height="28" rx="3" fill="#e7f0fb" stroke="#1971c2" stroke-width="1"/>
+<text x="315.0" y="196" font-size="12" fill="#1971c2" text-anchor="middle">V</text>
+<rect x="334" y="178" width="30" height="28" rx="3" fill="#e7f0fb" stroke="#1971c2" stroke-width="1"/>
+<text x="349.0" y="196" font-size="12" fill="#1971c2" text-anchor="middle">V</text>
+<rect x="368" y="178" width="30" height="28" rx="3" fill="#e7f0fb" stroke="#1971c2" stroke-width="1"/>
+<text x="383.0" y="196" font-size="12" fill="#1971c2" text-anchor="middle">V</text>
+<rect x="402" y="178" width="30" height="28" rx="3" fill="#fdede4" stroke="#d9480f" stroke-width="1"/>
+<text x="417.0" y="196" font-size="12" fill="#d9480f" text-anchor="middle">A</text>
+<rect x="436" y="178" width="30" height="28" rx="3" fill="#e7f0fb" stroke="#1971c2" stroke-width="1"/>
+<text x="451.0" y="196" font-size="12" fill="#1971c2" text-anchor="middle">V</text>
+<rect x="470" y="178" width="30" height="28" rx="3" fill="#e7f0fb" stroke="#1971c2" stroke-width="1"/>
+<text x="485.0" y="196" font-size="12" fill="#1971c2" text-anchor="middle">V</text>
+<rect x="504" y="178" width="30" height="28" rx="3" fill="#e7f0fb" stroke="#1971c2" stroke-width="1"/>
+<text x="519.0" y="196" font-size="12" fill="#1971c2" text-anchor="middle">V</text>
+<rect x="538" y="178" width="30" height="28" rx="3" fill="#fdede4" stroke="#d9480f" stroke-width="1"/>
+<text x="553.0" y="196" font-size="12" fill="#d9480f" text-anchor="middle">A</text>
+<rect x="572" y="178" width="30" height="28" rx="3" fill="#e7f0fb" stroke="#1971c2" stroke-width="1"/>
+<text x="587.0" y="196" font-size="12" fill="#1971c2" text-anchor="middle">V</text>
+<rect x="606" y="178" width="30" height="28" rx="3" fill="#e7f0fb" stroke="#1971c2" stroke-width="1"/>
+<text x="621.0" y="196" font-size="12" fill="#1971c2" text-anchor="middle">V</text>
+<rect x="640" y="178" width="30" height="28" rx="3" fill="#e7f0fb" stroke="#1971c2" stroke-width="1"/>
+<text x="655.0" y="196" font-size="12" fill="#1971c2" text-anchor="middle">V</text>
+<rect x="674" y="178" width="30" height="28" rx="3" fill="#fdede4" stroke="#d9480f" stroke-width="1"/>
+<text x="689.0" y="196" font-size="12" fill="#d9480f" text-anchor="middle">A</text>
+<text x="716" y="197" font-size="11" fill="#495057">MLP 2,048 · 115,005,570</text>
+<text x="12" y="240" font-size="11" fill="#495057">A: causal softmax 어텐션 (q·k에 RoPE, head 6개 × 128, 창 없음)</text>
+<text x="12" y="258" font-size="11" fill="#495057">G: Gated DeltaNet 층    S: G + channel마다 잊기 + sigmoid 출력 gate + 자기 값 빼기 + 값 잔차    V: S에서 channel마다 잊기를 뺀 것</text>
+<text x="12" y="276" font-size="11" fill="#495057">모든 층: x ← x + 섞는 층(RMSNorm(x)),  x ← x + SwiGLU(RMSNorm(x));  입출력 임베딩 공유, hidden 768, 어휘 32,000</text>
+<text x="12" y="294" font-size="11" fill="#495057">모든 모델: 같은 글 6억 token, 같은 seed 0·1·2, 학습률 0.003, 같은 검증 조각 3,906개</text>
+</svg>

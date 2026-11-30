@@ -1,0 +1,417 @@
+{
+ "notebook_sha": "c5e789dc55335eb1289ee06a59b5361a2663de9df803c5118ec537f25cd54a52",
+ "D": "794f5f45118009e455db63e29a66ec0af79f4f8be600ebaca95991eb6ed91cd3",
+ "H": "4642ce7a3c165e1fa94a9f32473deedde7f996197c8c0731d424d68ec03d274f",
+ "E": "4345b1d51224b7c5a9733dfffb85e2a790d4c7a1227fefe9b0a8033d6a6fe8ca",
+ "manifest": "8b67fe158424ecfc2865678d127636ac6de4f1f6d05213b55f8e6dcb6e46e8ef",
+ "fixed_seeds": [
+  0,
+  1
+ ],
+ "sampling": "같은 질문 또는 연속 4,096토큰 묶음",
+ "raw": {
+  "content": {
+   "0": {
+    "f1": 0.6319816468253969,
+    "em": 0.546875,
+    "bpb": 0.24333824252361064
+   },
+   "1": {
+    "f1": 0.6322860299422799,
+    "em": 0.5546875,
+    "bpb": 0.2540158493190551
+   }
+  },
+  "constant": {
+   "0": {
+    "f1": 0.6163566468253969,
+    "em": 0.53125,
+    "bpb": 0.2431723647243425
+   },
+   "1": {
+    "f1": 0.6288122901404152,
+    "em": 0.5546875,
+    "bpb": 0.2552150841937061
+   }
+  },
+  "on": {
+   "0": {
+    "f1": 0.6386780753968254,
+    "em": 0.546875,
+    "bpb": 0.24525598442989838
+   },
+   "1": {
+    "f1": 0.6277287382756133,
+    "em": 0.5546875,
+    "bpb": 0.2567247601731991
+   }
+  },
+  "off": {
+   "0": {
+    "f1": 0.6319816468253969,
+    "em": 0.546875,
+    "bpb": 0.24187834130538838
+   },
+   "1": {
+    "f1": 0.6212183216089466,
+    "em": 0.546875,
+    "bpb": 0.25385001967730864
+   }
+  }
+ },
+ "sources": {
+  "content_s0": {
+   "path": "results/sft_0.12_K/twowiki_content_s0_e00f3ace_c5e789dc.json",
+   "sha": "e4931fe73e4b4e48f4cbc387801da2f52b8b75b78d92e3532be36555148c8751",
+   "source_d": "1ff95919d0c32f535d9b256d52b136742540eecddf3a011afae937400e2eab16",
+   "checkpoint": "c114e5ffc22d36f4a3c2a472f564ef0041ef052dc613d86001d1144d61aec34a",
+   "gate": "981ef5dc29b92fdb6c7e47fd997b9d30c58b9253c909e8dec58ef44f9a5497a9"
+  },
+  "content_s1": {
+   "path": "results/sft_0.12_K/twowiki_content_s1_e00f3ace_c5e789dc.json",
+   "sha": "f6f73a79136da7fb79e43e1d56be83ac741136334463b4e154418117068f0860",
+   "source_d": "8e6ead736940aec02e0e217ec6c29359746bce5b55cedee9c79b8ddc220f9bdd",
+   "checkpoint": "ed42ff6b377df8ef0481be3b5c4a02f08bf7adcdf79f0714000717a8d814c1bc",
+   "gate": "5a3018421b1420c6a11e5cfb786fd6ec088adaafd22905d3c00a81bac6796bb8"
+  },
+  "constant_s0": {
+   "path": "results/sft_0.12_K/twowiki_constant_s0_e00f3ace_c5e789dc.json",
+   "sha": "6407ada92e62a72bb2e233425ebd049dc19182dc323b43bc03c33be21cdb59ee",
+   "source_d": "1ff95919d0c32f535d9b256d52b136742540eecddf3a011afae937400e2eab16",
+   "checkpoint": "c114e5ffc22d36f4a3c2a472f564ef0041ef052dc613d86001d1144d61aec34a",
+   "gate": "84c7cefb4ce128662ff8e023e3800ae404ef7a7bd2fbec93885f82b6599f2af1"
+  },
+  "constant_s1": {
+   "path": "results/sft_0.12_K/twowiki_constant_s1_e00f3ace_c5e789dc.json",
+   "sha": "fda11056f6acf33e7c4c62d08c59cbde69635686a94c4b98bd7ee22917a56e73",
+   "source_d": "8e6ead736940aec02e0e217ec6c29359746bce5b55cedee9c79b8ddc220f9bdd",
+   "checkpoint": "ed42ff6b377df8ef0481be3b5c4a02f08bf7adcdf79f0714000717a8d814c1bc",
+   "gate": "f8c2bacc560fcb3735c9676d0ca949c40ac84c0af73c98ac8dd6d3a71a737fa1"
+  },
+  "on_s0": {
+   "path": "results/general_0.12_E/twowiki_square_s0_e00f3ace_4345b1d5.json",
+   "sha": "cd0beb218bd16b818e7afbc570657005bedd862bf8e3cbf57fbe705b1a180ca0",
+   "source_d": "1ff95919d0c32f535d9b256d52b136742540eecddf3a011afae937400e2eab16",
+   "checkpoint": "c114e5ffc22d36f4a3c2a472f564ef0041ef052dc613d86001d1144d61aec34a",
+   "gate": null
+  },
+  "on_s1": {
+   "path": "results/general_0.12_E/twowiki_square_s1_e00f3ace_4345b1d5.json",
+   "sha": "e0e7f97ef262eb80e44c5f3fd6f702f06988f9850b6ef580927aa07c535a57a1",
+   "source_d": "8e6ead736940aec02e0e217ec6c29359746bce5b55cedee9c79b8ddc220f9bdd",
+   "checkpoint": "ed42ff6b377df8ef0481be3b5c4a02f08bf7adcdf79f0714000717a8d814c1bc",
+   "gate": null
+  },
+  "off_s0": {
+   "path": "results/frozen_sites_0.12_H/twowiki_neither_s0_e00f3ace_4642ce7a.json",
+   "sha": "89a8b0d0f871b8b82ad761db2e4c03f7a7d42fe738295e7faf6f1bbbcd4d9782",
+   "source_d": "1ff95919d0c32f535d9b256d52b136742540eecddf3a011afae937400e2eab16",
+   "checkpoint": "c114e5ffc22d36f4a3c2a472f564ef0041ef052dc613d86001d1144d61aec34a",
+   "gate": null
+  },
+  "off_s1": {
+   "path": "results/frozen_sites_0.12_H/twowiki_neither_s1_e00f3ace_4642ce7a.json",
+   "sha": "2c42d7e297dd01a1dd78e012e9646c4377320c5ea94e43ff820c192a01deefc1",
+   "source_d": "8e6ead736940aec02e0e217ec6c29359746bce5b55cedee9c79b8ddc220f9bdd",
+   "checkpoint": "ed42ff6b377df8ef0481be3b5c4a02f08bf7adcdf79f0714000717a8d814c1bc",
+   "gate": null
+  }
+ },
+ "contrasts": {
+  "content_vs_constant": {
+   "f1": {
+    "value": 0.6321338383838384,
+    "reference": 0.622584468482906,
+    "relative_improvement_percent": 1.5338271968463824,
+    "per_seed": [
+     2.5350582459811255,
+     0.5524287384855331
+    ],
+    "difference": 0.009549369900932358,
+    "difference_ci95": [
+     0.00010926573426572883,
+     0.021380117278554798
+    ],
+    "relative_ci95": [
+     0.017790278931302805,
+     3.5917630102777793
+    ],
+    "both_seeds_and_ci_positive": true
+   },
+   "em": {
+    "value": 0.55078125,
+    "reference": 0.54296875,
+    "relative_improvement_percent": 1.4388489208633004,
+    "per_seed": [
+     2.941176470588225,
+     0.0
+    ],
+    "difference": 0.0078125,
+    "difference_ci95": [
+     0.0,
+     0.01953125
+    ],
+    "relative_ci95": [
+     0.0,
+     3.8461538461538547
+    ],
+    "both_seeds_and_ci_positive": false
+   },
+   "bpb": {
+    "value": 0.24867704592133286,
+    "reference": 0.2491937244590243,
+    "relative_improvement_percent": 0.2073401081079007,
+    "per_seed": [
+     -0.06821408323112177,
+     0.46989184767025627
+    ],
+    "difference": 0.0005166785376914396,
+    "difference_ci95": [
+     -0.0004509667930115646,
+     0.0014999759524251248
+    ],
+    "relative_ci95": [
+     -0.18080948737914826,
+     0.6171620417748327
+    ],
+    "both_seeds_and_ci_positive": false
+   }
+  },
+  "content_vs_on": {
+   "f1": {
+    "value": 0.6321338383838384,
+    "reference": 0.6332034068362193,
+    "relative_improvement_percent": -0.16891388151636377,
+    "per_seed": [
+     -1.0484826126633262,
+     0.7259969774819686
+    ],
+    "difference": -0.0010695684523809312,
+    "difference_ci95": [
+     -0.023297991071428496,
+     0.01725260416666674
+    ],
+    "relative_ci95": [
+     -3.695975071333231,
+     2.8088654292461905
+    ],
+    "both_seeds_and_ci_positive": false
+   },
+   "em": {
+    "value": 0.55078125,
+    "reference": 0.55078125,
+    "relative_improvement_percent": 0.0,
+    "per_seed": [
+     0.0,
+     0.0
+    ],
+    "difference": 0.0,
+    "difference_ci95": [
+     -0.01953125,
+     0.015625
+    ],
+    "relative_ci95": [
+     -3.703703703703709,
+     3.1746031746031855
+    ],
+    "both_seeds_and_ci_positive": false
+   },
+   "bpb": {
+    "value": 0.24867704592133286,
+    "reference": 0.25099037230154875,
+    "relative_improvement_percent": 0.9216793293714831,
+    "per_seed": [
+     0.781934806094764,
+     1.0551809853932559
+    ],
+    "difference": 0.002313326380215891,
+    "difference_ci95": [
+     -0.00040884244865199693,
+     0.005689237492613248
+    ],
+    "relative_ci95": [
+     -0.17630750316851462,
+     2.0910510563470806
+    ],
+    "both_seeds_and_ci_positive": false
+   }
+  },
+  "content_vs_off": {
+   "f1": {
+    "value": 0.6321338383838384,
+    "reference": 0.6265999842171718,
+    "relative_improvement_percent": 0.8831558100947268,
+    "per_seed": [
+     0.0,
+     1.78161331505291
+    ],
+    "difference": 0.00553385416666663,
+    "difference_ci95": [
+     -0.01236979166666674,
+     0.0283203125
+    ],
+    "relative_ci95": [
+     -2.091944637427547,
+     4.594131765145258
+    ],
+    "both_seeds_and_ci_positive": false
+   },
+   "em": {
+    "value": 0.55078125,
+    "reference": 0.546875,
+    "relative_improvement_percent": 0.7142857142857117,
+    "per_seed": [
+     0.0,
+     1.4285714285714235
+    ],
+    "difference": 0.00390625,
+    "difference_ci95": [
+     -0.015625,
+     0.02734375
+    ],
+    "relative_ci95": [
+     -2.7210884353741527,
+     4.918032786885251
+    ],
+    "both_seeds_and_ci_positive": false
+   },
+   "bpb": {
+    "value": 0.24867704592133286,
+    "reference": 0.2478641804913485,
+    "relative_improvement_percent": -0.32794792227459624,
+    "per_seed": [
+     -0.6035683932440472,
+     -0.06532583371758882
+    ],
+    "difference": -0.0008128654299843496,
+    "difference_ci95": [
+     -0.004123610194213119,
+     0.0017804395795625008
+    ],
+    "relative_ci95": [
+     -1.5048906564723468,
+     0.7771618611136324
+    ],
+    "both_seeds_and_ci_positive": false
+   }
+  },
+  "constant_vs_on": {
+   "f1": {
+    "value": 0.622584468482906,
+    "reference": 0.6332034068362193,
+    "relative_improvement_percent": -1.6770185123245795,
+    "per_seed": [
+     -3.4949420422111244,
+     0.17261466597473518
+    ],
+    "difference": -0.01061893835331329,
+    "difference_ci95": [
+     -0.030243194305694332,
+     0.0011928175990676415
+    ],
+    "relative_ci95": [
+     -4.8049646593974,
+     0.19264664020890088
+    ],
+    "both_seeds_and_ci_positive": false
+   },
+   "em": {
+    "value": 0.54296875,
+    "reference": 0.55078125,
+    "relative_improvement_percent": -1.4184397163120588,
+    "per_seed": [
+     -2.857142857142858,
+     0.0
+    ],
+    "difference": -0.0078125,
+    "difference_ci95": [
+     -0.0234375,
+     0.0
+    ],
+    "relative_ci95": [
+     -4.651162790697672,
+     0.0
+    ],
+    "both_seeds_and_ci_positive": false
+   },
+   "bpb": {
+    "value": 0.2491937244590243,
+    "reference": 0.25099037230154875,
+    "relative_improvement_percent": 0.7158234102963457,
+    "per_seed": [
+     0.8495693633732482,
+     0.5880523477651778
+    ],
+    "difference": 0.0017966478425244514,
+    "difference_ci95": [
+     -0.0008914955706125764,
+     0.005206084167528756
+    ],
+    "relative_ci95": [
+     -0.3857956455069522,
+     1.8953373438648495
+    ],
+    "both_seeds_and_ci_positive": false
+   }
+  },
+  "constant_vs_off": {
+   "f1": {
+    "value": 0.622584468482906,
+    "reference": 0.6265999842171718,
+    "relative_improvement_percent": -0.6408419782012009,
+    "per_seed": [
+     -2.4723819241410427,
+     1.2224315135780817
+    ],
+    "difference": -0.004015515734265729,
+    "difference_ci95": [
+     -0.0234375,
+     0.01171875
+    ],
+    "relative_ci95": [
+     -3.5522413554718137,
+     2.027349488032482
+    ],
+    "both_seeds_and_ci_positive": false
+   },
+   "em": {
+    "value": 0.54296875,
+    "reference": 0.546875,
+    "relative_improvement_percent": -0.7142857142857117,
+    "per_seed": [
+     -2.857142857142858,
+     1.4285714285714235
+    ],
+    "difference": -0.00390625,
+    "difference_ci95": [
+     -0.0234375,
+     0.01171875
+    ],
+    "relative_ci95": [
+     -4.082050853128141,
+     2.400000000000002
+    ],
+    "both_seeds_and_ci_positive": false
+   },
+   "bpb": {
+    "value": 0.2491937244590243,
+    "reference": 0.2478641804913485,
+    "relative_improvement_percent": -0.5364002031435833,
+    "per_seed": [
+     -0.5349893719174936,
+     -0.5377444989496993
+    ],
+    "difference": -0.0013295439676757892,
+    "difference_ci95": [
+     -0.004526280012406858,
+     0.0013780362598346627
+    ],
+    "relative_ci95": [
+     -1.7024159989161436,
+     0.5948281735307308
+    ],
+    "both_seeds_and_ci_positive": false
+   }
+  }
+ }
+}

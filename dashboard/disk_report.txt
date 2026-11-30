@@ -1,67 +1,82 @@
-== cs103  2026-11-29 16:22 KST
+== cs103  2026-11-30 14:57 KST
 filesystem                          size      free   use
-  project /data                     1.7T    200.3G   89%
-  system  /                       436.0G     56.1G   87%
-project /data/daehan/Square_Attention: 139.5G in 51352 files; tmp /data/daehan/tmp: 18.5G in 158035 files
+  project /data                     1.7T     30.5G   99%
+  system  /                       436.0G     55.7G   87%
+project /data/daehan/Square_Attention: 277.3G in 65450 files; tmp /data/daehan/tmp: 11.4G in 166660 files
 category                                             size    files  rule
-(a) final models (*.pt outside .run folders)        20.9G      881  keep (14 without a finished run folder)
-(b) best.pt and best.json                           36.5G     2788  keep
-(c) last.pt of finished runs (done.json)           571.5M       13  REMOVABLE
-(d) last.pt of unfinished runs                      51.4G      328  keep: needed to resume; no live process: 20.6G in 304
+(a) final models (*.pt outside .run folders)        74.4G      614  keep (409 without a finished run folder)
+(b) best.pt and best.json                           51.2G     1777  keep
+(c) last.pt of finished runs (done.json)               0B        0  REMOVABLE
+(d) last.pt of unfinished runs                     122.7G       95  keep: needed to resume; no live process: 114.8G in 89
 (e) milestones beyond the newest 2 of a run            0B        0  REMOVABLE
-    milestones, the newest 2 of each run            22.0G     1053  keep
-(f) smoke_/probe_ folders idle over 24 h           407.1M       24  REMOVABLE
-    smoke_/probe_ folders recent, live or unclear     1.6G      168  keep
+    milestones, the newest 2 of each run            18.1G       42  keep
+(f) smoke_/probe_ folders idle over 24 h               0B        0  REMOVABLE
+    smoke_/probe_ folders recent, live or unclear     9.4K        1  keep
 (g) tmp/nbrun scripts unused over 7 days               0B        0  REMOVABLE
-    tmp/nbrun scripts recent or in use              19.4M      110  keep
-(h) package and kernel caches                       11.9G   120942  never removed here: uv_cache 5.4G, triton_cache 3.5G, pip_cache 2.9G
-(i) logs                                           170.2M     2072  keep; local backup has 2073 files (all, by count)
-    results                                        399.9M      342  keep; local backup has 341 of 342 files
+    tmp/nbrun scripts recent or in use              50.3M      314  keep
+(h) package and kernel caches                        9.7G   141460  never removed here: uv_cache 5.4G, triton_cache 4.3G, torchinductor_ubuntu 2.4M
+(i) logs                                           215.3M     4575  keep; local backup has 4576 files (all, by count)
+    results                                          2.2G     4474  keep; local backup has 4474 files (all, by count)
 (j) checkpoints by period (listed for the owner; never removed by this tool)
+    0.10      76.5G      359  open: 10 of 11 undecided (0.10_B, 0.10_C, 0.10_D, 0.10_E ...)
     0.1       90.3M      400  closed: all 12 candidates decided
+    0.11      17.8G       49  closed: all 9 candidates decided
+    0.12     566.1M       65  closed: all 13 candidates decided
+    0.13       1.7G      135  closed: all 8 candidates decided
+    0.14       2.9G      237  open: 4 of 21 undecided (0.14_B, 0.14_I, 0.14_J, 0.14_K)
+    0.15       2.1G      234  open: 1 of 18 undecided (0.15_N)
+    0.16       1.6G      154  closed: all 9 candidates decided
+    0.17       1.2G      114  closed: all 7 candidates decided
+    0.18      33.9G       73  open: 8 of 12 undecided (0.18_B, 0.18_C, 0.18_D, 0.18_E ...)
+    0.19       2.0G       32  open: 2 of 3 undecided (0.19_B, 0.19_C)
     0.2       39.6M       96  closed: all 6 candidates decided
     0.3       29.7M       72  closed: all 4 candidates decided
-    0.4        4.1G      430  open: 2 of 8 undecided (0.4_C, 0.4_E)
-    0.5        5.4G      701  closed: all 7 candidates decided
-    0.6       33.3G     1812  open: 3 of 18 undecided (0.6_E, 0.6_G, 0.6_H)
-    0.7       37.4G     1816  open: 1 of 23 undecided (0.7_A)
-    0.8       41.0G      881  open: 6 of 10 undecided (0.8_C, 0.8_E, 0.8_F, 0.8_G ...)
-    0.9        8.6G       21  open: 14 of 14 undecided (0.9_A, 0.9_B, 0.9_C, 0.9_D ...)
-    1.0        2.7G        4  no candidate notes
-other: project 6.3G in 42705 files (.venv 5.7G, backup 599.6M, dashboard 25.8M); run records (done.json, ...) 1.3G in 1148; other ckpt files 4.0K in 22; other tmp 4.7G in 36791 (triton_ieee_0.7_A 1.6G, triton_ieee_0.6_Q_v4 1.0G, triton_cache_ieee 892.6M)
-removable by the rule: 0.96 GB in 37 files
+    0.4       20.1K      172  open: 2 of 8 undecided (0.4_C, 0.4_E)
+    0.5       26.9K      239  closed: all 7 candidates decided
+    0.6       70.0K      627  closed: all 18 candidates decided
+    0.7        3.4G      931  open: 1 of 23 undecided (0.7_A)
+    0.8       15.9G      358  open: 5 of 10 undecided (0.8_C, 0.8_E, 0.8_F, 0.8_G ...)
+    0.9      106.8G      333  open: 16 of 22 undecided (0.9_D, 0.9_E, 0.9_G, 0.9_I ...)
+other: project 8.4G in 51721 files (.venv 5.7G, backup 2.6G, dashboard 48.1M); run records (done.json, ...) 174.8K in 1379; other ckpt files 190.5K in 773; other tmp 1.6G in 24885 (l09 1.1G, square-eval-0.4.12 279.7M, probe_stage1_3189844.pt 82.5M)
+removable by the rule: 0.00 GB in 0 files
+ALARM cs103: project filesystem /data has 30.5G free (2%), under 100 GB or 10%
 
-== penguin  2026-11-29 16:22 KST
+== penguin  2026-11-30 14:57 KST
 filesystem                          size      free   use
   project /                         3.6T      1.4T   60%
   system  /                         3.6T      1.4T   60%  (same filesystem)
-project /home/penguin/Square_Attention: 29.7G in 81740 files; tmp /home/penguin/Square_Attention/tmp: 8.4G in 64749 files
+project /home/penguin/Square_Attention: 52.9G in 94854 files; tmp /home/penguin/Square_Attention/tmp: 12.6G in 94427 files
 category                                             size    files  rule
-(a) final models (*.pt outside .run folders)         2.3G       73  keep
-(b) best.pt and best.json                            2.0G      166  keep
+(a) final models (*.pt outside .run folders)         6.4G       99  keep (11 without a finished run folder)
+(b) best.pt and best.json                            3.4G      204  keep
 (c) last.pt of finished runs (done.json)               0B        0  REMOVABLE
-(d) last.pt of unfinished runs                       4.4G       17  keep: needed to resume; no live process: 1.9G in 15
+(d) last.pt of unfinished runs                      16.1G       36  keep: needed to resume; no live process: 13.5G in 32
 (e) milestones beyond the newest 2 of a run            0B        0  REMOVABLE
     milestones, the newest 2 of each run             1.8G       99  keep
-(f) smoke_/probe_ folders idle over 24 h            90.2M        4  REMOVABLE
-    smoke_/probe_ folders recent, live or unclear   339.4M       48  keep
+(f) smoke_/probe_ folders idle over 24 h           429.5M       52  REMOVABLE
+    smoke_/probe_ folders recent, live or unclear       0B        0  keep
 (g) tmp/nbrun scripts unused over 7 days               0B        0  REMOVABLE
-    tmp/nbrun scripts recent or in use               7.3M       46  keep
-(h) package and kernel caches                        4.2G    64619  never removed here: triton_cache 4.1G, torchinductor_penguin 18.5M
-(i) logs                                            12.1M      210  keep; local backup has 209 of 210 files
-    results                                         16.3M       69  keep; local backup has 68 of 69 files
+    tmp/nbrun scripts recent or in use              17.6M       92  keep
+(h) package and kernel caches                        5.4G    94041  never removed here: triton_cache 5.3G, torchinductor_penguin 104.9M
+(i) logs                                            20.6M      390  keep; local backup has 391 files (all, by count)
+    results                                        214.8M      993  keep; local backup has 993 files (all, by count)
 (j) checkpoints by period (listed for the owner; never removed by this tool)
+    0.10       5.0G       14  open: 10 of 11 undecided (0.10_B, 0.10_C, 0.10_D, 0.10_E ...)
     0.1        9.0M       40  closed: all 12 candidates decided
+    0.11      32.6M       17  closed: all 9 candidates decided
+    0.13      65.6M        2  closed: all 8 candidates decided
+    0.14     131.2M       13  open: 4 of 21 undecided (0.14_B, 0.14_I, 0.14_J, 0.14_K)
+    0.18     423.0M       54  open: 8 of 12 undecided (0.18_B, 0.18_C, 0.18_D, 0.18_E ...)
     0.2       19.8M       48  closed: all 6 candidates decided
     0.3        9.9M       24  closed: all 4 candidates decided
     0.4        1.3G        2  open: 2 of 8 undecided (0.4_C, 0.4_E)
     0.5      889.1M       70  closed: all 7 candidates decided
-    0.6        2.2G      227  open: 3 of 18 undecided (0.6_E, 0.6_G, 0.6_H)
+    0.6        2.2G      229  closed: all 18 candidates decided
     0.7        3.8G       15  open: 1 of 23 undecided (0.7_A)
-    0.8        1.7G        5  open: 6 of 10 undecided (0.8_C, 0.8_E, 0.8_F, 0.8_G ...)
-    0.9      438.8M        4  open: 14 of 14 undecided (0.9_A, 0.9_B, 0.9_C, 0.9_D ...)
-other: project 19.2G in 81026 files (lm_data 7.6G, .venv 5.6G, .venv_sys 5.4G); run records (done.json, ...) 10.4K in 77; other ckpt files 212B in 3; other tmp 3.8G in 32 (lm_data 3.8G, tmpkxhb765t.ptx 114.9K, tmp097at9fr.ptx 114.9K)
-removable by the rule: 0.09 GB in 4 files
+    0.8        5.6G       23  open: 5 of 10 undecided (0.8_C, 0.8_E, 0.8_F, 0.8_G ...)
+    0.9        8.1G       16  open: 16 of 22 undecided (0.9_D, 0.9_E, 0.9_G, 0.9_I ...)
+other: project 24.9G in 92904 files (lm_data 11.5G, .venv 5.6G, .venv_sys 5.4G); run records (done.json, ...) 12.8K in 100; other ckpt files 586B in 29; other tmp 6.7G in 242 (lm_data 4.4G, qwen-hub 1.6G, qwen-public-data 343.2M)
+removable by the rule: 0.42 GB in 52 files
 
 hinton: not released (the MLML servers stay untouched until the operator sets MLML_RELEASED=1)
 

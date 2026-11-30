@@ -3,6 +3,6 @@
  "notebook": "code/0.14/0.14_D 근거 연도만 바꿀 때 답이 따라가는 기억.ipynb",
  "notebook_sha256": "d1afe9ba6f4ce4a82035a7b29ff5c980d8bb666fbbe46864a8ab1a6ccece4ad7",
  "verdict": "PASS",
- "how": "같은 연도 위치 한 토큰만 다른 64문항을 고정했다. cs103 BF16의 동일 0.11_D 최종 가중치에서 시드 0의 37개 완료 문항 양방향 모두 전체 교환이 기증 자유 토큰·두 숫자 로그확률을 정확히 재현했다. 원자료 results/qa_state_swap_0.14_D/s0.json. 최종 성능 판정 전.",
- "recorded": "2026-11-30 03:23 KST"
+ "how": "같은 학습 가중치 두 시드·64문항의 양방향에서 전체 교환이 기증 문서의 native 토큰과 숫자 로그확률을 재현했다. 원자료 results/qa_state_swap_0.14_D/paired.json, 소스·학습 분리·노출 조건을 확인했다.",
+ "recorded": "2026-11-30 04:02 KST"
 }

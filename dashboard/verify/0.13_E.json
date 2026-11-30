@@ -1,0 +1,8 @@
+{
+ "version": "0.13_E",
+ "notebook": "code/0.13/0.13_E 무작위 사실 학습 뒤 두 단계 회상.ipynb",
+ "notebook_sha256": "805b8f87b507b52bd23403204239f7aa8faad18d9c3009a735b08ff55580eb3e",
+ "verdict": "PASS",
+ "how": "두 시드·세 구조 64걸음 원자료, 순서·51,252토큰·64개 평가 그래프·LoRA 초기 지문과 가중치 끔 대조 재현.",
+ "recorded": "2026-11-30 03:01 KST"
+}

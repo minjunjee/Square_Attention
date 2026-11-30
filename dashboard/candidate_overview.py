@@ -15,12 +15,12 @@ def from_rank(record, origin):
     fields=[str(v).split(' / ') for v in record]
     axes={}
     for axis,columns,patterns in (
-        ('language',(3,5),(r'HotpotQA F1',r'WikiText.*PPL',r'PPL',r'bpb')),
+        ('language',(3,5),(r'HotpotQA F1',r'WikiText.*PPL',r'PPL',r'bpb',r'검증 손실')),
         ('accuracy',(3,),(r'HotpotQA EM',r'2Wiki F1',r'정답률',r'F1',r'EM')),
         ('structure',(4,),(r'외부|Transformer|객관식',r'독립 한 번|별도 학습 1회',r'대비|PPL|F1|정답')),
         ('ablation',(4,),(r'같은 가중치.*(?:F1|동시 정답|PPL)',r'동결.*(?:1회|제거|끄기|끔)')),
         ('capacity',(2,),(r'두 단계.*정답|MQAR',r'정답|회상')),
-        ('cost',(1,),(r'전체 문서 입력 시간',r'전체 CUDA 업데이트|전체 학습 걸음 시간|전체 업데이트 시간',r'전체.*시간',r'전체.*FLOPs',r'걸음 시간',r'층.*시간'))):
+        ('cost',(1,),(r'전체 문서 입력 시간',r'전체 CUDA 업데이트|전체 학습 걸음 시간|전체 업데이트 시간',r'전체.*시간',r'전체.*FLOPs',r'걸음 시간',r'step 시간',r'학습 시간',r'층.*시간'))):
         choices=[raw for i in columns for raw in fields[i] if re.match(r'^[+−–-]?\d',raw.strip())]
         raw=next((raw for pat in patterns for raw in choices if re.search(pat,raw)),None)
         if not raw:continue
@@ -31,7 +31,7 @@ def from_rank(record, origin):
         if change is None and axis=='cost' and value.endswith('×'):
             try:change=100*(float(value[:-1])-1)
             except ValueError:pass
-        label=re.sub(r'\s*\([^)]*\)','',label).strip();label=label.replace('HotpotQA ','Hotpot ').replace('두 단계 합성 Qwen 128선택 동시 정답','합성 128선택').replace('두 단계 문맥 회상 64선택 정답률','두 단계 64선택').replace('별도 학습 1회 대비 128선택 동시 정답','독립 1회 대조').replace('전체 문서 입력 시간','문서 입력').replace('전체 CUDA 업데이트 시간','학습 걸음').replace('전체 학습 걸음 시간','학습 걸음');axes[axis]=cell(value,label,raw+' · '+origin,change,axis=='cost' or bool(re.search(r'PPL|bpb|손실|순위',label,re.I)),re.sub(r'\s+[-+−]?\d[\d.,]*(?:[%×])?$', '', parts[-1]) if len(parts)>2 else '')
+        label=re.sub(r'\s*\([^)]*\)','',label).strip();label=label.replace('HotpotQA ','Hotpot ').replace('두 단계 합성 Qwen 128선택 동시 정답','합성 128선택').replace('두 단계 문맥 회상 64선택 정답률','두 단계 64선택').replace('별도 학습 1회 대비 128선택 동시 정답','독립 1회 대조').replace('전체 문서 입력 시간','문서 입력').replace('전체 CUDA 업데이트 시간','학습 걸음').replace('전체 학습 걸음 시간','학습 걸음');axes[axis]=cell(value,'GDN 대비 PPL' if '검증 손실' in label else label,raw+' · '+origin,change,axis=='cost' or (bool(re.search(r'PPL|bpb|손실|순위',label,re.I)) and '검증 손실' not in label),re.sub(r'\s+[-+−]?\d[\d.,]*(?:[%×])?$', '', parts[-1]) if len(parts)>2 else '')
     return axes
 
 
@@ -47,6 +47,8 @@ def from_standard(record):
     elif limit=='배운 깊이 정답률' and '정답률' in metric and '문장 틀' in metric and 0<=x<=1:axis,label,scale,unit='accuracy','합성 정답',100,'%'
     else:return None
     if isinstance(ref,(float,int)) and ref>0:delta=100*(x/ref-1)
+    if axis=='language' and isinstance(ref,(float,int)):   # perplexity against the same-seed comparison: 100·(1−exp(Δ)), + = better (audit 11:25)
+        delta=100*(1-math.exp(x-ref));lower=False;label='GDN 대비 PPL' if re.search(r'gdn|기존 층',metric,re.I) else 'PPL 비교 대비'
     detail=metric+' · '+str(record.get('part',''))+' · '+str(record.get('host',''))+' · '+str(record.get('seeds',''))+'시드';
     if ref is not None:detail+=f' · 기준 {ref*scale:.3f}{unit} → 후보 {x*scale:.3f}{unit}'
     result=cell(f'{x*scale:.2f}{unit}',label,detail,delta,lower)
@@ -370,7 +372,18 @@ def overview_cells(notes,top,standards,costs,root=Path('.')):
         elif n.get("version") in ("0.15_M","0.15_B"):
             output[n["version"]].update(completed_answer_cells(n,root))
     if top:
-        for row in reversed(top.get('rows',[])+top.get('archive',[])):
+        current={row[0].split(' · ')[1].split()[0] for row in top.get('rows',[]) if len(row[0].split(' · '))>1}
+        for row in reversed(top.get('archive',[])):
+            parts=row[0].split(' · ');name=parts[1];tag=name.split()[0]
+            if tag in output and tag not in current:output[tag].update(from_rank(row,name+' · '+str(top.get('source',''))))
+        for tag in current:   # a candidate on the current leaderboard shows that board's values only (audit 11:25)
+            if tag in output:output[tag]={}
+        judged={}
+        for r in sorted(standards,key=lambda t:str(t.get('time',''))):   # the row a candidate's record names before its results: that leaderboard row fills the candidate's cells
+            m=re.search(r'판정 행 ([\w-]+)',str(r.get('metric','')))
+            if m:judged[r.get('version')]=m.group(1)
+        ordered=sorted(reversed(top.get('rows',[])),key=lambda row:row[0].split(' · ')[1].split()[1:2]==[judged.get(row[0].split(' · ')[1].split()[0])] if len(row[0].split(' · '))>1 else False)
+        for row in ordered:
             parts=row[0].split(' · ');name=parts[1];tag=name.split()[0]
             if tag in output:output[tag].update(from_rank(row,name+' · '+str(top.get('source',''))))
     for n in notes:

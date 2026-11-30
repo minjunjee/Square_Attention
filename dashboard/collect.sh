@@ -365,6 +365,58 @@ for f in glob.glob("logs/nb_[0-9]*.[0-9]*_[A-Z]*.out"):           # a notebook w
     verdict = (key[-25:] + [x for x in lastblock(lambda x: x.startswith("- ")) if x not in key])[-40:]
     table = lastblock(lambda x: x.startswith("|"))
     runs.append(dict(tag=tag, name="notebook" + ("_" + _sfx if _sfx else ""), group="", kind="nb", status=st, step=0, total=None, err="", result=None, verdict=verdict, table=table[:30], mtime=int(os.path.getmtime(f)), timing=_timing, train_procs=TRAINN.get(tag, 0) if st == "running" else 0, eval_procs=EVALN.get(tag, 0) if st == "running" else 0, wait=_wait))
+# 0.19 and later (Qwen insertion notebooks, ops 2026-11-30 13:1x): one notebook process per run, its row/position/seed in its
+# environment (NB_MODE train|eval, NB_ROW, NB_POS, NB_SEED) and its progress in its own stdout log ("step N/M"); finished runs
+# from results/qwen_<tag>/runs/<name>_<sig>_<host>.json. Shown as runs (kind lm), so the header counts them.
+_q_live = set()
+for _pid, _pp, _st, _tag in _procs:
+    if not re.fullmatch(r"0\.(19|[2-9][0-9])_[A-Z]", _tag) or (_pp, _tag) in _pids:
+        continue
+    try:
+        _env = dict(_x.split("=", 1) for _x in open("/proc/%s/environ" % _pid, "rb").read().decode(errors="replace").split("\0") if "=" in _x)
+        _log = os.readlink("/proc/%s/fd/1" % _pid)
+    except Exception:
+        continue
+    _qm = _env.get("NB_MODE", "")
+    if _qm not in ("train", "eval"):
+        continue
+    _qrow, _qpos, _qseed = _env.get("NB_ROW", ""), _env.get("NB_POS", ""), _env.get("NB_SEED", "0")
+    _qstep, _qtot, _qloss = 0, None, None
+    try:
+        with open(_log, errors="replace") as _f:
+            _f.seek(max(0, os.path.getsize(_log) - 300000))
+            for _l in _f:
+                _m2 = re.search(r"\bstep (\d+)/(\d+)(?::\s*(?:relative MSE|loss) ([0-9.]+))?", _l)
+                if _m2:
+                    _qstep, _qtot = int(_m2.group(1)), int(_m2.group(2))
+                    _qloss = float(_m2.group(3)) if _m2.group(3) else _qloss
+    except Exception:
+        pass
+    _qname = ((_qpos + "/") if _qpos else "") + _qrow + "_s" + _qseed + ("" if _qm == "train" else "_eval")
+    _q_live.add((_tag, _qname))
+    runs.append(dict(tag=_tag, name=_qname, group=_qpos, kind="lm", status="paused" if _st.startswith("T") else "running", variant=_qrow,
+                     seed=int(_qseed) if _qseed.isdigit() else 0, step=_qstep, total=_qtot, loss=_qloss, curve=[], err="", result=None,
+                     lm_result=None, sec=0, tps=None, val_loss=None, ppl=None, mtime=int(_t.time())))
+for _f in glob.glob("results/qwen_0.*_[A-Z]/runs/*.json"):
+    _tag = _f.split("/")[1][len("qwen_"):]
+    if not re.fullmatch(r"0\.(19|[2-9][0-9])_[A-Z]", _tag):
+        continue
+    try:
+        _rec = json.load(open(_f))
+    except Exception:
+        continue
+    _qpos, _qrow = str(_rec.get("pos") or ""), str(_rec.get("row") or "")
+    _qseed = str(_rec.get("seed", (_rec.get("name") or "").rsplit("_s", 1)[-1]))
+    _qname = ((_qpos + "/") if _qpos else "") + _qrow + "_s" + _qseed
+    if not _qrow or (_tag, _qname) in _q_live:
+        continue
+    try:
+        _qval = float(_rec["eval"]["fw_val"]["loss"])
+    except Exception:
+        _qval = None
+    runs.append(dict(tag=_tag, name=_qname, group=_qpos, kind="lm", status="done", variant=_qrow, seed=int(_qseed) if _qseed.isdigit() else 0,
+                     step=1, total=1, loss=None, curve=[], err="", result=None, lm_result=None, sec=0, tps=None, val_loss=_qval, ppl=None,
+                     mtime=int(os.path.getmtime(_f))))
 for tag in sorted(PAUSED):                                         # a paused launcher: shown as waiting, never as running
     runs.append(dict(tag=tag, name="launcher", group="", kind="nb", status="paused", step=0, total=None, err="", result=None, verdict=[], table=[]))
 for tag in sorted(LIVE - {r["tag"] for r in runs if r.get("status") == "running" or r.get("wait")}):   # a live notebook without a running record (a probe, a data preparation, the next phase before its log appears): running
@@ -1176,7 +1228,7 @@ for f in sorted(note_files):
     except Exception:
         probs = []
     notes.append(dict(file=f, type=kind, version=fm.get("version", ""), status=fm.get("status", ""), parent=fm.get("parent", ""), conds=fm.get("conds", "64:64,32:64"), seeds=fm.get("seeds", "0,1,2,3,4"),
-                      title=title.group(1) if title else f, headline=fm.get("headline", ""), verdict=fm.get("verdict", ""), gain_s=fm.get("gain_s", ""), adopt_s=fm.get("adopt_s", ""), idea_s=fm.get("idea_s", ""), exp_s=fm.get("exp_s", ""), analysis_s=fm.get("analysis_s", ""), next_s=fm.get("next_s", ""), wait_s=fm.get("wait_s", ""), idea=sec["아이디어"], exp=sec["실험"],
+                      title=title.group(1) if title else f, headline=fm.get("headline", ""), verdict=fm.get("verdict", ""), gain_s=fm.get("gain_s", ""), adopt_s=fm.get("adopt_s", ""), idea_s=fm.get("idea_s", ""), exp_s=fm.get("exp_s", ""), idea_short=fm.get("idea_short", ""), exp_short=fm.get("exp_short", ""), analysis_s=fm.get("analysis_s", ""), next_s=fm.get("next_s", ""), wait_s=fm.get("wait_s", ""), idea=sec["아이디어"], exp=sec["실험"],
                       result=sec["결과"], analysis=sec["분석"], next=sec["개선점"], notebook=nb, steps=steps, grid=grid, grid_main=grid_main if grid_main is not None else (int(fm["runs_planned"]) if str(fm.get("runs_planned", "")).isdigit() else None), task=task, models=models, diagram=diagram, problems=probs))
 _nbm = {n["version"]: _os.path.getmtime(n["notebook"]) for n in notes if n.get("notebook") and _os.path.exists(n["notebook"])}
 for r in runs:                                                    # a run that failed before its notebook was last changed failed under the old code: the fixed notebook reruns it, so it is replaced, never counted
@@ -1238,7 +1290,11 @@ STAGE_CLS = {"중간 측정":"ana","실측 완료 · 본실험 대기":"mid","�
 for _p in "ABCDEFGH":                                             # an earlier part of a notebook in parts is over and nothing runs (0.10_A)
     STAGE_CLS[f"측정 끝 ({_p}부)"] = "wait"
 STAGE_CLS["측정 완료"]="ok"
-PERIOD_DONE = {n["version"] for n in notes if n["type"] == "period" and n["status"] == "done"}   # closed periods: a held candidate there was carried to the next period
+PERIOD_DONE = {n["version"] for n in notes if n["type"] == "period" and n["status"] == "done"}
+_PALL = sorted({tuple(map(int, n["version"].split("."))) for n in notes if n["type"] == "period" and re.fullmatch(r"\d+\.\d+", n["version"])})
+_PCUR = max((tuple(map(int, n["version"].split("."))) for n in notes if n["type"] == "period" and n["status"] == "running" and re.fullmatch(r"\d+\.\d+", n["version"])), default=None)
+CUR_P = max((p for p in _PALL if _PCUR and p < _PCUR), default=None)   # a waiting candidate older than the current and the previous period is on hold (audit 11:25; the period moves every hour)
+STAGE_CLS.setdefault("뺌", "stop"); STAGE_CLS.setdefault("멈춤", "stop"); STAGE_CLS.setdefault("보류", "stop")   # closed periods: a held candidate there was carried to the next period
 for r in runs:                                                    # an error of a closed period is history, not a live error: kept as stopped with its message
     if r.get("status") == "error" and str(r.get("tag", "")).split("_")[0] in PERIOD_DONE:
         r["orig_status"], r["status"] = "error", "stopped"
@@ -1554,6 +1610,14 @@ for n in notes:                                                   # the note's o
             measured=sum(r.get("sft_phase")=="probe_done" for r in sft)
             if completed:st,why="일부 끝남 · 나머지 대기",f"생성 평가 {completed}행 완료. "+why
             elif measured:st,why="일부 끝남 · 나머지 대기",f"최대 입력 실측 {measured}행 완료. "+why
+        if decided and note_st == "dropped":
+            st, why = "뺌", str(n.get("verdict") or "실행하기 전에 뺐다.")
+        elif decided and note_st == "stopped":
+            st, why = "멈춤", str(n.get("verdict") or "판정이 나서 남은 실행을 멈췄다.")
+        elif note_st in ("hold", "on_hold") and not live and st not in ("보류", "멈춤", "다음 기간으로 넘김"):
+            st, why = "보류", str(n.get("verdict") or n.get("headline") or "보류")
+        elif st == "실행 대기" and CUR_P and tuple(map(int, v.split("_")[0].split("."))) < CUR_P:
+            st, why = "보류", "지난 기간의 후보라 실행하지 않고 보류한다."
         n.update(stage=st, stage_cls=STAGE_CLS.get(st, "gray"), stage_why=why, stage_between=bool(between), nb_sha256=sha, stop_mid=bool(_istop(v)))
         if not decided and tuple(map(int,v.split("_")[0].split("."))) >= (0,9):
             source_status={"중간 측정":"collecting","실측 완료 · 본실험 대기":"measured_probe","평가 중":"evaluating","부모 결과 대기":"waiting_parent","후속 평가 중":"evaluating","측정 완료":"measured","일부 끝남 · 나머지 대기":"queued","다음 기간으로 넘김":"carried","모델 전체 측정으로 넘김":"carried","독립 검증 통과 · 실행 대기":"queued","측정 중 · 곧 실행":"queued","보류":"hold","실행 대기":"queued","다음 단계 대기":"queued","준비 중":"building","분석 중":"analyzing","멈춤":"stopped","오류로 멈춤":"error"}
@@ -1585,6 +1649,25 @@ for line in open("results/res_server.jsonl"):
 open("dashboard/problems.txt", "w").write("\n".join(problems))
 limits_md = open("notes/한계 현황.md").read() if os.path.exists("notes/한계 현황.md") else ""
 situation_md = open("notes/현 상황 정리.md").read() if os.path.exists("notes/현 상황 정리.md") else ""   # the 현 상황 정리 window (user request 2026-11-29 18:45)
+monitor_last = {}   # the newest monitoring report (audit 11:25): an 분석 note of the running period or a decision/result row of the research log; empty when none
+try:
+    _runp = sorted((n["version"] for n in notes if n["type"] == "period" and n["status"] == "running"), key=lambda x: tuple(map(int, x.split("."))))
+    _cands = []
+    if _runp:
+        for _f in glob.glob(f"notes/{_runp[-1]}/분석*.md"):
+            _cands.append((datetime.fromtimestamp(os.path.getmtime(_f), timezone(timedelta(hours=9))).strftime("%Y-%m-%d %H:%M"), "분석 노트 " + os.path.basename(_f)[:-3]))
+    for _row in csv.DictReader(open("notes/research_log.csv")):
+        if _row.get("kind") in ("decision", "result") and re.match(r"\d{4}-\d\d-\d\d \d\d:\d\d", _row.get("time_kst") or ""):
+            _cands.append((_row["time_kst"][:16], "연구 기록 " + ("판단" if _row["kind"] == "decision" else "결과")))
+    if _cands:
+        _t, _src = max(_cands)
+        monitor_last = dict(time=_t, src=_src)
+except Exception as _e:
+    problems.append(f"monitor_last: {_e}")
+critic_md = {}   # the external critic prompt (user request 2026-11-30 10:35): raw markdown and its file time, shown in a collapsed panel with a copy button
+_crf = "notes/인수인계/외부 방향 크리틱 프롬프트.md"
+if os.path.exists(_crf):
+    critic_md = dict(file=_crf, text=open(_crf).read(), mtime=datetime.fromtimestamp(os.path.getmtime(_crf), timezone(timedelta(hours=9))).strftime("%Y-%m-%d %H:%M"))
 top_comparison = None
 top_file = "notes/후보 상위 비교.md"
 if os.path.isfile(top_file):
@@ -1621,7 +1704,8 @@ if os.path.isfile(top_file):
                     cells=top_cells(line)
                     if len(cells)==6 and re.match(r"^(이전 후보|대조군)\s*·\s*\d+\.\d+_[A-Z] ",cells[0]):
                         archive.append(cells)
-            top_comparison=dict(archive=archive,latest=latest_section.group(1).strip() if latest_section else "",stages=stage_section.group(1).strip() if stage_section else "",headers=expected,rows=body,source=top_file,asof=stamp.group(1) if stamp else "",details=details,references=references)
+            _intro=re.search(r"근거 확인 시각[^\n]*\n+(.+?)\n\s*\n",content,re.S)   # the sentence(s) under the stamp: how the board is ranked (audit 11:25)
+            top_comparison=dict(intro=" ".join(_intro.group(1).split()) if _intro else "",archive=archive,latest=latest_section.group(1).strip() if latest_section else "",stages=stage_section.group(1).strip() if stage_section else "",headers=expected,rows=body,source=top_file,asof=stamp.group(1) if stamp else "",details=details,references=references)
         break
 cost_notes = []
 for title in ("비용_소형모델", "비용_0.10_C", "비용_Qwen"):
@@ -1808,7 +1892,7 @@ except Exception:
     mlml = None
 from candidate_overview import overview_cells
 board_metrics=overview_cells(notes,top_comparison,sres,mcost)
-json.dump(dict(stage_schema=2,board_metrics=board_metrics,updated=now, gpus=g, gpus_penguin=gp, penguin_hw=penguin_hw, hosts=HOSTS, runs=runs, notes=notes, baseline=base, limits_md=limits_md, cost_notes=cost_notes, top_comparison=top_comparison, situation_md=situation_md, model_cost=mcost, bench=bench, std_results=sres, page_stamp=page_stamp, mlml=mlml), open("dashboard/status.json.tmp", "w"), ensure_ascii=False)
+json.dump(dict(stage_schema=2,board_metrics=board_metrics,updated=now, gpus=g, gpus_penguin=gp, penguin_hw=penguin_hw, hosts=HOSTS, runs=runs, notes=notes, baseline=base, limits_md=limits_md, cost_notes=cost_notes, top_comparison=top_comparison, situation_md=situation_md, critic_md=critic_md, monitor_last=monitor_last, model_cost=mcost, bench=bench, std_results=sres, page_stamp=page_stamp, mlml=mlml), open("dashboard/status.json.tmp", "w"), ensure_ascii=False)
 import os; os.replace("dashboard/status.json.tmp", "dashboard/status.json")
 PY
   sleep 5

@@ -15,6 +15,8 @@
 #                                                     nice -n 10, log logs/setup.out); refuses until the version block below is complete
 #   scripts/mlml.sh <server> sync                     pushes scripts/, CLAUDE.md, README.md only (notebooks go one at a time with
 #                                                     prep, nb and job; never results, logs, ckpt, data, .venv)
+#   scripts/mlml.sh <server> putres <file> <path>    one small file (<= 2 MB) into results/<path> there; refuses a non-empty target
+#   scripts/mlml.sh <server> push "<notebook>"       pushes that one notebook only (no job, no command) and prints its sha256 there
 #   scripts/mlml.sh <server> prep "<notebook>" '<args>'
 #                                                     a CPU-only notebook command ('--train --prep_only 1 ...': the data build),
 #                                                     detached like cpu; log logs/prep_<version>.out. The data root is
@@ -84,7 +86,7 @@ case "$SERVER" in                              # LIMIT_DEFAULT: NB_GPU_LIMIT_GB,
   bengio) HOST=143.248.135.34; PW_FILE="$CRED/MLML_BENGIO"; CARD_GIB=47.40; LIMIT_DEFAULT=37.9 ;;   # gpucheck 3284: 50,899,386,368 bytes
   lecun)  HOST=${MLML_LECUN_HOST:-143.248.135.50}; PW_FILE="$CRED/MLML_LECUN"; CARD_GIB=23.56; LIMIT_DEFAULT=18.8   # gpucheck 2625
           [ -n "$HOST" ] || { echo "[mlml] lecun's IP is unknown; set MLML_LECUN_HOST after the user gives it" >&2; exit 64; } ;;
-  *) echo "usage: $0 {hinton|bengio|lecun} {first|run|cpu|setup|sync|prep|nb|job|gpucheck|status|mem|cancel|nbget|pull} ..." >&2; exit 64 ;;
+  *) echo "usage: $0 {hinton|bengio|lecun} {first|run|cpu|setup|sync|push|putres|prep|nb|job|gpucheck|status|mem|cancel|nbget|pull} ..." >&2; exit 64 ;;
 esac
 USER=daehan
 WORK=/work/daehan
@@ -608,6 +610,19 @@ echo "SETUP DONE $(TZ=Asia/Seoul date '+%F %T KST')"
 EOF
     } | ssh_ "mkdir -p $REMOTE_REPO/logs/slurm && cat > $REMOTE_REPO/logs/slurm/setup.sh && cd $REMOTE_REPO && (setsid nohup nice -n 10 bash logs/slurm/setup.sh > logs/setup.out 2>&1 < /dev/null &) && echo started setup on $SERVER: log $REMOTE_REPO/logs/setup.out"
     ;;
+  putres)      # putres <local file> <path under results/>: one small file (<= 2 MB) into the server's results/; never overwrites a non-empty file
+    [ "$#" -eq 2 ] && [ -f "$1" ] || { echo "usage: $0 $SERVER putres <local file> <path under results/>" >&2; exit 64; }
+    case "$2" in *..*|/*|*[!A-Za-z0-9_./-]*) die "bad results path: $2" ;; esac
+    sz=$(wc -c < "$1" | tr -d " "); [ "$sz" -le 2097152 ] || die "$1 is $sz bytes; putres takes small files only (<= 2 MB)"
+    ssh_ "f=$REMOTE_REPO/results/$2; [ ! -s \"\$f\" ] || { echo \"exists and not empty: \$f\" >&2; exit 1; }; mkdir -p \"\$(dirname \"\$f\")\"" || die "not copied: $2"
+    sshpass -f "$PW_FILE" rsync -az -e "ssh $SSH_OPTS" "$1" "$USER@$HOST:$REMOTE_REPO/results/$2"
+    ssh_ "ls -la $REMOTE_REPO/results/$2"
+    ;;
+  push)        # push "<notebook>": only this notebook goes to the server (no job, no command); prints the server copy's sha256
+    [ "$#" -eq 1 ] || { echo "usage: $0 $SERVER push \"<notebook>\"" >&2; exit 64; }
+    check_nb "$1"; push_nb "$1"
+    ssh_ "sha256sum $(esc "$REMOTE_REPO/$1")"
+    ;;
   sync)
     [ "$#" -eq 0 ] || { echo "usage: $0 $SERVER sync" >&2; exit 64; }
     sshpass -f "$PW_FILE" rsync -az --update -e "ssh $SSH_OPTS" --exclude '__pycache__' \
@@ -743,5 +758,5 @@ EOF
     case "$1" in *..*) die "bad remote path" ;; esac
     sshpass -f "$PW_FILE" rsync -az -e "ssh $SSH_OPTS" "$USER@$HOST:$(esc "$1")" "$2"
     ;;
-  *) echo "usage: $0 $SERVER {first|run|cpu|setup|sync|prep|nb|job|gpucheck|status|mem|cancel|nbget|pull} ..." >&2; exit 64 ;;
+  *) echo "usage: $0 $SERVER {first|run|cpu|setup|sync|push|putres|prep|nb|job|gpucheck|status|mem|cancel|nbget|pull} ..." >&2; exit 64 ;;
 esac

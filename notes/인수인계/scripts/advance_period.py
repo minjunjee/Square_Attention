@@ -10,7 +10,7 @@ import subprocess
 import time
 
 ROOT = Path(__file__).resolve().parents[3]
-ANCHOR = 1795961184  # 2026-11-29 23:06:24 KST, start of 0.10
+ANCHOR = 1795973510  # user reset 2026-11-30: 0.18 starts 2026-11-30 10:31 KST (0.19-0.21 removed); target = 10 + hours since ANCHOR
 
 def publish(path, content):
     tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
