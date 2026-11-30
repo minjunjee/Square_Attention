@@ -1,0 +1,4 @@
+{"kind": "probe", "tag": "0.19_C", "code": "8f11cded00724568", "sig": "d7a4eac80852", "row": "Rq2", "ok": true, "peak_reserved_gb": 22.56, "cap_gb": 58.9, "time": "2026-11-30T13:54:15+09:00"}
+{"kind": "probe", "tag": "0.19_C", "code": "8f11cded00724568", "sig": "d7a4eac80852", "row": "Rq2nc", "ok": true, "peak_reserved_gb": 22.58, "cap_gb": 58.9, "time": "2026-11-30T13:54:32+09:00"}
+{"kind": "probe", "tag": "0.19_C", "code": "8f11cded00724568", "sig": "d7a4eac80852", "row": "R0LM", "ok": true, "peak_reserved_gb": 22.29, "cap_gb": 58.9, "time": "2026-11-30T13:54:50+09:00"}
+{"kind": "probe_summary", "tag": "0.19_C", "code": "8f11cded00724568", "sig": "d7a4eac80852", "all_ok": true, "max_reserved_gb": 22.58, "suggest_cap_gb": 25.0, "rows": {"Rq2": 22.56, "Rq2nc": 22.58, "R0LM": 22.29}, "time": "2026-11-30T13:54:50+09:00"}
