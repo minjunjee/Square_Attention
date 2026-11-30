@@ -1,0 +1,78 @@
+[
+  {
+    "seed": 0,
+    "counts": {
+      "one": {
+        "n": 256,
+        "gold_any": 235,
+        "gold_start": 202,
+        "changed": 19,
+        "changed_without_start": 3,
+        "recovered": 4,
+        "lost": 9,
+        "recovered_without_start": 1,
+        "lost_without_start": 0
+      },
+      "two": {
+        "n": 256,
+        "gold_any": 235,
+        "gold_start": 202,
+        "changed": 121,
+        "changed_without_start": 51,
+        "recovered": 2,
+        "lost": 75,
+        "recovered_without_start": 1,
+        "lost_without_start": 30
+      },
+      "scrambled": {
+        "n": 256,
+        "gold_any": 235,
+        "gold_start": 202,
+        "changed": 98,
+        "changed_without_start": 43,
+        "recovered": 0,
+        "lost": 61,
+        "recovered_without_start": 0,
+        "lost_without_start": 24
+      }
+    }
+  },
+  {
+    "seed": 1,
+    "counts": {
+      "one": {
+        "n": 256,
+        "gold_any": 235,
+        "gold_start": 202,
+        "changed": 23,
+        "changed_without_start": 4,
+        "recovered": 5,
+        "lost": 11,
+        "recovered_without_start": 1,
+        "lost_without_start": 2
+      },
+      "two": {
+        "n": 256,
+        "gold_any": 235,
+        "gold_start": 202,
+        "changed": 120,
+        "changed_without_start": 50,
+        "recovered": 2,
+        "lost": 79,
+        "recovered_without_start": 1,
+        "lost_without_start": 32
+      },
+      "scrambled": {
+        "n": 256,
+        "gold_any": 235,
+        "gold_start": 202,
+        "changed": 95,
+        "changed_without_start": 40,
+        "recovered": 0,
+        "lost": 59,
+        "recovered_without_start": 0,
+        "lost_without_start": 21
+      }
+    }
+  }
+]

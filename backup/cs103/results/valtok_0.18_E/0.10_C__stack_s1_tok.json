@@ -1,0 +1,21 @@
+{
+ "key": "0.10_C/stack_s1",
+ "passed": true,
+ "shape": [
+  3906,
+  1024
+ ],
+ "val_loss": 3.02416,
+ "check": {
+  "source": "results/valchunks_0.10_C/stack_s1.npy",
+  "chunks": 64,
+  "mean_abs_chunk_diff": 0.00039,
+  "mean_diff": 0.0001,
+  "all_chunks": 3906,
+  "all_mean_abs_diff": 0.00042,
+  "all_mean": 3.02416,
+  "record_val_loss": 3.0242
+ },
+ "code_hash": "b628a49ff0",
+ "time": "2026-11-30T11:07:45+09:00"
+}

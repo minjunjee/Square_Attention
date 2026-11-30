@@ -1,0 +1,2539 @@
+{
+ "identity": {
+  "family": "0.10_C",
+  "row": "stack_nowin_plain",
+  "run": "stack_nowin_plain_hs2-4-8_s0",
+  "step": 429,
+  "seed": 0,
+  "best_loss": 3.6871889951103354,
+  "weights_sha": "d20a7d6ff0ed5d863bc031f28a3b9609b34ada94b05ae05dc21d06b7536bcecb",
+  "args_sha": "0b088de4cf4dae86755d735086a7ee75cfaa72010fa597d554dbf3164b29967c",
+  "best_sha": "7e970fa565a901ffc760e5dd81bc12ace6695b9016b3af87ddeeab04b69af10d",
+  "notebook": "15781509312e648e2d87f0a425bde4c6c56509ea1225946acc0141b845d03fbe",
+  "training": {
+   "preset": "125M",
+   "seq_len": 1024,
+   "tokenizer": "fla-hub/transformer-1.3B-100B",
+   "data_tokens": 612000000,
+   "fw_subset": "sample/10BT/",
+   "val_eval_tokens": 2000000,
+   "train_tokens": 600000000.0,
+   "tokens_per_step": 262144,
+   "mix_hop": 0.05
+  }
+ },
+ "validation": {
+  "identity": {
+   "family": "0.10_C",
+   "row": "stack_nowin_plain",
+   "run": "stack_nowin_plain_hs2-4-8_s0",
+   "step": 429,
+   "seed": 0,
+   "best_loss": 3.6871889951103354,
+   "weights_sha": "d20a7d6ff0ed5d863bc031f28a3b9609b34ada94b05ae05dc21d06b7536bcecb",
+   "args_sha": "0b088de4cf4dae86755d735086a7ee75cfaa72010fa597d554dbf3164b29967c",
+   "best_sha": "7e970fa565a901ffc760e5dd81bc12ace6695b9016b3af87ddeeab04b69af10d",
+   "notebook": "15781509312e648e2d87f0a425bde4c6c56509ea1225946acc0141b845d03fbe",
+   "training": {
+    "preset": "125M",
+    "seq_len": 1024,
+    "tokenizer": "fla-hub/transformer-1.3B-100B",
+    "data_tokens": 612000000,
+    "fw_subset": "sample/10BT/",
+    "val_eval_tokens": 2000000,
+    "train_tokens": 600000000.0,
+    "tokens_per_step": 262144,
+    "mix_hop": 0.05
+   }
+  },
+  "anchor": 4.337052822113037,
+  "measured": 3.687189522609916,
+  "method": "full original training validation positions"
+ },
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "limit": 32,
+ "task": "arc_easy",
+ "split": "test",
+ "n": 32,
+ "harness": "0.4.12",
+ "task_version": 1.0,
+ "num_fewshot": 0,
+ "batch_size": 1,
+ "max_context": 1024,
+ "probe": false,
+ "selection": "first",
+ "items": [
+  [
+   0,
+   "b91fe1a8fdc40a80b9364f6256ac729d010ba076b02e75a362c2cf7ad3303bdf",
+   "f804da9f5e214341d08d56228bb255177a0e5740f82e61b45887fcb5dc5c08ce",
+   "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+  ],
+  [
+   1,
+   "864be3c890aba1a77f2d3e9592fa7ec90942afb66250f0e99ac11b30a1330e5a",
+   "6a93081b5b26e4862753ccd0003303f0323bda7ba6ca7c495000f9905a37fce5",
+   "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+  ],
+  [
+   2,
+   "c79937cfecd9c1d852b0a65a6816710ce98507019ed48c57239077092a4963b6",
+   "f24174cef34920abaa4009384735df768e4b3832cb8b18246fcd6917f6c1f945",
+   "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
+  ],
+  [
+   3,
+   "0b1d32d8fff63c6f801aa24ea0d27d565a4433b59fa7720e7d2682c8b772594f",
+   "6e97b5b88ed30269249a32f617efecbdde79e2d13d39061ce3fce23c0f152888",
+   "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
+  ],
+  [
+   4,
+   "d864a18b0f67ac89ae51c69c131dfb95a8d866e5b751391658f795dd173e0c28",
+   "db2e78924b0f06335f46af5876767f1f8dd92425f9c80597c94a9895607fd67d",
+   "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+  ],
+  [
+   5,
+   "2ad43d968ffc99e1b2a73c7757f38b272afcb3b9647a05c76ec5cf8f26281310",
+   "ca6340c0a56291c8fff926247ca0684c52d1ffed3cbf974f8064a5f777fa5978",
+   "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
+  ],
+  [
+   6,
+   "f4474d28f6064f40d5343be38d4da2976befc1813be9490ec7b4772360cdac7d",
+   "447745ef526f1caf3279975333fb886cd4cab80f5d8f066f8176a04a1ab25510",
+   "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+  ],
+  [
+   7,
+   "bdf22e417c39d42f49cafeb9731041d701e027adc75ffb8c8607ccfd9173b968",
+   "5ef14b419dda9e87350e95fecc17b8aec2372bb763922340826e65f03b1ec54c",
+   "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
+  ],
+  [
+   8,
+   "53c446572bbe1742d595bca18fbb48e2afcd59aff9cd14aee84a7b08cd0b93f0",
+   "7fefaad40aafcb4acd97c590c6868ffcb0fd0170a5ac9b44a0c10cc376bec409",
+   "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
+  ],
+  [
+   9,
+   "7f47698765741ab2d9dafc93bf09f3530b534f061a2319760dce0e0f55a6c91c",
+   "f091d181c484319e55a300cf050aff6c69cd3c24901f1c85874c41d53e500ba7",
+   "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+  ],
+  [
+   10,
+   "834bd1c15768df73c4a854009254c40a7ae85fa795a5512aed97bbddcd537000",
+   "8a49b05a1b06cba1367f07d27c518012aec4385a441358b7da3e35447055c526",
+   "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+  ],
+  [
+   11,
+   "2b87c31ea5d82bb13d4092b0727d61d7647c5deffc31a3241a9f621e008cb5a5",
+   "64c6b3bacb0668bad86894cbea653fd2db20685e827556a26405b3df4526f6e0",
+   "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+  ],
+  [
+   12,
+   "39771cb49c5e425f2564a4719a0a746d8961e79d9d5ee3ac5f0d65bbf08f635c",
+   "d3ca56721ef5e0cd71cffa63ac0e6b44e8a86095fd3cbbb73d4b62838bf03aee",
+   "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+  ],
+  [
+   13,
+   "62fdf7ac0d5a7ee975b0b63b98d86419f36b1b30541beeea62417ea961276dec",
+   "d7007b687cf0556bd16b2cbe46877fb5fc62d28ba039021b580dc78f383ddb35",
+   "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+  ],
+  [
+   14,
+   "d6cefe3b3986a9b85fe6e68cd556b0ad5e5857b192f3a896d0cb8d87840e4e31",
+   "82626b146948fb241ce3ca70a294453f6b0a25c8d8ef3aee6d33457a3086a655",
+   "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+  ],
+  [
+   15,
+   "dc2b1148e9b6439baa628da48472ce75e4f269a987667a3b6b51cffcfc133147",
+   "e1aed4f5f9d32f3a24cec0df6548526098790e0bf11e9b6eada6133fb0031e46",
+   "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+  ],
+  [
+   16,
+   "ed9246f5dba2f6092643addd83791292ff22941fb348a9bc056bf367dc972119",
+   "d9558f7613d5c601031b0bcf6119adb33e2adbeef01871a5836f6c071c37470a",
+   "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+  ],
+  [
+   17,
+   "91a03b17fb5115c962419c23e1c9f7ef2eef8a134b52af47bb37db2d53f9564b",
+   "8d12c6ab497c6dbaceb590e6632e001c88df85359bab72e962b9d1514e493a18",
+   "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
+  ],
+  [
+   18,
+   "48f5e7962156a90e34214ae5fd0dca3d01abcb005c791842e1cbc2243ab1b225",
+   "84dc8e6871253e6a7c0ee4cf569efc0211fcf6104f6954a133893c05c3e3f613",
+   "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+  ],
+  [
+   19,
+   "af7a5e94647391d05e8954031a71cf27e8f8ad46d1310c749afcc3d5e2161bf6",
+   "74899fa59189bf88a1bd2b9b9920fc9ee742e816ec084592ca2fd9afac145bd3",
+   "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
+  ],
+  [
+   20,
+   "f66077e184dd2bf007677084f20baa9f2981268b58b863364e7c18bb8a3880b8",
+   "459d84fc69c182bbbf13881b2b9d7ad51934a4b6177d09d157ceb1ce85dd3364",
+   "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
+  ],
+  [
+   21,
+   "2f5888af4fb84d525059ecd5e07b2818f8095a0840e6bf56727e2901d74e94de",
+   "bc57d3a1b4f68b1b439adfda4801d01a528addf53f9c1df62b0ac162e764c683",
+   "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
+  ],
+  [
+   22,
+   "e86cd633efd3b7ee3aec9e6032c276211225b58e1bbc54ba8d681ae9c8c530fc",
+   "83dece74c992603049a0115238ecaa7df7e97508e1bccc698c92e142b664b7ce",
+   "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
+  ],
+  [
+   23,
+   "a8ed6432746a9dd1a7bf9c3a64f1ea261d5dd8043b0674d00d82e8587bfcc1e4",
+   "693dba37a20420e1759a5697b0437d8bb35db41b9bd119b79f3f8eb0b44a955b",
+   "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
+  ],
+  [
+   24,
+   "a7e87eb0160be2cb2a1fdfc96ce4629bf6135efea1d28026d03f6de7679d0f07",
+   "b4585f41979836d539abf4ae4fe768dd1415876098c50ee1393d65e2de7b2a09",
+   "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+  ],
+  [
+   25,
+   "07c29d3ffad838a3d069396154920ddc13b12e9392269d1aa5cf7e42b8a6b3ba",
+   "3b76904bd21b09bd1a2eb9d2f30ee79765a2eb3498c785ae7f9ef9b85ff745a4",
+   "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
+  ],
+  [
+   26,
+   "94a3536e92eb5bcbf2fa37adc93996fb0554d6ea2cb22fa3e3f2d67ebfc8371f",
+   "0e25767c1b75c255e3e1e4f63a540e1d777f10b3814bf5e4568aae04b96c04f6",
+   "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+  ],
+  [
+   27,
+   "0e1da1a3f87add01a65176ddb20cb22a7355768cdbc43b67743170161d37f6ac",
+   "5908e94e39875a906c39948a03d3e1c198a3138abc68778722fb74650bf84efe",
+   "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+  ],
+  [
+   28,
+   "eb4d8f6e8ed693f1ee56655d473d27185a0ee3f6ecf0499b8a85d5c58684e625",
+   "0991c140225d197dc64c4707ced418f6a98360fb755e9bf0a348a4a4a9fe90ca",
+   "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+  ],
+  [
+   29,
+   "bb707a0f3355939c099241b4c94ce168c9f27b956dbbaabda9f7082523d1e90d",
+   "7b1d5413975218414657682179c26b73b8d37e4aefa35195907e23f4c5154928",
+   "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+  ],
+  [
+   30,
+   "f850eb5cf1ea097c14ffc762f8fac01d6a431c8e935c56fffdc2c41d8d23a78c",
+   "da0192e38287f6bbdd380d4aa287d5cbb62636f0aa623ad361281631d10a737c",
+   "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+  ],
+  [
+   31,
+   "81755ed085852e343c48816c10777a00988d2795f3f8501e9ad6f031fbdb59b1",
+   "b2f209a50bfdad29b0be1ba36e9d818fb2f979c08f4c6983dfdf3ec22c73de6b",
+   "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
+  ]
+ ],
+ "items_sha256": "6ddfab30ee1e3c41454d5de85d0c27d5e2ce81229e277c40c4671fe73c0adb41",
+ "chance": 0.25,
+ "metrics": {
+  "acc": 0.25,
+  "acc_norm": 0.28125
+ },
+ "samples": [
+  {
+   "doc_id": 0,
+   "doc_hash": "b91fe1a8fdc40a80b9364f6256ac729d010ba076b02e75a362c2cf7ad3303bdf",
+   "prompt_hash": "f804da9f5e214341d08d56228bb255177a0e5740f82e61b45887fcb5dc5c08ce",
+   "target_hash": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+   "target": 0,
+   "arguments": [
+    [
+     "Question: Which statement best explains why photosynthesis is the foundation of most food webs?\nAnswer:",
+     " Sunlight is the source of energy for nearly all ecosystems."
+    ],
+    [
+     "Question: Which statement best explains why photosynthesis is the foundation of most food webs?\nAnswer:",
+     " Most ecosystems are found on land instead of in water."
+    ],
+    [
+     "Question: Which statement best explains why photosynthesis is the foundation of most food webs?\nAnswer:",
+     " Carbon dioxide is more available than other gases."
+    ],
+    [
+     "Question: Which statement best explains why photosynthesis is the foundation of most food webs?\nAnswer:",
+     " The producers in all ecosystems are plants."
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -39.13520812988281,
+      false
+     ]
+    ],
+    [
+     [
+      -46.74197769165039,
+      false
+     ]
+    ],
+    [
+     [
+      -33.722015380859375,
+      false
+     ]
+    ],
+    [
+     [
+      -40.38910675048828,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -39.13520812988281,
+     false
+    ],
+    [
+     -46.74197769165039,
+     false
+    ],
+    [
+     -33.722015380859375,
+     false
+    ],
+    [
+     -40.38910675048828,
+     false
+    ]
+   ],
+   "acc": 0,
+   "acc_norm": 1
+  },
+  {
+   "doc_id": 1,
+   "doc_hash": "864be3c890aba1a77f2d3e9592fa7ec90942afb66250f0e99ac11b30a1330e5a",
+   "prompt_hash": "6a93081b5b26e4862753ccd0003303f0323bda7ba6ca7c495000f9905a37fce5",
+   "target_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+   "target": 1,
+   "arguments": [
+    [
+     "Question: Which piece of safety equipment is used to keep mold spores from entering the respiratory system?\nAnswer:",
+     " safety goggles"
+    ],
+    [
+     "Question: Which piece of safety equipment is used to keep mold spores from entering the respiratory system?\nAnswer:",
+     " breathing mask"
+    ],
+    [
+     "Question: Which piece of safety equipment is used to keep mold spores from entering the respiratory system?\nAnswer:",
+     " rubber gloves"
+    ],
+    [
+     "Question: Which piece of safety equipment is used to keep mold spores from entering the respiratory system?\nAnswer:",
+     " lead apron"
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -16.805057525634766,
+      false
+     ]
+    ],
+    [
+     [
+      -20.35142707824707,
+      false
+     ]
+    ],
+    [
+     [
+      -18.082414627075195,
+      false
+     ]
+    ],
+    [
+     [
+      -22.810775756835938,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -16.805057525634766,
+     false
+    ],
+    [
+     -20.35142707824707,
+     false
+    ],
+    [
+     -18.082414627075195,
+     false
+    ],
+    [
+     -22.810775756835938,
+     false
+    ]
+   ],
+   "acc": 0,
+   "acc_norm": 0
+  },
+  {
+   "doc_id": 2,
+   "doc_hash": "c79937cfecd9c1d852b0a65a6816710ce98507019ed48c57239077092a4963b6",
+   "prompt_hash": "f24174cef34920abaa4009384735df768e4b3832cb8b18246fcd6917f6c1f945",
+   "target_hash": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+   "target": 3,
+   "arguments": [
+    [
+     "Question: Meiosis is a type of cell division in which germ cells divide to produce haploid cells. Where does meiosis occur?\nAnswer:",
+     " brain cells"
+    ],
+    [
+     "Question: Meiosis is a type of cell division in which germ cells divide to produce haploid cells. Where does meiosis occur?\nAnswer:",
+     " bone cells"
+    ],
+    [
+     "Question: Meiosis is a type of cell division in which germ cells divide to produce haploid cells. Where does meiosis occur?\nAnswer:",
+     " muscle cells"
+    ],
+    [
+     "Question: Meiosis is a type of cell division in which germ cells divide to produce haploid cells. Where does meiosis occur?\nAnswer:",
+     " ovary cells"
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -13.464380264282227,
+      false
+     ]
+    ],
+    [
+     [
+      -17.462120056152344,
+      false
+     ]
+    ],
+    [
+     [
+      -13.55593204498291,
+      false
+     ]
+    ],
+    [
+     [
+      -16.62158203125,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -13.464380264282227,
+     false
+    ],
+    [
+     -17.462120056152344,
+     false
+    ],
+    [
+     -13.55593204498291,
+     false
+    ],
+    [
+     -16.62158203125,
+     false
+    ]
+   ],
+   "acc": 0,
+   "acc_norm": 0
+  },
+  {
+   "doc_id": 3,
+   "doc_hash": "0b1d32d8fff63c6f801aa24ea0d27d565a4433b59fa7720e7d2682c8b772594f",
+   "prompt_hash": "6e97b5b88ed30269249a32f617efecbdde79e2d13d39061ce3fce23c0f152888",
+   "target_hash": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+   "target": 3,
+   "arguments": [
+    [
+     "Question: Which characteristic describes the texture of a kitten's fur?\nAnswer:",
+     " gray"
+    ],
+    [
+     "Question: Which characteristic describes the texture of a kitten's fur?\nAnswer:",
+     " warm"
+    ],
+    [
+     "Question: Which characteristic describes the texture of a kitten's fur?\nAnswer:",
+     " long"
+    ],
+    [
+     "Question: Which characteristic describes the texture of a kitten's fur?\nAnswer:",
+     " soft"
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -13.847955703735352,
+      false
+     ]
+    ],
+    [
+     [
+      -14.019830703735352,
+      false
+     ]
+    ],
+    [
+     [
+      -10.597955703735352,
+      false
+     ]
+    ],
+    [
+     [
+      -13.738580703735352,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -13.847955703735352,
+     false
+    ],
+    [
+     -14.019830703735352,
+     false
+    ],
+    [
+     -10.597955703735352,
+     false
+    ],
+    [
+     -13.738580703735352,
+     false
+    ]
+   ],
+   "acc": 0,
+   "acc_norm": 0
+  },
+  {
+   "doc_id": 4,
+   "doc_hash": "d864a18b0f67ac89ae51c69c131dfb95a8d866e5b751391658f795dd173e0c28",
+   "prompt_hash": "db2e78924b0f06335f46af5876767f1f8dd92425f9c80597c94a9895607fd67d",
+   "target_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+   "target": 1,
+   "arguments": [
+    [
+     "Question: Which best describes the structure of an atom?\nAnswer:",
+     " a lightweight core surrounded by neutral particles"
+    ],
+    [
+     "Question: Which best describes the structure of an atom?\nAnswer:",
+     " a massive core surrounded by negatively-charged particles"
+    ],
+    [
+     "Question: Which best describes the structure of an atom?\nAnswer:",
+     " a network of interacting positive and negative particles"
+    ],
+    [
+     "Question: Which best describes the structure of an atom?\nAnswer:",
+     " overlapping layers of neutral, positive, and negative particles"
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -49.77248001098633,
+      false
+     ]
+    ],
+    [
+     [
+      -59.98265838623047,
+      false
+     ]
+    ],
+    [
+     [
+      -43.79850769042969,
+      false
+     ]
+    ],
+    [
+     [
+      -49.91879653930664,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -49.77248001098633,
+     false
+    ],
+    [
+     -59.98265838623047,
+     false
+    ],
+    [
+     -43.79850769042969,
+     false
+    ],
+    [
+     -49.91879653930664,
+     false
+    ]
+   ],
+   "acc": 0,
+   "acc_norm": 0
+  },
+  {
+   "doc_id": 5,
+   "doc_hash": "2ad43d968ffc99e1b2a73c7757f38b272afcb3b9647a05c76ec5cf8f26281310",
+   "prompt_hash": "ca6340c0a56291c8fff926247ca0684c52d1ffed3cbf974f8064a5f777fa5978",
+   "target_hash": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+   "target": 2,
+   "arguments": [
+    [
+     "Question: To express the distance between the Milky Way galaxy and other galaxies, the most appropriate unit of measurement is the\nAnswer:",
+     " meter."
+    ],
+    [
+     "Question: To express the distance between the Milky Way galaxy and other galaxies, the most appropriate unit of measurement is the\nAnswer:",
+     " kilometer."
+    ],
+    [
+     "Question: To express the distance between the Milky Way galaxy and other galaxies, the most appropriate unit of measurement is the\nAnswer:",
+     " light-year."
+    ],
+    [
+     "Question: To express the distance between the Milky Way galaxy and other galaxies, the most appropriate unit of measurement is the\nAnswer:",
+     " astronomical unit."
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -14.990707397460938,
+      false
+     ]
+    ],
+    [
+     [
+      -17.4542179107666,
+      false
+     ]
+    ],
+    [
+     [
+      -17.17875099182129,
+      false
+     ]
+    ],
+    [
+     [
+      -20.114154815673828,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -14.990707397460938,
+     false
+    ],
+    [
+     -17.4542179107666,
+     false
+    ],
+    [
+     -17.17875099182129,
+     false
+    ],
+    [
+     -20.114154815673828,
+     false
+    ]
+   ],
+   "acc": 0,
+   "acc_norm": 0
+  },
+  {
+   "doc_id": 6,
+   "doc_hash": "f4474d28f6064f40d5343be38d4da2976befc1813be9490ec7b4772360cdac7d",
+   "prompt_hash": "447745ef526f1caf3279975333fb886cd4cab80f5d8f066f8176a04a1ab25510",
+   "target_hash": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+   "target": 0,
+   "arguments": [
+    [
+     "Question: A student has just completed a laboratory activity. What is the last action that the student should perform before leaving the lab area?\nAnswer:",
+     " wash hands"
+    ],
+    [
+     "Question: A student has just completed a laboratory activity. What is the last action that the student should perform before leaving the lab area?\nAnswer:",
+     " turn off all equipment"
+    ],
+    [
+     "Question: A student has just completed a laboratory activity. What is the last action that the student should perform before leaving the lab area?\nAnswer:",
+     " put away all glassware"
+    ],
+    [
+     "Question: A student has just completed a laboratory activity. What is the last action that the student should perform before leaving the lab area?\nAnswer:",
+     " wash instruments and table tops"
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -19.547340393066406,
+      false
+     ]
+    ],
+    [
+     [
+      -28.290695190429688,
+      false
+     ]
+    ],
+    [
+     [
+      -41.10652160644531,
+      false
+     ]
+    ],
+    [
+     [
+      -40.721839904785156,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -19.547340393066406,
+     false
+    ],
+    [
+     -28.290695190429688,
+     false
+    ],
+    [
+     -41.10652160644531,
+     false
+    ],
+    [
+     -40.721839904785156,
+     false
+    ]
+   ],
+   "acc": 1,
+   "acc_norm": 0
+  },
+  {
+   "doc_id": 7,
+   "doc_hash": "bdf22e417c39d42f49cafeb9731041d701e027adc75ffb8c8607ccfd9173b968",
+   "prompt_hash": "5ef14b419dda9e87350e95fecc17b8aec2372bb763922340826e65f03b1ec54c",
+   "target_hash": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+   "target": 2,
+   "arguments": [
+    [
+     "Question: Students are investigating the effects of different fertilizers on plant growth. Which units would be best to measure the mass of the fertilizer used?\nAnswer:",
+     " meters"
+    ],
+    [
+     "Question: Students are investigating the effects of different fertilizers on plant growth. Which units would be best to measure the mass of the fertilizer used?\nAnswer:",
+     " centimeters"
+    ],
+    [
+     "Question: Students are investigating the effects of different fertilizers on plant growth. Which units would be best to measure the mass of the fertilizer used?\nAnswer:",
+     " grams"
+    ],
+    [
+     "Question: Students are investigating the effects of different fertilizers on plant growth. Which units would be best to measure the mass of the fertilizer used?\nAnswer:",
+     " milligrams"
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -15.399291038513184,
+      false
+     ]
+    ],
+    [
+     [
+      -18.244083404541016,
+      false
+     ]
+    ],
+    [
+     [
+      -14.556273460388184,
+      false
+     ]
+    ],
+    [
+     [
+      -16.455751419067383,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -15.399291038513184,
+     false
+    ],
+    [
+     -18.244083404541016,
+     false
+    ],
+    [
+     -14.556273460388184,
+     false
+    ],
+    [
+     -16.455751419067383,
+     false
+    ]
+   ],
+   "acc": 1,
+   "acc_norm": 0
+  },
+  {
+   "doc_id": 8,
+   "doc_hash": "53c446572bbe1742d595bca18fbb48e2afcd59aff9cd14aee84a7b08cd0b93f0",
+   "prompt_hash": "7fefaad40aafcb4acd97c590c6868ffcb0fd0170a5ac9b44a0c10cc376bec409",
+   "target_hash": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+   "target": 2,
+   "arguments": [
+    [
+     "Question: Plants use sunlight to make\nAnswer:",
+     " soil."
+    ],
+    [
+     "Question: Plants use sunlight to make\nAnswer:",
+     " minerals."
+    ],
+    [
+     "Question: Plants use sunlight to make\nAnswer:",
+     " food."
+    ],
+    [
+     "Question: Plants use sunlight to make\nAnswer:",
+     " water."
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -12.606168746948242,
+      false
+     ]
+    ],
+    [
+     [
+      -15.788859367370605,
+      false
+     ]
+    ],
+    [
+     [
+      -14.03609848022461,
+      false
+     ]
+    ],
+    [
+     [
+      -12.274904251098633,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -12.606168746948242,
+     false
+    ],
+    [
+     -15.788859367370605,
+     false
+    ],
+    [
+     -14.03609848022461,
+     false
+    ],
+    [
+     -12.274904251098633,
+     false
+    ]
+   ],
+   "acc": 0,
+   "acc_norm": 0
+  },
+  {
+   "doc_id": 9,
+   "doc_hash": "7f47698765741ab2d9dafc93bf09f3530b534f061a2319760dce0e0f55a6c91c",
+   "prompt_hash": "f091d181c484319e55a300cf050aff6c69cd3c24901f1c85874c41d53e500ba7",
+   "target_hash": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+   "target": 0,
+   "arguments": [
+    [
+     "Question: Which of these correctly identifies the way materials are transported in a plant?\nAnswer:",
+     " Xylem carries water from the roots to the leaves."
+    ],
+    [
+     "Question: Which of these correctly identifies the way materials are transported in a plant?\nAnswer:",
+     " Phloem carries minerals from the roots to the leaves."
+    ],
+    [
+     "Question: Which of these correctly identifies the way materials are transported in a plant?\nAnswer:",
+     " Xylem carries sugars from the flowers to the stems."
+    ],
+    [
+     "Question: Which of these correctly identifies the way materials are transported in a plant?\nAnswer:",
+     " Phloem carries water from the flowers to the stems."
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -50.563262939453125,
+      false
+     ]
+    ],
+    [
+     [
+      -51.11939239501953,
+      false
+     ]
+    ],
+    [
+     [
+      -64.61688232421875,
+      false
+     ]
+    ],
+    [
+     [
+      -49.62723159790039,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -50.563262939453125,
+     false
+    ],
+    [
+     -51.11939239501953,
+     false
+    ],
+    [
+     -64.61688232421875,
+     false
+    ],
+    [
+     -49.62723159790039,
+     false
+    ]
+   ],
+   "acc": 0,
+   "acc_norm": 0
+  },
+  {
+   "doc_id": 10,
+   "doc_hash": "834bd1c15768df73c4a854009254c40a7ae85fa795a5512aed97bbddcd537000",
+   "prompt_hash": "8a49b05a1b06cba1367f07d27c518012aec4385a441358b7da3e35447055c526",
+   "target_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+   "target": 1,
+   "arguments": [
+    [
+     "Question: When trees develop leaves in the spring, 10 changes occur on the forest floor. Why does the development of leaves cause changes on the forest floor?\nAnswer:",
+     " Rainfall increases."
+    ],
+    [
+     "Question: When trees develop leaves in the spring, 10 changes occur on the forest floor. Why does the development of leaves cause changes on the forest floor?\nAnswer:",
+     " Sunlight is reduced."
+    ],
+    [
+     "Question: When trees develop leaves in the spring, 10 changes occur on the forest floor. Why does the development of leaves cause changes on the forest floor?\nAnswer:",
+     " Wind speed increases."
+    ],
+    [
+     "Question: When trees develop leaves in the spring, 10 changes occur on the forest floor. Why does the development of leaves cause changes on the forest floor?\nAnswer:",
+     " Animal migration is stopped."
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -17.40938377380371,
+      false
+     ]
+    ],
+    [
+     [
+      -23.197372436523438,
+      false
+     ]
+    ],
+    [
+     [
+      -19.543476104736328,
+      false
+     ]
+    ],
+    [
+     [
+      -32.035667419433594,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -17.40938377380371,
+     false
+    ],
+    [
+     -23.197372436523438,
+     false
+    ],
+    [
+     -19.543476104736328,
+     false
+    ],
+    [
+     -32.035667419433594,
+     false
+    ]
+   ],
+   "acc": 0,
+   "acc_norm": 0
+  },
+  {
+   "doc_id": 11,
+   "doc_hash": "2b87c31ea5d82bb13d4092b0727d61d7647c5deffc31a3241a9f621e008cb5a5",
+   "prompt_hash": "64c6b3bacb0668bad86894cbea653fd2db20685e827556a26405b3df4526f6e0",
+   "target_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+   "target": 1,
+   "arguments": [
+    [
+     "Question: The circulatory system and the endocrine system work together in the human body. Which describes one way in which these systems interact?\nAnswer:",
+     " taking in oxygen and transporting it to cells of the body"
+    ],
+    [
+     "Question: The circulatory system and the endocrine system work together in the human body. Which describes one way in which these systems interact?\nAnswer:",
+     " releasing hormones and transporting them to cells of the body"
+    ],
+    [
+     "Question: The circulatory system and the endocrine system work together in the human body. Which describes one way in which these systems interact?\nAnswer:",
+     " absorbing nutrients from food and transporting them to cells in the body"
+    ],
+    [
+     "Question: The circulatory system and the endocrine system work together in the human body. Which describes one way in which these systems interact?\nAnswer:",
+     " collecting waste products from the cells and transporting it out of the body"
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -51.98902130126953,
+      false
+     ]
+    ],
+    [
+     [
+      -47.038780212402344,
+      false
+     ]
+    ],
+    [
+     [
+      -57.132537841796875,
+      false
+     ]
+    ],
+    [
+     [
+      -53.30574417114258,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -51.98902130126953,
+     false
+    ],
+    [
+     -47.038780212402344,
+     false
+    ],
+    [
+     -57.132537841796875,
+     false
+    ],
+    [
+     -53.30574417114258,
+     false
+    ]
+   ],
+   "acc": 1,
+   "acc_norm": 0
+  },
+  {
+   "doc_id": 12,
+   "doc_hash": "39771cb49c5e425f2564a4719a0a746d8961e79d9d5ee3ac5f0d65bbf08f635c",
+   "prompt_hash": "d3ca56721ef5e0cd71cffa63ac0e6b44e8a86095fd3cbbb73d4b62838bf03aee",
+   "target_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+   "target": 1,
+   "arguments": [
+    [
+     "Question: A student throws a ball into the air. While the ball travels up, the speed of the ball decreases. What force causes the ball to slow while traveling up?\nAnswer:",
+     " electricity"
+    ],
+    [
+     "Question: A student throws a ball into the air. While the ball travels up, the speed of the ball decreases. What force causes the ball to slow while traveling up?\nAnswer:",
+     " gravity"
+    ],
+    [
+     "Question: A student throws a ball into the air. While the ball travels up, the speed of the ball decreases. What force causes the ball to slow while traveling up?\nAnswer:",
+     " magnetism"
+    ],
+    [
+     "Question: A student throws a ball into the air. While the ball travels up, the speed of the ball decreases. What force causes the ball to slow while traveling up?\nAnswer:",
+     " tension"
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -15.058171272277832,
+      false
+     ]
+    ],
+    [
+     [
+      -12.659733772277832,
+      false
+     ]
+    ],
+    [
+     [
+      -17.77899742126465,
+      false
+     ]
+    ],
+    [
+     [
+      -13.151921272277832,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -15.058171272277832,
+     false
+    ],
+    [
+     -12.659733772277832,
+     false
+    ],
+    [
+     -17.77899742126465,
+     false
+    ],
+    [
+     -13.151921272277832,
+     false
+    ]
+   ],
+   "acc": 1,
+   "acc_norm": 0
+  },
+  {
+   "doc_id": 13,
+   "doc_hash": "62fdf7ac0d5a7ee975b0b63b98d86419f36b1b30541beeea62417ea961276dec",
+   "prompt_hash": "d7007b687cf0556bd16b2cbe46877fb5fc62d28ba039021b580dc78f383ddb35",
+   "target_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+   "target": 1,
+   "arguments": [
+    [
+     "Question: Which of these will most likely harm a habitat?\nAnswer:",
+     " planting trees"
+    ],
+    [
+     "Question: Which of these will most likely harm a habitat?\nAnswer:",
+     " water pollution"
+    ],
+    [
+     "Question: Which of these will most likely harm a habitat?\nAnswer:",
+     " rainfall"
+    ],
+    [
+     "Question: Which of these will most likely harm a habitat?\nAnswer:",
+     " sunlight"
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -18.151968002319336,
+      false
+     ]
+    ],
+    [
+     [
+      -12.96040153503418,
+      false
+     ]
+    ],
+    [
+     [
+      -14.225072860717773,
+      false
+     ]
+    ],
+    [
+     [
+      -15.216279983520508,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -18.151968002319336,
+     false
+    ],
+    [
+     -12.96040153503418,
+     false
+    ],
+    [
+     -14.225072860717773,
+     false
+    ],
+    [
+     -15.216279983520508,
+     false
+    ]
+   ],
+   "acc": 1,
+   "acc_norm": 1
+  },
+  {
+   "doc_id": 14,
+   "doc_hash": "d6cefe3b3986a9b85fe6e68cd556b0ad5e5857b192f3a896d0cb8d87840e4e31",
+   "prompt_hash": "82626b146948fb241ce3ca70a294453f6b0a25c8d8ef3aee6d33457a3086a655",
+   "target_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+   "target": 1,
+   "arguments": [
+    [
+     "Question: All living and nonliving material is composed of\nAnswer:",
+     " air"
+    ],
+    [
+     "Question: All living and nonliving material is composed of\nAnswer:",
+     " elements"
+    ],
+    [
+     "Question: All living and nonliving material is composed of\nAnswer:",
+     " water"
+    ],
+    [
+     "Question: All living and nonliving material is composed of\nAnswer:",
+     " soil"
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -11.954488754272461,
+      false
+     ]
+    ],
+    [
+     [
+      -10.441793441772461,
+      false
+     ]
+    ],
+    [
+     [
+      -9.313863754272461,
+      false
+     ]
+    ],
+    [
+     [
+      -11.071676254272461,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -11.954488754272461,
+     false
+    ],
+    [
+     -10.441793441772461,
+     false
+    ],
+    [
+     -9.313863754272461,
+     false
+    ],
+    [
+     -11.071676254272461,
+     false
+    ]
+   ],
+   "acc": 0,
+   "acc_norm": 1
+  },
+  {
+   "doc_id": 15,
+   "doc_hash": "dc2b1148e9b6439baa628da48472ce75e4f269a987667a3b6b51cffcfc133147",
+   "prompt_hash": "e1aed4f5f9d32f3a24cec0df6548526098790e0bf11e9b6eada6133fb0031e46",
+   "target_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+   "target": 1,
+   "arguments": [
+    [
+     "Question: Which process best explains how the Grand Canyon became so wide?\nAnswer:",
+     " folding"
+    ],
+    [
+     "Question: Which process best explains how the Grand Canyon became so wide?\nAnswer:",
+     " erosion"
+    ],
+    [
+     "Question: Which process best explains how the Grand Canyon became so wide?\nAnswer:",
+     " deposition"
+    ],
+    [
+     "Question: Which process best explains how the Grand Canyon became so wide?\nAnswer:",
+     " sedimentation"
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -16.735788345336914,
+      false
+     ]
+    ],
+    [
+     [
+      -16.167417526245117,
+      false
+     ]
+    ],
+    [
+     [
+      -15.068197250366211,
+      false
+     ]
+    ],
+    [
+     [
+      -16.25916290283203,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -16.735788345336914,
+     false
+    ],
+    [
+     -16.167417526245117,
+     false
+    ],
+    [
+     -15.068197250366211,
+     false
+    ],
+    [
+     -16.25916290283203,
+     false
+    ]
+   ],
+   "acc": 0,
+   "acc_norm": 0
+  },
+  {
+   "doc_id": 16,
+   "doc_hash": "ed9246f5dba2f6092643addd83791292ff22941fb348a9bc056bf367dc972119",
+   "prompt_hash": "d9558f7613d5c601031b0bcf6119adb33e2adbeef01871a5836f6c071c37470a",
+   "target_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+   "target": 1,
+   "arguments": [
+    [
+     "Question: As global temperatures increase, certain organisms will be more affected than others. The changes associated with global warming may result in an increase in sea level. Which organisms will be affected most as a result of the change in sea level?\nAnswer:",
+     " birds that eat fish from shallow waters"
+    ],
+    [
+     "Question: As global temperatures increase, certain organisms will be more affected than others. The changes associated with global warming may result in an increase in sea level. Which organisms will be affected most as a result of the change in sea level?\nAnswer:",
+     " fish that live in coral reefs in shallow waters"
+    ],
+    [
+     "Question: As global temperatures increase, certain organisms will be more affected than others. The changes associated with global warming may result in an increase in sea level. Which organisms will be affected most as a result of the change in sea level?\nAnswer:",
+     " mammals that swim in cold, deep ocean waters"
+    ],
+    [
+     "Question: As global temperatures increase, certain organisms will be more affected than others. The changes associated with global warming may result in an increase in sea level. Which organisms will be affected most as a result of the change in sea level?\nAnswer:",
+     " crustaceans at the bottom of deep sea ocean waters"
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -39.81715393066406,
+      false
+     ]
+    ],
+    [
+     [
+      -36.55601501464844,
+      false
+     ]
+    ],
+    [
+     [
+      -43.606048583984375,
+      false
+     ]
+    ],
+    [
+     [
+      -54.436920166015625,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -39.81715393066406,
+     false
+    ],
+    [
+     -36.55601501464844,
+     false
+    ],
+    [
+     -43.606048583984375,
+     false
+    ],
+    [
+     -54.436920166015625,
+     false
+    ]
+   ],
+   "acc": 1,
+   "acc_norm": 1
+  },
+  {
+   "doc_id": 17,
+   "doc_hash": "91a03b17fb5115c962419c23e1c9f7ef2eef8a134b52af47bb37db2d53f9564b",
+   "prompt_hash": "8d12c6ab497c6dbaceb590e6632e001c88df85359bab72e962b9d1514e493a18",
+   "target_hash": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+   "target": 3,
+   "arguments": [
+    [
+     "Question: A dish of sugar water was left on a window sill. One week later, there were only sugar crystals left in the dish. The water was gone. The best explanation for the appearance of sugar crystals is\nAnswer:",
+     " some of the water was absorbed by the dish."
+    ],
+    [
+     "Question: A dish of sugar water was left on a window sill. One week later, there were only sugar crystals left in the dish. The water was gone. The best explanation for the appearance of sugar crystals is\nAnswer:",
+     " the air condensed."
+    ],
+    [
+     "Question: A dish of sugar water was left on a window sill. One week later, there were only sugar crystals left in the dish. The water was gone. The best explanation for the appearance of sugar crystals is\nAnswer:",
+     " the light shining on the window sill produced more sugar."
+    ],
+    [
+     "Question: A dish of sugar water was left on a window sill. One week later, there were only sugar crystals left in the dish. The water was gone. The best explanation for the appearance of sugar crystals is\nAnswer:",
+     " the water evaporated."
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -34.313533782958984,
+      false
+     ]
+    ],
+    [
+     [
+      -28.16793441772461,
+      false
+     ]
+    ],
+    [
+     [
+      -49.63568115234375,
+      false
+     ]
+    ],
+    [
+     [
+      -22.155141830444336,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -34.313533782958984,
+     false
+    ],
+    [
+     -28.16793441772461,
+     false
+    ],
+    [
+     -49.63568115234375,
+     false
+    ],
+    [
+     -22.155141830444336,
+     false
+    ]
+   ],
+   "acc": 1,
+   "acc_norm": 0
+  },
+  {
+   "doc_id": 18,
+   "doc_hash": "48f5e7962156a90e34214ae5fd0dca3d01abcb005c791842e1cbc2243ab1b225",
+   "prompt_hash": "84dc8e6871253e6a7c0ee4cf569efc0211fcf6104f6954a133893c05c3e3f613",
+   "target_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+   "target": 1,
+   "arguments": [
+    [
+     "Question: Using a softball bat to hit a softball is an example of using which simple machine?\nAnswer:",
+     " pulley"
+    ],
+    [
+     "Question: Using a softball bat to hit a softball is an example of using which simple machine?\nAnswer:",
+     " lever"
+    ],
+    [
+     "Question: Using a softball bat to hit a softball is an example of using which simple machine?\nAnswer:",
+     " inclined plane"
+    ],
+    [
+     "Question: Using a softball bat to hit a softball is an example of using which simple machine?\nAnswer:",
+     " wheel and axle"
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -18.17476463317871,
+      false
+     ]
+    ],
+    [
+     [
+      -13.265946388244629,
+      false
+     ]
+    ],
+    [
+     [
+      -22.74921417236328,
+      false
+     ]
+    ],
+    [
+     [
+      -28.850357055664062,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -18.17476463317871,
+     false
+    ],
+    [
+     -13.265946388244629,
+     false
+    ],
+    [
+     -22.74921417236328,
+     false
+    ],
+    [
+     -28.850357055664062,
+     false
+    ]
+   ],
+   "acc": 1,
+   "acc_norm": 0
+  },
+  {
+   "doc_id": 19,
+   "doc_hash": "af7a5e94647391d05e8954031a71cf27e8f8ad46d1310c749afcc3d5e2161bf6",
+   "prompt_hash": "74899fa59189bf88a1bd2b9b9920fc9ee742e816ec084592ca2fd9afac145bd3",
+   "target_hash": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+   "target": 3,
+   "arguments": [
+    [
+     "Question: When an igneous intrusion comes into contact with surrounding rock, the surrounding rock will\nAnswer:",
+     " erode."
+    ],
+    [
+     "Question: When an igneous intrusion comes into contact with surrounding rock, the surrounding rock will\nAnswer:",
+     " foliate."
+    ],
+    [
+     "Question: When an igneous intrusion comes into contact with surrounding rock, the surrounding rock will\nAnswer:",
+     " precipitate."
+    ],
+    [
+     "Question: When an igneous intrusion comes into contact with surrounding rock, the surrounding rock will\nAnswer:",
+     " recrystallize."
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -17.157123565673828,
+      false
+     ]
+    ],
+    [
+     [
+      -20.68903350830078,
+      false
+     ]
+    ],
+    [
+     [
+      -15.092552185058594,
+      false
+     ]
+    ],
+    [
+     [
+      -24.504138946533203,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -17.157123565673828,
+     false
+    ],
+    [
+     -20.68903350830078,
+     false
+    ],
+    [
+     -15.092552185058594,
+     false
+    ],
+    [
+     -24.504138946533203,
+     false
+    ]
+   ],
+   "acc": 0,
+   "acc_norm": 0
+  },
+  {
+   "doc_id": 20,
+   "doc_hash": "f66077e184dd2bf007677084f20baa9f2981268b58b863364e7c18bb8a3880b8",
+   "prompt_hash": "459d84fc69c182bbbf13881b2b9d7ad51934a4b6177d09d157ceb1ce85dd3364",
+   "target_hash": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+   "target": 3,
+   "arguments": [
+    [
+     "Question: A research scientist writes a paper on the initial regrowth of a forest after a fire has damaged the entire ecosystem. Which title would be best for the paper?\nAnswer:",
+     " Primary Succession"
+    ],
+    [
+     "Question: A research scientist writes a paper on the initial regrowth of a forest after a fire has damaged the entire ecosystem. Which title would be best for the paper?\nAnswer:",
+     " Stable Communities"
+    ],
+    [
+     "Question: A research scientist writes a paper on the initial regrowth of a forest after a fire has damaged the entire ecosystem. Which title would be best for the paper?\nAnswer:",
+     " Climax Communities"
+    ],
+    [
+     "Question: A research scientist writes a paper on the initial regrowth of a forest after a fire has damaged the entire ecosystem. Which title would be best for the paper?\nAnswer:",
+     " Secondary Succession"
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -23.676921844482422,
+      false
+     ]
+    ],
+    [
+     [
+      -23.267744064331055,
+      false
+     ]
+    ],
+    [
+     [
+      -29.81938362121582,
+      false
+     ]
+    ],
+    [
+     [
+      -24.517841339111328,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -23.676921844482422,
+     false
+    ],
+    [
+     -23.267744064331055,
+     false
+    ],
+    [
+     -29.81938362121582,
+     false
+    ],
+    [
+     -24.517841339111328,
+     false
+    ]
+   ],
+   "acc": 0,
+   "acc_norm": 1
+  },
+  {
+   "doc_id": 21,
+   "doc_hash": "2f5888af4fb84d525059ecd5e07b2818f8095a0840e6bf56727e2901d74e94de",
+   "prompt_hash": "bc57d3a1b4f68b1b439adfda4801d01a528addf53f9c1df62b0ac162e764c683",
+   "target_hash": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+   "target": 3,
+   "arguments": [
+    [
+     "Question: Where do plants get most of the energy they need to live and grow?\nAnswer:",
+     " water"
+    ],
+    [
+     "Question: Where do plants get most of the energy they need to live and grow?\nAnswer:",
+     " soil"
+    ],
+    [
+     "Question: Where do plants get most of the energy they need to live and grow?\nAnswer:",
+     " air"
+    ],
+    [
+     "Question: Where do plants get most of the energy they need to live and grow?\nAnswer:",
+     " sunlight"
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -9.148590087890625,
+      false
+     ]
+    ],
+    [
+     [
+      -10.523590087890625,
+      false
+     ]
+    ],
+    [
+     [
+      -12.375152587890625,
+      false
+     ]
+    ],
+    [
+     [
+      -14.320465087890625,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -9.148590087890625,
+     false
+    ],
+    [
+     -10.523590087890625,
+     false
+    ],
+    [
+     -12.375152587890625,
+     false
+    ],
+    [
+     -14.320465087890625,
+     false
+    ]
+   ],
+   "acc": 0,
+   "acc_norm": 1
+  },
+  {
+   "doc_id": 22,
+   "doc_hash": "e86cd633efd3b7ee3aec9e6032c276211225b58e1bbc54ba8d681ae9c8c530fc",
+   "prompt_hash": "83dece74c992603049a0115238ecaa7df7e97508e1bccc698c92e142b664b7ce",
+   "target_hash": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+   "target": 3,
+   "arguments": [
+    [
+     "Question: Which is a statement about climate?\nAnswer:",
+     " The average temperature yesterday was 15°C."
+    ],
+    [
+     "Question: Which is a statement about climate?\nAnswer:",
+     " The temperature range today was 10°C to 20°C."
+    ],
+    [
+     "Question: Which is a statement about climate?\nAnswer:",
+     " The high temperature tomorrow will be 14°C."
+    ],
+    [
+     "Question: Which is a statement about climate?\nAnswer:",
+     " The average high temperature in May is 20°C."
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -34.91050720214844,
+      false
+     ]
+    ],
+    [
+     [
+      -47.20360565185547,
+      false
+     ]
+    ],
+    [
+     [
+      -43.74641036987305,
+      false
+     ]
+    ],
+    [
+     [
+      -40.48377227783203,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -34.91050720214844,
+     false
+    ],
+    [
+     -47.20360565185547,
+     false
+    ],
+    [
+     -43.74641036987305,
+     false
+    ],
+    [
+     -40.48377227783203,
+     false
+    ]
+   ],
+   "acc": 0,
+   "acc_norm": 0
+  },
+  {
+   "doc_id": 23,
+   "doc_hash": "a8ed6432746a9dd1a7bf9c3a64f1ea261d5dd8043b0674d00d82e8587bfcc1e4",
+   "prompt_hash": "693dba37a20420e1759a5697b0437d8bb35db41b9bd119b79f3f8eb0b44a955b",
+   "target_hash": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+   "target": 2,
+   "arguments": [
+    [
+     "Question: While on a movie set, a stuntman jumps off the roof of a building. As he falls toward an airbag, what is increasing?\nAnswer:",
+     " gravity"
+    ],
+    [
+     "Question: While on a movie set, a stuntman jumps off the roof of a building. As he falls toward an airbag, what is increasing?\nAnswer:",
+     " wind velocity"
+    ],
+    [
+     "Question: While on a movie set, a stuntman jumps off the roof of a building. As he falls toward an airbag, what is increasing?\nAnswer:",
+     " kinetic energy"
+    ],
+    [
+     "Question: While on a movie set, a stuntman jumps off the roof of a building. As he falls toward an airbag, what is increasing?\nAnswer:",
+     " potential energy"
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -13.416497230529785,
+      false
+     ]
+    ],
+    [
+     [
+      -21.692119598388672,
+      false
+     ]
+    ],
+    [
+     [
+      -17.753631591796875,
+      false
+     ]
+    ],
+    [
+     [
+      -19.26253890991211,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -13.416497230529785,
+     false
+    ],
+    [
+     -21.692119598388672,
+     false
+    ],
+    [
+     -17.753631591796875,
+     false
+    ],
+    [
+     -19.26253890991211,
+     false
+    ]
+   ],
+   "acc": 0,
+   "acc_norm": 0
+  },
+  {
+   "doc_id": 24,
+   "doc_hash": "a7e87eb0160be2cb2a1fdfc96ce4629bf6135efea1d28026d03f6de7679d0f07",
+   "prompt_hash": "b4585f41979836d539abf4ae4fe768dd1415876098c50ee1393d65e2de7b2a09",
+   "target_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+   "target": 1,
+   "arguments": [
+    [
+     "Question: Jessica wants to see cells in an oak tree leaf. Which tool is best for Jessica to use to see the cells?\nAnswer:",
+     " binoculars"
+    ],
+    [
+     "Question: Jessica wants to see cells in an oak tree leaf. Which tool is best for Jessica to use to see the cells?\nAnswer:",
+     " microscope"
+    ],
+    [
+     "Question: Jessica wants to see cells in an oak tree leaf. Which tool is best for Jessica to use to see the cells?\nAnswer:",
+     " reading glasses"
+    ],
+    [
+     "Question: Jessica wants to see cells in an oak tree leaf. Which tool is best for Jessica to use to see the cells?\nAnswer:",
+     " magnifying glass"
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -13.404184341430664,
+      false
+     ]
+    ],
+    [
+     [
+      -15.079803466796875,
+      false
+     ]
+    ],
+    [
+     [
+      -20.332599639892578,
+      false
+     ]
+    ],
+    [
+     [
+      -21.29373550415039,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -13.404184341430664,
+     false
+    ],
+    [
+     -15.079803466796875,
+     false
+    ],
+    [
+     -20.332599639892578,
+     false
+    ],
+    [
+     -21.29373550415039,
+     false
+    ]
+   ],
+   "acc": 0,
+   "acc_norm": 0
+  },
+  {
+   "doc_id": 25,
+   "doc_hash": "07c29d3ffad838a3d069396154920ddc13b12e9392269d1aa5cf7e42b8a6b3ba",
+   "prompt_hash": "3b76904bd21b09bd1a2eb9d2f30ee79765a2eb3498c785ae7f9ef9b85ff745a4",
+   "target_hash": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+   "target": 2,
+   "arguments": [
+    [
+     "Question: Biologists conduct investigations to learn about living organisms. Which method helps reduce bias during an investigation?\nAnswer:",
+     " developing a hypothesis after collecting data in the investigation"
+    ],
+    [
+     "Question: Biologists conduct investigations to learn about living organisms. Which method helps reduce bias during an investigation?\nAnswer:",
+     " limiting the amount of background research before the investigation"
+    ],
+    [
+     "Question: Biologists conduct investigations to learn about living organisms. Which method helps reduce bias during an investigation?\nAnswer:",
+     " designing an investigation with repeated trials during the investigation"
+    ],
+    [
+     "Question: Biologists conduct investigations to learn about living organisms. Which method helps reduce bias during an investigation?\nAnswer:",
+     " obtaining other opinions concerning what should happen during the investigation"
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -45.260162353515625,
+      false
+     ]
+    ],
+    [
+     [
+      -42.79404067993164,
+      false
+     ]
+    ],
+    [
+     [
+      -51.47892761230469,
+      false
+     ]
+    ],
+    [
+     [
+      -54.91619110107422,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -45.260162353515625,
+     false
+    ],
+    [
+     -42.79404067993164,
+     false
+    ],
+    [
+     -51.47892761230469,
+     false
+    ],
+    [
+     -54.91619110107422,
+     false
+    ]
+   ],
+   "acc": 0,
+   "acc_norm": 0
+  },
+  {
+   "doc_id": 26,
+   "doc_hash": "94a3536e92eb5bcbf2fa37adc93996fb0554d6ea2cb22fa3e3f2d67ebfc8371f",
+   "prompt_hash": "0e25767c1b75c255e3e1e4f63a540e1d777f10b3814bf5e4568aae04b96c04f6",
+   "target_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+   "target": 1,
+   "arguments": [
+    [
+     "Question: Which factor is most likely to cause the number of rabbits living in an area to increase?\nAnswer:",
+     " less water"
+    ],
+    [
+     "Question: Which factor is most likely to cause the number of rabbits living in an area to increase?\nAnswer:",
+     " fewer predators"
+    ],
+    [
+     "Question: Which factor is most likely to cause the number of rabbits living in an area to increase?\nAnswer:",
+     " lack of shelter"
+    ],
+    [
+     "Question: Which factor is most likely to cause the number of rabbits living in an area to increase?\nAnswer:",
+     " limited food"
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -18.913454055786133,
+      false
+     ]
+    ],
+    [
+     [
+      -20.31683349609375,
+      false
+     ]
+    ],
+    [
+     [
+      -22.536174774169922,
+      false
+     ]
+    ],
+    [
+     [
+      -20.1672306060791,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -18.913454055786133,
+     false
+    ],
+    [
+     -20.31683349609375,
+     false
+    ],
+    [
+     -22.536174774169922,
+     false
+    ],
+    [
+     -20.1672306060791,
+     false
+    ]
+   ],
+   "acc": 0,
+   "acc_norm": 1
+  },
+  {
+   "doc_id": 27,
+   "doc_hash": "0e1da1a3f87add01a65176ddb20cb22a7355768cdbc43b67743170161d37f6ac",
+   "prompt_hash": "5908e94e39875a906c39948a03d3e1c198a3138abc68778722fb74650bf84efe",
+   "target_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+   "target": 1,
+   "arguments": [
+    [
+     "Question: Seeds that remain inactive until the right conditions of light, water, and soil are present are called ___.\nAnswer:",
+     " pollen"
+    ],
+    [
+     "Question: Seeds that remain inactive until the right conditions of light, water, and soil are present are called ___.\nAnswer:",
+     " dormant"
+    ],
+    [
+     "Question: Seeds that remain inactive until the right conditions of light, water, and soil are present are called ___.\nAnswer:",
+     " flowers"
+    ],
+    [
+     "Question: Seeds that remain inactive until the right conditions of light, water, and soil are present are called ___.\nAnswer:",
+     " recycled"
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -11.427952766418457,
+      false
+     ]
+    ],
+    [
+     [
+      -17.67388343811035,
+      false
+     ]
+    ],
+    [
+     [
+      -11.72599983215332,
+      false
+     ]
+    ],
+    [
+     [
+      -13.031126976013184,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -11.427952766418457,
+     false
+    ],
+    [
+     -17.67388343811035,
+     false
+    ],
+    [
+     -11.72599983215332,
+     false
+    ],
+    [
+     -13.031126976013184,
+     false
+    ]
+   ],
+   "acc": 0,
+   "acc_norm": 0
+  },
+  {
+   "doc_id": 28,
+   "doc_hash": "eb4d8f6e8ed693f1ee56655d473d27185a0ee3f6ecf0499b8a85d5c58684e625",
+   "prompt_hash": "0991c140225d197dc64c4707ced418f6a98360fb755e9bf0a348a4a4a9fe90ca",
+   "target_hash": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+   "target": 0,
+   "arguments": [
+    [
+     "Question: What allows a light bulb to give off light?\nAnswer:",
+     " the current flowing through the wire to the light bulb"
+    ],
+    [
+     "Question: What allows a light bulb to give off light?\nAnswer:",
+     " the light bulb giving electrical energy to the battery"
+    ],
+    [
+     "Question: What allows a light bulb to give off light?\nAnswer:",
+     " the light bulb generating heat energy"
+    ],
+    [
+     "Question: What allows a light bulb to give off light?\nAnswer:",
+     " the battery pushing light through the wire"
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -42.49848937988281,
+      false
+     ]
+    ],
+    [
+     [
+      -33.11042022705078,
+      false
+     ]
+    ],
+    [
+     [
+      -31.71947479248047,
+      false
+     ]
+    ],
+    [
+     [
+      -41.8935546875,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -42.49848937988281,
+     false
+    ],
+    [
+     -33.11042022705078,
+     false
+    ],
+    [
+     -31.71947479248047,
+     false
+    ],
+    [
+     -41.8935546875,
+     false
+    ]
+   ],
+   "acc": 0,
+   "acc_norm": 0
+  },
+  {
+   "doc_id": 29,
+   "doc_hash": "bb707a0f3355939c099241b4c94ce168c9f27b956dbbaabda9f7082523d1e90d",
+   "prompt_hash": "7b1d5413975218414657682179c26b73b8d37e4aefa35195907e23f4c5154928",
+   "target_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+   "target": 1,
+   "arguments": [
+    [
+     "Question: What causes sound?\nAnswer:",
+     " sunlight"
+    ],
+    [
+     "Question: What causes sound?\nAnswer:",
+     " vibrations"
+    ],
+    [
+     "Question: What causes sound?\nAnswer:",
+     " x-rays"
+    ],
+    [
+     "Question: What causes sound?\nAnswer:",
+     " pitch"
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -15.31496524810791,
+      false
+     ]
+    ],
+    [
+     [
+      -14.296945571899414,
+      false
+     ]
+    ],
+    [
+     [
+      -17.74149513244629,
+      false
+     ]
+    ],
+    [
+     [
+      -10.86965274810791,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -15.31496524810791,
+     false
+    ],
+    [
+     -14.296945571899414,
+     false
+    ],
+    [
+     -17.74149513244629,
+     false
+    ],
+    [
+     -10.86965274810791,
+     false
+    ]
+   ],
+   "acc": 0,
+   "acc_norm": 1
+  },
+  {
+   "doc_id": 30,
+   "doc_hash": "f850eb5cf1ea097c14ffc762f8fac01d6a431c8e935c56fffdc2c41d8d23a78c",
+   "prompt_hash": "da0192e38287f6bbdd380d4aa287d5cbb62636f0aa623ad361281631d10a737c",
+   "target_hash": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+   "target": 0,
+   "arguments": [
+    [
+     "Question: Photosynthesis occurs in which of these organisms?\nAnswer:",
+     " Sunflower plant"
+    ],
+    [
+     "Question: Photosynthesis occurs in which of these organisms?\nAnswer:",
+     " Mushroom"
+    ],
+    [
+     "Question: Photosynthesis occurs in which of these organisms?\nAnswer:",
+     " Sunfish"
+    ],
+    [
+     "Question: Photosynthesis occurs in which of these organisms?\nAnswer:",
+     " Luna moth"
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -18.062843322753906,
+      false
+     ]
+    ],
+    [
+     [
+      -13.776962280273438,
+      false
+     ]
+    ],
+    [
+     [
+      -16.23894691467285,
+      false
+     ]
+    ],
+    [
+     [
+      -24.306228637695312,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -18.062843322753906,
+     false
+    ],
+    [
+     -13.776962280273438,
+     false
+    ],
+    [
+     -16.23894691467285,
+     false
+    ],
+    [
+     -24.306228637695312,
+     false
+    ]
+   ],
+   "acc": 0,
+   "acc_norm": 1
+  },
+  {
+   "doc_id": 31,
+   "doc_hash": "81755ed085852e343c48816c10777a00988d2795f3f8501e9ad6f031fbdb59b1",
+   "prompt_hash": "b2f209a50bfdad29b0be1ba36e9d818fb2f979c08f4c6983dfdf3ec22c73de6b",
+   "target_hash": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+   "target": 2,
+   "arguments": [
+    [
+     "Question: In order for cells to grow at a normal rate, they must\nAnswer:",
+     " take in light."
+    ],
+    [
+     "Question: In order for cells to grow at a normal rate, they must\nAnswer:",
+     " be specialized."
+    ],
+    [
+     "Question: In order for cells to grow at a normal rate, they must\nAnswer:",
+     " take in nutrients."
+    ],
+    [
+     "Question: In order for cells to grow at a normal rate, they must\nAnswer:",
+     " be of similar size."
+    ]
+   ],
+   "resps": [
+    [
+     [
+      -24.965848922729492,
+      false
+     ]
+    ],
+    [
+     [
+      -19.452308654785156,
+      false
+     ]
+    ],
+    [
+     [
+      -23.77469253540039,
+      false
+     ]
+    ],
+    [
+     [
+      -26.559112548828125,
+      false
+     ]
+    ]
+   ],
+   "filtered_resps": [
+    [
+     -24.965848922729492,
+     false
+    ],
+    [
+     -19.452308654785156,
+     false
+    ],
+    [
+     -23.77469253540039,
+     false
+    ],
+    [
+     -26.559112548828125,
+     false
+    ]
+   ],
+   "acc": 0,
+   "acc_norm": 0
+  }
+ ]
+}
