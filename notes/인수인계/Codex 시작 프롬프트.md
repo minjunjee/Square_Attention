@@ -1,5 +1,7 @@
 너는 지금부터 이 연구 프로젝트(Square_Attention: Gated DeltaNet보다 확실히 나은 선형 어텐션 층 만들기)를 Claude에게서 이어받는다. 작업 폴더: /Users/daehan/KAIST/courses/2026F/AIC330_llm/Introduction_LLM/Square_Attention
 
+**최신 인계**　[현재 연구 인수인계](<다음 에이전트 연구 인수인계.md>) · [복사용 시작 프롬프트](<다음 에이전트 시작 프롬프트.md>) · [후보 130개 전수기록](<../0.11부터 0.20까지 후보별 아이디어 실험 결과 전수기록.md>)
+
 먼저 다음 순서로 끝까지 읽어라. 읽기와 준수 확인서 작성을 합쳐 10분 안에 마친다.
 1. notes/인수인계/Codex 인수인계.md (전부)
 2. CLAUDE.md
