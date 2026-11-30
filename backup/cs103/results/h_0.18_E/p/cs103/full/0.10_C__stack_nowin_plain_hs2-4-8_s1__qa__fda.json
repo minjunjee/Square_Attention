@@ -1,7 +1,7 @@
 {
  "recipe": {
   "host": "cs103",
-  "code": "3c75daae50",
+  "code": "b628a49ff0",
   "harness": "0.4.12",
   "batch": 32,
   "context": 1024,
@@ -1138,10 +1138,10 @@
   "kind": "left",
   "items_sha256": "7f952bb2712c26399e0c6911d834bff00d717842da1cf65d321d1f0895f9b9e7"
  },
- "seconds": 18.6,
- "peak_reserved_gb": 12.94,
+ "seconds": 24.4,
+ "peak_reserved_gb": 13.34,
  "cap_gb": 17.6,
- "time": "2026-11-30T11:46:15+09:00",
+ "time": "2026-11-30T11:59:54+09:00",
  "bpb": [
   1.548438,
   1.06292,
