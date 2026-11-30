@@ -1,13 +1,13 @@
-== cs103  2026-11-30 14:57 KST
+== cs103  2026-11-30 20:06 KST
 filesystem                          size      free   use
-  project /data                     1.7T     30.5G   99%
-  system  /                       436.0G     55.7G   87%
-project /data/daehan/Square_Attention: 277.3G in 65450 files; tmp /data/daehan/tmp: 11.4G in 166660 files
+  project /data                     1.7T     16.2G  100%
+  system  /                       436.0G     10.5G   98%
+project /data/daehan/Square_Attention: 277.3G in 65513 files; tmp /data/daehan/tmp: 11.4G in 166661 files
 category                                             size    files  rule
-(a) final models (*.pt outside .run folders)        74.4G      614  keep (409 without a finished run folder)
+(a) final models (*.pt outside .run folders)        74.4G      623  keep (418 without a finished run folder)
 (b) best.pt and best.json                           51.2G     1777  keep
 (c) last.pt of finished runs (done.json)               0B        0  REMOVABLE
-(d) last.pt of unfinished runs                     122.7G       95  keep: needed to resume; no live process: 114.8G in 89
+(d) last.pt of unfinished runs                     122.7G       95  keep: needed to resume; no live process: 122.7G in 95
 (e) milestones beyond the newest 2 of a run            0B        0  REMOVABLE
     milestones, the newest 2 of each run            18.1G       42  keep
 (f) smoke_/probe_ folders idle over 24 h               0B        0  REMOVABLE
@@ -15,8 +15,8 @@ category                                             size    files  rule
 (g) tmp/nbrun scripts unused over 7 days               0B        0  REMOVABLE
     tmp/nbrun scripts recent or in use              50.3M      314  keep
 (h) package and kernel caches                        9.7G   141460  never removed here: uv_cache 5.4G, triton_cache 4.3G, torchinductor_ubuntu 2.4M
-(i) logs                                           215.3M     4575  keep; local backup has 4576 files (all, by count)
-    results                                          2.2G     4474  keep; local backup has 4474 files (all, by count)
+(i) logs                                           215.7M     4582  keep; local backup has 4583 files (all, by count)
+    results                                          2.2G     4508  keep; local backup has 4508 files (all, by count)
 (j) checkpoints by period (listed for the owner; never removed by this tool)
     0.10      76.5G      359  open: 10 of 11 undecided (0.10_B, 0.10_C, 0.10_D, 0.10_E ...)
     0.1       90.3M      400  closed: all 12 candidates decided
@@ -28,20 +28,21 @@ category                                             size    files  rule
     0.16       1.6G      154  closed: all 9 candidates decided
     0.17       1.2G      114  closed: all 7 candidates decided
     0.18      33.9G       73  open: 8 of 12 undecided (0.18_B, 0.18_C, 0.18_D, 0.18_E ...)
-    0.19       2.0G       32  open: 2 of 3 undecided (0.19_B, 0.19_C)
+    0.19       2.0G       54  open: 2 of 3 undecided (0.19_B, 0.19_C)
     0.2       39.6M       96  closed: all 6 candidates decided
     0.3       29.7M       72  closed: all 4 candidates decided
     0.4       20.1K      172  open: 2 of 8 undecided (0.4_C, 0.4_E)
     0.5       26.9K      239  closed: all 7 candidates decided
-    0.6       70.0K      627  closed: all 18 candidates decided
+    0.6       70.3K      627  closed: all 18 candidates decided
     0.7        3.4G      931  open: 1 of 23 undecided (0.7_A)
     0.8       15.9G      358  open: 5 of 10 undecided (0.8_C, 0.8_E, 0.8_F, 0.8_G ...)
     0.9      106.8G      333  open: 16 of 22 undecided (0.9_D, 0.9_E, 0.9_G, 0.9_I ...)
-other: project 8.4G in 51721 files (.venv 5.7G, backup 2.6G, dashboard 48.1M); run records (done.json, ...) 174.8K in 1379; other ckpt files 190.5K in 773; other tmp 1.6G in 24885 (l09 1.1G, square-eval-0.4.12 279.7M, probe_stage1_3189844.pt 82.5M)
+other: project 8.4G in 51721 files (.venv 5.7G, backup 2.6G, dashboard 48.1M); run records (done.json, ...) 174.8K in 1379; other ckpt files 339.6K in 786; other tmp 1.6G in 24886 (l09 1.1G, square-eval-0.4.12 279.7M, probe_stage1_3189844.pt 82.5M)
 removable by the rule: 0.00 GB in 0 files
-ALARM cs103: project filesystem /data has 30.5G free (2%), under 100 GB or 10%
+ALARM cs103: project filesystem /data has 16.2G free (1%), under 100 GB or 10%
+ALARM cs103: system filesystem / is 98% full, over 92%
 
-== penguin  2026-11-30 14:57 KST
+== penguin  2026-11-30 20:06 KST
 filesystem                          size      free   use
   project /                         3.6T      1.4T   60%
   system  /                         3.6T      1.4T   60%  (same filesystem)
@@ -50,7 +51,7 @@ category                                             size    files  rule
 (a) final models (*.pt outside .run folders)         6.4G       99  keep (11 without a finished run folder)
 (b) best.pt and best.json                            3.4G      204  keep
 (c) last.pt of finished runs (done.json)               0B        0  REMOVABLE
-(d) last.pt of unfinished runs                      16.1G       36  keep: needed to resume; no live process: 13.5G in 32
+(d) last.pt of unfinished runs                      16.1G       36  keep: needed to resume; no live process: 16.1G in 36
 (e) milestones beyond the newest 2 of a run            0B        0  REMOVABLE
     milestones, the newest 2 of each run             1.8G       99  keep
 (f) smoke_/probe_ folders idle over 24 h           429.5M       52  REMOVABLE
@@ -58,7 +59,7 @@ category                                             size    files  rule
 (g) tmp/nbrun scripts unused over 7 days               0B        0  REMOVABLE
     tmp/nbrun scripts recent or in use              17.6M       92  keep
 (h) package and kernel caches                        5.4G    94041  never removed here: triton_cache 5.3G, torchinductor_penguin 104.9M
-(i) logs                                            20.6M      390  keep; local backup has 391 files (all, by count)
+(i) logs                                            21.8M      390  keep; local backup has 391 files (all, by count)
     results                                        214.8M      993  keep; local backup has 993 files (all, by count)
 (j) checkpoints by period (listed for the owner; never removed by this tool)
     0.10       5.0G       14  open: 10 of 11 undecided (0.10_B, 0.10_C, 0.10_D, 0.10_E ...)
